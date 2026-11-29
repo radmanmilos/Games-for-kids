@@ -174,7 +174,18 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       if (!viewportBooted) await sleep(50);
     }
     if (!viewportBooted) { await hv.close(); throw new Error('Cat Forest did not finish booting at ' + vp.name); }
-    await hv.evalv(`window.__catForest.reset(); window.__catForest.setScene('village'); true`);
+
+    await hv.evalv(`window.__catForest.reset(); true`);
+    for (const scene of ['village', 'pond', 'woodland', 'workshop']) {
+      await hv.evalv(`window.__catForest.setScene('${scene}')`);
+      await sleep(80);
+      const sceneSrc = await hv.evalv(`document.getElementById('cf-scene-bg').getAttribute('src')`);
+      const expectedSceneFile = `cat-forest-${scene}${vp.height > vp.width ? '-portrait' : ''}.svg`;
+      const sceneLoaded = await hv.evalv(`(() => { const img = document.getElementById('cf-scene-bg'); return img.complete && img.naturalWidth > 0; })()`);
+      check(`${vp.name}: ${scene} selects the correct composition`, sceneSrc.endsWith(expectedSceneFile), sceneSrc);
+      check(`${vp.name}: ${scene} illustration loads locally`, sceneLoaded === true, sceneSrc);
+    }
+    await hv.evalv(`window.__catForest.setScene('village')`);
     await sleep(80);
     const m = await stageGeometry(hv);
     check(`${vp.name}: 5 treats, 3 plates, 2 settings and 4 scene-navigation buttons render`,

@@ -58,7 +58,7 @@
 
 ## Visual system and responsive UI
 
-- Four separate local SVG scene illustrations are loaded by `SCENE_ART` into `#cf-scene-bg`. They use the approved warm wood, cream, terracotta, sage and dusty-blue palette, organic layered silhouettes, soft gradients and a subtle paper-grain/wash treatment.
+- Four separate local SVG scene illustrations are loaded by `SCENE_ART` into `#cf-scene-bg`; dedicated portrait compositions are selected when the viewport is taller than it is wide. This avoids cropping the main scene subjects on phones while retaining the wider diorama framing on landscape devices. The candidate scenes use the approved warm wood, cream, terracotta, sage and dusty-blue palette, layered silhouettes and a subtle paper-grain/wash treatment.
 - The scene image is an actual `img` element (not a CSS-only background) so loading can be awaited by screenshot capture and is included in the offline inventory.
 - Scene navigation is a persistent bottom row. Day/night and rain remain separate top-right controls. Scene-specific return-to-village buttons appear in the pond, woodland and workshop.
 - Inventory is represented by compact baskets and a short sample of resource sprites, not long horizontal rows of dozens of tiny icons.

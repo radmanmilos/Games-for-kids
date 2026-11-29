@@ -2290,5 +2290,21 @@
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
     "size": 9300
+  },
+  "assets/scenes/cat-forest-pond-portrait.svg": {
+    "sha256": "f6729a666b564822e8c09c414516a6db3feef414299412b25839169623d49c2b",
+    "size": 2769
+  },
+  "assets/scenes/cat-forest-village-portrait.svg": {
+    "sha256": "6d9c072ae09ba5f987cb761647560f77ac830b870e81628c46e894436917fe42",
+    "size": 3449
+  },
+  "assets/scenes/cat-forest-woodland-portrait.svg": {
+    "sha256": "88a95adf1c6df38c101978385c3dca79981566956faf4a87917fe26397bc8faf",
+    "size": 2556
+  },
+  "assets/scenes/cat-forest-workshop-portrait.svg": {
+    "sha256": "e53aba3a391b3aaf21b56c871bbd036a158ea6185d20d1d38b8ec5999b311790",
+    "size": 2835
   }
 }

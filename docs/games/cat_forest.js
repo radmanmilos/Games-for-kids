@@ -113,6 +113,12 @@
     woodland: '../assets/scenes/cat-forest-woodland.svg',
     workshop: '../assets/scenes/cat-forest-workshop.svg'
   };
+  var SCENE_ART_PORTRAIT = {
+    village: '../assets/scenes/cat-forest-village-portrait.svg',
+    pond: '../assets/scenes/cat-forest-pond-portrait.svg',
+    woodland: '../assets/scenes/cat-forest-woodland-portrait.svg',
+    workshop: '../assets/scenes/cat-forest-workshop-portrait.svg'
+  };
   var DEFAULT_SCENE = 'village';
   var DECOR_ANCHORS = [
     { id: 'garden.left.high', x: 0.10, y: 0.48 },
@@ -795,7 +801,9 @@ function geomPlate(idx) {
     /* The scene id selects the corresponding illustrated background and controls. */
     els.app.setAttribute('data-scene', state.scene);
     if (els.sceneBg) {
-      var sceneArt = SCENE_ART[state.scene] || SCENE_ART.village;
+      var portrait = window.innerHeight > window.innerWidth;
+      var artSet = portrait ? SCENE_ART_PORTRAIT : SCENE_ART;
+      var sceneArt = artSet[state.scene] || artSet.village;
       if (els.sceneBg.getAttribute('src') !== sceneArt) els.sceneBg.setAttribute('src', sceneArt);
     }
     /* CF-11: the toggle's pressed state mirrors the world; the glyph and the
@@ -1874,7 +1882,7 @@ var WOOD_BASKET_CAP = 50;
     cacheEls();
     paintStaticGlyphs();
     measure();
-    window.addEventListener('resize', measure);
+    window.addEventListener('resize', function () { measure(); render(); });
     render();
 
     window.__catForest = {
