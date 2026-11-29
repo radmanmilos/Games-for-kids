@@ -101,13 +101,11 @@
     { id: 'porch.feed.3', x: 0.74, y: 0.62, plate: 2 }
   ];
 
-  /* Phase 2 (plan §7.2): the scene state machine. Only one main scene is
-     interactive at a time; the village is the default and the home scene for
-     every other one. `state.scene` is the live scene id; the scene layer is
-     CSS-driven (data-scene on #app) so the house, the pond, the woodland, the
-     workshop and the diary each get their own palette without touching the
-     engine's render() projection. Pond/woodland/workshop/diary arrive in
-     later phases; the village is the only scene with plates and cats today. */
+  /* Four connected spaces share one state machine. The village is the
+     feeding/home scene; pond and woodland own their gathering interactions;
+     workshop owns recipe crafting and reversible decoration placement. The
+     friends diary is an overlay, not a fifth scene. `state.scene` selects the
+     full-bleed local illustration and scene-specific controls through render(). */
   var SCENES = ['village', 'pond', 'woodland', 'workshop'];
   var SCENE_ART = {
     village: '../assets/scenes/cat-forest-village.svg',
@@ -511,24 +509,18 @@
     setWeather(state.weather === 'rain' ? 'clear' : 'rain');
   }
 
-  /* Phase 2 scene state machine (plan §7.2). `setScene` switches the live scene,
-     calling exitScene/enterScene so each phase owns its own entry/exit without
-     touching the engine's tick order. The village is always rendered; other
-     scenes are placeholders until their phase. `state.scene` survives reloads
-     through the normal loadSave path when a save schema carries it (Phase 6);
-     until then it resets to DEFAULT_SCENE on a fresh start. */
+  /* Scene transitions are deliberately lightweight: render() projects the
+     selected scene's background and controls from state, while long-lived
+     resources, visitors and decorations remain intact across every visit.
+     Scene identity is persisted in the current save schema. */
   function enterScene(name) {
-    // Phase 2: entering the village leaves every layer intact. Later phases
-    // render scene-specific layers here (pond fishing UI, workshop recipes,
-    // the diary overlay) and cancel them in exitScene.
     if (name === 'workshop') renderRecipeGrid();
     return true;
   }
 
   function exitScene(name) {
-    // Nothing transient to cancel in the village today; state (resources,
-    // cats, met cats, saved decor) is always preserved across scene switches.
-    // If leaving workshop, clear recipe selection.
+    // Preserve durable progress across scenes; only the workshop's transient
+    // recipe selection is cleared when the child leaves that space.
     if (name === 'workshop') {
       state.selectedRecipe = null;
       if (els.recipeGrid) {
