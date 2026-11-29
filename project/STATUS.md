@@ -1,15 +1,15 @@
 # Project status
 
-Updated: 2026-11-28
+Updated: 2026-11-29
 Repository: `radmanmilos/Games-for-kids`
 Branch: `main`
-Verified base for current follow-up: `231a2a7c14ba902bb000f9ba87d18eec52984da5`.
+Verified current implementation base: `aaf9bcb15a32ba04876c8d5be482db3a84047ee3`.
 
 ## Release/version
 
 - Deployed baseline: `3.0.28`.
 - Cat Forest full-overhaul candidate: `4.0.0` (A-version bump per the approved full-overhaul rule).
-- Candidate is not a release until generated-artifact, offline, smoke, release and screenshot gates pass.
+- Candidate is not a release until generated-artifact, offline, smoke, release, accessibility and screenshot gates pass.
 
 ## Cat Forest — task 467
 
@@ -17,13 +17,13 @@ Verified base for current follow-up: `231a2a7c14ba902bb000f9ba87d18eec52984da5`.
 
 - User-approved scope: village, pond, woodland, workshop, keepsake crafting, reversible fixed-anchor decoration and expanded cat diary.
 - Main implementation commit `611af17` adds four local scene illustrations, responsive scene navigation, compact baskets, keepsake recipes, crafted storage, save migration v3, smoke coverage, deterministic visual states and the CI screenshot-review job.
-- Cat-render boot helpers were restored in commit `376ad25`.
-- Viewport setup, 320px touch sizing and a test snapshot assertion were corrected in commit `231a2a7`.
-- **CI history:** first two Fast gates passed 10/10. The first browser run failed at boot because of omitted cat-render helpers. The second browser run booted and ran 231 checks (225 passed, 6 failed) due to viewport readiness/scene isolation, small-screen sizing and an internal snapshot assertion.
-- **Latest CI run (231a2a7):** Fast failed syntax (duplicate `booted` binding) and offline inventory (stale SHA-256 for Cat Forest engine/page; sizes matched). All other Fast stages passed, including generated artifacts, art integrity and hub smoke. The current follow-up fixes the variable binding and regenerates offline hashes from exact committed bytes; rerun pending.
-- The visual screenshot job has not run because the required smoke/release gates have not passed. The 320×568 food-tray overflow has a page-scoped 48px override on main. The generated docs page mirror is now byte-identical and Fast CI passed on the docs-sync commit. Browser smoke was skipped because that commit changed docs only; a source-level comment correction will trigger the relevant smoke next. The configured review battery is phone portrait, phone landscape, tablet portrait and tablet landscape. No current screenshots have been captured or reviewed.
+- Cat-render boot helpers were restored in `376ad25`; viewport setup/touch sizing and test snapshot were corrected in `231a2a7`.
+- The 320×568 food-tray overflow caused by shared 64px button minimums is fixed by a page-scoped 48px touch target. **Verified:** Cat Forest browser smoke 231/231, including all five food buttons inside and hit-testable.
+- **Verified:** service-worker update smoke passed. Offline E2E passed 155/155, including Cat Forest boot and primary interaction offline.
+- **Latest release QA:** axe found one serious `aria-prohibited-attr` on generic `#cf-placement-anchors` because it had an `aria-label` without a semantic role. The page now removes the wrapper label; each child button keeps its own accessible name. This fix is pending a release/a11y rerun.
+- The visual screenshot job has not run yet. When release QA passes, CI is configured to refresh the `Screenshot_Review` battery for the village and six named states across phone portrait, phone landscape, tablet portrait and tablet landscape, then commit the screenshots.
 - Save schema v3 is required because the live pre-overhaul source already used v2. Existing v2 data migrates; v1 is discarded as explicitly approved.
-- Real-device performance, audio/readability, reduced-motion, and child playtesting still require owner-run verification.
+- Real-device performance, audio/readability, reduced-motion, and child playtesting remain owner-run gates and cannot be marked complete by CI alone.
 
 ## Other project work
 
