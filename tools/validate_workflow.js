@@ -169,6 +169,10 @@ check('matrix helper uses a guarded placeholder for an empty selection', emptySe
 const extendedJob = jobs && jobs.extended ? jobs.extended.join('\n') : '';
 const extendedGated = /workflow_dispatch|schedule/.test(extendedJob);
 check('extended (browser matrix) job is manual/schedule only', extendedGated, extendedGated ? 'gated' : 'would run on every push');
+const visualJob = jobs && jobs.visual ? jobs.visual.join('\n') : '';
+const visualUsesAffectedMatrix = /contains\(needs\.setup\.outputs\.smokes,\s*'cat_forest_smoke\.js'\)/.test(visualJob);
+check('Cat Forest screenshot review is gated by the affected Cat Forest smoke', visualUsesAffectedMatrix,
+  visualUsesAffectedMatrix ? 'uses setup smoke-matrix output' : 'does not use affected Cat Forest smoke output');
 
 // 6. The publishing gate (task 274, user rule 2026-10-20). The old publisher
 //    was GitHub's internal "pages build deployment" (branch source): it

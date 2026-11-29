@@ -20,8 +20,8 @@ Verified current implementation base: `aaf9bcb15a32ba04876c8d5be482db3a84047ee3`
 - Cat-render boot helpers were restored in `376ad25`; viewport setup/touch sizing and test snapshot were corrected in `231a2a7`.
 - The 320×568 food-tray overflow caused by shared 64px button minimums is fixed by a page-scoped 48px touch target. **Verified:** Cat Forest browser smoke 231/231, including all five food buttons inside and hit-testable.
 - **Verified:** service-worker update smoke passed. Offline E2E passed 155/155, including Cat Forest boot and primary interaction offline.
-- **Latest release QA:** axe found one serious `aria-prohibited-attr` on generic `#cf-placement-anchors` because it had an `aria-label` without a semantic role. The page now removes the wrapper label; each child button keeps its own accessible name. This fix is pending a release/a11y rerun.
-- The visual screenshot job has not run yet. When release QA passes, CI is configured to refresh the `Screenshot_Review` battery for the village and six named states across phone portrait, phone landscape, tablet portrait and tablet landscape, then commit the screenshots.
+- **Latest release QA:** axe found one serious `aria-prohibited-attr` on generic `#cf-placement-anchors` because it had an `aria-label` without a semantic role. The page removes the wrapper label; each child button keeps its own accessible name. The follow-up release/a11y rerun passed.
+- The visual screenshot job was skipped despite a Cat Forest page change because it relied on `github.event.head_commit.modified`. The workflow now gates on the diff-derived setup matrix containing `cat_forest_smoke.js`, and `tools/validate_workflow.js` asserts that contract. Full CI matrix and screenshot refresh rerun pending.
 - Save schema v3 is required because the live pre-overhaul source already used v2. Existing v2 data migrates; v1 is discarded as explicitly approved.
 - Real-device performance, audio/readability, reduced-motion, and child playtesting remain owner-run gates and cannot be marked complete by CI alone.
 

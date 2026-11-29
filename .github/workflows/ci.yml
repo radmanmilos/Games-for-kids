@@ -192,7 +192,7 @@ jobs:
   # ---------------------------------------------------------------------------
   visual:
     name: Cat Forest visual review (4 viewports, 7 states)
-    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && (contains(github.event.head_commit.modified, 'game/pages/cat_forest.html') || contains(github.event.head_commit.modified, 'game/games/cat_forest.js') || contains(github.event.head_commit.modified, 'tools/visual-states.json') || contains(github.event.head_commit.modified, 'tools/screenshot.js')) }}
+    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(needs.setup.outputs.smokes, 'cat_forest_smoke.js') }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
