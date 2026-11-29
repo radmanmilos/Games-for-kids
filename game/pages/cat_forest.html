@@ -392,7 +392,11 @@
     #cf-world-nav{gap:4px;padding:5px 7px;}
     #cf-world-nav button{width:48px;height:48px;font-size:27px;}
     #cf-tray{bottom:68px;gap:clamp(4px,1vmin,8px);max-width:calc(100vw - 12px);padding:4px;}
-    .cf-treat{width:clamp(48px,13vw,64px);font-size:clamp(28px,8vw,40px);}
+    /* The shared accessibility sheet sets every button to a 64px minimum.
+       This compact five-item food tray needs 48px targets on narrow phones so
+       the complete row stays visible; 48px still exceeds WCAG 2.2 AA target size. */
+    .cf-treat{width:clamp(48px,13vw,56px);min-width:48px;min-height:48px;padding:0;
+      font-size:clamp(28px,8vw,40px);}
     .cf-anchor{width:52px;height:52px;}
     .cf-resource-basket{bottom:68px;min-width:82px;min-height:62px;}
     #cf-fish-basket{left:3%;} #cf-wood-basket{right:3%;}
