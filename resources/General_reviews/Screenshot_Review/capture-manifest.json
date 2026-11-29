@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "8de097df59c46af8ff71049a0a1eb0c38d9af9e7",
+  "commitSha": "a9c04fe77c6bbed2a0f4aba87d0295a5de6992cc",
   "browser": {
-    "product": "Chrome/158.0.8127.36",
-    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "product": "Chrome/158.0.8127.0",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-11-26T15:54:38.133Z",
+  "generatedAt": "2026-11-29T11:03:23.538Z",
   "pageSet": [
-    "little_adventure"
+    "cat_forest"
   ],
   "viewports": {
     "phone-portrait": {
@@ -40,40 +40,48 @@
   },
   "screenshots": [
     {
-      "file": "little_adventure_phone-portrait.png",
-      "page": "little_adventure",
+      "file": "cat_forest__phone-portrait__DIARY.png",
+      "page": "cat_forest",
       "size": "phone-portrait",
-      "state": null,
+      "state": [
+        "DIARY"
+      ],
       "width": 390,
       "height": 844,
-      "bytes": 127224
+      "bytes": 87627
     },
     {
-      "file": "little_adventure_phone-landscape.png",
-      "page": "little_adventure",
+      "file": "cat_forest__phone-landscape__DIARY.png",
+      "page": "cat_forest",
       "size": "phone-landscape",
-      "state": null,
+      "state": [
+        "DIARY"
+      ],
       "width": 844,
       "height": 390,
-      "bytes": 145350
+      "bytes": 96772
     },
     {
-      "file": "little_adventure_tablet-portrait.png",
-      "page": "little_adventure",
+      "file": "cat_forest__tablet-portrait__DIARY.png",
+      "page": "cat_forest",
       "size": "tablet-portrait",
-      "state": null,
+      "state": [
+        "DIARY"
+      ],
       "width": 820,
       "height": 1180,
-      "bytes": 132690
+      "bytes": 252528
     },
     {
-      "file": "little_adventure_tablet-landscape.png",
-      "page": "little_adventure",
+      "file": "cat_forest__tablet-landscape__DIARY.png",
+      "page": "cat_forest",
       "size": "tablet-landscape",
-      "state": null,
+      "state": [
+        "DIARY"
+      ],
       "width": 1180,
       "height": 820,
-      "bytes": 268909
+      "bytes": 246701
     }
   ]
 }
