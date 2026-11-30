@@ -256,7 +256,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
 
     /* Feeding bowls map from authored porch points through the centered
        object-fit:cover crop at every viewport. */
-    const anchorFit=JSON.parse(await hv.evalv('JSON.stringify((()=>{
+    const anchorFit=JSON.parse(await hv.evalv(`JSON.stringify((()=>{
       const stage=document.getElementById("cf-stage").getBoundingClientRect();
       const img=document.getElementById("cf-scene-bg");
       const anchors=window.__catForest.data.anchors, bowls=[...document.querySelectorAll(".cf-plate")];
@@ -265,7 +265,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       const portrait=img.naturalHeight>img.naturalWidth;
       return anchors.map(a=>{const p=portrait?a.portrait:a.landscape,r=bowls[a.plate].getBoundingClientRect();
         return {id:a.id,dx:Math.abs(r.left+r.width/2-(stage.left+ox+p.x*scale)),dy:Math.abs(r.top+r.height/2-(stage.top+oy+p.y*scale)),w:r.width,h:r.height};});
-    })())'));
+    })())`);
     check(vp.name+': feeding bowls stay attached to illustrated porch anchors',
       anchorFit.length===3 && anchorFit.every(a=>a.dx<=2 && a.dy<=2 && a.w>=72 && a.h>=72),
       JSON.stringify(anchorFit));
