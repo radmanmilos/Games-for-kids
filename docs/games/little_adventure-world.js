@@ -126,7 +126,7 @@
     var tuftMat = mToon(0x6FB35A);
     tuftMat.onBeforeCompile = function (shader) {
       shader.uniforms.uTime = waterUniforms.uTime;
-      shader.vertexShader = 'uniform float uTime;\\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\\nfloat wy = max(0.0, transformed.y);\\nfloat wind = ' + (reducedMotion ? '0.0' : '1.0') + ';\\ntransformed.x += sin(uTime * 1.2 + instanceMatrix[3][0] * 0.3) * wy * 0.08 * wind;');
+      shader.vertexShader = 'uniform float uTime;\n' + shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat wy = max(0.0, transformed.y);\nfloat wind = ' + (reducedMotion ? '0.0' : '1.0') + ';\ntransformed.x += sin(uTime * 1.2 + instanceMatrix[3][0] * 0.3) * wy * 0.08 * wind;');
     };
     tuftMat.customProgramCacheKey = function () { return 'la-tuft-wind-v2'; };
     scene.add(makeInstanced(tuftGeo, tuftMat, tuftPlacement, 0, function (x, z) { return hAt(x, z); }));
@@ -187,9 +187,14 @@
     for (var si = 0; si < 24; si++) {
       var sz = 7 - si * 3.55;
       [-1, 1].forEach(function (side) {
-        pathStones.positions.push({ x: side * 5.85, z: sz });
+        var sx = side * 5.85, scale = 0.8 + (si % 4) * 0.08;
+        for (var fi = 0; fi < forbidden.length; fi++) {
+          var f = forbidden[fi];
+          if (Math.hypot(sx - f.x, sz - f.z) < f.r + 0.32 * scale) return;
+        }
+        pathStones.positions.push({ x: sx, z: sz });
         pathStones.rotations.push((si % 3) * 0.18 + (side < 0 ? 0.1 : 0));
-        pathStones.scales.push(0.8 + (si % 4) * 0.08);
+        pathStones.scales.push(scale);
       });
     }
     trackDeco(pathStones);

@@ -24,7 +24,7 @@ Release: version `4.0.2` (Little Adventure LV-00 candidate; verify CI before cal
 ## Little Adventure — Level 1 expansion
 
 - LV-00 progression geometry and BFS completion harness are on `main`; CI runs `46455996330` (Fast, logic smoke, Release QA, Deploy Pages) and `46455996528` (CodeQL) passed on commit `55ecf40`. The task remains open pending explicit negative tests for bush/wall bypasses.
-- Task 471: substantial Q-08 environment art pass in progress — seeded zone-aware vegetation, layered tree silhouettes, flower drifts, fern/mushroom/log dressing, shrine runes and stepping-stone path framing, with Node scatter-planner checks. QG2 visual review is still required; no visual approval is claimed.
+- Task 471: substantial Q-08 environment art pass in progress — seeded zone-aware vegetation, layered tree silhouettes, flower drifts, fern/mushroom/log dressing, shrine runes and stepping-stone path framing, with Node scatter-planner checks. CI 46459557739 found six path stones inside exclusions and literal `\\n` in the grass shader; both are fixed in `game/games/little_adventure-world.js`. Local validation (durable log `tools/.cache/task471-validation.md`): little_adventure_smoke 49/0, quality 61/0, check_fast 10/10, four review screenshots refreshed. QG2 visual review is still required; no visual approval is claimed.
 
 ## Other project work
 
