@@ -631,7 +631,12 @@ function check(name, ok, info) {
           if(Math.hypot(px-st.hero.x,pz-st.hero.z)>0.24) break;
           pathAt++;
         }
-        if(pathAt>=path.length) refresh=0;
+        if(pathAt>=path.length) {
+          // The start cell can already be inside BFS range while the hero is
+          // still outside it: walk straight to the target instead of stalling.
+          if(dist>target.range+0.05) { sx=dx/dist; sy=dz/dist; }
+          else refresh=0;
+        }
         else {
           var next=path[pathAt],tx=wx(next%nx),tz=wz(Math.floor(next/nx));
           var mdx=tx-st.hero.x,mdz=tz-st.hero.z,md=Math.hypot(mdx,mdz)||1;
