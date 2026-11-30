@@ -48,7 +48,9 @@ window.startlittle_adventure = function startlittle_adventure() {
     const hemi = new THREE.HemisphereLight(0xFFFFFF, 0x4488FF, 0.9);
     scene.add(hemi);
     const dir = new THREE.DirectionalLight(0xFFFFFF, 0.8);
-    dir.position.set(5, 10, 7.5);
+    dir.position.set(5, 14, 8);
+    // The shadow camera is centred on the hero through this explicit target.
+    scene.add(dir.target);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     dir.castShadow = true;
@@ -475,6 +477,17 @@ window.startlittle_adventure = function startlittle_adventure() {
       for (const m of shadowActors) { if (m && m.traverse) m.traverse((o) => { if (o.isMesh) o.castShadow = actorsOn; }); }
       for (const b of blobShadows) { if (b.mesh) b.mesh.visible = !heroOn; }
     }
+    function prepareShadowReceivers() {
+      // Opaque world surfaces receive the hero/actor shadows; transparent FX
+      // and water stay unshadowed to avoid dark sorting artefacts.
+      scene.traverse((o) => {
+        if (!o.isMesh || !o.material) return;
+        const materials = Array.isArray(o.material) ? o.material : [o.material];
+        if (materials.some((m) => m && m.transparent)) return;
+        o.receiveShadow = true;
+      });
+      ground.receiveShadow = true;
+    }
     function applyTier(next) {
       if (!TIERS[next]) return;
       tier = next;
@@ -649,6 +662,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       window.__laChars = chars;
       window.__laModels = models;
       addBlobShadow(heroMesh);
+      prepareShadowReceivers();
       applyShadowTier(tier);
 
       paused = true;
@@ -1402,9 +1416,14 @@ window.startlittle_adventure = function startlittle_adventure() {
         }
       }
 
-      // blob shadows
+      // Q-19: keep the directional shadow frustum centred on the hero,
+      // and place low-tier contact shadows on the sampled terrain surface.
+      const heroGroundY = hAt(s.hero.x, s.hero.z);
+      dir.target.position.set(s.hero.x, heroGroundY, s.hero.z);
+      dir.position.set(s.hero.x + 6, heroGroundY + 14, s.hero.z + 8);
       blobShadows.forEach((sh) => {
-        sh.mesh.position.set(sh.target.position.x, 0.01, sh.target.position.z);
+        const x = sh.target.position.x, z = sh.target.position.z;
+        sh.mesh.position.set(x, hAt(x, z) + 0.025, z);
       });
 
 // atmosphere blend (Q-03)
@@ -1644,6 +1663,17 @@ if (!sheetRoot.visible) {
       load: (snap) => { if (game && snap) game.load(snap); },
       project: (x, y, z) => { const v = new THREE.Vector3(x, y, z); v.project(camera); return { x: v.x, y: v.y, z: v.z }; },
       shouldSpeak: (key, t) => { const lastSp = window.__laLastSpeech; return !(lastSp && lastSp.key === key && (t - lastSp.time) < 4000); },
+      shadowState: () => ({
+        hero: game ? { x: game.state().hero.x, z: game.state().hero.z } : null,
+        target: { x: dir.target.position.x, y: dir.target.position.y, z: dir.target.position.z },
+        light: { x: dir.position.x, y: dir.position.y, z: dir.position.z },
+        frustum: { left: dir.shadow.camera.left, right: dir.shadow.camera.right, top: dir.shadow.camera.top, bottom: dir.shadow.camera.bottom },
+        groundReceives: !!ground.receiveShadow,
+        receiverCount: shadowActors.reduce((n, m) => {
+          let count = 0; if (m && m.traverse) m.traverse((o) => { if (o.isMesh && o.receiveShadow) count++; }); return n + count;
+        }, 0),
+        targetInScene: dir.target.parent === scene
+      }),
       meshState: () => {
         const gates = {};
         Object.keys(gateMeshes).forEach(id => { const m = gateMeshes[id]; gates[id] = { visible: !!(m && m.visible), y: m ? m.position.y : null }; });

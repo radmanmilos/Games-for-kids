@@ -2,7 +2,7 @@
    Drives pages/little_adventure.html headlessly: boot + hook, route contract,
    back control reachability, no-WebGL fallback, no-network static rule, and
    Serbian locale. Gameplay assertions arrive card by card (TP §3 S1…S6 here,
-   W1…W14 behind the WebGL gate from IS-18).
+   W1…W15 behind the WebGL gate from IS-18).
    Run:  node tools/little_adventure_smoke.js
    Requires Node >= 22. CHROME_PATH env optional. */
 const { start, check, skip, getFails, getSkips } = require('./headless.js');
@@ -320,6 +320,20 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('W14: runtime spring camera publishes a finite, ready target',
     !!cameraState && cameraState.ready === true && [cameraState.x,cameraState.y,cameraState.z].every(Number.isFinite),
     JSON.stringify(cameraState));
+
+  await h.evalv('window.__little_adventure.pause(); window.__little_adventure.teleport(8,-64);');
+  await sleep(80);
+  const shadowState = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.shadowState())'));
+  const shadowOk = !!shadowState && !!shadowState.hero &&
+    Math.abs(shadowState.target.x - shadowState.hero.x) < 0.01 &&
+    Math.abs(shadowState.target.z - shadowState.hero.z) < 0.01 &&
+    Math.abs(shadowState.light.x - (shadowState.hero.x + 6)) < 0.01 &&
+    Math.abs(shadowState.light.y - (shadowState.target.y + 14)) < 0.01 &&
+    Math.abs(shadowState.light.z - (shadowState.hero.z + 8)) < 0.01 &&
+    shadowState.frustum.left === -14 && shadowState.frustum.right === 14 &&
+    shadowState.frustum.top === 14 && shadowState.frustum.bottom === -14 &&
+    shadowState.groundReceives && shadowState.receiverCount > 0 && shadowState.targetInScene;
+  check('W15: shadow frustum follows hero and opaque world receives shadows', shadowOk, JSON.stringify(shadowState));
 
   await h.close();
   process.exit(getFails() ? 1 : 0);

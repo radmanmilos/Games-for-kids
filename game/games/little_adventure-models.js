@@ -252,11 +252,41 @@
         return g;
       }
 
-      const blobShadowMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25 });
+      // Q-19: a shared radial alpha texture keeps low-tier contact shadows
+      // soft without adding a canvas dependency or one texture per actor.
+      const shadowSize = 64;
+      const shadowPixels = new Uint8Array(shadowSize * shadowSize * 4);
+      for (let y = 0; y < shadowSize; y++) {
+        for (let x = 0; x < shadowSize; x++) {
+          const dx = (x / (shadowSize - 1)) * 2 - 1;
+          const dy = (y / (shadowSize - 1)) * 2 - 1;
+          const radius = Math.sqrt(dx * dx + dy * dy);
+          const falloff = Math.max(0, 1 - radius);
+          const alpha = Math.round(220 * falloff * falloff * (3 - 2 * falloff));
+          const at = (y * shadowSize + x) * 4;
+          shadowPixels[at] = 255;
+          shadowPixels[at + 1] = 255;
+          shadowPixels[at + 2] = 255;
+          shadowPixels[at + 3] = alpha;
+        }
+      }
+      const shadowTexture = new THREE.DataTexture(
+        shadowPixels, shadowSize, shadowSize, THREE.RGBAFormat, THREE.UnsignedByteType
+      );
+      shadowTexture.magFilter = THREE.LinearFilter;
+      shadowTexture.minFilter = THREE.LinearFilter;
+      shadowTexture.generateMipmaps = false;
+      shadowTexture.needsUpdate = true;
+      const blobShadowMat = new THREE.MeshBasicMaterial({
+        color: 0x52627C, map: shadowTexture, transparent: true,
+        opacity: 0.56, depthWrite: false, side: THREE.DoubleSide
+      });
       function makeBlobShadow() {
         const g = group();
-        const s = mesh(new THREE.CircleGeometry(0.5, 12), blobShadowMat);
-        s.rotation.x = -Math.PI / 2; g.add(s);
+        const s = mesh(new THREE.CircleGeometry(0.65, 24), blobShadowMat);
+        s.rotation.x = -Math.PI / 2;
+        s.position.y = 0.015;
+        g.add(s);
         return g;
       }
 

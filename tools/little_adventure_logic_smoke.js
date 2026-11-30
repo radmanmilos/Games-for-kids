@@ -691,6 +691,7 @@ function check(name, ok, info) {
       ['makeAcorn', models.makeAcorn, 600],
       ['makeLighthouse', models.makeLighthouse, 600],
       ['makeBridgeSegment', function () { return models.makeBridgeSegment(0); }, 600],
+      ['makeBlobShadow', models.makeBlobShadow, 40],
       ['makeTree', models.makeTree, 600],
       ['makeBush', models.makeBush, 600],
       ['makeRock', models.makeRock, 600],
@@ -725,6 +726,24 @@ function check(name, ok, info) {
     const chestNames = [];
     chest.traverse(function (o) { if (o.name) chestNames.push(o.name); });
     check('L82: chest has lid', chestNames.indexOf('lid') !== -1, chestNames.join(','));
+    const shadowGroup = models.makeBlobShadow();
+    const shadowMesh = shadowGroup.children[0];
+    const shadowTexture = shadowMesh && shadowMesh.material && shadowMesh.material.map;
+    const shadowData = shadowTexture && shadowTexture.image && shadowTexture.image.data;
+    const shadowAlpha = (x, y) => shadowData ? shadowData[(y * shadowTexture.image.width + x) * 4 + 3] : -1;
+    const shadowCentre = shadowAlpha(32, 32), shadowMid = shadowAlpha(48, 32), shadowCorner = shadowAlpha(0, 0);
+    check('Q-19: blob shadow uses a soft radial alpha texture', !!shadowData &&
+      shadowCentre > shadowMid && shadowMid > shadowCorner && shadowCorner === 0,
+      'alpha=' + shadowCentre + '/' + shadowMid + '/' + shadowCorner);
+    check('Q-19: blob shadow is cool-toned, translucent and depth-write safe',
+      !!shadowMesh && shadowMesh.material.color.getHex() === 0x52627C &&
+      shadowMesh.material.transparent === true && shadowMesh.material.depthWrite === false &&
+      shadowMesh.material.opacity > 0 && shadowMesh.material.opacity < 1,
+      shadowMesh && shadowMesh.material ? 'color=' + shadowMesh.material.color.getHex().toString(16) : 'missing');
+    check('Q-19: blob shadow texture uses linear filtering without mipmaps',
+      !!shadowTexture && shadowTexture.magFilter === THREE.LinearFilter &&
+      shadowTexture.minFilter === THREE.LinearFilter && shadowTexture.generateMipmaps === false);
+
     const boss = models.makeGrumpy('boss');
     const bossNames = [];
     boss.traverse(function (o) { if (o.name) bossNames.push(o.name); });
