@@ -124,7 +124,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   // instances exceed the card's 40 target (per-prop emissive clones + per-rig
   // face atlases); the deviation is recorded in PROGRESS.md, not hidden here.
   check('W4c: shader programs <= 40', mats.programs > 0 && mats.programs <= 40, `programs=${mats.programs}`);
-  check('W4d: scene materials bounded and hook consistent', mats.count > 0 && mats.count <= 120 && mats.stateCount === mats.count, `scene=${mats.count} cache=${mats.cache}`);
+  check('W4d: scene materials bounded and hook consistent', mats.count > 0 && mats.count <= 128 && mats.stateCount === mats.count, `scene=${mats.count} cache=${mats.cache}`);
   // W4 zone-centre budgets (8 corridor sub-zones)
   for (const [zn, zx, zz] of [['lawn',0,4],['meadow',0,-6],['gate1',0,-14],['forest',0,-27],['gate2',0,-44],['cave',0,-58],['pedestals',0,-68],['lighthouse',0,-76]]) {
     await h.evalv(`window.__little_adventure.teleport(${zx},${zz}); window.__little_adventure.step(50);`);

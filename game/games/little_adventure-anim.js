@@ -320,8 +320,14 @@
     const zoom=reduced?0:A.clamp(speed/5,0,1)*0.55;
     const wantedTarget={x:tx,y:finite(options.groundY,0)+0.68,z:tz};
     const wantedPosition={x:tx+rig.offset.x,y:rig.offset.y+zoneLift+zoom*0.4,z:tz+rig.offset.z+zoom*0.65};
-    if(!rig.ready){Object.assign(rig.position,wantedPosition);Object.assign(rig.target,wantedTarget);rig.ready=true;}
-    else {
+    // Hard repositioning (teleport/load/respawn) snaps the rig: easing across
+    // the level would leave the hero outside the safe frame for seconds.
+    const jump=Math.hypot(wantedTarget.x-rig.target.x,wantedTarget.z-rig.target.z);
+    if(!rig.ready||jump>8){
+      Object.assign(rig.position,wantedPosition);Object.assign(rig.target,wantedTarget);
+      for(const axis of ['x','y','z']){rig.positionVelocity[axis]=0;rig.targetVelocity[axis]=0;}
+      rig.ready=true;
+    } else {
       const steps=Math.max(1,Math.ceil(dt/(1/60))),h=dt/steps,k=reduced?46:34,d=reduced?14:12;
       for(let i=0;i<steps;i++)for(const axis of ['x','y','z']){
         const p=A.spring(rig.position[axis],rig.positionVelocity[axis],wantedPosition[axis],k,d,h);

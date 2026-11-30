@@ -202,7 +202,7 @@ function check(name, ok, info) {
     class PlaneGeometry { constructor(){ this._tris = 2; } }
     class RingGeometry { constructor(ri,ro,ts=8){ this._tris = ts*2; } }
     class TorusGeometry { constructor(r,t,rs=8,ts=6){ this._tris = rs*ts*2; } }
-    class Mat { constructor(p={}){ Object.assign(this,p); this.color={r:1,g:1,b:1,setHex(){return this;},set(){return this;}}; this.map=null; } clone(){ return new Mat(this); } }
+    class Mat { constructor(p={}){ Object.assign(this,p); this.color={r:1,g:1,b:1,setHex(){return this;},set(){return this;}}; if (this.map === undefined) this.map=null; } clone(){ return new Mat(this); } }
     class MeshToonMaterial extends Mat {}
     class MeshBasicMaterial extends Mat {}
     class MeshLambertMaterial extends Mat {}
