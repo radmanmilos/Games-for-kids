@@ -1592,20 +1592,20 @@
     "size": 687458
   },
   "assets/scenes/cat-forest-pond.svg": {
-    "sha256": "988c492fdd42b27ce4116c823f15b7e9a2adc39a302145f82220f8612984c1ef",
-    "size": 3732
+    "sha256": "48a410f8b1fcc80c853ff9cdadca6225bac27aa7e95de3c2e61688ed87d1590c",
+    "size": 5115
   },
   "assets/scenes/cat-forest-village.svg": {
-    "sha256": "103a23c3085e5c2e78c40da20c38bf964597ace15c1a1eeaae9ee6a0339e3624",
-    "size": 4233
+    "sha256": "61d1ad540593dc4dcd3010bf95708ae67bb920b90c28b576f3bfde578e718351",
+    "size": 6284
   },
   "assets/scenes/cat-forest-woodland.svg": {
-    "sha256": "1451157b5d30e77362cc74dc3e11827d118ddba38d514def6efd333bfc3333c7",
-    "size": 3167
+    "sha256": "adde12ca7e8eb4b9f641505ae80628a854aa16f08443301373790bb5d40fa1bd",
+    "size": 5107
   },
   "assets/scenes/cat-forest-workshop.svg": {
-    "sha256": "a9cd4b348e95155b176d52f2b7acd1f4a46ead2a2de0e9b15212dd07449fb97b",
-    "size": 3726
+    "sha256": "0d1669f52dc04bf713547c9fce5559d035bec2d4f636a9c92f8abfc67b4c3510",
+    "size": 5659
   },
   "assets/scenes/night-sky.png": {
     "sha256": "f0acbb0ca7d2bbf33e794cb5a024136b0b01271c06ad3b932e1993652a08fae8",
@@ -2292,19 +2292,19 @@
     "size": 9300
   },
   "assets/scenes/cat-forest-pond-portrait.svg": {
-    "sha256": "f6729a666b564822e8c09c414516a6db3feef414299412b25839169623d49c2b",
-    "size": 2769
+    "sha256": "b7ba7c2e23c2486fc1379bc6c7039b3d3074a3f1f8aca6b126fcd9a9a7ebc62e",
+    "size": 4668
   },
   "assets/scenes/cat-forest-village-portrait.svg": {
-    "sha256": "6d9c072ae09ba5f987cb761647560f77ac830b870e81628c46e894436917fe42",
-    "size": 3449
+    "sha256": "10298e733453232bf6fc8339948478f38121699ef3b842e8e9b1d2c0930484e8",
+    "size": 5276
   },
   "assets/scenes/cat-forest-woodland-portrait.svg": {
-    "sha256": "88a95adf1c6df38c101978385c3dca79981566956faf4a87917fe26397bc8faf",
-    "size": 2556
+    "sha256": "9f400d85fac501f61ad8f3be7c3bca9a762ca6158cafebd1e2d035b32fd0b22c",
+    "size": 4887
   },
   "assets/scenes/cat-forest-workshop-portrait.svg": {
-    "sha256": "e53aba3a391b3aaf21b56c871bbd036a158ea6185d20d1d38b8ec5999b311790",
-    "size": 2835
+    "sha256": "5b70c4dffc1819fa6c3ad2993cf95c0c04f11f08cbd1f585ed5426233b43e0c1",
+    "size": 4574
   }
 }
