@@ -236,7 +236,7 @@
     }
     addLandmarkA();addLandmarkB();addLandmarkC();
 
-    return { forbidden:forbidden,forbiddenRects:forbiddenRects,isForbidden:planner.isForbidden,placements:decoPlacements,
+    return { forbidden:forbidden,forbiddenRects:planner.forbiddenRects,isForbidden:planner.isForbidden,placements:decoPlacements,
       update:function(time){var t=Number(time)||0;animatedLandmarks.forEach(function(item){if(reducedMotion){item.rune.rotation.y=0;item.crystal.rotation.y=0;item.crystal.scale.setScalar(1);}else{item.rune.rotation.y=t*0.18;item.crystal.rotation.y=-t*0.32;item.crystal.scale.setScalar(1+Math.sin(t*1.7)*0.055);}});}
     };
   };
