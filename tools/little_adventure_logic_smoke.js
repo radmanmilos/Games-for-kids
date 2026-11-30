@@ -443,231 +443,194 @@ function check(name, ok, info) {
   check('L74: failed load leaves fresh game', afterFail.t === 0 && !afterFail.gates['G1'].open && !afterFail.complete,
     't=' + afterFail.t + ' gates=' + JSON.stringify(afterFail.gates));
 
-/* L75: bot completes ≤ 600 sim-s for seeds 1, 7, 42 */
+/* L75: normal-input BFS completion bot (seeds 1, 7, 42). */
   function runBot(seed, maxSteps) {
-    var g = logic.createGame(cfg, seed);
-    var stuckCount = 0;
-    var lastPos = null;
-    // Track which bush obstacles have been removed
-    var removedBushObs = { 'A-bush': false, 'B-bush': false };
-    var prevX = g.state().hero.x, prevZ = g.state().hero.z;
-    var stuckCount2 = 0;
-    var lastKey2 = '';
-    var recoverSteps = 0;
-    var recoverDx = 0, recoverDy = 0;
-    for (var bs = 0; bs < maxSteps; bs++) {
-      var st = g.state();
-      if (st.complete) return { steps: bs, t: st.t, ok: true, end: st };
-      // Remove bush obstacles when cut (so gems become reachable)
-      for (var bid in st.bushes) {
-        if (st.bushes[bid].cut && !removedBushObs[bid]) {
-          cfg.obstacles = cfg.obstacles.filter(function (o) { return o.id !== bid; });
-          removedBushObs[bid] = true;
-        }
-      }
-      var obj = g.nextObjective();
-      // If a zone-C pedestal is targeted but G2 is closed and we lack its key, fetch the key first.
-      if (obj && obj.kind === 'pedestal' && obj.z < -46 && !st.gates['G2'].open && st.carry.indexOf('keyForest') === -1) {
-        var bestChest = null, bestChestDist = 9999;
-        for (var cci = 0; cci < cfg.chests.length; cci++) {
-          var cc = cfg.chests[cci];
-          if (st.chests[cc.id] && st.chests[cc.id].open) continue;
-          var ccd = Math.hypot(cc.pos[0] - st.hero.x, cc.pos[1] - st.hero.z);
-          if (ccd < bestChestDist) { bestChestDist = ccd; bestChest = cc; }
-        }
-        if (bestChest) obj = { x: bestChest.pos[0], z: bestChest.pos[1], kind: 'chest', id: bestChest.id };
-      }
-      var sx = 0, sy = 0;
-      var swing = false;
-      var targetX = null, targetZ = null;
-      // Count befriended grumpies
-      var bf = st.grumpies.filter(function (gr) { return gr.state === 'happy'; });
-      // Check for nearby unfriendly grumpies within swing range (2.5)
-      var nearbyGrumpies = st.grumpies.filter(function (gr) {
-        return gr.state !== 'happy' && gr.hp > 0 &&
-          Math.hypot(gr.x - st.hero.x, gr.z - st.hero.z) <= 2.5;
-      });
-      if (nearbyGrumpies.length > 0) {
-        // Move toward grumpy to set facing, then swing
-        var ng = nearbyGrumpies[0];
-        var dx = ng.x - st.hero.x, dz = ng.z - st.hero.z;
-        var d = Math.hypot(dx, dz) || 1;
-        sx = dx / d; sy = dz / d;
-        targetX = ng.x; targetZ = ng.z;
-        swing = true;
-      } else if (obj) {
-        // Move toward objective (gate, pedestal, lighthouse)
-        var dx = obj.x - st.hero.x, dz = obj.z - st.hero.z;
-        var d = Math.hypot(dx, dz) || 1;
-        sx = dx / d; sy = dz / d;
-        targetX = obj.x; targetZ = obj.z;
-        if (obj.kind === 'chest' && d <= 4) swing = true;
-      } else {
-        // No objective: explore for bushes, chests, grumpies, or items
-        var best = null, bestDist = 9999;
-        for (var i = 0; i < st.grumpies.length; i++) {
-          var gr = st.grumpies[i];
-          if (gr.state === 'happy' || gr.hp <= 0) continue;
-          var dd = Math.hypot(gr.x - st.hero.x, gr.z - st.hero.z);
-          if (dd < bestDist) { bestDist = dd; best = { x: gr.x, z: gr.z, type: 'grumpy' }; }
-        }
-        // Visit uncut bushes
-        for (var bi = 0; bi < cfg.bushes.length; bi++) {
-          var b = cfg.bushes[bi];
-          if (st.bushes[b.id] && st.bushes[b.id].cut) continue;
-          var bd = Math.hypot(b.pos[0] - st.hero.x, b.pos[1] - st.hero.z);
-          if (bd < bestDist) { bestDist = bd; best = { x: b.pos[0], z: b.pos[1], type: 'bush' }; }
-        }
-        // Visit closed chests
-        for (var ci = 0; ci < cfg.chests.length; ci++) {
-          var c = cfg.chests[ci];
-          if (st.chests[c.id] && st.chests[c.id].open) continue;
-          var cd = Math.hypot(c.pos[0] - st.hero.x, c.pos[1] - st.hero.z);
-          if (cd < bestDist) { bestDist = cd; best = { x: c.pos[0], z: c.pos[1], type: 'chest' }; }
-        }
-        // Visit world items
-        for (var ii in st.items) {
-          var it = st.items[ii];
-          if (it.state !== 'world') continue;
-          var idd = Math.hypot(it.x - st.hero.x, it.z - st.hero.z);
-          if (idd < bestDist) { bestDist = idd; best = { x: it.x, z: it.z, type: 'item' }; }
-        }
-        if (best) {
-          targetX = best.x; targetZ = best.z;
-          if (bestDist > 4) {
-            var dx2 = best.x - st.hero.x, dz2 = best.z - st.hero.z;
-            var d2 = Math.hypot(dx2, dz2) || 1;
-            sx = dx2 / d2; sy = dz2 / d2;
-          } else if (best.type !== 'item') {
-            // Close enough to interact: face and swing
-            var dx3 = best.x - st.hero.x, dz3 = best.z - st.hero.z;
-            var d3 = Math.hypot(dx3, dz3) || 1;
-            sx = dx3 / d3; sy = dz3 / d3;
-            swing = true;
-          } else {
-            // Item: keep moving toward it until within pickup range
-            var dx3 = best.x - st.hero.x, dz3 = best.z - st.hero.z;
-            var d3 = Math.hypot(dx3, dz3) || 1;
-            sx = dx3 / d3; sy = dz3 / d3;
-          }
-        } else {
-          // Nothing left to explore: move toward lighthouse to finish
-          var dx4 = cfg.lighthouse.pos[0] - st.hero.x, dz4 = cfg.lighthouse.pos[1] - st.hero.z;
-          var d4 = Math.hypot(dx4, dz4) || 1;
-          sx = dx4 / d4; sy = dz4 / d4;
-          targetX = cfg.lighthouse.pos[0]; targetZ = cfg.lighthouse.pos[1];
-        }
-      }
-      // Local obstacle avoidance: if the desired direction is fully blocked, pick the
-      // allowed direction that best preserves progress toward the target.
-      if (targetX !== null) {
-        function blockedAt(x, z) {
-          var i, o;
-          for (i = 0; i < cfg.obstacles.length; i++) {
-            o = cfg.obstacles[i];
-            var dxo = x - o.x, dzo = z - o.z;
-            if (Math.hypot(dxo, dzo) <= 0.45 + o.r) return true;
-          }
-          for (var gid in st.gates) if (!st.gates[gid].open) {
-            var g = null;
-            for (var gi = 0; gi < cfg.gates.length; gi++) if (cfg.gates[gi].id === gid) g = cfg.gates[gi];
-            if (g) {
-              var halfW = g.w / 2, halfD = g.d / 2;
-              if (x >= g.pos[0]-halfW-0.45 && x <= g.pos[0]+halfW+0.45 &&
-                  z >= g.pos[1]-halfD-0.45 && z <= g.pos[1]+halfD+0.45) return true;
-            }
-          }
-          for (var wi = 0; wi < (cfg.walls || []).length; wi++) {
-            var wall = cfg.walls[wi];
-            if (x >= wall.x - wall.w / 2 - 0.45 && x <= wall.x + wall.w / 2 + 0.45 && z >= wall.z - wall.d / 2 - 0.45 && z <= wall.z + wall.d / 2 + 0.45) return true;
-          }
-          for (var bi = 0; bi < cfg.bushes.length; bi++) {
-            var bush = cfg.bushes[bi];
-            if (!(st.bushes[bush.id] && st.bushes[bush.id].cut) && Math.hypot(x - bush.pos[0], z - bush.pos[1]) <= 0.45 + (bush.radius || 1.2)) return true;
-          }
-          for (var cid in st.chests) if (!st.chests[cid].open) {
-            var cc = null;
-            for (var ci2 = 0; ci2 < cfg.chests.length; ci2++) if (cfg.chests[ci2].id === cid) cc = cfg.chests[ci2];
-            if (cc && Math.hypot(x - cc.pos[0], z - cc.pos[1]) <= 0.45 + ((cfg.chest && cfg.chest.radius) || 0.8)) return true;
-          }
-          for (i = 0; i < st.grumpies.length; i++) {
-            var gr = st.grumpies[i];
-            if (gr.state !== 'happy') {
-              if (Math.hypot(x - gr.x, z - gr.z) <= 0.45 + 0.45) return true;
-            }
-          }
-          return false;
-        }
-        function canMoveDir(dx, dy) {
-          var step = 0.15;
-          var nx = st.hero.x + dx * step, nz = st.hero.z + dy * step;
-          if (!blockedAt(nx, nz)) return true;
-          if (dx !== 0 && !blockedAt(nx, st.hero.z)) return true;
-          if (dy !== 0 && !blockedAt(st.hero.x, nz)) return true;
-          return false;
-        }
-        if (!canMoveDir(sx, sy)) {
-          var desiredAng = Math.atan2(sy, sx);
-          var bestScore = -1e9;
-          var bestDx = 0, bestDy = 0;
-          var offsets = [0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180];
-          for (var oi = 0; oi < offsets.length; oi++) {
-            var ang = desiredAng + offsets[oi] * Math.PI / 180;
-            var cdx = Math.cos(ang), cdy = Math.sin(ang);
-            if (!canMoveDir(cdx, cdy)) continue;
-            var score = cdx * sx + cdy * sy;
-            if (score > bestScore) { bestScore = score; bestDx = cdx; bestDy = cdy; }
-          }
-          if (bestScore > -1e8) { sx = bestDx; sy = bestDy; }
-        }
-      }
-
-      // Stuck recovery: brake, then skirt the obstacle.
-      var posKey2 = Math.round(st.hero.x * 10) / 10 + ',' + Math.round(st.hero.z * 10) / 10;
-      if (posKey2 === lastKey2) stuckCount2++; else stuckCount2 = 0;
-      lastKey2 = posKey2;
-      if (recoverSteps > 0) {
-        var sp = Math.hypot(st.hero.vx, st.hero.vz);
-        if (sp > 0.25) { sx = -st.hero.vx / sp; sy = -st.hero.vz / sp; }
-        else { sx = recoverDx; sy = recoverDy; }
-        recoverSteps--;
-      } else if (stuckCount2 >= 5) {
-        var desiredAng2 = Math.atan2(sy, sx);
-        var bestScore2 = -1e9, bestDx2 = 0, bestDy2 = 0;
-        var offsets2 = [0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180];
-        for (var oi2 = 0; oi2 < offsets2.length; oi2++) {
-          var ang2 = desiredAng2 + offsets2[oi2] * Math.PI / 180;
-          var cdx2 = Math.cos(ang2), cdy2 = Math.sin(ang2);
-          if (!canMoveDir(cdx2, cdy2)) continue;
-          var score2 = cdx2 * sx + cdy2 * sy;
-          if (score2 > bestScore2) { bestScore2 = score2; bestDx2 = cdx2; bestDy2 = cdy2; }
-        }
-        if (bestScore2 > -1e8) { recoverDx = bestDx2; recoverDy = bestDy2; }
-        else { recoverDx = -sy; recoverDy = sx; }
-        recoverSteps = 40;
-        stuckCount2 = 0;
-        var sp2 = Math.hypot(st.hero.vx, st.hero.vz);
-        if (sp2 > 0.25) { sx = -st.hero.vx / sp2; sy = -st.hero.vz / sp2; }
-        else { sx = recoverDx; sy = recoverDy; }
-        
-      }
-
-      if (seed === 7 && bs % 500 === 0) {
-      }
-      g.step(20, { sx: sx, sy: sy, swing: swing, shield: false });
+    // Expose only the normal API: no debug hooks, nextObjective(), or config writes.
+    var raw = logic.createGame(cfg, seed);
+    var game = { step: raw.step, state: raw.state };
+    var heroR = cfg.hero.radius, grid = 0.5;
+    var x0 = cfg.bounds.xMin + heroR, z0 = cfg.bounds.zMin + heroR;
+    var nx = Math.floor((cfg.bounds.xMax - heroR - x0) / grid) + 1;
+    var nz = Math.floor((cfg.bounds.zMax - heroR - z0) / grid) + 1;
+    var total = nx * nz, dirs = [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]];
+    var path = null, pathAt = 0, targetKey = '', refresh = 0;
+    var lastX = null, lastZ = null, stuck = 0, reason = '';
+    function clampN(v,a,b) { return Math.max(a,Math.min(b,v)); }
+    function wx(i) { return x0 + i * grid; }
+    function wz(i) { return z0 + i * grid; }
+    function rectHit(x,z,r,rx,rz,rw,rd) {
+      var cx=clampN(x,rx-rw/2,rx+rw/2), cz=clampN(z,rz-rd/2,rz+rd/2);
+      return (x-cx)*(x-cx)+(z-cz)*(z-cz) <= r*r;
     }
-    var endState = g.state();
-    return { steps: maxSteps, t: endState.t, ok: false, end: endState };
+    function blockedPoint(x,z,st) {
+      for (var i=0;i<cfg.obstacles.length;i++) {
+        var o=cfg.obstacles[i];
+        if (Math.hypot(x-o.x,z-o.z) <= heroR+o.r+0.035) return true;
+      }
+      for (var j=0;j<(cfg.walls||[]).length;j++) {
+        var w=cfg.walls[j];
+        if (rectHit(x,z,heroR+0.035,w.x,w.z,w.w,w.d)) return true;
+      }
+      for (var k=0;k<cfg.gates.length;k++) {
+        var g=cfg.gates[k];
+        if (!st.gates[g.id].open && rectHit(x,z,heroR+0.035,g.pos[0],g.pos[1],g.w,g.d)) return true;
+      }
+      for (var b=0;b<cfg.bushes.length;b++) {
+        var bush=cfg.bushes[b];
+        if (!st.bushes[bush.id].cut &&
+            Math.hypot(x-bush.pos[0],z-bush.pos[1]) <= heroR+(bush.radius||1.2)+0.035) return true;
+      }
+      for (var c=0;c<cfg.chests.length;c++) {
+        var chest=cfg.chests[c];
+        if (!st.chests[chest.id].open &&
+            Math.hypot(x-chest.pos[0],z-chest.pos[1]) <= heroR+((cfg.chest&&cfg.chest.radius)||0.8)+0.035) return true;
+      }
+      return false;
+    }
+    function buildBlocked(st) {
+      var map=new Uint8Array(total);
+      for (var z=0;z<nz;z++) for (var x=0;x<nx;x++)
+        if (blockedPoint(wx(x),wz(z),st)) map[z*nx+x]=1;
+      return map;
+    }
+    function findPath(st,target) {
+      var blocked=buildBlocked(st);
+      var sx=clampN(Math.round((st.hero.x-x0)/grid),0,nx-1);
+      var sz=clampN(Math.round((st.hero.z-z0)/grid),0,nz-1);
+      var start=sz*nx+sx;
+      if (blocked[start]) {
+        var replacement=-1;
+        for (var r=1;r<=5&&replacement<0;r++) for (var oy=-r;oy<=r&&replacement<0;oy++)
+          for (var ox=-r;ox<=r;ox++) {
+            var qx=sx+ox,qz=sz+oy;
+            if(qx<0||qx>=nx||qz<0||qz>=nz) continue;
+            var qi=qz*nx+qx;
+            if(!blocked[qi]) { replacement=qi; break; }
+          }
+        if(replacement<0) return null;
+        start=replacement;
+      }
+      var prev=new Int32Array(total); prev.fill(-2);
+      var queue=new Int32Array(total), head=0, tail=0, goal=-1;
+      prev[start]=-1; queue[tail++]=start;
+      while(head<tail) {
+        var at=queue[head++], ax=at%nx, az=Math.floor(at/nx);
+        if(Math.hypot(wx(ax)-target.x,wz(az)-target.z)<=target.range) { goal=at; break; }
+        for(var d=0;d<dirs.length;d++) {
+          var dx=dirs[d][0],dz=dirs[d][1],qx=ax+dx,qz=az+dz;
+          if(qx<0||qx>=nx||qz<0||qz>=nz) continue;
+          var next=qz*nx+qx;
+          if(blocked[next]||prev[next]!==-2) continue;
+          if(dx&&dz&&(blocked[az*nx+qx]||blocked[qz*nx+ax])) continue;
+          prev[next]=at; queue[tail++]=next;
+        }
+      }
+      if(goal<0) return null;
+      var rev=[];
+      for(var cur=goal;cur!==-1;cur=prev[cur]) rev.push(cur);
+      rev.reverse(); return rev;
+    }
+    function itemTarget(st,id) {
+      var it=st.items[id];
+      return it&&it.state==='world'?{key:'item:'+id,kind:'item',id:id,x:it.x,z:it.z,range:0.65}:null;
+    }
+    function bushTarget(id) {
+      var b=cfg.bushes.find(function(v){return v.id===id;});
+      return b?{key:'bush:'+id,kind:'bush',id:id,x:b.pos[0],z:b.pos[1],range:1.78}:null;
+    }
+    function grumpyTarget(st,id) {
+      var g=st.grumpies.find(function(v){return v.id===id&&v.hp>0;});
+      return g?{key:'grumpy:'+id,kind:'grumpy',id:id,x:g.x,z:g.z,range:1.5}:null;
+    }
+    function gateTarget(id) {
+      var g=cfg.gates.find(function(v){return v.id===id;});
+      return g?{key:'gate:'+id,kind:'gate',id:id,x:g.pos[0],z:g.pos[1],range:2}:null;
+    }
+    function chestTarget(id) {
+      var c=cfg.chests.find(function(v){return v.id===id;});
+      return c?{key:'chest:'+id,kind:'chest',id:id,x:c.pos[0],z:c.pos[1],range:1.5}:null;
+    }
+    function pedestalTarget(id) {
+      var p=cfg.pedestals.find(function(v){return v.id===id;});
+      return p?{key:'pedestal:'+id,kind:'pedestal',id:id,x:p.pos[0],z:p.pos[1],range:1.55}:null;
+    }
+    function targetFor(st) {
+      if(!st.bushes['A-bush'].cut) return bushTarget('A-bush');
+      var red=itemTarget(st,'gemRed'); if(red) return red;
+      var guard=grumpyTarget(st,'guard1'); if(guard) return guard;
+      var key1=itemTarget(st,'keyMeadow'); if(key1) return key1;
+      if(!st.gates.G1.open&&st.carry.indexOf('keyMeadow')!==-1) return gateTarget('G1');
+      if(!st.gates.G1.open) return null;
+      if(!st.chests.C1.open) return chestTarget('C1');
+      var key2=itemTarget(st,'keyForest'); if(key2) return key2;
+      if(!st.gates.G2.open&&st.carry.indexOf('keyForest')!==-1) return gateTarget('G2');
+      if(!st.gates.G2.open) return null;
+      if(!st.bushes['B-bush'].cut) return bushTarget('B-bush');
+      var green=itemTarget(st,'gemGreen'); if(green) return green;
+      var boss=grumpyTarget(st,'boss'); if(boss) return boss;
+      var blue=itemTarget(st,'gemBlue'); if(blue) return blue;
+      var order=['red','green','blue'];
+      for(var p=0;p<order.length;p++) if(!st.pedestals[order[p]].lit) return pedestalTarget(order[p]);
+      if(st.bridge.built) return {key:'lighthouse',kind:'lighthouse',id:'lighthouse',
+        x:cfg.lighthouse.pos[0],z:cfg.lighthouse.pos[1],range:2.85};
+      return null;
+    }
+    for(var step=0;step<maxSteps;step++) {
+      var st=game.state();
+      if(st.complete) return {steps:step,t:st.t,ok:true,end:st,reason:''};
+      var target=targetFor(st);
+      if(!target) { reason='no progression target while incomplete'; break; }
+      var dx=target.x-st.hero.x,dz=target.z-st.hero.z,dist=Math.hypot(dx,dz);
+      var moved=lastX===null?1:Math.hypot(st.hero.x-lastX,st.hero.z-lastZ);
+      if(lastX!==null&&moved<0.01&&dist>target.range+0.15) stuck++; else stuck=0;
+      lastX=st.hero.x; lastZ=st.hero.z;
+      if(stuck>=25) { refresh=0; stuck=0; }
+      if(target.key!==targetKey||refresh<=0||!path) {
+        path=findPath(st,target); pathAt=path&&path.length>1?1:0;
+        targetKey=target.key; refresh=target.kind==='grumpy'?18:90;
+        if(!path) { reason='BFS found no route to '+target.key; break; }
+      } else refresh--;
+
+      var sx=0,sy=0,swing=false;
+      var engage=target.kind==='grumpy'?1.9:
+        (target.kind==='bush'?1.9:(target.kind==='chest'?1.7:(target.kind==='gate'?2.2:
+        (target.kind==='item'?0.85:(target.kind==='pedestal'?1.8:3.0)))));
+      if(dist<=engage) {
+        if(target.kind==='grumpy'||target.kind==='bush'||target.kind==='chest') {
+          var d=dist||1; sx=dx/d; sy=dz/d; swing=true;
+        }
+      } else {
+        while(pathAt<path.length) {
+          var node=path[pathAt],px=wx(node%nx),pz=wz(Math.floor(node/nx));
+          if(Math.hypot(px-st.hero.x,pz-st.hero.z)>0.24) break;
+          pathAt++;
+        }
+        if(pathAt>=path.length) refresh=0;
+        else {
+          var next=path[pathAt],tx=wx(next%nx),tz=wz(Math.floor(next/nx));
+          var mdx=tx-st.hero.x,mdz=tz-st.hero.z,md=Math.hypot(mdx,mdz)||1;
+          sx=mdx/md; sy=mdz/md;
+        }
+      }
+      game.step(20,{sx:sx,sy:sy,swing:swing,shield:false});
+    }
+    var end=game.state();
+    return {steps:maxSteps,t:end.t,ok:false,end:end,reason:reason||'step budget exhausted'};
   }
   function botInfo(b) {
-    var s = b.end || {};
-    return JSON.stringify({ t: b.t, hero: s.hero, carry: s.carry, gates: s.gates, bushes: s.bushes, items: s.items, pedestals: s.pedestals, bridge: s.bridge, complete: s.complete, grumpies: (s.grumpies || []).map(function (g) { return { id: g.id, state: g.state, hp: g.hp, x: Math.round(g.x * 10) / 10, z: Math.round(g.z * 10) / 10 }; }) });
+    var s=b.end||{};
+    return JSON.stringify({reason:b.reason,t:b.t,hero:s.hero,carry:s.carry,gates:s.gates,
+      bushes:s.bushes,items:s.items,pedestals:s.pedestals,bridge:s.bridge,complete:s.complete,
+      grumpies:(s.grumpies||[]).filter(function(g){return g.id==='guard1'||g.id==='boss';})
+        .map(function(g){return{id:g.id,hp:g.hp,x:Math.round(g.x*10)/10,z:Math.round(g.z*10)/10};})});
   }
-  var b1 = runBot(1, 30000);
-  var b7 = runBot(7, 30000);
-  var b42 = runBot(42, 30000);
-  check('L75: bot completes ≤ 600 sim-s (seeds 1,7,42)', b1.ok && b1.t <= 600000 && b7.ok && b7.t <= 600000 && b42.ok && b42.t <= 600000,
-    's1=' + botInfo(b1) + ' s7=' + botInfo(b7) + ' s42=' + botInfo(b42));
+  var cfgBeforeBot=JSON.stringify(cfg);
+  var b1=runBot(1,30000), b7=runBot(7,30000), b42=runBot(42,30000);
+  check('L75: BFS bot completes ≤ 600 sim-s (seeds 1, 7, 42)',
+    b1.ok&&b1.t<=600000&&b7.ok&&b7.t<=600000&&b42.ok&&b42.t<=600000,
+    's1='+botInfo(b1)+' s7='+botInfo(b7)+' s42='+botInfo(b42));
+  check('L75b: normal-input bot leaves config unchanged',JSON.stringify(cfg)===cfgBeforeBot,
+    'config='+(JSON.stringify(cfg)===cfgBeforeBot?'unchanged':'mutated'));
 
   /* L76: no count/score/total/remaining keys in state() (redundant with L58) */
   var sFinal = gSave.state();

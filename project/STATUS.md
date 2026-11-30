@@ -23,7 +23,7 @@ Release: version `4.0.2` (Little Adventure LV-00 candidate; verify CI before cal
 
 ## Little Adventure — Level 1 expansion
 
-- Task 470 started against `main` `6d67232`. LV-00 code candidate adds physical/rendered gate-line walls, dynamic bush collision, wider 10u gates, a 0.8u chest solid with 1.7u interaction range, and a new Node level smoke. CI 46432396633: Fast passed; new level smoke 7/7 passed; logic bot failed seeds 1 and 42; quality smoke failed because of an unmapped wall-acorn event (removed in the follow-up); browser smoke was still running at last check. Strict BFS bot, negative-test proof, screenshot repair, visual gates, later level content and tablet/child playtesting remain open.
+- Task 470: LV-00 progression geometry is on `main`: physical/rendered gate-line walls, wider 10u gates, dynamic bush collision, a 0.8u chest solid with 1.7u interaction range, and a Node level smoke. CI run `46433520982` verified Fast, browser, Level 1 (7/7), quality and service-worker smokes green; the sole failure was the legacy completion bot. Its seed 1/42 snapshots place it against the closed G1 wall while chasing `b1` in the next zone. L75 is now replaced with a normal-input-only grid-BFS completion bot and explicit config-immutability assertion; a new CI run is required to verify it. LV-00 remains IN PROGRESS until the three-seed bot and negative tests pass. Screenshot repair, visual review gates, later level content and tablet/child playtesting remain open.
 
 ## Other project work
 
