@@ -415,6 +415,10 @@
      stretch the tray container across the porch and cover the bowl hit targets. */
   @media (max-height:440px) and (orientation:landscape){
     #cf-tray{top:clamp(8px,2.6vmin,24px);bottom:auto;height:auto;}
+    /* The bottom nav bar overlaps the lower scene band. Its background must not
+       swallow taps meant for the porch bowls; its buttons stay interactive. */
+    #cf-world-nav{pointer-events:none;}
+    #cf-world-nav button{pointer-events:auto;}
   }
   @media (prefers-reduced-motion: reduce){
     #cf-world-nav button,.cf-anchor,.cf-recipe-card,.cf-crafted-item{transition:none;}

@@ -1591,17 +1591,33 @@
     "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee",
     "size": 687458
   },
+  "assets/scenes/cat-forest-pond-portrait.svg": {
+    "sha256": "b7ba7c2e23c2486fc1379bc6c7039b3d3074a3f1f8aca6b126fcd9a9a7ebc62e",
+    "size": 4668
+  },
   "assets/scenes/cat-forest-pond.svg": {
     "sha256": "48a410f8b1fcc80c853ff9cdadca6225bac27aa7e95de3c2e61688ed87d1590c",
     "size": 5115
+  },
+  "assets/scenes/cat-forest-village-portrait.svg": {
+    "sha256": "10298e733453232bf6fc8339948478f38121699ef3b842e8e9b1d2c0930484e8",
+    "size": 5276
   },
   "assets/scenes/cat-forest-village.svg": {
     "sha256": "61d1ad540593dc4dcd3010bf95708ae67bb920b90c28b576f3bfde578e718351",
     "size": 6284
   },
+  "assets/scenes/cat-forest-woodland-portrait.svg": {
+    "sha256": "9f400d85fac501f61ad8f3be7c3bca9a762ca6158cafebd1e2d035b32fd0b22c",
+    "size": 4887
+  },
   "assets/scenes/cat-forest-woodland.svg": {
     "sha256": "adde12ca7e8eb4b9f641505ae80628a854aa16f08443301373790bb5d40fa1bd",
     "size": 5107
+  },
+  "assets/scenes/cat-forest-workshop-portrait.svg": {
+    "sha256": "5b70c4dffc1819fa6c3ad2993cf95c0c04f11f08cbd1f585ed5426233b43e0c1",
+    "size": 4574
   },
   "assets/scenes/cat-forest-workshop.svg": {
     "sha256": "0d1669f52dc04bf713547c9fce5559d035bec2d4f636a9c92f8abfc67b4c3510",
@@ -2092,7 +2108,7 @@
     "size": 19519
   },
   "manifest.json": {
-    "sha256": "9e501386596e4c93077904cafe3455b3f0bbbcaf37bbd54feaa5cc9610746d1e",
+    "sha256": "c17f1c09e35a04cdaa82b1fb0bdac2952b1dd6ee0d7dc88215e648ba09eaec5e",
     "size": 620
   },
   "pages/animal_counting.html": {
@@ -2112,8 +2128,8 @@
     "size": 14607
   },
   "pages/cat_forest.html": {
-    "sha256": "97a8784fcd0eb019ebe0c647de3fd2fd13f4b5b4644d09db4384a2ab3962c24c",
-    "size": 34286
+    "sha256": "09309990c23a5887bac84dd17b0ebf36d88f1a0653da08590380c81e1701c1e3",
+    "size": 34534
   },
   "pages/classroom.html": {
     "sha256": "7a9245cc1193d5c9a3ff7662399632a9cbb144269138954d2ee044cd913d2b16",
@@ -2290,21 +2306,5 @@
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
     "size": 9300
-  },
-  "assets/scenes/cat-forest-pond-portrait.svg": {
-    "sha256": "b7ba7c2e23c2486fc1379bc6c7039b3d3074a3f1f8aca6b126fcd9a9a7ebc62e",
-    "size": 4668
-  },
-  "assets/scenes/cat-forest-village-portrait.svg": {
-    "sha256": "10298e733453232bf6fc8339948478f38121699ef3b842e8e9b1d2c0930484e8",
-    "size": 5276
-  },
-  "assets/scenes/cat-forest-woodland-portrait.svg": {
-    "sha256": "9f400d85fac501f61ad8f3be7c3bca9a762ca6158cafebd1e2d035b32fd0b22c",
-    "size": 4887
-  },
-  "assets/scenes/cat-forest-workshop-portrait.svg": {
-    "sha256": "5b70c4dffc1819fa6c3ad2993cf95c0c04f11f08cbd1f585ed5426233b43e0c1",
-    "size": 4574
   }
 }

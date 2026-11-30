@@ -36,6 +36,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   }
   check('driving: player spawned', playerReady);
 
+  // The drive hero starts at the cfg fallback width (48px) and is resized in
+  // adventure.js when its sprite finishes loading (initHeroBox). Under parallel
+  // load that 'load' event can land after __adv.player exists, so wait for the
+  // sprite-derived width before reading the boot bundle below.
+  let heroSized = false;
+  for (let i = 0; i < 25 && !heroSized; i++) {
+    heroSized = await h.evalv(`!!window.__adv.player && window.__adv.player.width > 48`);
+    if (!heroSized) await sleep(200);
+  }
+  check('driving: hero sprite sized before boot assertions', heroSized);
+
   const boot = await h.evalv(`(() => {
     const t = document.createElement('div');
     t.style.background = window.__adv.theme.bgPage;

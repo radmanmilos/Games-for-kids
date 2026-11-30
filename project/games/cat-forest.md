@@ -26,10 +26,10 @@
 
 ### Village
 
-- Three feeding plates remain at fixed stage-fraction anchors in `FEED_ANCHORS`: x = 0.26 / 0.50 / 0.74, y = 0.62.
+- Three feeding bowls are authored as viewBox points in `FEED_ANCHORS` (landscape x = 680 / 805 / 930, y = 714; portrait x = 300 / 450 / 600, y = 948). `measure()` projects them through the scene image's centered `object-fit:cover` crop, so they stay on the illustrated porch at every viewport.
 - Cats visit, eat, rest and leave gifts. Feeding consumes one gathered fish when the cat begins eating.
 - Four fixed decoration anchors (`DECOR_ANCHORS`) sit at the garden edges. An empty anchor accepts the selected crafted item; tapping a placed item with no selection returns it to storage. Replacing an occupied anchor returns the previous decoration to storage; nothing is destroyed.
-- The village is the default scene. The bottom navigation gives direct access to the pond, woodland, workshop and diary.
+- The village is the default scene. The scene navigation gives direct access to the pond, woodland, workshop and diary. On short landscape screens the treat tray moves to the top centre so it cannot cover the porch bowls; the authored bowl anchors stay put.
 
 ### Pond
 
@@ -60,7 +60,7 @@
 
 - Four separate local SVG scene illustrations are loaded by `SCENE_ART` into `#cf-scene-bg`; dedicated portrait compositions are selected when the viewport is taller than it is wide. This avoids cropping the main scene subjects on phones while retaining the wider diorama framing on landscape devices. The candidate scenes use the approved warm wood, cream, terracotta, sage and dusty-blue palette, layered silhouettes and a subtle paper-grain/wash treatment.
 - The scene image is an actual `img` element (not a CSS-only background) so loading can be awaited by screenshot capture and is included in the offline inventory.
-- Scene navigation is a persistent bottom row. Day/night and rain remain separate top-right controls. Scene-specific return-to-village buttons appear in the pond, woodland and workshop.
+- Scene navigation is a persistent bottom row. At `max-height:440px` in landscape the treat tray moves to the top centre and the nav bar passes taps through except on its buttons, so the porch bowls stay hit-testable. Day/night and rain remain separate top-right controls. Scene-specific return-to-village buttons appear in the pond, woodland and workshop.
 - Inventory is represented by compact baskets and a short sample of resource sprites, not long horizontal rows of dozens of tiny icons.
 - Reduced-motion mode removes non-essential movement and transitions while preserving every interaction and its feedback.
 
@@ -72,7 +72,7 @@ The engine owns the only source of tunables and data:
 - `CATS`: ten cat definitions; each includes a Serbian Cyrillic name, short diary fact and favourite place.
 - `GIFTS`: five keepsake types.
 - `RECIPES`: six wood + keepsake recipes.
-- `FEED_ANCHORS`: three fixed feeding positions.
+- `FEED_ANCHORS`: three feeding points in the landscape/portrait SVG viewBoxes.
 - `DECOR_ANCHORS`: four fixed garden decoration positions.
 - `SCENES` / `SCENE_ART`: four navigable world scenes and their local SVG paths.
 
@@ -111,8 +111,8 @@ The cat-visit timing guard remains important: a cat is in the `sitting` phase on
 
 ## Verification and release status
 
-- Targeted smoke: `node tools/cat_forest_smoke.js`.
+- Targeted smoke: `node tools/run_all.js cat_forest_smoke.js` (the runner supplies Chrome boot-crash retries).
 - Fast project gate: `node tools/check_fast.js` (includes syntax, registry, generated-artifact and offline-inventory checks).
 - Release gate: `node tools/run_all.js offline_smoke.mjs --concurrency 1` plus the configured Cat Forest smoke matrix.
-- Screenshot capture: `node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=467`, plus the named visual states.
+- Screenshot capture: `node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=469`, plus the named visual states (`--state=INIT|PLAY|POND|WOODLAND|WORKSHOP|DECOR|DIARY`).
 - The screenshot review is required at phone portrait, phone landscape, tablet and desktop. Automated screenshot capture does not replace real-device performance or child playtesting.

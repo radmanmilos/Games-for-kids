@@ -49,7 +49,15 @@ const CLICK = sel => `document.querySelector('${sel}').click(); true`;
 
   // --- Category tabs in activity mode ---
   await h.evalv(CLICK('#classroomHub .activity-btn[data-activity="alphabet"]'));
-  await sleep(150);
+  // shared/main.js binds the hub click handler via a retrying tryStart(), so a
+  // fixed sleep can sample the hub before the tap is handled on a loaded host.
+  // Poll for the activity screen, then assert the tab bundle below.
+  let activityShown = false;
+  for (let i = 0; i < 25 && !activityShown; i++) {
+    activityShown = await h.evalv(`!document.getElementById('classroomActivity').hidden`);
+    if (!activityShown) await sleep(100);
+  }
+  check('classroom: activity screen shown after hub tap', activityShown);
 
   const tabsInfo = await h.evalv(`JSON.stringify({
     tabCount: document.querySelectorAll('.class-tab').length,
