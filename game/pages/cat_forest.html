@@ -154,12 +154,6 @@
     display:flex;align-items:center;gap:clamp(6px,1.8vmin,22px);padding:clamp(6px,1.4vmin,14px);
     border-radius:999px;background:rgba(255,255,255,.6);box-shadow:var(--shadow-soft);
     pointer-events:none;}
-  /* In short landscape, the porch bowls occupy the lower scene band.
-     Move the treat tray to the top centre so it cannot sit above the bowl
-     buttons in the hit-test stack; the authored bowl-to-art anchors stay put. */
-  @media (max-height:440px) and (orientation:landscape){
-    #cf-tray{top:clamp(8px,2.6vmin,24px);bottom:auto;}
-  }
   .cf-treat{pointer-events:auto;touch-action:none;width:clamp(48px,9vmin,96px);aspect-ratio:1;padding:0;border:none;
     border-radius:50%;background:#fff;box-shadow:0 0.6vmin 0 rgba(74,63,107,.14);cursor:pointer;
     display:grid;place-items:center;line-height:1;font-size:clamp(30px,7vmin,60px);
@@ -415,6 +409,12 @@
     #cf-recipe-grid{top:47%;max-height:39%;width:78vw;grid-template-columns:repeat(3,minmax(0,1fr));}
     #cf-crafted-tray{bottom:66px;}
     #cf-craft-btn{bottom:66px;}
+  }
+  /* In short landscape, keep the food tray as a compact top row. This
+     override must follow the <=500px tray rule below; otherwise top+bottom
+     stretch the tray container across the porch and cover the bowl hit targets. */
+  @media (max-height:440px) and (orientation:landscape){
+    #cf-tray{top:clamp(8px,2.6vmin,24px);bottom:auto;height:auto;}
   }
   @media (prefers-reduced-motion: reduce){
     #cf-world-nav button,.cf-anchor,.cf-recipe-card,.cf-crafted-item{transition:none;}

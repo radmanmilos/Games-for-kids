@@ -207,9 +207,9 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       JSON.stringify([...m.treats, ...m.plates, ...m.toggles, ...m.nav]));
     if (vp.width === 844 && vp.height === 390) {
       const bowlsTop = Math.min(...m.plates.map(p => p.top));
-      check('844x390 short landscape: treat tray clears the feeding-bowl hit targets',
-        m.tray.bottom < bowlsTop,
-        JSON.stringify({ tray: m.tray, bowlsTop }));
+      check('844x390 short landscape: compact top tray clears the feeding-bowl hit targets',
+        m.tray.bottom < bowlsTop && m.plates.every(p => p.hit),
+        JSON.stringify({ tray: m.tray, bowlsTop, plates: m.plates }));
     }
     check(`${vp.name}: treats and plates are at least ${vp.min}px`,
       [...m.treats, ...m.plates].every(b => Math.min(b.w, b.h) >= vp.min),
