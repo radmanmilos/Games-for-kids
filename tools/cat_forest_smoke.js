@@ -139,12 +139,14 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       const r = el.getBoundingClientRect();
       const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
       return { inside: r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1,
-               hit: !!(hit && (hit === el || el.contains(hit))), w: r.width, h: r.height };
+               hit: !!(hit && (hit === el || el.contains(hit))), w: r.width, h: r.height,
+               top: r.top, bottom: r.bottom, left: r.left, right: r.right };
     };
     const all = s => [...document.querySelectorAll(s)];
     return {
       treats: all('.cf-treat').map(box),
       plates: all('.cf-plate').map(box),
+      tray: (() => { const r = document.getElementById('cf-tray').getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }; })(),
       toggles: all('#cf-daynight, #cf-rain-btn').map(box),
       nav: all('#cf-world-nav button').map(box),
       scrollW: document.documentElement.scrollWidth, scrollH: document.documentElement.scrollHeight,
@@ -203,6 +205,12 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     check(`${vp.name}: every control is inside the viewport and hit-testable`,
       [...m.treats, ...m.plates, ...m.toggles, ...m.nav].every(b => b.inside && b.hit),
       JSON.stringify([...m.treats, ...m.plates, ...m.toggles, ...m.nav]));
+    if (vp.width === 844 && vp.height === 390) {
+      const bowlsTop = Math.min(...m.plates.map(p => p.top));
+      check('844x390 short landscape: treat tray clears the feeding-bowl hit targets',
+        m.tray.bottom < bowlsTop,
+        JSON.stringify({ tray: m.tray, bowlsTop }));
+    }
     check(`${vp.name}: treats and plates are at least ${vp.min}px`,
       [...m.treats, ...m.plates].every(b => Math.min(b.w, b.h) >= vp.min),
       [...m.treats, ...m.plates].map(b => `${Math.round(b.w)}x${Math.round(b.h)}`).join(' '));
