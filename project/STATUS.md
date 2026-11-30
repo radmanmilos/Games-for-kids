@@ -8,8 +8,8 @@ Release: version `4.0.4` (Little Adventure terrain/runtime correction; release g
 ## Little Adventure — Level 1 expansion
 
 - Latest visual-terrain commit: `3d834f3a25ba0fcc83ddd72dc6638c6635b226c3`. Fast CI, Little Adventure quality smoke, service-worker update smoke and CodeQL passed. Browser smoke failed at W1 because `window.__little_adventure.state().webgl` was unavailable; the runtime's outer catch previously hid the startup exception.
-- This follow-up optimizes terrain vertex colour generation by avoiding four extra height samples for every vertex, records boot exceptions on `window.__laBootError`, and makes browser smoke wait for the runtime hook (up to 3 seconds) and report the captured cause instead of cascading into a JSON parse error. New terrain buffer integrity assertion added. Version bumped to 4.0.4.
-- The follow-up browser smoke must pass before proceeding to another feature segment. The exact boot exception will be visible if startup still fails.
+- Follow-up fix `daaf731` (2026-11-30, OpenCode/Big Pickle): `buildDecor` referenced `forbiddenRects` outside its scope, so the world threw `ReferenceError` on boot and the smoke hook never appeared. It now returns `planner.forbiddenRects`. Local LA smoke 49/0, quality 70/0, check_fast 10/10; offline manifest and docs mirror regenerated.
+- CI 46482540268 is fully green on `daaf731` (Fast, Little Adventure browser smoke, sw_update, Release QA, Deploy Pages); CodeQL 46482539085 is green.
 - QG2 visual review remains a user gate. Fresh Q-06/Q-08 screenshots, measured performance budgets, tablet testing and child playtesting remain outstanding.
 
 ## Other project work
