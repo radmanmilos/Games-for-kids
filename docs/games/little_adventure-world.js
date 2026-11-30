@@ -17,7 +17,7 @@
     (cfg.gates || []).forEach(function (g) { addForbidden(g.pos[0], g.pos[1], 1); });
     (cfg.chests || []).forEach(function (c) { addForbidden(c.pos[0], c.pos[1], 1); });
     (cfg.pedestals || []).forEach(function (p) { addForbidden(p.pos[0], p.pos[1], 0.6); });
-    (cfg.bushes || []).forEach(function (b) { addForbidden(b.pos[0], b.pos[1], 0.6); });
+    (cfg.bushes || []).forEach(function (b) { addForbidden(b.pos[0], b.pos[1], b.radius || 1.2); });
 
     function collectPositions(count, o) {
       var positions = [], rotations = [], scales = []; o = o || {};
@@ -47,6 +47,15 @@
       mesh.count = placement.positions.length; mesh.instanceMatrix.needsUpdate = true; return mesh;
     }
     var mToon = function (c) { return mats ? mats.toon(c, { flat: true }) : new THREE.MeshLambertMaterial({ color: c, flatShading: true }); };
+    // Physical zone boundaries are also visible: never ship invisible blockers.
+    (cfg.walls || []).forEach(function (wallCfg) {
+      var wall = new THREE.Mesh(new THREE.BoxGeometry(wallCfg.w, 1.35, wallCfg.d), mToon(0x87979A));
+      wall.position.set(wallCfg.x, hAt(wallCfg.x, wallCfg.z) + 0.675, wallCfg.z);
+      wall.castShadow = true; wall.receiveShadow = true; scene.add(wall);
+      var cap = new THREE.Mesh(new THREE.BoxGeometry(wallCfg.w + 0.16, 0.14, wallCfg.d + 0.16), mToon(0xB8B6A8));
+      cap.position.set(wallCfg.x, hAt(wallCfg.x, wallCfg.z) + 1.39, wallCfg.z);
+      cap.castShadow = true; cap.receiveShadow = true; scene.add(cap);
+    });
     var decoPlacements = [];
     var trackDeco = function (pl) { (pl.positions || []).forEach(function (p) { decoPlacements.push(p); }); return pl; };
 

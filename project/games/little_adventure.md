@@ -76,3 +76,8 @@ Adaptive step-down only (never up). Per-zone measured proof: `resources/General_
 
 `node tools/little_adventure_quality_smoke.js` → `node tools/little_adventure_smoke.js` → `bash tools/sync-docs.sh` → `node tools/build_offline.js` → `bash tools/sync-docs.sh` → `node tools/check_fast.js`. A stale offline manifest is a FAIL (never an auto-rewrite); rebuild it with `node tools/build_offline.js`. Look gates and tablet/playtest items are USER-RUN and cannot be self-approved.
 
+
+## Level 1 completability work (LV-00)
+
+- Zone boundaries are represented by `cfg.walls` and rendered as stone walls; gate openings span the full 10-unit passage. Bushes are dynamic solids: they block hero/enemies only until cut, after which their gem drops can be approached. Closed chests use `cfg.chest.radius` (0.8) and a 1.7-unit interaction range. These changes are under verification; the full Level 1 plan and progress ledger will be kept under `resources/General_reviews/Little_adventure/Level1_Plan/`.
+- Node regression entry point: `node tools/little_adventure_level_smoke.js`; existing logic smoke remains required. The existing completion bot is not yet the plan's strict BFS bot.

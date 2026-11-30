@@ -546,7 +546,7 @@ window.startlittle_adventure = function startlittle_adventure() {
 
       // Static structures + actor refs
       (cfg.gates || []).forEach((g) => {
-        const m = models.makeGate();
+        const m = models.makeGate(g.w);
         m.position.set(g.pos[0], hAt(g.pos[0], g.pos[1]), g.pos[1]);
         scene.add(m);
         gateMeshes[g.id] = m;

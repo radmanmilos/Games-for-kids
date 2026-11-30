@@ -3,7 +3,7 @@
 Updated: 2026-11-30
 Repository: `radmanmilos/Games-for-kids`
 Branch: `main`
-Release: version `4.0.1` (pending push at this write; verify CI after push).
+Release: version `4.0.2` (Little Adventure LV-00 candidate; verify CI before calling it released).
 
 ## Release/version
 
@@ -20,6 +20,10 @@ Release: version `4.0.1` (pending push at this write; verify CI after push).
 - The last upstream commit still failed CI because `#cf-world-nav` intercepted bowl-centre taps. Added a short-landscape rule making the nav container pointer-transparent while its buttons stay interactive.
 - Validation (durable log: `tools/.cache/task469-validation.md`): `node tools/check_fast.js` 10/10 green; `cat_forest_smoke.js` 292/0; full `check_release.js --concurrency 1 --resume` green. Owner visual/device/child gates remain open.
 - Save schema v3 migrates live v2 saves; v1 is discarded as explicitly approved in the 2026-11-26 decision.
+
+## Little Adventure — Level 1 expansion
+
+- Task 470 started against `main` `6d67232`. LV-00 code candidate adds physical/rendered gate-line walls, dynamic bush collision, wider 10u gates, a 0.8u chest solid with 1.7u interaction range, and a new Node level smoke. Strict BFS completion bot, negative-test proof, screenshot repair, visual gates, later level content and tablet/child playtesting are still open.
 
 ## Other project work
 

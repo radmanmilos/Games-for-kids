@@ -577,10 +577,18 @@ function check(name, ok, info) {
                   z >= g.pos[1]-halfD-0.45 && z <= g.pos[1]+halfD+0.45) return true;
             }
           }
+          for (var wi = 0; wi < (cfg.walls || []).length; wi++) {
+            var wall = cfg.walls[wi];
+            if (x >= wall.x - wall.w / 2 - 0.45 && x <= wall.x + wall.w / 2 + 0.45 && z >= wall.z - wall.d / 2 - 0.45 && z <= wall.z + wall.d / 2 + 0.45) return true;
+          }
+          for (var bi = 0; bi < cfg.bushes.length; bi++) {
+            var bush = cfg.bushes[bi];
+            if (!(st.bushes[bush.id] && st.bushes[bush.id].cut) && Math.hypot(x - bush.pos[0], z - bush.pos[1]) <= 0.45 + (bush.radius || 1.2)) return true;
+          }
           for (var cid in st.chests) if (!st.chests[cid].open) {
             var cc = null;
             for (var ci2 = 0; ci2 < cfg.chests.length; ci2++) if (cfg.chests[ci2].id === cid) cc = cfg.chests[ci2];
-            if (cc && Math.hypot(x - cc.pos[0], z - cc.pos[1]) <= 0.45 + 1.0) return true;
+            if (cc && Math.hypot(x - cc.pos[0], z - cc.pos[1]) <= 0.45 + ((cfg.chest && cfg.chest.radius) || 0.8)) return true;
           }
           for (i = 0; i < st.grumpies.length; i++) {
             var gr = st.grumpies[i];

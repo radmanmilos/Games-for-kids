@@ -149,8 +149,9 @@
         return g;
       }
 
-      function makeGate() {
+      function makeGate(width) {
         const g = group();
+        g.scale.x = (width || 6) / 6;
         const postGeo = new THREE.CylinderGeometry(0.12, 0.12, 1.2, 6);
         const p1 = mesh(postGeo, mat( P.wood)); p1.position.set(-2.5, 0.6, 0); g.add(p1);
         const p2 = mesh(postGeo, mat( P.wood)); p2.position.set(2.5, 0.6, 0); g.add(p2);

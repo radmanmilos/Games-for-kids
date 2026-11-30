@@ -89,6 +89,11 @@
         else if (!inBounds(p.pos[0], p.pos[1], cfg)) problems.push('pedestal ' + (p.id || '?') + ' outside bounds');
       });
     }
+    if (!Array.isArray(cfg.walls)) problems.push('walls must be an array');
+    else cfg.walls.forEach(function (w) {
+      if (!num(w.x) || !num(w.z) || !num(w.w) || !num(w.d) || w.w <= 0 || w.d <= 0) problems.push('wall ' + (w.id || '?') + ' must have finite centre and positive dimensions');
+      else if (boundsShape(cfg.bounds) && (w.x - w.w / 2 < cfg.bounds.xMin || w.x + w.w / 2 > cfg.bounds.xMax || w.z - w.d / 2 < cfg.bounds.zMin || w.z + w.d / 2 > cfg.bounds.zMax)) problems.push('wall ' + (w.id || '?') + ' outside bounds');
+    });
     if (!Array.isArray(cfg.gates)) problems.push('gates must be an array');
     else cfg.gates.forEach(function (g) {
       if (!pos(g.pos)) problems.push('gate ' + (g.id || '?') + ' pos must be [x,z]');
@@ -180,6 +185,7 @@
     var acornLifeMs = cfg.acorn.lifeMs;
     var pickupRange = cfg.interact.pickup;
     var chestRange = cfg.interact.chest;
+    var chestRadius = cfg.chest && num(cfg.chest.radius) ? cfg.chest.radius : 0.8;
     var keyUseRange = cfg.interact.keyUse;
     var gemPlaceRange = cfg.interact.gemPlace;
     var owlRange = cfg.interact.owlTalk;
@@ -262,8 +268,17 @@
         o = cfg.obstacles[i];
         if (circleOverlap(x, z, heroR, o.x, o.z, o.r)) return true;
       }
+      for (var bid in bushes) if (!bushes[bid].cut) {
+        var bushCfg = null;
+        for (i = 0; i < cfg.bushes.length; i++) if (cfg.bushes[i].id === bid) bushCfg = cfg.bushes[i];
+        if (bushCfg && circleOverlap(x, z, heroR, bushes[bid].posX, bushes[bid].posZ, bushCfg.radius || 1.2)) return true;
+      }
+      for (i = 0; i < (cfg.walls || []).length; i++) {
+        var wall = cfg.walls[i];
+        if (rectOverlap(x, z, heroR, wall.x, wall.z, wall.w, wall.d)) return true;
+      }
       for (var gid in gates) if (!gates[gid].open && rectOverlap(x, z, heroR, gates[gid].posX, gates[gid].posZ, gates[gid].w, gates[gid].d)) return true;
-      for (var cid in chests) if (!chests[cid].open && circleOverlap(x, z, heroR, chests[cid].posX, chests[cid].posZ, 1.0)) return true;
+      for (var cid in chests) if (!chests[cid].open && circleOverlap(x, z, heroR, chests[cid].posX, chests[cid].posZ, chestRadius)) return true;
       for (i = 0; i < grumpies.length; i++) {
         o = grumpies[i];
         if (o.state !== 'happy' && o.respawnTimer <= 0 && circleOverlap(x, z, heroR, o.x, o.z, grumpyR)) return true;
@@ -275,6 +290,15 @@
       for (var i = 0; i < cfg.obstacles.length; i++) {
         var o = cfg.obstacles[i];
         if (circleOverlap(x, z, grumpyR, o.x, o.z, o.r)) return true;
+      }
+      for (var bid in bushes) if (!bushes[bid].cut) {
+        var bushCfg = null;
+        for (i = 0; i < cfg.bushes.length; i++) if (cfg.bushes[i].id === bid) bushCfg = cfg.bushes[i];
+        if (bushCfg && circleOverlap(x, z, grumpyR, bushes[bid].posX, bushes[bid].posZ, bushCfg.radius || 1.2)) return true;
+      }
+      for (i = 0; i < (cfg.walls || []).length; i++) {
+        var wall = cfg.walls[i];
+        if (rectOverlap(x, z, grumpyR, wall.x, wall.z, wall.w, wall.d)) return true;
       }
       for (var gid in gates) if (!gates[gid].open && rectOverlap(x, z, grumpyR, gates[gid].posX, gates[gid].posZ, gates[gid].w, gates[gid].d)) return true;
       return false;
@@ -444,6 +468,13 @@
         if (a.age >= acornLifeMs) { acorns.splice(i, 1); continue; }
         a.z += a.vz * dtSec;
         if (a.z <= bounds.zMin) { acorns.splice(i, 1); continue; }
+        var wallHit = false;
+        for (var wi = 0; wi < (cfg.walls || []).length; wi++) {
+          var aw = cfg.walls[wi];
+          if (rectOverlap(a.x, a.z, acornRadius, aw.x, aw.z, aw.w, aw.d)) { wallHit = true; break; }
+        }
+        if (!wallHit) for (var ag in gates) if (!gates[ag].open && rectOverlap(a.x, a.z, acornRadius, gates[ag].posX, gates[ag].posZ, gates[ag].w, gates[ag].d)) { wallHit = true; break; }
+        if (wallHit) { pushEvent({ type: 'acornPuff' }); acorns.splice(i, 1); continue; }
         var dx = hero.x - a.x, dz = hero.z - a.z;
         var d = Math.hypot(dx, dz) || 0.0001;
         if (d <= heroR + acornRadius) {

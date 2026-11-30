@@ -2016,36 +2016,36 @@
     "size": 21656
   },
   "games/little_adventure-config.js": {
-    "sha256": "08b5f9c7d564aec42f18ff539c6f67cfe918f543c9810372dfc759acb6bda622",
-    "size": 4776
+    "sha256": "bcf21827d776e5036f1394286b3a3816efda302e70d0efd0bfc83974ac5210fb",
+    "size": 4956
   },
   "games/little_adventure-fx.js": {
     "sha256": "5c646e53f22838aea25838bd4b32a77ae9c7a331871f37f321235ecfa4c7c1ec",
     "size": 4292
   },
   "games/little_adventure-logic.js": {
-    "sha256": "206e611b293562a720ce67ac923a7632663d37b08fd82580065b877b5ef5841a",
-    "size": 32875
+    "sha256": "dc1f3befc63757ad800557262b419855639792a13571654dae962b4e58f5b64b",
+    "size": 35021
   },
   "games/little_adventure-materials.js": {
     "sha256": "bbd9c62a8e82df14a1cce7585a5c97d9715f20a7e687b2ea55ba5d90b37581f6",
     "size": 2799
   },
   "games/little_adventure-models.js": {
-    "sha256": "cb51fab25614747d5abcf6f365dac230b71c989e50436bdb85e3db94f064b61d",
-    "size": 13679
+    "sha256": "c4e28d9b55193a86a7dfbfd7c9bee7657cdcd6867f290f0f5dfe381653601942",
+    "size": 13722
   },
   "games/little_adventure-terrain.js": {
     "sha256": "8e10e450549abf008b274fca88c1671806121e0b5c858e965c5e329d0afafaba",
     "size": 3068
   },
   "games/little_adventure-world.js": {
-    "sha256": "3824641b22170d58a1f07250de8c8f0ba0e7d75d9d067aec4b366cc533c327da",
-    "size": 8435
+    "sha256": "47a36ed1a88fb196e5d78e68e1934bd5d5c2513c30cc849c17d959814a64dc75",
+    "size": 9109
   },
   "games/little_adventure.mjs": {
-    "sha256": "25fa8715cfdd45ee09eae61aaf7f0792987c3f113b787e07bfe4b73e0e11c30a",
-    "size": 84822
+    "sha256": "100da106c4f1c98674c42577b5981f680a149963ad4ea59acb95de4b71fecb0a",
+    "size": 84825
   },
   "games/maze.js": {
     "sha256": "78fc91cd8afbc36f55d5a339ccd66431577b104b70219592841b52e3023800c0",
@@ -2108,8 +2108,8 @@
     "size": 19519
   },
   "manifest.json": {
-    "sha256": "c17f1c09e35a04cdaa82b1fb0bdac2952b1dd6ee0d7dc88215e648ba09eaec5e",
-    "size": 620
+    "sha256": "835a6d9298cd8ad0ca8976749393a9bb73982db9738b6ee14b8ba5b0ee2bac2f",
+    "size": 621
   },
   "pages/animal_counting.html": {
     "sha256": "9107c99164fb09338703016dfa3a0118e2bf0bce9bf4de891e61180b2fb41c28",

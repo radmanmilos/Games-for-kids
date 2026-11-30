@@ -206,3 +206,7 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 - **Deferred (per user / USER-RUN, not automatable):** real-tablet perf, visual, audio-listening, readability, flashing/fps/leak/shadow-acne checks; real-child playtest (Q-24/QG7); full 4-viewport QG6 package review and QG6 user release sign-off; Cat Forest CF-22 real-tablet play-test (task 454).
 - **Q-23 version bump (2026-11-26, user chose minor):** `game/manifest.json` bumped 3.0.25 → **3.0.26** (C = minor features/fixes under the non-semver rule). B reserved for a major feature drop; A only for a full overhaul. Do not reinterpret the numbering as semver.
 - **Q-24 backlog policy:** config/data first, then small code; every change logged with its playtest observation; decisions needing a new choice go to `05` §3, not into code.
+
+## Little Adventure Level 1 expansion (2026-11-30)
+
+- The user's Level 1 notes and uploaded plan authorize the side-to-side sword, larger right-edge sword control, enemy puff/disappear behaviour, and a fully completable expanded first level. The earlier friendly-follower enemy rule is retired. Keep save schema v1 backward compatible; no score, counters, damage, fail states or child-facing text outside Serbian Cyrillic. Visual review artifacts and owner approval are still required at the plan's look gates. (Source: user, 2026-11-26/28 and 2026-11-30.)

@@ -10,7 +10,8 @@
     stick: { deadzone: 0.12, radiusVmin: 9, minPx: 56, maxPx: 110 },
     grumpy: { radius: 0.6, speed: 1.6, notice: 7, wanderR: 4, bumpCooldownMs: 1500, retreatMs: 900, respawnMs: 20000, respawnMinHeroDist: 12, maxAliveNormal: 4, followersMax: 3, followDist: 2.5 },
     acorn: { intervalMs: 2500, speed: 5, radius: 0.25, lifeMs: 4000 },
-    interact: { pickup: 0.9, chest: 1.5, keyUse: 2.2, gemPlace: 1.8, owlTalk: 3.0, owlRepeatMs: 30000 },
+    interact: { pickup: 0.9, chest: 1.7, keyUse: 2.2, gemPlace: 1.8, owlTalk: 3.0, owlRepeatMs: 30000 },
+    chest: { radius: 0.8 },
     bounds: { xMin: -24, xMax: 24, zMin: -80, zMax: 16 },
     sim: { stepMs: 20, dtClampMs: 100 },
     camera: { fov: 45, fovNarrow: 55, narrowAspect: 1.2, offset: [0, 13, 11], follow: 6 },
@@ -26,9 +27,13 @@
       { id: 'B', z0: -16, z1: -46, color: '#6FB35A' },
       { id: 'C', z0: -46, z1: -80, color: '#D9D2C0' }
     ],
+    walls: [
+      { id: 'wA-w', x: -14.5, z: -16, w: 19, d: 1.2 },
+      { id: 'wA-e', x: 14.5, z: -16, w: 19, d: 1.2 },
+      { id: 'wB2-w', x: -14.5, z: -46, w: 19, d: 1.2 },
+      { id: 'wB2-e', x: 14.5, z: -46, w: 19, d: 1.2 }
+    ],
     obstacles: [
-      { t: 'circle', x: 9, z: -2, r: 1.2, id: 'A-bush' },
-      { t: 'circle', x: -12, z: -22, r: 1.2, id: 'B-bush' },
       { t: 'circle', x: -5, z: 4, r: 0.8, id: 'owl-stump' },
       { t: 'circle', x: -10, z: -30, r: 1.0, id: 's1' },
       { t: 'circle', x: -4, z: -62, r: 0.6, id: 'pedestal-red' },
@@ -37,15 +42,15 @@
       { t: 'circle', x: 0, z: -78, r: 2.0, id: 'lighthouse' }
     ],
     gates: [
-      { id: 'G1', pos: [0, -16], w: 6, d: 1, needs: 'keyMeadow' },
-      { id: 'G2', pos: [0, -46], w: 6, d: 1, needs: 'keyForest' }
+      { id: 'G1', pos: [0, -16], w: 10, d: 1.2, needs: 'keyMeadow' },
+      { id: 'G2', pos: [0, -46], w: 10, d: 1.2, needs: 'keyForest' }
     ],
     chests: [
       { id: 'C1', pos: [14, -34], item: 'keyForest' }
     ],
     bushes: [
-      { id: 'A-bush', pos: [9, -2], item: 'gemRed' },
-      { id: 'B-bush', pos: [-12, -22], item: 'gemGreen' }
+      { id: 'A-bush', pos: [9, -2], radius: 1.2, item: 'gemRed' },
+      { id: 'B-bush', pos: [-12, -22], radius: 1.2, item: 'gemGreen' }
     ],
     items: [
       { id: 'keyMeadow', kind: 'key' },
