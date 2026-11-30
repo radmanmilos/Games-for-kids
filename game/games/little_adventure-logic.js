@@ -474,7 +474,7 @@
           if (rectOverlap(a.x, a.z, acornRadius, aw.x, aw.z, aw.w, aw.d)) { wallHit = true; break; }
         }
         if (!wallHit) for (var ag in gates) if (!gates[ag].open && rectOverlap(a.x, a.z, acornRadius, gates[ag].posX, gates[ag].posZ, gates[ag].w, gates[ag].d)) { wallHit = true; break; }
-        if (wallHit) { pushEvent({ type: 'acornPuff' }); acorns.splice(i, 1); continue; }
+        if (wallHit) { acorns.splice(i, 1); continue; }
         var dx = hero.x - a.x, dz = hero.z - a.z;
         var d = Math.hypot(dx, dz) || 0.0001;
         if (d <= heroR + acornRadius) {

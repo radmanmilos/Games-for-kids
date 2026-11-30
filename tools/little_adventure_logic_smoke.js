@@ -457,7 +457,7 @@ function check(name, ok, info) {
     var recoverDx = 0, recoverDy = 0;
     for (var bs = 0; bs < maxSteps; bs++) {
       var st = g.state();
-      if (st.complete) return { steps: bs, t: st.t, ok: true };
+      if (st.complete) return { steps: bs, t: st.t, ok: true, end: st };
       // Remove bush obstacles when cut (so gems become reachable)
       for (var bid in st.bushes) {
         if (st.bushes[bid].cut && !removedBushObs[bid]) {
@@ -656,13 +656,18 @@ function check(name, ok, info) {
       }
       g.step(20, { sx: sx, sy: sy, swing: swing, shield: false });
     }
-    return { steps: maxSteps, t: g.state().t, ok: false };
+    var endState = g.state();
+    return { steps: maxSteps, t: endState.t, ok: false, end: endState };
+  }
+  function botInfo(b) {
+    var s = b.end || {};
+    return JSON.stringify({ t: b.t, hero: s.hero, carry: s.carry, gates: s.gates, bushes: s.bushes, items: s.items, pedestals: s.pedestals, bridge: s.bridge, complete: s.complete, grumpies: (s.grumpies || []).map(function (g) { return { id: g.id, state: g.state, hp: g.hp, x: Math.round(g.x * 10) / 10, z: Math.round(g.z * 10) / 10 }; }) });
   }
   var b1 = runBot(1, 30000);
   var b7 = runBot(7, 30000);
   var b42 = runBot(42, 30000);
   check('L75: bot completes ≤ 600 sim-s (seeds 1,7,42)', b1.ok && b1.t <= 600000 && b7.ok && b7.t <= 600000 && b42.ok && b42.t <= 600000,
-    's1=' + b1.t + 'ms s7=' + b7.t + 'ms s42=' + b42.t + 'ms');
+    's1=' + botInfo(b1) + ' s7=' + botInfo(b7) + ' s42=' + botInfo(b42));
 
   /* L76: no count/score/total/remaining keys in state() (redundant with L58) */
   var sFinal = gSave.state();
