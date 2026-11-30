@@ -178,12 +178,21 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     await hv.evalv(`window.__catForest.reset(); true`);
     for (const scene of ['village', 'pond', 'woodland', 'workshop']) {
       await hv.evalv(`window.__catForest.setScene('${scene}')`);
-      await sleep(80);
       const sceneSrc = await hv.evalv(`document.getElementById('cf-scene-bg').getAttribute('src')`);
       const expectedSceneFile = `cat-forest-${scene}${vp.height > vp.width ? '-portrait' : ''}.svg`;
-      const sceneLoaded = await hv.evalv(`(() => { const img = document.getElementById('cf-scene-bg'); return img.complete && img.naturalWidth > 0; })()`);
+      let sceneLoaded = false;
+      for (let attempt = 0; attempt < 40 && !sceneLoaded; attempt++) {
+        sceneLoaded = await hv.evalv(`(() => { const img = document.getElementById('cf-scene-bg'); return img.complete && img.naturalWidth > 0 && img.naturalHeight > 0; })()`);
+        if (!sceneLoaded) await sleep(25);
+      }
+      const sceneSize = await hv.evalv(`(() => { const img = document.getElementById('cf-scene-bg'); return { width: img.naturalWidth, height: img.naturalHeight }; })()`);
+      const expectedRatio = vp.height > vp.width ? 900 / 1600 : 1600 / 1000;
+      const actualRatio = sceneSize.height ? sceneSize.width / sceneSize.height : 0;
       check(`${vp.name}: ${scene} selects the correct composition`, sceneSrc.endsWith(expectedSceneFile), sceneSrc);
-      check(`${vp.name}: ${scene} illustration loads locally`, sceneLoaded === true, sceneSrc);
+      check(`${vp.name}: ${scene} illustration loads locally`, sceneLoaded === true, JSON.stringify({ src: sceneSrc, size: sceneSize }));
+      check(`${vp.name}: ${scene} illustration has the intended ${vp.height > vp.width ? 'portrait' : 'landscape'} composition ratio`,
+        Math.abs(actualRatio - expectedRatio) < 0.002,
+        JSON.stringify({ src: sceneSrc, size: sceneSize, actualRatio, expectedRatio }));
     }
     await hv.evalv(`window.__catForest.setScene('village')`);
     await sleep(80);
