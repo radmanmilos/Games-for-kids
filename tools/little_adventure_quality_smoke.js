@@ -271,5 +271,29 @@ function check(name, ok, info) {
   const oReq = ['root','body','head','eyeL','eyeR','lidL','lidR','wingL','wingR','tail'];
   check('Q-13: OWL_PIVOTS contains AD3 names', oReq.every((p) => CH.OWL_PIVOTS.includes(p)), 'missing=' + oReq.filter((p)=>!CH.OWL_PIVOTS.includes(p)).join(','));
 
+  // Q-08 world scatter planner: deterministic, zone-bounded, and clear of
+  // every configured interaction/collision exclusion.
+  const worldWin = loadClassic('games/little_adventure-world.js');
+  const worldKit = worldWin.little_adventureWorld;
+  check('Q-08: scatter planner loads', !!worldKit && typeof worldKit.createScatterPlanner === 'function');
+  const scatterA = worldKit.createScatterPlanner(cfg, 12345);
+  const scatterB = worldKit.createScatterPlanner(cfg, 12345);
+  const treesA = scatterA.collectPositions(24, { zMin: -16, zMax: 8, minSpacing: 3.2 });
+  const treesB = scatterB.collectPositions(24, { zMin: -16, zMax: 8, minSpacing: 3.2 });
+  check('Q-08: seeded tree scatter is deterministic', JSON.stringify(treesA) === JSON.stringify(treesB), treesA.positions.length + ' positions');
+  const scatterSafe = treesA.positions.every(p => Math.abs(p.x) >= 3 &&
+    p.z >= -16 && p.z <= 8 &&
+    scatterA.forbidden.every(f => Math.hypot(p.x-f.x,p.z-f.z) >= f.r));
+  check('Q-08: scatter respects corridor, zone and interaction exclusions', scatterSafe);
+  let spacingSafe = true;
+  for (let i=0;i<treesA.positions.length;i++) for (let j=i+1;j<treesA.positions.length;j++) {
+    if (Math.hypot(treesA.positions[i].x-treesA.positions[j].x,treesA.positions[i].z-treesA.positions[j].z)<3.2) spacingSafe=false;
+  }
+  check('Q-08: large props keep minimum spacing', spacingSafe);
+  const patch = scatterA.collectPatch(32, -12, 3, 4.2, { zMin: -12, zMax: 8, minSpacing: 0.48 });
+  check('Q-08: flower patches are clustered and exclusion-safe', patch.positions.length >= 20 &&
+    patch.positions.every(p => p.x < -3 && p.z >= -12 && p.z <= 8 &&
+      scatterA.forbidden.every(f => Math.hypot(p.x-f.x,p.z-f.z) >= f.r)), patch.positions.length + ' flowers');
+
   process.exit(fails ? 1 : 0);
 })();
