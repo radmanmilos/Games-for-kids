@@ -252,7 +252,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     })());
     check(vp.name+': seated cat reaches the bowl while food stays in the foreground',
       seated.ok!==false && seated.catCenteredOnBowl && seated.catSettlesBehindFrontRim && seated.bowlForegroundLayer && seated.foodHasVisibleGlyph && seated.bowlHasDepth,
-      JSON.stringify(seated));      JSON.stringify(seated));
+      JSON.stringify(seated));
 
     /* Feeding bowls map from authored porch points through the centered
        object-fit:cover crop at every viewport. */
@@ -268,7 +268,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     })())'));
     check(vp.name+': feeding bowls stay attached to illustrated porch anchors',
       anchorFit.length===3 && anchorFit.every(a=>a.dx<=2 && a.dy<=2 && a.w>=72 && a.h>=72),
-      JSON.stringify(anchorFit));      JSON.stringify(anchorFit));
+      JSON.stringify(anchorFit));
 
     await hv.close();
   }
