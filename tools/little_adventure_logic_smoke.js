@@ -563,6 +563,20 @@ function check(name, ok, info) {
       return p?{key:'pedestal:'+id,kind:'pedestal',id:id,x:p.pos[0],z:p.pos[1],range:1.55}:null;
     }
     function targetFor(st) {
+      // A nearby ordinary grumpy can body-block a narrow route while pursuing
+      // the hero. Befriend that local threat first, but never chase across zones.
+      var heroZone=st.hero.z>cfg.zones[0].z1?0:(st.hero.z>cfg.zones[1].z1?1:2);
+      var threat=null, threatDist=4.5;
+      for(var gi=0;gi<st.grumpies.length;gi++) {
+        var candidate=st.grumpies[gi];
+        var enemyZone=candidate.z>cfg.zones[0].z1?0:(candidate.z>cfg.zones[1].z1?1:2);
+        var enemyDist=Math.hypot(candidate.x-st.hero.x,candidate.z-st.hero.z);
+        if(candidate.role==='normal'&&candidate.hp>0&&candidate.state!=='happy'&&
+           enemyZone===heroZone&&enemyDist<threatDist) {
+          threat=candidate; threatDist=enemyDist;
+        }
+      }
+      if(threat) return grumpyTarget(st,threat.id);
       if(!st.bushes['A-bush'].cut) return bushTarget('A-bush');
       var red=itemTarget(st,'gemRed'); if(red) return red;
       var guard=grumpyTarget(st,'guard1'); if(guard) return guard;
