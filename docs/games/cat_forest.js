@@ -87,18 +87,13 @@
     { id: 'chime', emoji: '🎐', name: 'Звонце', wood: 1, gift: '🌸' }
   ];
 
-  /* Phase 2 (plan §8 Phase 2): the village hub. The three fixed feeding places
-     live in this table — they are STABLE stage-fraction anchors, so a tap on
-     porch.feed.1 lands at the same stage fraction on a 390×844 phone and a
-     1280×800 desktop, and no feeding anchor moves between viewport sizes (the
-     Phase 2 exit gate). `x`/`y` are stage fractions of the plate CENTRE; the
-     plate button keeps its own clamp() size, so the anchor is a point and the
-     target grows around it. The house sits above them (see the .cf-house CSS in
-     cat_forest.html). `plate` ties each anchor to its feeding slot. */
+  /* Bowl locations are authored in each village SVG's viewBox, not as
+     arbitrary viewport percentages. measure() projects these points through
+     the same centered cover/crop transform as the background artwork. */
   var FEED_ANCHORS = [
-    { id: 'porch.feed.1', x: 0.26, y: 0.62, plate: 0 },
-    { id: 'porch.feed.2', x: 0.50, y: 0.62, plate: 1 },
-    { id: 'porch.feed.3', x: 0.74, y: 0.62, plate: 2 }
+    { id: 'porch.feed.1', landscape: { x: 680, y: 714 }, portrait: { x: 300, y: 948 }, plate: 0 },
+    { id: 'porch.feed.2', landscape: { x: 805, y: 714 }, portrait: { x: 450, y: 948 }, plate: 1 },
+    { id: 'porch.feed.3', landscape: { x: 930, y: 714 }, portrait: { x: 600, y: 948 }, plate: 2 }
   ];
 
   /* Four connected spaces share one state machine. The village is the
@@ -666,29 +661,40 @@
     // Also paint gift/book entries and dynamic plate content
   }
 
-  /* Plate centres in stage fractions, cached when the layout changes — never
-     read inside tick() (TD §7/§10). render() projects them onto the actors. */
+  /* Project porch-authored SVG coordinates through object-fit:cover. Geometry
+     is measured on resize/image load, never inside tick() (TD §7/§10). */
   function measure() {
     if (!els || !els.stage) return;
     var sr = els.stage.getBoundingClientRect();
     if (!sr.width || !sr.height) return;
     stageH = sr.height;
+    var img = els.sceneBg;
+    var naturalW = img && img.naturalWidth ? img.naturalWidth : (window.innerHeight > window.innerWidth ? 900 : 1600);
+    var naturalH = img && img.naturalHeight ? img.naturalHeight : (window.innerHeight > window.innerWidth ? 1600 : 1000);
+    var portraitArt = naturalH > naturalW;
+    var scale = Math.max(sr.width / naturalW, sr.height / naturalH);
+    var offsetX = (sr.width - naturalW * scale) / 2;
+    var offsetY = (sr.height - naturalH * scale) / 2;
     plateH = 0;
     var plates = [];
     for (var i = 0; i < els.plates.length; i++) {
-      var pr = els.plates[i].getBoundingClientRect();
-      plates.push({
-        x: (pr.left + pr.width / 2 - sr.left) / sr.width,
-        y: (pr.top + pr.height / 2 - sr.top) / sr.height
-      });
+      var anchor = FEED_ANCHORS[i];
+      var point = anchor && (portraitArt ? anchor.portrait : anchor.landscape);
+      var el = els.plates[i];
+      if (point && el) {
+        el.style.left = ((offsetX + point.x * scale) / sr.width * 100) + '%';
+        el.style.top = ((offsetY + point.y * scale) / sr.height * 100) + '%';
+      }
+      var pr = el.getBoundingClientRect();
+      plates.push({ x:(pr.left+pr.width/2-sr.left)/sr.width, y:(pr.top+pr.height/2-sr.top)/sr.height });
       plateH = Math.max(plateH, pr.height);
     }
     var catNode = els.cats.querySelector('.cf-cat');
-    catH = catNode ? catNode.getBoundingClientRect().height : 0;
-    liftFrac = stageH ? (plateH / 2 + catH / 2 + LIFT_GAP) / stageH : CAT_LIFT;
-    geom = { plates: plates };
+    catH = catNode ? catNode.getBoundingClientRect().height : Math.max(56,Math.min(64,Math.max(34,Math.min(window.innerWidth,window.innerHeight)*0.10)));
+    /* Cat settles behind the bowl's front rim; bowl and food stay foreground. */
+    liftFrac = stageH ? (catH/2 + plateH*0.12 + 2)/stageH : CAT_LIFT;
+    geom = { plates:plates };
   }
-
 function geomPlate(idx) {
     return (geom && geom.plates[idx]) || { x: 0.3 + idx * 0.2, y: 0.48 };
   }
@@ -804,7 +810,10 @@ function geomPlate(idx) {
       var portrait = window.innerHeight > window.innerWidth;
       var artSet = portrait ? SCENE_ART_PORTRAIT : SCENE_ART;
       var sceneArt = artSet[state.scene] || artSet.village;
-      if (els.sceneBg.getAttribute('src') !== sceneArt) els.sceneBg.setAttribute('src', sceneArt);
+      if (els.sceneBg.getAttribute('src') !== sceneArt) {
+        geom = null;
+        els.sceneBg.setAttribute('src', sceneArt);
+      }
     }
     /* CF-11: the toggle's pressed state mirrors the world; the glyph and the
        whole night palette hang off data-time in CSS. */
@@ -1881,8 +1890,9 @@ var WOOD_BASKET_CAP = 50;
 
     cacheEls();
     paintStaticGlyphs();
+    if (els.sceneBg) els.sceneBg.addEventListener('load', function () { geom=null; measure(); renderCats(); renderGifts(); });
     measure();
-    window.addEventListener('resize', function () { measure(); render(); });
+    window.addEventListener('resize', function () { geom=null; render(); measure(); renderCats(); renderGifts(); });
     render();
 
     window.__catForest = {

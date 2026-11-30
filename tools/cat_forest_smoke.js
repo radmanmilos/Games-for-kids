@@ -249,7 +249,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
         foodHasVisibleGlyph: !!treatEl.getAttribute('data-treat'),
         bowlHasDepth: getComputedStyle(plateEl,'::before').borderRadius!=='0px'
       };
-    })());
+    })()`);
     check(vp.name+': seated cat reaches the bowl while food stays in the foreground',
       seated.ok!==false && seated.catCenteredOnBowl && seated.catSettlesBehindFrontRim && seated.bowlForegroundLayer && seated.foodHasVisibleGlyph && seated.bowlHasDepth,
       JSON.stringify(seated));
