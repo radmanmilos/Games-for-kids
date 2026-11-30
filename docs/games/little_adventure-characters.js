@@ -76,11 +76,13 @@
 
   function setFaceCell(faceMesh, name) {
     if (!faceMesh || !faceMesh.material || !faceMesh.material.map) return;
+    if (faceMesh.userData && faceMesh.userData.faceCell === name) return;
     const idx = Math.max(0, FACE_CELLS.indexOf(name));
     const col = idx % 4, row = Math.floor(idx / 4);
     faceMesh.material.map.offset.set(col / 4, 1 - (row + 1) / 2);
     faceMesh.material.map.repeat.set(1 / 4, 1 / 2);
     faceMesh.material.map.needsUpdate = true;
+    if (faceMesh.userData) faceMesh.userData.faceCell = name;
   }
 
   function applyPose(rig, pose) {
@@ -140,18 +142,35 @@
 
       const hips = new THREE.Group(); hips.name = 'hips'; hips.position.y = 0.72; root.add(hips); pivots.hips = hips;
       const torso = new THREE.Group(); torso.name = 'torso'; torso.position.y = 0.1; hips.add(torso); pivots.torso = torso;
-      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.42, 4, 6), bodyMat); body.position.y = 0.28; body.castShadow = true; torso.add(body); addOutline(body, 0.03);
+      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 0.42, 4, 5), bodyMat); body.position.y = 0.28; body.castShadow = true; torso.add(body); addOutline(body, 0.03);
       const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.08, 10), beltMat); belt.position.y = 0.08; torso.add(belt);
+      const pouch = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.17, 0.1), bootMat);
+      pouch.position.set(0.23, 0.11, 0.235); torso.add(pouch);
 
       const head = new THREE.Group(); head.name = 'head'; head.position.y = 0.72; torso.add(head); pivots.head = head;
-      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.31, 12, 10), skinMat); headMesh.scale.set(1.05, 1, 1); headMesh.castShadow = true; head.add(headMesh); addOutline(headMesh, 0.03);
+      const headMesh = new THREE.Mesh(new THREE.SphereGeometry(0.31, 10, 8), skinMat); headMesh.scale.set(1.05, 1, 1); headMesh.castShadow = true; head.add(headMesh); addOutline(headMesh, 0.03);
       const face = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.21), new THREE.MeshBasicMaterial({ map: faceTex.texture.clone(), transparent: true }));
       face.position.set(0, 0.02, 0.27); face.name = 'face'; head.add(face); pivots.face = face;
       setFaceCell(face, 'open');
 
+      const earInnerMat = mToon(0xD98E86);
+      for (const side of [-1, 1]) {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.105, 8, 6), skinMat);
+        ear.position.set(side * 0.285, -0.015, 0.015); ear.scale.set(0.72, 1.08, 0.55); head.add(ear);
+        const inner = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 5), earInnerMat);
+        inner.position.set(side * 0.292, -0.005, 0.067); inner.scale.set(0.7, 1.0, 0.42); head.add(inner);
+      }
+      const hairMat = mat('hair', 0x694A36);
+      [[-0.13,0.15,0.235],[0,0.18,0.255],[0.13,0.15,0.235]].forEach((p) => {
+        const lock = new THREE.Mesh(new THREE.SphereGeometry(0.085, 6, 5), hairMat);
+        lock.position.set(p[0], p[1], p[2]); lock.scale.set(0.9, 0.65, 0.55); head.add(lock);
+      });
+
       const hat = new THREE.Group(); hat.name = 'hat'; hat.position.y = 0.2; head.add(hat); pivots.hat = hat;
       const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.06, 10), hatMat); hatBrim.position.y = 0.02; hat.add(hatBrim);
-      const hatCone = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.45, 10), hatMat); hatCone.position.y = 0.28; hatCone.castShadow = true; hat.add(hatCone); addOutline(hatCone, 0.03);
+      const hatCone = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.45, 8), hatMat); hatCone.position.y = 0.28; hatCone.castShadow = true; hat.add(hatCone); addOutline(hatCone, 0.03);
+      const capPin = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 5), mToon(0xF1C75B));
+      capPin.position.set(0, 0.24, 0.235); capPin.scale.set(1, 1, 0.35); hat.add(capPin);
       let prevTip = hat;
       for (let i = 1; i <= 3; i++) {
         const tip = new THREE.Group(); tip.name = 'hatTip' + i; tip.position.y = i === 1 ? 0.5 : 0.08; prevTip.add(tip); pivots['hatTip' + i] = tip;
@@ -202,7 +221,7 @@
       const shield = new THREE.Group(); shield.name = 'shield'; shield.position.set(0.02, -0.12, 0.1); shield.rotation.y = -0.3; armL.forearm.add(shield); pivots.shield = shield;
       const shieldMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.06, 12), mToon(0x5B4B8A)); shieldMesh.rotation.x = Math.PI / 2; shieldMesh.castShadow = true; shield.add(shieldMesh); addOutline(shieldMesh, 0.03);
       const shieldBoss = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), mToon(0xD4A017)); shieldBoss.position.z = 0.04; shield.add(shieldBoss);
-      const shieldRim = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.02, 6, 12), mToon(0xFFF3DC)); shieldRim.rotation.x = Math.PI / 2; shield.add(shieldRim);
+      const shieldRim = new THREE.Mesh(new THREE.TorusGeometry(0.27, 0.02, 6, 8), mToon(0xFFF3DC)); shieldRim.rotation.x = Math.PI / 2; shield.add(shieldRim);
 
       // rest pose snapshot
       const rest = {};
@@ -237,6 +256,11 @@
       const face = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.25), new THREE.MeshBasicMaterial({ map: faceTex.texture.clone(), transparent: true }));
       face.position.set(0, 0.05, 0.45); body.add(face); pivots.face = face;
       setFaceCell(face, 'grumpy');
+      const cheekMat = mToon(0xE99AB0);
+      for (const side of [-1, 1]) {
+        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.065, 6, 5), cheekMat);
+        cheek.position.set(side * 0.29, -0.035, 0.39); cheek.scale.set(1, 0.72, 0.42); body.add(cheek);
+      }
       function mkFoot(side) {
         const s = side === 'L' ? -1 : 1;
         const f = new THREE.Group(); f.name = 'feet' + side; f.position.set(s * 0.22, -0.42, 0.05); body.add(f); pivots['feet' + side] = f;
@@ -300,6 +324,11 @@
         return e;
       }
       mkEye('L'); mkEye('R');
+      const browMat = mToon(0xE4CDAA);
+      for (const side of [-1, 1]) {
+        const brow = new THREE.Mesh(new THREE.SphereGeometry(0.085, 6, 5), browMat);
+        brow.position.set(side * 0.12, 0.205, 0.19); brow.scale.set(1.25, 0.48, 0.55); head.add(brow);
+      }
       const beak = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.09, 5), mToon(0xE89B3C)); beak.position.set(0, -0.04, 0.29); beak.rotation.x = Math.PI / 2; head.add(beak);
       function mkWing(side) {
         const s = side === 'L' ? -1 : 1;

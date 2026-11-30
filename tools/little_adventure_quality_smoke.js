@@ -148,6 +148,23 @@ function check(name, ok, info) {
   const nudge = FX.cameraNudge({ x: 0, z: 0 }, { x: 10, z: 0 }, 6, false);
   check('Q-15: cameraNudge moves toward thing', nudge.x > 0, nudge.x);
 
+  const cameraRig = A.createCameraRig(cfg.camera, cfg.bounds);
+  const cameraStart = A.updateCameraRig(cameraRig, {x:0,z:0,vx:5,vz:0}, 1/60, {groundY:0,zone:'A'});
+  check('Q-15: spring camera initializes a finite composition', Object.values(cameraStart.position).every(Number.isFinite));
+  check('Q-15: camera looks ahead along movement', cameraStart.lookAhead > 1.5 && cameraStart.target.x > 0);
+  const cameraRM = A.updateCameraRig(A.createCameraRig(cfg.camera,cfg.bounds), {x:0,z:0,vx:5,vz:0}, 1/60, {reducedMotion:true});
+  check('Q-15: reduced motion disables camera look-ahead', cameraRM.lookAhead === 0 && cameraRM.target.x === 0);
+  const cameraFocus = A.updateCameraRig(A.createCameraRig(cfg.camera,cfg.bounds), {x:0,z:0}, 1/60, {focus:{x:8,z:-8,weight:0.5}});
+  check('Q-15: focus nudge composes without teleporting', cameraFocus.target.x === 4 && cameraFocus.target.z === -4);
+  const cameraA = A.updateCameraRig(A.createCameraRig(cfg.camera,cfg.bounds), {x:0,z:0}, 1/60, {zone:'A'});
+  const cameraC = A.updateCameraRig(A.createCameraRig(cfg.camera,cfg.bounds), {x:0,z:0}, 1/60, {zone:'C'});
+  check('Q-15: shrine framing lifts camera', cameraC.position.y > cameraA.position.y);
+  const cameraBound = A.updateCameraRig(A.createCameraRig(cfg.camera,cfg.bounds), {x:200,z:-200}, 1/60, {});
+  check('Q-15: camera target remains inside play bounds', cameraBound.target.x <= cfg.bounds.xMax && cameraBound.target.z >= cfg.bounds.zMin);
+  let cameraFinite = true;
+  for (let i=0;i<90;i++) { const f=A.updateCameraRig(cameraRig,{x:i*0.2,z:-i*0.4,vx:2.4,vz:-2.4},1/60,{zone:i>60?'C':'B'}); if(!Object.values(f.position).every(Number.isFinite)||!Object.values(f.target).every(Number.isFinite))cameraFinite=false; }
+  check('Q-15: camera spring remains finite through zone transitions', cameraFinite);
+
   // Characters (Q-10) - face atlas + pivot contract
   const charWin = loadClassic('games/little_adventure-characters.js');
   const CH = charWin.little_adventureCharacters;
@@ -204,6 +221,11 @@ function check(name, ok, info) {
   }
   const chars = CH.create(THREE, { toon(c, o){ return new THREE.MeshToonMaterial({ color:c, ...(o||{}) }); } });
   const hero2 = chars.makeHero2();
+  hero2.userData.setFace('happy');
+  const faceMap = hero2.userData.pivots.face.material.map;
+  faceMap.needsUpdate = false;
+  hero2.userData.setFace('happy');
+  check('Q-10: repeated face state does not dirty atlas texture', faceMap.needsUpdate === false);
   const grumpy2 = chars.makeGrumpy2('normal');
   const owl2 = chars.makeOwl2();
   const heroTris = countTris(hero2);
@@ -236,7 +258,16 @@ function check(name, ok, info) {
   const pRM = A.evalHero({ hero: { vx: 0, vz: 0, facing: 0, swingFrac: 0.57, cooldown: 0, shield: false, bumpT: 0 } }, 0, { motionScale: 0.4 });
   check('Q-11: reduced motion scales armR (0.4x)', Math.abs((pRM.armR||{}).rx || 0) <= Math.abs((hsS.armR||{}).rx || 0) * 0.41 + 0.01, (pRM.armR||{}).rx);
   // no NaN
-  const p0 = heroAtFrac(0.1);
+  const idleA = A.evalHero({hero:{vx:0,vz:0}},0,{motionScale:1});
+  const idleB = A.evalHero({hero:{vx:0,vz:0}},1,{motionScale:1});
+  check('Q-11: idle breathing animates torso', idleA.torso.sy !== idleB.torso.sy);
+  const walkPose = A.evalHero({hero:{vx:3,vz:0}},0.25,{motionScale:1});
+  check('Q-11: walk pose drives forearm, shin and foot pivots', !!walkPose.forearmR && !!walkPose.shinL && !!walkPose.footR);
+  const grumpyWalk = A.evalGrumpy({state:'approach'},0.25,{motionScale:1});
+  check('Q-12: grumpy approach has alternating feet', grumpyWalk.feetL.rx * grumpyWalk.feetR.rx < 0);
+  const owlIdle = A.evalOwl({pos:[-5,4]},{x:0,z:0},false,1,{motionScale:1});
+  check('Q-13: owl idle has subtle wing and tail motion', Math.abs(owlIdle.wingL.rz)>0 && Math.abs(owlIdle.tail.rz)>0);
+  const p0 = A.evalHero({hero:{vx:0,vz:0,facing:0,swingFrac:0.1}},0,{motionScale:1});
   check('Q-11: evalHero no NaN', !Object.values(p0).some((v) => v && typeof v === 'object' && Object.values(v).some((n) => typeof n === 'number' && isNaN(n))));
   // evalGrumpy / evalOwl basic
   const gp = A.evalGrumpy({ state: 'idle', hp: 3, mood: 1 }, 0, { motionScale: 1 });

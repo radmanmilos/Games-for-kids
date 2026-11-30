@@ -1,16 +1,18 @@
 # Project status
 
 Updated: 2026-11-30
-Repository: `radmanmilos/Games-for-kids`
-Branch: `main`
-Release: version `4.0.4` (Little Adventure terrain/runtime correction; release gate still open).
+Repository: radmanmilos/Games-for-kids
+Branch: main
+Release: version 4.0.5 (Little Adventure character/camera polish candidate; release gate remains open).
 
 ## Little Adventure — Level 1 expansion
 
-- Latest visual-terrain commit: `3d834f3a25ba0fcc83ddd72dc6638c6635b226c3`. Fast CI, Little Adventure quality smoke, service-worker update smoke and CodeQL passed. Browser smoke failed at W1 because `window.__little_adventure.state().webgl` was unavailable; the runtime's outer catch previously hid the startup exception.
-- Follow-up fix `daaf731` (2026-11-30, OpenCode/Big Pickle): `buildDecor` referenced `forbiddenRects` outside its scope, so the world threw `ReferenceError` on boot and the smoke hook never appeared. It now returns `planner.forbiddenRects`. Local LA smoke 49/0, quality 70/0, check_fast 10/10; offline manifest and docs mirror regenerated.
-- CI 46482540268 is fully green on `daaf731` (Fast, Little Adventure browser smoke, sw_update, Release QA, Deploy Pages); CodeQL 46482539085 is green.
-- QG2 visual review remains a user gate. Fresh Q-06/Q-08 screenshots, measured performance budgets, tablet testing and child playtesting remain outstanding.
+- Verified baseline: commit daaf731 passed full CI run 46482540268 (Fast, Little Adventure browser smoke, service-worker update, Release QA and Deploy Pages); CodeQL run 46482539085 passed. Current main head f442567 is a documentation-only follow-up; CI 46483837938 passed Fast and Deploy Pages, while game smoke jobs were skipped by change filtering.
+- The terrain/landmark expansion is present on main. The startup failure was traced to buildDecor referencing forbiddenRects outside its scope; daaf731 now returns planner.forbiddenRects. Q-06/Q-08 screenshots, measured tablet performance and visual review remain outstanding.
+- The 4.0.5 character/camera pass committed in this change set: more readable hero silhouette (ears, fringe, cap pin, belt pouch), grumpy cheek accents and owl brows; face-atlas changes are cached to avoid repeated texture updates. Hero idle breathing, stride-linked forearm/shin/foot motion and scarf/hat secondary motion are added; grumpies gain a clearer approach gait and the owl gains subtle idle movement.
+- The fixed follow camera is replaced by a bounded spring rig with movement look-ahead, soft reveal focus, zone-aware composition and reduced-motion behaviour. The start-screen orbit synchronizes the spring state so starting play transitions smoothly rather than snapping. Runtime diagnostics expose the camera target.
+- Quality and browser smoke additions cover camera bounds/focus/reduced-motion/zone transitions, character animation channels, face-atlas update caching and runtime camera readiness. Offline hashes and runtime/docs mirrors were updated with manifest version 4.0.5. CI for this change set is pending.
+- A JavaScript mock measured character triangle counts at hero 2428/2500, grumpy 1132/1200 and owl 997/1200. Pure camera/animation probes returned finite values and the expected 1.6-unit look-ahead. These are targeted tool-runtime checks, not a full Node or browser run.
 
 ## Other project work
 
@@ -19,6 +21,7 @@ Release: version `4.0.4` (Little Adventure terrain/runtime correction; release g
 
 ## Verification discipline
 
-- Latest source files and commit state were fetched from GitHub before this correction.
-- Targeted terrain surface and buffer checks passed in the JavaScript tool runtime. No local Node, browser/WebGL, tablet or child-playtest checks were run.
-- CI is required to validate browser startup and the revised smoke diagnostic before this segment is considered verified.
+- GitHub main, prior commits and workflow runs were inspected before implementation.
+- Classic animation/character/smoke sources were syntax-parsed in the JavaScript tool runtime; targeted camera and triangle-budget probes were run. The .mjs renderer has not been browser-executed in this session.
+- No local Node smoke, browser/WebGL screenshot, tablet, audio listening or child-playtest checks were run for version 4.0.5. Wait for CI before treating this pass as verified.
+- QG2/QG3/QG4 visual review gates remain unapproved; no screenshots have been refreshed in this pass.

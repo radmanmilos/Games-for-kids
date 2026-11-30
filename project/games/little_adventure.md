@@ -17,7 +17,7 @@ Every tunable lives in `window.little_adventure_CONFIG` (`game/games/little_adve
 
 ## Test hook (`window.__little_adventure`, TD §8)
 
-`state()` (logic snapshot plus `{frameMs,dpr,drawCalls,triangles,textures,geometries,programs,webgl,motionScale,particlesAlive,particleCap,materialCount,kitCacheSize,celebrating}`) · `seed(n)` · `pause()` / `step(ms)` · `setStick(x,y)` · `swing()` · `shield(bool)` · `teleport(x,z)` · `give(itemId)` · `setHits(id,n)` · `reset()` · `forceSlow(bool)` · `photo(name)` (jump to a named deterministic scene, paused) · `sheet(name,frames)` (filmstrip) · `setPose(actor,id,t)` · `quality(tier)` · `fxTable()` · `materialCount()` · `kitCacheSize()` · `data {cfg}`. Set only when WebGL booted. `materialCount()` counts unique material instances in the live scene; `kitCacheSize()` counts all cached variants (including filmstrip-only ones) and is intentionally larger.
+`state()` (logic snapshot plus `{frameMs,dpr,drawCalls,triangles,textures,geometries,programs,webgl,motionScale,particlesAlive,particleCap,materialCount,kitCacheSize,celebrating,cameraFollow}`) · `seed(n)` · `pause()` / `step(ms)` · `setStick(x,y)` · `swing()` · `shield(bool)` · `teleport(x,z)` · `give(itemId)` · `setHits(id,n)` · `reset()` · `forceSlow(bool)` · `photo(name)` (jump to a named deterministic scene, paused) · `sheet(name,frames)` (filmstrip) · `setPose(actor,id,t)` · `quality(tier)` · `fxTable()` · `materialCount()` · `kitCacheSize()` · `data {cfg}`. Set only when WebGL booted. `materialCount()` counts unique material instances in the live scene; `kitCacheSize()` counts all cached variants (including filmstrip-only ones) and is intentionally larger.
 
 ## Determinism recipe
 

@@ -408,6 +408,8 @@ window.startlittle_adventure = function startlittle_adventure() {
     const off = cfg.camera.offset;
     camera.position.set(0, off[1], off[2]);
     camera.lookAt(0, 0.6, 0);
+    const cameraKit = window.little_adventureAnim;
+    const cameraRig = cameraKit && cameraKit.createCameraRig ? cameraKit.createCameraRig(cfg.camera, cfg.bounds) : null;
 
     let game = null;
     let paused = false;
@@ -1043,6 +1045,11 @@ window.startlittle_adventure = function startlittle_adventure() {
         if (heroMesh.userData && heroMesh.userData.pivots && anim && anim.evalHero && chars && chars.applyPose) {
           const pose = anim.evalHero(s, s.t / 1000, { motionScale: reducedMotion ? 0.4 : 1 });
           chars.applyPose(heroMesh, pose);
+          const faceName = winFX ? 'happy' : ((s.hero.bumpT || 0) > 0 ? 'strain' : ((s.t % 4200) < 135 ? 'blink' : 'open'));
+          if (heroMesh.userData.setFace && heroMesh.userData.faceName !== faceName) {
+            heroMesh.userData.setFace(faceName);
+            heroMesh.userData.faceName = faceName;
+          }
           const shieldP = heroMesh.userData.pivots.shield;
           if (shieldP) {
             const st = s.hero.shield ? 1 : 0;
@@ -1473,36 +1480,45 @@ window.startlittle_adventure = function startlittle_adventure() {
         waterSparkleGeo.attributes.position.needsUpdate = true;
         waterSparkleMat.opacity = 0.55 + 0.35 * (0.5 + 0.5 * Math.sin(wt * 2.2));
       }
-const offc = cfg.camera.offset;
-      const b = cfg.bounds;
-      const la = reducedMotion ? 0 : 0.35;
-      let cx = s.hero.x + Math.max(-2, Math.min(2, (s.hero.vx || 0) * la));
-      let cz = s.hero.z + Math.max(-2, Math.min(2, (s.hero.vz || 0) * la));
-      if (camNudge && camNudge.tLeft > 0) {
-        camNudge.tLeft -= frameMs / 1000;
-        const k = Math.max(0, Math.min(1, camNudge.tLeft / 1.2));
-        const nudgeAmt = 6 * k;
-        const dx = camNudge.x - cx, dz = camNudge.z - cz;
-        const len = Math.hypot(dx, dz) || 1;
-        cx += (dx / len) * Math.min(nudgeAmt, len);
-        cz += (dz / len) * Math.min(nudgeAmt, len);
-        if (camNudge.tLeft <= 0) camNudge = null;
-      }
-      cx = Math.max(b.xMin, Math.min(b.xMax, cx));
-      cz = Math.max(b.zMin, Math.min(b.zMax, cz));
-      const desired = new THREE.Vector3(cx + offc[0], offc[1], cz + offc[2]);
-      if (!sheetRoot.visible) {
+if (!sheetRoot.visible) {
         const startVisible = startOverlay && startOverlay.style.display !== 'none';
         if (startVisible && !gallery && !reducedMotion) {
           const t = performance.now() * 0.00018;
           const r = 10;
           camera.position.set(s.hero.x + Math.sin(t) * r, 5.8, s.hero.z + Math.cos(t) * r + 2);
           camera.lookAt(s.hero.x, 0.9, s.hero.z);
+          if (cameraRig) {
+            Object.assign(cameraRig.position, { x: camera.position.x, y: camera.position.y, z: camera.position.z });
+            Object.assign(cameraRig.target, { x: s.hero.x, y: 0.9, z: s.hero.z });
+            cameraRig.ready = true;
+          }
         } else if (startVisible && !gallery) {
           camera.position.set(s.hero.x + 6, 5.8, s.hero.z + 8);
           camera.lookAt(s.hero.x, 0.9, s.hero.z);
+          if (cameraRig) {
+            Object.assign(cameraRig.position, { x: camera.position.x, y: camera.position.y, z: camera.position.z });
+            Object.assign(cameraRig.target, { x: s.hero.x, y: 0.9, z: s.hero.z });
+            cameraRig.ready = true;
+          }
+        } else if (cameraRig && cameraKit && cameraKit.updateCameraRig) {
+          let focus = null;
+          if (camNudge && camNudge.tLeft > 0) {
+            camNudge.tLeft -= frameMs / 1000;
+            const k = Math.max(0, Math.min(1, camNudge.tLeft / 1.2));
+            focus = { x: camNudge.x, z: camNudge.z, weight: 0.48 * k };
+            if (camNudge.tLeft <= 0) camNudge = null;
+          }
+          const frame = cameraKit.updateCameraRig(cameraRig, s.hero, frameMs / 1000, {
+            reducedMotion, zone: cfg.zones[zoneIndexForZ(s.hero.z)]?.id || 'A',
+            groundY: hAt(s.hero.x, s.hero.z), focus
+          });
+          camera.position.set(frame.position.x, frame.position.y, frame.position.z);
+          camera.lookAt(frame.target.x, frame.target.y, frame.target.z);
         } else {
-          camera.position.lerp(desired, 1 - Math.exp(-cfg.camera.follow * (frameMs / 1000)));
+          const offc = cfg.camera.offset;
+          const cx = Math.max(cfg.bounds.xMin, Math.min(cfg.bounds.xMax, s.hero.x));
+          const cz = Math.max(cfg.bounds.zMin, Math.min(cfg.bounds.zMax, s.hero.z));
+          camera.position.lerp(new THREE.Vector3(cx + offc[0], offc[1], cz + offc[2]), 1 - Math.exp(-cfg.camera.follow * (frameMs / 1000)));
           camera.lookAt(cx, 0.6, cz);
         }
       }
@@ -1613,7 +1629,7 @@ const offc = cfg.camera.offset;
     window.__little_adventure = {
       state: () => {
         const particlesAlive = particles ? particles.reduce((n, p) => n + (p.alive ? 1 : 0), 0) : 0;
-        const base = { frameMs, dpr, tier, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, programs: renderer.info.programs ? renderer.info.programs.length : 0, webgl: true, motionScale: reducedMotion ? 0 : 1, particlesAlive, particleCap: partCount, materialCount: materialCount(), kitCacheSize: kitCacheSize(), celebrating: !!winFX };
+        const base = { frameMs, dpr, tier, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, programs: renderer.info.programs ? renderer.info.programs.length : 0, webgl: true, motionScale: reducedMotion ? 0 : 1, particlesAlive, particleCap: partCount, materialCount: materialCount(), kitCacheSize: kitCacheSize(), celebrating: !!winFX, cameraFollow: cameraRig ? { x: cameraRig.target.x, y: cameraRig.target.y, z: cameraRig.target.z, ready: cameraRig.ready } : null };
         return game ? Object.assign({}, game.state(), base) : base;
       },
       seed: (n) => { if (game) game = logic.createGame(cfg, n); },

@@ -105,12 +105,14 @@
     }
 
     const phase = opts.phase != null ? opts.phase : (t * speed01 * 2 * Math.PI);
-    const legSwing = Math.sin(phase) * (0.66 * DEG / DEG) * 0.4 * speed01 * ms; // ~±23deg scaled
-    const legSwingR = Math.sin(phase) * 0.38 * DEG * 38 * speed01 * ms; // legacy magnitude
-    const legA = Math.sin(phase) * 0.66 * speed01 * ms;
-    const armSwing = Math.sin(phase) * 0.49 * speed01 * ms;
-    const bob = speed01 > 0.01 ? Math.sin(phase * 2) * 0.06 * speed01 * ms : Math.sin(t * 2) * 0.02 * ms;
-    const lean = 0.14 * speed01 * ms; // ~8deg
+    const stride = Math.sin(phase);
+    const liftL = Math.max(0, Math.cos(phase));
+    const liftR = Math.max(0, Math.cos(phase + Math.PI));
+    const breath = (0.5 + 0.5 * Math.sin(t * 1.7)) * ms;
+    const legA = stride * 0.62 * speed01 * ms;
+    const armSwing = stride * 0.42 * speed01 * ms;
+    const bob = speed01 > 0.01 ? Math.sin(phase * 2) * 0.055 * speed01 * ms : Math.sin(t * 1.8) * 0.018 * ms;
+    const lean = 0.12 * speed01 * ms;
     const shieldUp = !!s.shield;
     const bumpT = s.bumpT || 0;
     const bumpFrac = bumpT > 0 ? Math.max(0, Math.min(1, 1 - bumpT / 200)) : 0;
@@ -119,10 +121,15 @@
 
     let rootPy = bob;
     let rootRx = 0, rootRy = s.facing || 0, rootSx = 1, rootSy = 1, rootSz = 1;
-    let torsoRx = lean, torsoRy = 0, torsoPy = 0;
+    let torsoRx = lean, torsoRy = -stride * 0.035 * speed01 * ms, torsoPy = breath * 0.008;
+    let torsoSy = 1 + (1 - speed01) * breath * 0.012;
+    let torsoSxz = 1 / Math.sqrt(torsoSy);
     let armLrx = -armSwing + (shieldUp ? -1.2 * ms : 0);
     let armLrz = shieldUp ? 0.35 * ms : 0;
-    let headRy = 0, headRx = 0;
+    let headRy = Math.sin(t * 0.72) * 0.045 * ms;
+    let headRx = -0.025 * speed01 * ms + Math.sin(t * 1.1) * 0.018 * ms;
+    let forearmRrx = -0.08 * speed01 * ms;
+    let forearmLrx = shieldUp ? -0.24 * ms : 0.035 * speed01 * ms;
 
     if (bumpFrac > 0) {
       const bsy = 1 - 0.18 * Math.sin(bumpFrac * Math.PI) * ms;
@@ -146,21 +153,32 @@
     // swing overrides armR
     if (swingPhase > 0) armRrx = armRrx;
 
-    const hat1 = Math.sin(t * 1.5) * 0.1 * ms;
-    const hat2 = Math.sin(t * 1.5 + 0.5) * 0.08 * ms;
-    const hat3 = Math.sin(t * 1.5 + 1) * 0.05 * ms;
-    const sc1 = Math.sin(t * 2 + 0.3) * 0.15 * ms;
-    const sc2 = Math.sin(t * 2 + 0.8) * 0.12 * ms;
-    const sc3 = Math.sin(t * 2 + 1.3) * 0.08 * ms;
+    const hat1 = (Math.sin(t * 1.5) * 0.07 - stride * 0.09 * speed01) * ms;
+    const hat2 = (Math.sin(t * 1.5 + 0.5) * 0.055 - stride * 0.065 * speed01) * ms;
+    const hat3 = (Math.sin(t * 1.5 + 1) * 0.04 - stride * 0.045 * speed01) * ms;
+    const sc1 = (Math.sin(t * 2 + 0.3) * 0.075 - stride * 0.16 * speed01) * ms;
+    const sc2 = (Math.sin(t * 2 + 0.8) * 0.06 - stride * 0.13 * speed01) * ms;
+    const sc3 = (Math.sin(t * 2 + 1.3) * 0.045 - stride * 0.10 * speed01) * ms;
+    forearmRrx += swingPhase > 0 ? -0.16 * Math.sin(swingPhase * Math.PI) * ms : 0;
+    if (pickupFrac > 0) { forearmRrx -= 0.18 * Math.sin(pickupFrac * Math.PI) * ms; forearmLrx -= 0.14 * Math.sin(pickupFrac * Math.PI) * ms; }
+    if (celebrateFrac > 0) { torsoSy += 0.015 * ms; torsoSxz = 1 / Math.sqrt(torsoSy); }
 
     return {
       root: { py: rootPy, rx: rootRx, ry: rootRy, sx: rootSx, sy: rootSy, sz: rootSz },
-      hips: { ry: Math.sin(phase) * 0.1 * speed01 * ms },
-      torso: { rx: torsoRx, ry: torsoRy, py: torsoPy },
+      hips: { ry: stride * 0.08 * speed01 * ms, rx: stride * 0.025 * speed01 * ms },
+      torso: { rx: torsoRx, ry: torsoRy, py: torsoPy, sx: torsoSxz, sy: torsoSy, sz: torsoSxz },
       armR: { rx: armRrx },
       armL: { rx: armLrx, rz: armLrz },
+      forearmR: { rx: forearmRrx },
+      forearmL: { rx: forearmLrx },
+      handR: { rz: (swingPhase > 0 ? -0.12 : 0) * ms },
+      handL: { rz: shieldUp ? -0.12 * ms : 0.025 * stride * speed01 * ms },
       legL: { rx: legA },
       legR: { rx: -legA },
+      shinL: { rx: liftL * 0.24 * speed01 * ms },
+      shinR: { rx: liftR * 0.24 * speed01 * ms },
+      footL: { rx: -liftL * 0.12 * speed01 * ms },
+      footR: { rx: -liftR * 0.12 * speed01 * ms },
       head: { ry: headRy, rx: headRx },
       hatTip1: { rz: hat1 },
       hatTip2: { rz: hat2 },
@@ -228,19 +246,29 @@
       body.sy = sy; body.sx = 1 / Math.sqrt(Math.max(0.01, sy)); body.sz = body.sx;
     }
 
+    const walking = state === 'approach' || state === 'retreat';
+    const gait = walking ? Math.sin(t * 5.2) : 0;
+    const happyBeat = state === 'happy' || state === 'happyDance' ? Math.sin(t * Math.PI * 2 * 1.2) : 0;
+    const tuft = Math.sin(t * 2.1) * 0.06 * ms;
     return {
-      root: { py: idle + hop, ry: rootRy },
+      root: { py: idle + hop, ry: rootRy, rz: gait * 0.035 * ms },
       body: body,
-      head: { ry: headRy },
-      armL: { rx: armLrx },
-      armR: { rx: armRrx }
+      head: { ry: headRy + gait * 0.04 * ms },
+      armL: { rx: armLrx + gait * 0.16 * ms },
+      armR: { rx: armRrx - gait * 0.16 * ms },
+      feetL: { rx: gait * 0.28 * ms + happyBeat * 0.16 * ms },
+      feetR: { rx: -gait * 0.28 * ms - happyBeat * 0.16 * ms },
+      tuft1: { rz: tuft },
+      tuft2: { rz: -tuft * 0.7 },
+      tuft3: { rz: tuft * 0.45 }
     };
   };
 
   A.evalOwl = (owl, heroPos, speaking, t, opts) => {
     opts = opts || {};
     const ms = opts.motionScale == null ? 1 : opts.motionScale;
-    const bob = speaking ? Math.sin(t * 6) * 0.05 * ms : 0;
+    const idlePhase = t * 2.1;
+    const bob = (Math.sin(idlePhase) * 0.018 + (speaking ? Math.sin(t * 6) * 0.045 : 0)) * ms;
     let ry = 0;
     const ox = owl && (owl.pos ? owl.pos[0] : owl.x);
     const oz = owl && (owl.pos ? owl.pos[1] : owl.z);
@@ -251,15 +279,18 @@
       const limit = (70 * Math.PI) / 180;
       ry = Math.max(-limit, Math.min(limit, ry));
     }
-    const blink = (t % 3.2) < 0.12 ? 1 : 0.001;
-    const flap = speaking ? Math.sin(t * 8) * 0.2 * ms : 0;
+    const blinkPhase = t % 4.1;
+    const blink = blinkPhase < 0.14 ? 1 : 0.001;
+    const flap = (speaking ? Math.sin(t * 8) * 0.2 : Math.sin(idlePhase * 0.8) * 0.045) * ms;
     return {
       root: { py: bob },
-      head: { ry: ry * ms },
+      body: { rz: Math.sin(idlePhase * 0.6) * 0.025 * ms },
+      head: { ry: ry * ms, rx: Math.sin(idlePhase * 0.7) * 0.025 * ms },
       lidL: { sy: blink },
       lidR: { sy: blink },
       wingL: { rz: flap },
-      wingR: { rz: -flap }
+      wingR: { rz: -flap },
+      tail: { rz: Math.sin(idlePhase * 1.1) * 0.06 * ms }
     };
   };
 

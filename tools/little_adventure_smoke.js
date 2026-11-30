@@ -316,6 +316,11 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   }
   check('W8: reduced-motion response (motionScale) via bootEmulated', w8ok, w8detail);
 
+  const cameraState = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure && window.__little_adventure.state().cameraFollow)'));
+  check('W14: runtime spring camera publishes a finite, ready target',
+    !!cameraState && cameraState.ready === true && [cameraState.x,cameraState.y,cameraState.z].every(Number.isFinite),
+    JSON.stringify(cameraState));
+
   await h.close();
   process.exit(getFails() ? 1 : 0);
 })();
