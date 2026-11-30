@@ -88,11 +88,21 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
 
   // Start a fresh game (dismiss start overlay)
   await h.evalv('(function(){const b=document.getElementById("i3d-btn-new"); if(b) b.click(); return true;})()');
-  await sleep(200);
-
-  // W1: hook exists & webgl
+  // Software-WebGL scene creation can be slow. Wait for the runtime hook or
+  // a captured boot exception instead of racing a fixed 200ms delay.
+  for (let i = 0; i < 30; i++) {
+    const ready = await h.evalv('!!window.__little_adventure || !!window.__laBootError');
+    if (ready) break;
+    await sleep(100);
+  }
+  // W1: hook exists & webgl; include the swallowed startup exception in failures.
   const w1 = await h.evalv('window.__little_adventure && window.__little_adventure.state().webgl === true');
-  check('W1: hook exists & state().webgl', w1 === true, String(w1));
+  const bootError = w1 === true ? '' : await h.evalv('window.__laBootError || "runtime hook not registered"');
+  check('W1: hook exists & state().webgl', w1 === true, String(w1) + (bootError ? ' — ' + bootError : ''));
+  if (w1 !== true) {
+    await h.close();
+    process.exit(1);
+  }
 
   // W2: setStick + step moves hero; release stops
   await h.evalv('window.__little_adventure.seed(7); window.__little_adventure.pause();');

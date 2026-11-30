@@ -107,6 +107,7 @@ function check(name, ok, info) {
   const terrain = T.generate(cfg, 12345);
   check('Q-06: generate returns heightAt', typeof terrain.heightAt === 'function');
   check('Q-06: terrain exposes biome and surface fields', typeof terrain.biomeAt === 'function' && typeof terrain.surfaceAt === 'function' && typeof terrain.colorAt === 'function');
+  check('Q-06: terrain vertex/color buffers have matching complete sizes', terrain.verts.length === (terrain.gridW + 1) * (terrain.gridH + 1) * 3 && terrain.colors.length === terrain.verts.length);
   check('Q-06: generate deterministic (same seed)', T.generate(cfg, 12345).heightAt(0, 0) === terrain.heightAt(0, 0));
   check('Q-06: meadow/forest/shrine have distinct biome ids', terrain.biomeAt(0) === 'A' && terrain.biomeAt(-30) === 'B' && terrain.biomeAt(-62) === 'C');
   check('Q-06: winding path follows the central playable route', terrain.pathAt(0, -30) > 0.7 && terrain.pathAt(8, -30) < 0.1);

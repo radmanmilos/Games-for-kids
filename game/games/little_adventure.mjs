@@ -1672,6 +1672,7 @@ const offc = cfg.camera.offset;
       data: { cfg }
     };
   } catch (e) {
+    window.__laBootError = e && e.stack ? e.stack : String(e);
     const view = document.getElementById('i3d-view');
     if (view) view.textContent = '3D \u043D\u0438\u0458\u0435 \u0434\u043E\u0441\u0442\u0443\u043F\u0430\u043D \u043E\u0432\u0434\u0435';
   }

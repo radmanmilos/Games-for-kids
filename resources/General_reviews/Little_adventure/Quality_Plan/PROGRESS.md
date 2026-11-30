@@ -1,6 +1,6 @@
 # PROGRESS — Quality Plan (Little Adventure)
 
-Live ledger. Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. Last updated: 2026-11-30 (ChatGPT/GPT-6 — Q-06/Q-08 terrain, biome and landmark expansion; CI validation pending).
+Live ledger. Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. Last updated: 2026-11-30 (ChatGPT/GPT-6 — Q-06/Q-08 terrain and browser-startup correction; CI rerun pending).
 
 Base: `main`, manifest 3.0.26 (Q-23 minor bump, user choice 2026-11-26). Original package ledger: `../PROGRESS.md` (IS-00…IS-19 DONE, IS-20 user-led).
 
@@ -147,3 +147,5 @@ Protocol: after each playtest session, change config/data first then small code,
 - 2026-11-26 - OpenCode/Big Pickle - Q-23 automatable docs prep: game doc/lessons/DECISIONS/STATUS/PROGRESS refreshed; user chose minor bump 3.0.26 on 2026-11-26; offline inventories rebuilt; QG6 release sign-off user-led. CI run 45856393412 Release QA had a `classroom` offline-start timeout (unrelated; local offline_smoke PASS 26/26).
 
 - 2026-11-30 — ChatGPT/GPT-6 — Q-06/Q-08 continuation: expanded terrain geometry into the island shoreline; added sand/sea transitions, zone-specific surface palettes, sculpted uplands and a winding path field while preserving the flat playable corridor. Rebuilt landmarks A/B/C with richer silhouettes, added wall/landmark exclusion handling and reduced-motion-safe shrine rune motion. Added terrain surface/biome/shoreline and planner safety assertions. CI and visual gate evidence pending.
+
+- 2026-11-30 — ChatGPT/GPT-6 — Follow-up to `3d834f3`: reduced terrain colour-sampling cost (fast surface classification for vertex colours), added a terrain vertex/color buffer integrity assertion, captured renderer boot exceptions for diagnosis, and made browser smoke wait for runtime readiness and stop cleanly when the hook is missing. CI run `46475656859`: Fast, quality smoke, SW update and CodeQL passed; browser smoke failed at W1 with missing runtime hook. Rerun pending.

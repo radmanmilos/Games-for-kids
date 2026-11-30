@@ -34,16 +34,16 @@
       const ridge = Math.max(0, 0.62 + broad + detail), upland = shoulder * (0.45 + ridge * 1.15);
       return Math.min(3.2, upland) * m - (1 - m) * 0.55;
     }
-    function surfaceAt(x, z) {
+    function surfaceAt(x, z, fast) {
       const mask = maskAt(x, z), height = heightAt(x, z);
-      const slope = Math.max(Math.abs(heightAt(x + 0.55, z) - heightAt(x - 0.55, z)),Math.abs(heightAt(x, z + 0.55) - heightAt(x, z - 0.55)));
+      const slope = fast ? 0 : Math.max(Math.abs(heightAt(x + 0.55, z) - heightAt(x - 0.55, z)),Math.abs(heightAt(x, z + 0.55) - heightAt(x, z - 0.55)));
       const path = pathAt(x, z), biome = biomeAt(z);
       let kind = biome === 'A' ? 'meadow' : (biome === 'B' ? 'forest' : 'shrine');
-      if (mask < 0.12) kind = 'water'; else if (mask < 0.98) kind = 'beach'; else if (height > 0.28 && slope > 0.2) kind = 'rock'; else if (path > 0.35) kind = 'path';
+      if (mask < 0.12) kind = 'water'; else if (mask < 0.98) kind = 'beach'; else if (fast ? (height > 0.65 && mask > 0.55) : (height > 0.28 && slope > 0.2)) kind = 'rock'; else if (path > 0.35) kind = 'path';
       return { kind, biome, mask, height, slope, path };
     }
     function colorAt(x, z) {
-      const s = surfaceAt(x, z), variation = (hash2(x * 0.7, z * 0.7) - 0.5) * 0.065;
+      const s = surfaceAt(x, z, true), variation = (hash2(x * 0.7, z * 0.7) - 0.5) * 0.065;
       let c;
       if (s.kind === 'water') c = [0.12,0.30,0.43]; else if (s.kind === 'beach') c = [0.72,0.63,0.43];
       else if (s.kind === 'rock') c = [0.43,0.46,0.43]; else if (s.kind === 'path') c = [0.57,0.43,0.29];
