@@ -294,6 +294,45 @@
     };
   };
 
+
+  // Bounded spring-follow camera with velocity look-ahead and gentle zone framing.
+  A.createCameraRig = (camera, bounds) => {
+    camera = camera || {};
+    const offset = Array.isArray(camera.offset) ? camera.offset : [0, 13, 11];
+    const finite = (v, fallback) => Number.isFinite(v) ? v : fallback;
+    return { offset:{x:finite(offset[0],0),y:finite(offset[1],13),z:finite(offset[2],11)},
+      bounds:bounds||{xMin:-24,xMax:24,zMin:-80,zMax:16},
+      position:{x:0,y:0,z:0},positionVelocity:{x:0,y:0,z:0},
+      target:{x:0,y:0,z:0},targetVelocity:{x:0,y:0,z:0},ready:false };
+  };
+  A.updateCameraRig = (rig, hero, dt, options) => {
+    if (!rig || !hero) return null;
+    options=options||{};
+    const finite=(v,fallback)=>Number.isFinite(v)?v:fallback;
+    dt=A.clamp(finite(dt,0),0,0.05);
+    const vx=finite(hero.vx,0),vz=finite(hero.vz,0),speed=Math.hypot(vx,vz),reduced=!!options.reducedMotion;
+    const lookAhead=reduced?0:A.clamp(speed*0.32,0,2);
+    let tx=finite(hero.x,0)+(speed>0.01?vx/speed*lookAhead:0);
+    let tz=finite(hero.z,0)+(speed>0.01?vz/speed*lookAhead:0);
+    if(options.focus&&!reduced){const w=A.clamp(finite(options.focus.weight,0),0,0.65);tx+=(finite(options.focus.x,tx)-tx)*w;tz+=(finite(options.focus.z,tz)-tz)*w;}
+    tx=A.clamp(tx,rig.bounds.xMin,rig.bounds.xMax);tz=A.clamp(tz,rig.bounds.zMin,rig.bounds.zMax);
+    const zone=options.zone||'A',zoneLift=zone==='C'?0.75:(zone==='B'?0.25:0);
+    const zoom=reduced?0:A.clamp(speed/5,0,1)*0.55;
+    const wantedTarget={x:tx,y:finite(options.groundY,0)+0.68,z:tz};
+    const wantedPosition={x:tx+rig.offset.x,y:rig.offset.y+zoneLift+zoom*0.4,z:tz+rig.offset.z+zoom*0.65};
+    if(!rig.ready){Object.assign(rig.position,wantedPosition);Object.assign(rig.target,wantedTarget);rig.ready=true;}
+    else {
+      const steps=Math.max(1,Math.ceil(dt/(1/60))),h=dt/steps,k=reduced?46:34,d=reduced?14:12;
+      for(let i=0;i<steps;i++)for(const axis of ['x','y','z']){
+        const p=A.spring(rig.position[axis],rig.positionVelocity[axis],wantedPosition[axis],k,d,h);
+        rig.position[axis]=p.x;rig.positionVelocity[axis]=p.v;
+        const q=A.spring(rig.target[axis],rig.targetVelocity[axis],wantedTarget[axis],k,d,h);
+        rig.target[axis]=q.x;rig.targetVelocity[axis]=q.v;
+      }
+    }
+    return {position:{x:rig.position.x,y:rig.position.y,z:rig.position.z},target:{x:rig.target.x,y:rig.target.y,z:rig.target.z},lookAhead,zone};
+  };
+
   // filmstrip mode helper for renderer
   A.filmstrip = (evaluator, state, frames, duration, opts) => A.sheet(evaluator, state, frames, duration, opts);
 
