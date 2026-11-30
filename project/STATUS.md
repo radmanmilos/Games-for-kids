@@ -3,7 +3,7 @@
 Updated: 2026-11-30
 Repository: `radmanmilos/Games-for-kids`
 Branch: `main`
-Verified base before this visual-art candidate: `3d9b707de938cb17b9ddd46d757df9fc01c30922`.
+Verified art candidate head: `53b935fd54398d8f31e31eb3f8bb144520dbdb62`; CI run `46384379669` is green.
 
 ## Release/version
 
@@ -19,7 +19,7 @@ Verified base before this visual-art candidate: `3d9b707de938cb17b9ddd46d757df9f
 - The expansion implementation, save schema v3, four scenes, responsive navigation, resource/crafting flow and smoke coverage are already on `main`.
 - Verified pre-art-refresh CI: run [46372957146](https://github.com/radmanmilos/Games-for-kids/actions/runs/46372957146) passed Fast, Cat Forest smoke, Release QA (offline E2E/accessibility), Cat Forest visual capture and Pages deployment for `c054523`.
 - Screenshot refresh commit [3d9b707](https://github.com/radmanmilos/Games-for-kids/commit/3d9b707de938cb17b9ddd46d757df9fc01c30922) refreshed the four-viewport, seven-state battery on 2026-11-30. Manual inspection confirmed the portrait candidates still read too geometric/sparse in woodland and the workshop still lacks convincing lived-in detail.
-- This commit introduces a new candidate art set for all four scenes in both landscape and portrait compositions, with updated offline hashes and generated `docs/` mirrors. CI and fresh screenshots are pending for this candidate; artwork remains unapproved until owner review.
+- Candidate art set for all four scenes in both landscape and portrait compositions is committed with updated offline hashes and generated `docs/` mirrors. CI run [46384379669](https://github.com/radmanmilos/Games-for-kids/actions/runs/46384379669) passed Fast, Cat Forest smoke, Release QA and Pages deployment. Its visual screenshot job was skipped because scene SVG assets were excluded from affected-smoke selection; the follow-up maps those visible assets to `cat_forest_smoke` so the next green run captures a fresh battery. Artwork remains unapproved until owner review.
 - Save schema v3 migrates live v2 saves; v1 is discarded as explicitly approved in the 2026-11-26 decision.
 - Remaining owner-run gates: real Android device performance, audio/readability, reduced-motion behavior, child playtesting, and final visual-art approval.
 

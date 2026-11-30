@@ -173,6 +173,9 @@ const visualJob = jobs && jobs.visual ? jobs.visual.join('\n') : '';
 const visualUsesAffectedMatrix = /contains\(needs\.setup\.outputs\.smokes,\s*'cat_forest_smoke\.js'\)/.test(visualJob);
 check('Cat Forest screenshot review is gated by the affected Cat Forest smoke', visualUsesAffectedMatrix,
   visualUsesAffectedMatrix ? 'uses setup smoke-matrix output' : 'does not use affected Cat Forest smoke output');
+const catForestAssetsMapped = /p\\.startsWith\\('assets\\/scenes\\/cat-forest-'\\) && p\\.endsWith\\('\\.svg'\\)\\) return \\[\'cat_forest_smoke\'\\]/.test(helperSrc);
+check('Cat Forest scene-art edits enter the visual-review smoke matrix', catForestAssetsMapped,
+  catForestAssetsMapped ? 'scene SVGs map to cat_forest_smoke' : 'scene SVGs would skip visual review');
 
 // 6. The publishing gate (task 274, user rule 2026-10-20). The old publisher
 //    was GitHub's internal "pages build deployment" (branch source): it

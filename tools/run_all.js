@@ -177,6 +177,8 @@ function mapFileToSmokes(rel) {
     const base = path.basename(p).replace(/\.(js|mjs)$/, '');
     hit.push(...smokesForGameFile(base));
   }
+  // Cat Forest scene art is visible page content: changing an illustration must refresh its four-viewport review battery.
+  if (p.startsWith('assets/scenes/cat-forest-') && p.endsWith('.svg')) return ['cat_forest_smoke'];
   if (p.startsWith('assets/')) return [];
   return hit.length ? [...new Set(hit)] : BROAD();
 }

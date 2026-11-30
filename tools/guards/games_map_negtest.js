@@ -59,6 +59,11 @@ function loadMapping() {
 const runner = fs.readFileSync(RUN_ALL, 'utf8').replace(/\r\n/g, '\n');
 say(!/GAME_SMOKE\s*=\s*\{/.test(runner), 'no hand-written GAME_SMOKE table remains in run_all.js');
 
+/* Scene illustrations are visible Cat Forest content, not inert assets: their
+   edits must select the Cat Forest smoke so CI also refreshes its screenshot battery. */
+say(/p\.startsWith\('assets\/scenes\/cat-forest-'\) && p\.endsWith\('\.svg'\)\) return \['cat_forest_smoke'\]/.test(runner),
+  'Cat Forest scene SVG edits select cat_forest_smoke (and therefore visual review)');
+
 const smokesForGameFile = loadMapping();
 const files = fs.readdirSync(GAMES).map(f => f.replace(/\.(js|mjs)$/, ''));
 say(files.length > 0, `read ${files.length} game files from game/games`);
@@ -203,6 +208,8 @@ say(same(affected([])(), []),
   'affected: a genuinely empty diff selects nothing');
 say(same(affected(['game/games/animals.js', 'PROJECT_TASKS.md'])(), ['animals_smoke.js']),
   'affected: a game edit maps to exactly its smoke (docs files never leak in)');
+say(same(affected(['game/assets/scenes/cat-forest-village.svg'])(), ['cat_forest_smoke.js']),
+  'affected: a Cat Forest scene illustration selects its visual smoke');
 say(same(affected(['tools/racing3d_smoke.js'])(), ['racing3d_smoke.js']),
   'affected: a smoke-script edit re-runs that smoke');
 say(same(affected(['tools/removed_smoke.js'])(), ALL3),
