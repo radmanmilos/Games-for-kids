@@ -462,7 +462,7 @@ function check(name, ok, info) {
       var cx=clampN(x,rx-rw/2,rx+rw/2), cz=clampN(z,rz-rd/2,rz+rd/2);
       return (x-cx)*(x-cx)+(z-cz)*(z-cz) <= r*r;
     }
-    function blockedPoint(x,z,st) {
+    function blockedPoint(x,z,st,target) {
       for (var i=0;i<cfg.obstacles.length;i++) {
         var o=cfg.obstacles[i];
         if (Math.hypot(x-o.x,z-o.z) <= heroR+o.r+0.035) return true;
@@ -485,16 +485,24 @@ function check(name, ok, info) {
         if (!st.chests[chest.id].open &&
             Math.hypot(x-chest.pos[0],z-chest.pos[1]) <= heroR+((cfg.chest&&cfg.chest.radius)||0.8)+0.035) return true;
       }
+      // Other living grumpies are dynamic solids. Keep the current combat target
+      // traversable so BFS can reach a safe sword-range cell around it.
+      for (var e=0;e<st.grumpies.length;e++) {
+        var enemy=st.grumpies[e];
+        if (target.kind==='grumpy' && enemy.id===target.id) continue;
+        if (enemy.hp>0 && enemy.state!=='happy' &&
+            Math.hypot(x-enemy.x,z-enemy.z) <= heroR+cfg.grumpy.radius+0.035) return true;
+      }
       return false;
     }
-    function buildBlocked(st) {
+    function buildBlocked(st,target) {
       var map=new Uint8Array(total);
       for (var z=0;z<nz;z++) for (var x=0;x<nx;x++)
-        if (blockedPoint(wx(x),wz(z),st)) map[z*nx+x]=1;
+        if (blockedPoint(wx(x),wz(z),st,target)) map[z*nx+x]=1;
       return map;
     }
     function findPath(st,target) {
-      var blocked=buildBlocked(st);
+      var blocked=buildBlocked(st,target);
       var sx=clampN(Math.round((st.hero.x-x0)/grid),0,nx-1);
       var sz=clampN(Math.round((st.hero.z-z0)/grid),0,nz-1);
       var start=sz*nx+sx;
@@ -587,7 +595,11 @@ function check(name, ok, info) {
       if(stuck>=25) { refresh=0; stuck=0; }
       if(target.key!==targetKey||refresh<=0||!path) {
         path=findPath(st,target); pathAt=path&&path.length>1?1:0;
-        targetKey=target.key; refresh=target.kind==='grumpy'?18:90;
+        targetKey=target.key;
+        var enemyNearby=st.grumpies.some(function(g) {
+          return g.hp>0 && g.state!=='happy' && Math.hypot(g.x-st.hero.x,g.z-st.hero.z)<4.5;
+        });
+        refresh=target.kind==='grumpy'?18:(enemyNearby?24:90);
         if(!path) { reason='BFS found no route to '+target.key; break; }
       } else refresh--;
 
