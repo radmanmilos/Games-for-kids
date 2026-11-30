@@ -744,6 +744,23 @@ function check(name, ok, info) {
       !!shadowTexture && shadowTexture.magFilter === THREE.LinearFilter &&
       shadowTexture.minFilter === THREE.LinearFilter && shadowTexture.generateMipmaps === false);
 
+    const chestReadability = models.makeChest();
+    const chestHalo = chestReadability.getObjectByName('readabilityHalo');
+    check('Q-20: chest has a soft, depth-safe readability halo', !!chestHalo &&
+      chestHalo.material.transparent === true && chestHalo.material.depthWrite === false &&
+      chestHalo.material.opacity > 0 && chestHalo.geometry.type === 'TorusGeometry');
+    const gateReadability = models.makeGate(6);
+    const gateHalo = gateReadability.getObjectByName('keyHalo');
+    check('Q-20: gate has a hidden key-proximity halo', !!gateHalo &&
+      gateHalo.material.transparent === true && gateHalo.material.depthWrite === false &&
+      gateHalo.material.opacity === 0);
+    const pedestalReadability = models.makePedestal('green');
+    const pedestalHalo = pedestalReadability.getObjectByName('readabilityHalo');
+    const pedestalRing = pedestalReadability.getObjectByName('pedestalRing');
+    check('Q-20: pedestal separates its gem ring from its ground halo', !!pedestalHalo &&
+      !!pedestalRing && pedestalHalo !== pedestalRing &&
+      pedestalHalo.material.transparent === true && pedestalHalo.material.depthWrite === false);
+
     const boss = models.makeGrumpy('boss');
     const bossNames = [];
     boss.traverse(function (o) { if (o.name) bossNames.push(o.name); });

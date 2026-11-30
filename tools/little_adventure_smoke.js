@@ -2,7 +2,7 @@
    Drives pages/little_adventure.html headlessly: boot + hook, route contract,
    back control reachability, no-WebGL fallback, no-network static rule, and
    Serbian locale. Gameplay assertions arrive card by card (TP §3 S1…S6 here,
-   W1…W15 behind the WebGL gate from IS-18).
+   W1…W16 behind the WebGL gate from IS-18).
    Run:  node tools/little_adventure_smoke.js
    Requires Node >= 22. CHROME_PATH env optional. */
 const { start, check, skip, getFails, getSkips } = require('./headless.js');
@@ -334,6 +334,12 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     shadowState.frustum.top === 14 && shadowState.frustum.bottom === -14 &&
     shadowState.groundReceives && shadowState.receiverCount > 0 && shadowState.targetInScene;
   check('W15: shadow frustum follows hero and opaque world receives shadows', shadowOk, JSON.stringify(shadowState));
+
+  const readability = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.readabilityState())'));
+  const readOk = readability.chests.length > 0 && readability.gates.length > 0 && readability.pedestals.length > 0 &&
+    readability.chests.every(x => x.halo) && readability.gates.every(x => x.halo) &&
+    readability.pedestals.every(x => x.halo && x.ring);
+  check('W16: every chest, gate and pedestal exposes its Q-20 readability halo', readOk, JSON.stringify(readability));
 
   await h.close();
   process.exit(getFails() ? 1 : 0);

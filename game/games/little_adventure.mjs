@@ -595,7 +595,7 @@ window.startlittle_adventure = function startlittle_adventure() {
         m.position.set(p.pos[0], hAt(p.pos[0], p.pos[1]), p.pos[1]);
         scene.add(m);
         let ring = null;
-        m.traverse((o) => { if (o.isMesh && o.geometry && o.geometry.type === 'TorusGeometry') ring = o; });
+        m.traverse((o) => { if (o.name === 'pedestalRing') ring = o; });
         pedestalMeshes[p.id] = { mesh: m, ring };
         shadowActors.push(m);
       });
@@ -1321,6 +1321,12 @@ window.startlittle_adventure = function startlittle_adventure() {
         c._openT += (target - c._openT) * Math.min(1, dt * 6);
         const ease = (window.little_adventureAnim && window.little_adventureAnim.outBack) ? window.little_adventureAnim.outBack(Math.max(0, Math.min(1, c._openT))) : c._openT;
         c.lid.rotation.x = -Math.PI / 2 * Math.max(0, Math.min(1.1, ease));
+        const halo = c.mesh.getObjectByName('readabilityHalo');
+        if (halo) {
+          const pulse = 0.5 + 0.5 * Math.sin(s.t * 0.003 + id.length);
+          halo.material.opacity = open ? 0.08 : 0.2 + pulse * 0.12;
+          halo.scale.setScalar(0.96 + pulse * 0.06);
+        }
       }
 
       // gates
@@ -1335,6 +1341,11 @@ window.startlittle_adventure = function startlittle_adventure() {
         if (leafR) leafR.rotation.y = openAmt * Math.PI / 2;
         const gDef = (cfg.gates || []).find(g => g.id === id);
         const nearKey = gDef && !s.gates[id].open && (s.carry || []).indexOf(gDef.needs) !== -1 && Math.hypot(s.hero.x - gDef.pos[0], s.hero.z - gDef.pos[1]) < 6;
+        const keyHalo = m.getObjectByName('keyHalo');
+        if (keyHalo) {
+          keyHalo.visible = !!nearKey;
+          keyHalo.material.opacity = nearKey ? 0.28 + 0.12 * (0.5 + 0.5 * Math.sin(s.t * 0.004)) : 0;
+        }
         m.traverse(o => { if (o.isMesh && o.material && 'emissive' in o.material) { if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; } o.material.emissive.setHex(nearKey ? 0x664400 : 0x000000); } });
       }
 
@@ -1361,7 +1372,13 @@ window.startlittle_adventure = function startlittle_adventure() {
         if (beam && beam.material) { if (!beam.userData.ownMat) { beam.material = beam.material.clone(); beam.userData.ownMat = true; } beam.material.opacity = lit ? 0.22 + 0.08 * Math.sin(s.t * 0.005) : 0; beam.visible = lit; }
         const gemId = 'gem' + id.charAt(0).toUpperCase() + id.slice(1);
         const nearGem = !lit && (s.carry || []).indexOf(gemId) !== -1;
-        p.mesh.traverse(o => { if (o.isMesh && o.material && 'emissive' in o.material && o !== p.ring) { if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; } o.material.emissive.setHex(nearGem ? 0x333300 : 0x000000); } });
+        const halo = p.mesh.getObjectByName('readabilityHalo');
+        if (halo) {
+          const pulse = 0.5 + 0.5 * Math.sin(s.t * 0.003 + id.length);
+          halo.material.opacity = nearGem ? 0.34 + pulse * 0.14 : (lit ? 0.08 : 0.16);
+          halo.scale.setScalar(nearGem ? 1.04 + pulse * 0.08 : 1);
+        }
+        p.mesh.traverse(o => { if (o.isMesh && o.material && 'emissive' in o.material && o !== p.ring && o !== halo) { if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; } o.material.emissive.setHex(nearGem ? 0x333300 : 0x000000); } });
       }
 
       // acorns
@@ -1663,6 +1680,11 @@ if (!sheetRoot.visible) {
       load: (snap) => { if (game && snap) game.load(snap); },
       project: (x, y, z) => { const v = new THREE.Vector3(x, y, z); v.project(camera); return { x: v.x, y: v.y, z: v.z }; },
       shouldSpeak: (key, t) => { const lastSp = window.__laLastSpeech; return !(lastSp && lastSp.key === key && (t - lastSp.time) < 4000); },
+      readabilityState: () => ({
+        chests: Object.keys(chestMeshes).map(id => ({ id, halo: !!chestMeshes[id].mesh.getObjectByName('readabilityHalo') })),
+        gates: Object.keys(gateMeshes).map(id => ({ id, halo: !!gateMeshes[id].getObjectByName('keyHalo') })),
+        pedestals: Object.keys(pedestalMeshes).map(id => ({ id, halo: !!pedestalMeshes[id].mesh.getObjectByName('readabilityHalo'), ring: !!pedestalMeshes[id].mesh.getObjectByName('pedestalRing') }))
+      }),
       shadowState: () => ({
         hero: game ? { x: game.state().hero.x, z: game.state().hero.z } : null,
         target: { x: dir.target.position.x, y: dir.target.position.y, z: dir.target.position.z },

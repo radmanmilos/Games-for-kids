@@ -142,6 +142,9 @@
 
       function makeChest() {
         const g = group();
+        const halo = mesh(new THREE.TorusGeometry(0.72, 0.045, 6, 28),
+          mat(P.gold, { transparent: true, opacity: 0.28, emissive: P.gold, emissiveIntensity: 0.2, depthWrite: false }));
+        halo.name = 'readabilityHalo'; halo.rotation.x = Math.PI / 2; halo.position.y = 0.035; g.add(halo);
         const base = mesh(new THREE.BoxGeometry(0.9, 0.5, 0.6), mat( P.wood));
         base.position.y = 0.25; g.add(base);
         const lid = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.9, 8, 1, true, 0, Math.PI), mat( P.wood));
@@ -159,6 +162,9 @@
         topBar.position.set(0, 1.24, 0); g.add(topBar);
         const arch = mesh(new THREE.TorusGeometry(0.45, 0.07, 6, 10, Math.PI), mat(P.gold || 0xD4A017));
         arch.position.set(0, 1.32, 0); g.add(arch);
+        const keyHalo = mesh(new THREE.TorusGeometry(0.66, 0.04, 6, 28),
+          mat(P.gold, { transparent: true, opacity: 0, emissive: P.gold, emissiveIntensity: 0.35, depthWrite: false }));
+        keyHalo.name = 'keyHalo'; keyHalo.position.set(0, 1.32, 0.08); g.add(keyHalo);
         const leafL = new THREE.Group(); leafL.name = 'gateLeafL'; leafL.position.set(-2.4, 0, 0); g.add(leafL);
         const leafR = new THREE.Group(); leafR.name = 'gateLeafR'; leafR.position.set(2.4, 0, 0); g.add(leafR);
         const leafGeo = new THREE.BoxGeometry(2.3, 1.0, 0.12);
@@ -173,7 +179,10 @@
         const base = mesh(new THREE.CylinderGeometry(0.45, 0.5, 0.3, 8), mat( P.stone));
         base.position.y = 0.15; g.add(base);
         const ring = mesh(new THREE.TorusGeometry(0.35, 0.05, 6, 12), mat(hex));
-        ring.position.y = 0.35; ring.rotation.x = Math.PI / 2; g.add(ring);
+        ring.name = 'pedestalRing'; ring.position.y = 0.35; ring.rotation.x = Math.PI / 2; g.add(ring);
+        const halo = mesh(new THREE.TorusGeometry(0.72, 0.045, 6, 28),
+          mat(hex, { transparent: true, opacity: 0.18, emissive: hex, emissiveIntensity: 0.22, depthWrite: false }));
+        halo.name = 'readabilityHalo'; halo.rotation.x = Math.PI / 2; halo.position.y = 0.035; g.add(halo);
         const beam = mesh(new THREE.CylinderGeometry(0.08, 0.18, 2.2, 8, 1, true), mat(hex, { transparent: true, opacity: 0, emissive: hex, emissiveIntensity: 0.4 }));
         beam.name = 'beam'; beam.position.y = 1.45; g.add(beam);
         return g;
