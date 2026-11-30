@@ -241,43 +241,34 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       const treatEl = document.querySelector('.cf-plate-treat');
       if (!catEl || !plateEl || !treatEl) return { ok: false, why: 'missing node' };
       const box = el => { const b = el.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom, w: b.width, h: b.height }; };
-      const cat = box(catEl);
-      const plate = box(plateEl);
-      const treat = box(treatEl);
-      const ov = (a,b) => Math.max(0, Math.min(a.r,b.r)-Math.max(a.l,b.l)) * Math.max(0, Math.min(a.b,b.b)-Math.max(a.t,b.t));
+      const cat = box(catEl); const bowl = box(plateEl);
       return {
-        catCoversPlatePct: Math.round(ov(cat, plate) / (plate.w * plate.h) * 100),
-        catCoversTreatPct: Math.round(ov(cat, treat) / (treat.w * treat.h) * 100),
-        catVsTreat: Math.round(ov(cat, treat)),
-        gapPlateTopPx: Math.round(plate.t - cat.b)
+        catCenteredOnBowl: Math.abs((cat.l+cat.r)/2-(bowl.l+bowl.r)/2)<=2,
+        catSettlesBehindFrontRim: cat.b>bowl.t && cat.b<bowl.t+bowl.h*0.60,
+        bowlForegroundLayer: Number(getComputedStyle(document.getElementById('cf-plates')).zIndex)>Number(getComputedStyle(document.getElementById('cf-cats')).zIndex),
+        foodHasVisibleGlyph: !!treatEl.getAttribute('data-treat'),
+        bowlHasDepth: getComputedStyle(plateEl,'::before').borderRadius!=='0px'
       };
-    })()`);
-    check(`${vp.name}: the seated cat does not cover its plate or the treat (task 388)`,
-      seated.ok !== false && seated.catCoversPlatePct === 0 && seated.catCoversTreatPct === 0 && seated.gapPlateTopPx > 0,
-      JSON.stringify(seated));
+    })());
+    check(vp.name+': seated cat reaches the bowl while food stays in the foreground',
+      seated.ok!==false && seated.catCenteredOnBowl && seated.catSettlesBehindFrontRim && seated.bowlForegroundLayer && seated.foodHasVisibleGlyph && seated.bowlHasDepth,
+      JSON.stringify(seated));      JSON.stringify(seated));
 
-    /* Phase 2: the three feeding anchors are stage-fraction points (FEED_ANCHORS)
-       so they never drift between viewport sizes. Measure each plate's centre as
-       a fraction of the stage box and compare to the data table (tolerance 1%
-       for sub-pixel rounding). */
-    const anchorFit = JSON.parse(await hv.evalv(`JSON.stringify((() => {
-      const stage = document.getElementById('cf-stage').getBoundingClientRect();
-      const anchors = window.__catForest.data.anchors;
-      const plates = [...document.querySelectorAll('.cf-plate')];
-      const out = [];
-      for (const a of anchors) {
-        const r = plates[a.plate].getBoundingClientRect();
-        out.push({
-          id: a.id,
-          dx: Math.abs((r.left + r.width / 2 - stage.left) / stage.width - a.x),
-          dy: Math.abs((r.top + r.height / 2 - stage.top) / stage.height - a.y)
-        });
-      }
-      return out;
-    })())`));
-    check(`${vp.name}: feeding anchors match FEED_ANCHORS fractions (Phase 2)`,
-      anchorFit.length === 3 && anchorFit.every(a => a.dx <= 0.01 && a.dy <= 0.01),
-      JSON.stringify(anchorFit));
+    /* Feeding bowls map from authored porch points through the centered
+       object-fit:cover crop at every viewport. */
+    const anchorFit=JSON.parse(await hv.evalv('JSON.stringify((()=>{
+      const stage=document.getElementById("cf-stage").getBoundingClientRect();
+      const img=document.getElementById("cf-scene-bg");
+      const anchors=window.__catForest.data.anchors, bowls=[...document.querySelectorAll(".cf-plate")];
+      const scale=Math.max(stage.width/img.naturalWidth,stage.height/img.naturalHeight);
+      const ox=(stage.width-img.naturalWidth*scale)/2, oy=(stage.height-img.naturalHeight*scale)/2;
+      const portrait=img.naturalHeight>img.naturalWidth;
+      return anchors.map(a=>{const p=portrait?a.portrait:a.landscape,r=bowls[a.plate].getBoundingClientRect();
+        return {id:a.id,dx:Math.abs(r.left+r.width/2-(stage.left+ox+p.x*scale)),dy:Math.abs(r.top+r.height/2-(stage.top+oy+p.y*scale)),w:r.width,h:r.height};});
+    })())'));
+    check(vp.name+': feeding bowls stay attached to illustrated porch anchors',
+      anchorFit.length===3 && anchorFit.every(a=>a.dx<=2 && a.dy<=2 && a.w>=72 && a.h>=72),
+      JSON.stringify(anchorFit));      JSON.stringify(anchorFit));
 
     await hv.close();
   }

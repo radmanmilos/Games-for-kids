@@ -54,6 +54,7 @@ The Мала тркачица (Little Racer) game is fully built (Stages 1–5, 
 ## Мачја шума (Cat Forest) — product rules (approved 2026-10-19)
 
 - Port of the Secret Cat Forest idea as a toddler game: feed visiting emoji cats, collect gifts that grow a forest.
+- Feeding UX clarification (user, 2026-11-30): the three fixed feeding positions are real bowls placed on the illustrated porch, not floating plates; their positions follow the landscape/portrait scene composition and cats settle at the bowls to eat.
 - No currency, shop, XP, levels, locks, score, counters, timers, fail states, notifications or offline earnings.
 - No visible text; Serbian Cyrillic speech and aria-labels only; painted art allowed (emoji-only rule lifted 2026-10-31, task 296 — global replacement approved); no new assets/libraries/network beyond the shared art pipeline.
 - Day/night and rain are child-controlled toggles; they never affect rewards. Friends book shows met cats only (no counts/silhouettes).

@@ -151,6 +151,7 @@ check('setup job computes the matrix via tools/ci_affected_matrix.js', matrixHel
 const fullHistory = /fetch-depth:\s*0/.test(setupBody);
 check('setup job checks out full history (fetch-depth: 0) so the diff base SHA exists', fullHistory, fullHistory ? 'present' : 'missing');
 const helperSrc = fs.readFileSync(path.join(ROOT, 'tools', 'ci_affected_matrix.js'), 'utf8');
+const runAllSrc = fs.readFileSync(path.join(ROOT, 'tools', 'run_all.js'), 'utf8');
 const helperDerives = /run_all\.js/.test(helperSrc) && /'--list'/.test(helperSrc) && /'--json'/.test(helperSrc);
 check('ci_affected_matrix.js derives the battery from run_all --list --json', helperDerives, helperDerives ? '--list --json argv present' : 'missing --list/--json argv');
 const helperFiltersHub = /'hub_smoke\.js'/.test(helperSrc);
@@ -173,7 +174,7 @@ const visualJob = jobs && jobs.visual ? jobs.visual.join('\n') : '';
 const visualUsesAffectedMatrix = /contains\(needs\.setup\.outputs\.smokes,\s*'cat_forest_smoke\.js'\)/.test(visualJob);
 check('Cat Forest screenshot review is gated by the affected Cat Forest smoke', visualUsesAffectedMatrix,
   visualUsesAffectedMatrix ? 'uses setup smoke-matrix output' : 'does not use affected Cat Forest smoke output');
-const catForestAssetsMapped = helperSrc.includes("if (p.startsWith('assets/scenes/cat-forest-') && p.endsWith('.svg')) return ['cat_forest_smoke'];");
+const catForestAssetsMapped = runAllSrc.includes("if (p.startsWith('assets/scenes/cat-forest-') && p.endsWith('.svg')) return ['cat_forest_smoke'];");
 check('Cat Forest scene-art edits enter the visual-review smoke matrix', catForestAssetsMapped,
   catForestAssetsMapped ? 'scene SVGs map to cat_forest_smoke' : 'scene SVGs would skip visual review');
 

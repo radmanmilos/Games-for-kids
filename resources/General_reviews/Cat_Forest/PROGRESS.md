@@ -1,6 +1,6 @@
 # PROGRESS — Мачја шума (Cat Forest)
 
-Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** Keep it short: one row per task, newest notes at the bottom of *Log*. Last updated: 2026-10-20 (CF-13 done — drag-and-drop placement; next CF-14).
+Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** Keep it short: one row per task, newest notes at the bottom of *Log*. Last updated: 2026-11-30 (task 467 — porch-bowl geometry and screenshot-mapping CI repair in progress).
 
 Repo base when the plan was written: `main` @ `d83d6fc`. Next repo task number at that time: **250** (take the live number from `project/tasks/INDEX.md`; live number when execution started: **261**).
 
@@ -115,3 +115,12 @@ Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. "Repo #" is
 
 
 - **CI green, visual capture gap identified (2026-11-30):** Run [46384379669](https://github.com/radmanmilos/Games-for-kids/actions/runs/46384379669) passed Fast, Cat Forest smoke, Release QA (offline E2E/accessibility) and Pages deploy. The visual job was skipped because `tools/run_all.js` treated every `game/assets/` edit as non-testable, even though Cat Forest scene SVGs directly change what children see. Follow-up maps `game/assets/scenes/cat-forest-*.svg` to `cat_forest_smoke` and adds guard coverage so future art changes refresh the four-viewport/seven-state review battery. Fresh capture and owner review are still pending.
+
+
+## Task 467 update — porch feeding bowls (2026-11-30, ChatGPT/GPT-6)
+
+- User clarification: feeding positions must relate to the illustrated scene and cats must eat from bowls; floating plates in the screen centre are not acceptable.
+- Verified defect on main @ fa778e7: three plate buttons were CSS-positioned at 26/50/74% × 62% of the stage; cats used those same points. The village SVG already contains a porch platform, but the controls were not mapped to it.
+- Implementation candidate: replace plate glyphs with dimensional bowl styling; author separate landscape/portrait points on the porch; project them through the scene image's centered object-fit:cover crop; place the seated cat just behind the bowl's front rim. Keep existing gameplay slot IDs and tap/drag behavior.
+- CI follow-up: run 46386811915 failed at Fast validation before smoke/release/screenshot jobs. The validator was reading the mapping from ci_affected_matrix.js, although the mapping is in tools/run_all.js; correct the assertion source before relying on the screenshot gate.
+- Status: candidate implementation is being prepared for CI verification. Screenshots must be captured and inspected; visual approval, device testing and child playtesting remain open.

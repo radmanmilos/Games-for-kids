@@ -93,27 +93,23 @@
   .cf-book-cat .art, .cf-book-cat-acc .art, .cf-tree .art, .cf-star .art{
     width:1em;height:1em;vertical-align:middle; display:inline-block;}
   .art-painted::before{content:none !important;}
-  /* Phase 2 (plan §7.2): the three feeding spots are fixed stage-fraction
-     anchors (FEED_ANCHORS in cat_forest.js). #cf-plates fills the stage and each
-     plate is absolutely placed at its anchor with a percentage so it holds the
-     same fraction on every viewport — no JS layout, positioned at first paint.
-     The percentages mirror FEED_ANCHORS; the smoke asserts they still agree. */
-  #cf-plates{z-index:4;position:absolute;inset:0;pointer-events:none;}
-  .cf-plate{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);padding:0;border:none;background:none;cursor:pointer;
-    width:clamp(72px,22vmin,132px);aspect-ratio:1;border-radius:50%;
-    display:grid;place-items:center;line-height:1;font-size:clamp(40px,14vmin,88px);
-    filter:drop-shadow(0 1vmin 1.2vmin rgba(74,63,107,.16));
-    transition:transform .16s ease, filter .16s ease;}
-  .cf-plate[data-plate="0"]{left:26%;top:62%;}
-  .cf-plate[data-plate="1"]{left:50%;top:62%;}
-  .cf-plate[data-plate="2"]{left:74%;top:62%;}
-  .cf-plate::before{content:attr(data-e);}
-  .cf-plate-treat{position:absolute;left:50%;top:50%;transform:translate(-50%,-64%);
-    font-size:clamp(30px,9vmin,56px);line-height:1;opacity:0;font-variant-emoji:emoji;}
-  .cf-plate-treat[data-treat]{opacity:1;}
-  .cf-plate-treat::before{content:attr(data-e);}
-
-  #cf-cats{z-index:5;inset:0;pointer-events:none;}
+  /* Feeding bowls are projected onto the illustrated porch by measure().
+     The transparent button box remains generous and easy for small fingers. */
+  #cf-plates{z-index:5;position:absolute;inset:0;pointer-events:none;}
+  .cf-plate{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;cursor:pointer;
+    width:clamp(76px,10vmin,112px);height:clamp(72px,9vmin,84px);display:block;line-height:1;
+    filter:drop-shadow(0 5px 4px rgba(74,63,47,.22));transition:transform .16s ease,filter .16s ease;}
+  .cf-plate::before{content:"";position:absolute;left:11%;right:11%;top:25%;height:53%;
+    border:3px solid #9a704f;border-radius:12% 12% 48% 48% / 14% 14% 58% 58%;
+    background:linear-gradient(180deg,#f0d5a7 0%,#d7ad78 48%,#b47f55 100%);
+    box-shadow:inset 0 -7px 0 rgba(116,75,47,.18),0 4px 0 #956b4b;}
+  .cf-plate::after{content:"";position:absolute;left:8%;right:8%;top:14%;height:32%;border:4px solid #b1845c;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 35%,#76533d 0%,#8c6547 55%,#d4ae7c 59%,#f1d7a9 100%);
+    box-shadow:inset 0 2px 3px rgba(255,244,218,.5),0 2px 2px rgba(74,63,47,.16);}
+  .cf-plate-treat{position:absolute;z-index:3;left:50%;top:30%;transform:translate(-50%,-50%);
+    font-size:clamp(24px,5vmin,38px);line-height:1;opacity:0;font-variant-emoji:emoji;}
+  .cf-plate-treat[data-treat]{opacity:1;}.cf-plate-treat::before{content:attr(data-e);}
+  #cf-cats{z-index:4;inset:0;pointer-events:none;}
 
   /* Cats are the only interactive thing in this layer (the button is the tap
      target for a cuddle, a later card). Facing (--dir) and the walk-bob (--bob,
@@ -298,8 +294,8 @@
   #app[data-scene="village"] #cf-cats,
   #app[data-scene="village"] #cf-gifts{display:block;}
   #app[data-scene="village"] #cf-tray{display:flex;}
-  #cf-plates{z-index:4;}
-  #cf-cats{z-index:5;}
+  #cf-plates{z-index:5;}
+  #cf-cats{z-index:4;}
   #cf-gifts{z-index:6;}
   #cf-fx{z-index:7;}
   #cf-tray{z-index:10;bottom:clamp(72px,10vmin,88px);}
@@ -458,10 +454,11 @@
       <span class="cf-star cf-star-3" data-e="✨"></span>
     </div>
     <div id="cf-plates">
-      <button class="cf-plate" data-plate="0" data-e="🍽" aria-label="Тањир"><span class="cf-plate-treat"></span></button>
-      <button class="cf-plate" data-plate="1" data-e="🍽" aria-label="Тањир"><span class="cf-plate-treat"></span></button>
-      <button class="cf-plate" data-plate="2" data-e="🍽" aria-label="Тањир"><span class="cf-plate-treat"></span></button>
+      <button class="cf-plate" data-plate="0" aria-label="Чинија за храну"><span class="cf-plate-treat"></span></button>
+      <button class="cf-plate" data-plate="1" aria-label="Чинија за храну"><span class="cf-plate-treat"></span></button>
+      <button class="cf-plate" data-plate="2" aria-label="Чинија за храну"><span class="cf-plate-treat"></span></button>
     </div>
+    <div id="cf-cats">    </div>
     <div id="cf-cats"></div>
     <div id="cf-gifts"></div>
     <div id="cf-fx" aria-hidden="true"></div>

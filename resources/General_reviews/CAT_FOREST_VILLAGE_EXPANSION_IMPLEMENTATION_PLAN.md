@@ -285,10 +285,19 @@ game.
 
 -   A small, charming woodland cottage occupies the central visual
     focus.
--   The house has a visible front porch or covered feeding area.
--   Three fixed feeding positions sit on the porch / front garden edge.
-    They must always remain in the same positions and must not be
-    movable.
+-   The house has a visible front porch or covered feeding area with a
+    clearly readable timber or stone feeding surface.
+-   Three fixed, recognisable food bowls sit directly on that surface.
+    They are environmental props, not floating plate-shaped UI controls.
+    Each bowl has a visible rim, depth, food inside and a soft contact
+    shadow; bowls remain fixed and are not movable.
+-   Bowl centres are authored against the matching landscape and portrait
+    village illustrations, then projected through the background image's
+    actual cover/crop transform. They must stay on the porch at phone,
+    tablet and desktop aspect ratios; do not use arbitrary screen fractions.
+-   Visiting cats walk to the selected bowl and settle with their lower
+    face at its back rim. The bowl and food remain visually in front of
+    the cat so both the eating pose and the food remain readable.
 -   A short path connects the house to the pond and the woodland
     gathering area.
 -   The garden surrounds the house and contains fixed decoration sockets
@@ -303,8 +312,10 @@ game.
 
 ### Fixed interactive anchors
 
-Use stable named anchors in normalized stage coordinates, not hard-coded
-pixel coordinates:
+Use stable named anchors tied to authored scene-art coordinates. The
+renderer maps those points into stage space using the current illustration's
+intrinsic dimensions and centered object-fit:cover crop. This preserves
+the relationship to the illustrated porch rather than to the viewport:
 
 -   `house.main`
 -   `house.door`
