@@ -182,7 +182,7 @@ window.startlittle_adventure = function startlittle_adventure() {
     waterMat.customProgramCacheKey = () => 'la-water-v2';
     // Q-07: low tier uses a simple flat water material (no wave shader/foam) for perf.
     const waterFlatMat = new THREE.MeshLambertMaterial({ color: 0x6EC6E8, transparent: true, opacity: 0.62, flatShading: true });
-    const waterGeo = new THREE.PlaneGeometry(96, 160, 48, 80);
+    const waterGeo = new THREE.PlaneGeometry(128, 200, 64, 100);
     const waterPos = waterGeo.attributes.position;
     const waterMask = new Float32Array(waterPos.count);
     for (let i = 0; i < waterPos.count; i++) {
@@ -513,6 +513,7 @@ window.startlittle_adventure = function startlittle_adventure() {
     let dragHint = null;
     let hideDragHint = () => {};
     let maybeShowDragHint = () => {};
+    let worldDecor = null;
     const chars = (window.little_adventureCharacters && window.little_adventureCharacters.create) ? window.little_adventureCharacters.create(THREE, mats) : null;
     if (gallery) {
       const items = [
@@ -537,12 +538,12 @@ window.startlittle_adventure = function startlittle_adventure() {
       camera.lookAt(0, 1, 0);
     } else {
       // World dressing (Q-08)
-      const _deco = (window.little_adventureWorld && window.little_adventureWorld.buildDecor)
+      worldDecor = (window.little_adventureWorld && window.little_adventureWorld.buildDecor)
         ? window.little_adventureWorld.buildDecor({ THREE, scene, mats, cfg, terrain, waterUniforms, reducedMotion, seed: 12345 })
         : null;
-      const forbidden = _deco ? _deco.forbidden : [];
-      const decoPlacements = _deco ? _deco.placements : [];
-      window.__laDeco = { forbidden: forbidden.map((f) => ({ x: f.x, z: f.z, r: f.r })), placements: decoPlacements.map((p) => ({ x: p.x, z: p.z })) };
+      const forbidden = worldDecor ? worldDecor.forbidden : [];
+      const decoPlacements = worldDecor ? worldDecor.placements : [];
+      window.__laDeco = { forbidden: forbidden.map((f) => ({ x: f.x, z: f.z, r: f.r })), forbiddenRects: worldDecor ? worldDecor.forbiddenRects : [], placements: decoPlacements.map((p) => ({ x: p.x, z: p.z })) };
 
       // Static structures + actor refs
       (cfg.gates || []).forEach((g) => {
@@ -1458,6 +1459,7 @@ window.startlittle_adventure = function startlittle_adventure() {
         }
       }
       if (!paused) waterUniforms.uTime.value += (frameMs / 1000) * (reducedMotion ? 0.25 : 1);
+      if (worldDecor && worldDecor.update) worldDecor.update(waterUniforms.uTime.value);
       water.position.y = -0.05;
       waterSparkles.visible = tier === 'low';
       if (waterSparkles.visible) {

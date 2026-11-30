@@ -106,7 +106,14 @@ function check(name, ok, info) {
   check('Q-06: terrain module loads', !!T, 'little_adventureTerrain');
   const terrain = T.generate(cfg, 12345);
   check('Q-06: generate returns heightAt', typeof terrain.heightAt === 'function');
+  check('Q-06: terrain exposes biome and surface fields', typeof terrain.biomeAt === 'function' && typeof terrain.surfaceAt === 'function' && typeof terrain.colorAt === 'function');
   check('Q-06: generate deterministic (same seed)', T.generate(cfg, 12345).heightAt(0, 0) === terrain.heightAt(0, 0));
+  check('Q-06: meadow/forest/shrine have distinct biome ids', terrain.biomeAt(0) === 'A' && terrain.biomeAt(-30) === 'B' && terrain.biomeAt(-62) === 'C');
+  check('Q-06: winding path follows the central playable route', terrain.pathAt(0, -30) > 0.7 && terrain.pathAt(8, -30) < 0.1);
+  check('Q-06: coast blends into beach then sea', terrain.surfaceAt(33, 0).kind === 'beach' && terrain.surfaceAt(46, 0).kind === 'water');
+  check('Q-06: ground mesh extends beyond the playfield into the shoreline', terrain.startX < cfg.bounds.xMin - 10 && terrain.startZ < cfg.bounds.zMin - 10);
+  const biomeColors = [terrain.colorAt(5, 0), terrain.colorAt(5, -30), terrain.colorAt(5, -62)];
+  check('Q-06: biome palettes are visibly distinct', biomeColors.slice(1).every(c => c.some((v, j) => Math.abs(v - biomeColors[0][j]) > 0.08)));
   // flat corridor: |h| <= 0.12 inside bounds
   let flatOk = true;
   for (let x = -20; x <= 20; x += 4) for (let z = -70; z <= 10; z += 4) {
@@ -285,6 +292,10 @@ function check(name, ok, info) {
     p.z >= -16 && p.z <= 8 &&
     scatterA.forbidden.every(f => Math.hypot(p.x-f.x,p.z-f.z) >= f.r));
   check('Q-08: scatter respects corridor, zone and interaction exclusions', scatterSafe);
+  check('Q-08: wall and landmark exclusions are registered', scatterA.forbiddenRects.length === cfg.walls.length &&
+    scatterA.isForbidden(-14.5, -16, 0) && scatterA.isForbidden(-7, -2, 0) &&
+    scatterA.isForbidden(7, -30, 0) && scatterA.isForbidden(-10, -68, 0));
+  check('Q-08: tree scatter avoids wall rectangles', treesA.positions.every(p => !scatterA.isForbidden(p.x, p.z, 0)));
   let spacingSafe = true;
   for (let i=0;i<treesA.positions.length;i++) for (let j=i+1;j<treesA.positions.length;j++) {
     if (Math.hypot(treesA.positions[i].x-treesA.positions[j].x,treesA.positions[i].z-treesA.positions[j].z)<3.2) spacingSafe=false;

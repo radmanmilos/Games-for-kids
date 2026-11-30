@@ -45,7 +45,7 @@ Every animation checks `window.REDUCED_MOTION`; `motionScale` is 0 under reduced
 - little_adventure-terrain.js � generate(cfg, seed) -> heightAt, maskAt, pathAt, vertex data. Pure, Node-testable.
 - little_adventure-fx.js � EVENT_TABLE (16 events), TIERS (low/med/high), particleCapFor, cameraNudge. Pure data + helpers.
 - little_adventure-audio.js � SFX recipes, AMBIENT, SCORE, sequencer (deterministic), maxGain. AMBIENT has 2 quiet layers per zone. Pure data + helpers.
-- little_adventure-world.js: seeded zone-aware vegetation/props + landmark A/B/C builder (buildDecor), extracted from the renderer.
+- little_adventure-world.js: seeded zone-aware vegetation/props, rectangular wall + landmark exclusion planner, and three authored biome landmarks with reduced-motion-safe shrine animation (buildDecor).
 
 ## Rig contract (TDQ S2)
 

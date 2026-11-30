@@ -9,7 +9,7 @@
   // the same exclusion and spacing rules.
   W.createScatterPlanner = function (cfg, seed) {
     var rng = mulberry32((seed == null ? 12345 : seed) >>> 0);
-    var forbidden = [];
+    var forbidden = [], forbiddenRects = [];
     function addForbidden(x, z, r) { forbidden.push({ x: x, z: z, r: r + 1.5 }); }
     addForbidden(0, 10, 5); addForbidden(0, 4, 5);
     (cfg.obstacles || []).forEach(function (o) { addForbidden(o.x, o.z, o.r); });
@@ -17,14 +17,19 @@
     (cfg.chests || []).forEach(function (c) { addForbidden(c.pos[0], c.pos[1], 1); });
     (cfg.pedestals || []).forEach(function (p) { addForbidden(p.pos[0], p.pos[1], 0.6); });
     (cfg.bushes || []).forEach(function (b) { addForbidden(b.pos[0], b.pos[1], b.radius || 1.2); });
+    addForbidden(-7, -2, 3.8); addForbidden(7, -30, 3.4); addForbidden(-10, -68, 3.6);
+    (cfg.walls || []).forEach(function (w) { forbiddenRects.push({ x:w.x,z:w.z,halfW:w.w/2+0.8,halfD:w.d/2+1.2 }); });
+    function isForbidden(x,z,radius) {
+      radius=radius||0;
+      for(var i=0;i<forbidden.length;i++){var f=forbidden[i];if(Math.hypot(x-f.x,z-f.z)<f.r+radius)return true;}
+      for(var j=0;j<forbiddenRects.length;j++){var r=forbiddenRects[j],dx=Math.max(0,Math.abs(x-r.x)-r.halfW),dz=Math.max(0,Math.abs(z-r.z)-r.halfD);if((dx===0&&dz===0)||dx*dx+dz*dz<radius*radius)return true;}
+      return false;
+    }
     function allowed(x, z, o, positions) {
       if (Math.abs(x) < (o.corridor || 3)) return false;
       if (o.zMin != null && z < o.zMin) return false;
       if (o.zMax != null && z > o.zMax) return false;
-      for (var i = 0; i < forbidden.length; i++) {
-        var f = forbidden[i];
-        if (Math.hypot(x - f.x, z - f.z) < f.r + (o.extraR || 0)) return false;
-      }
+      if (isForbidden(x,z,o.extraR||0)) return false;
       var spacing = o.minSpacing || 0;
       for (var j = 0; j < positions.length; j++) {
         if (Math.hypot(x - positions[j].x, z - positions[j].z) < spacing) return false;
@@ -58,7 +63,7 @@
       }
       return { positions: positions, rotations: rotations, scales: scales };
     }
-    return { forbidden: forbidden, collectPositions: collectPositions, collectPatch: collectPatch };
+    return { forbidden: forbidden, forbiddenRects: forbiddenRects, isForbidden: isForbidden, collectPositions: collectPositions, collectPatch: collectPatch };
   };
 
   W.buildDecor = function (opts) {
@@ -188,10 +193,7 @@
       var sz = 7 - si * 3.55;
       [-1, 1].forEach(function (side) {
         var sx = side * 5.85, scale = 0.8 + (si % 4) * 0.08;
-        for (var fi = 0; fi < forbidden.length; fi++) {
-          var f = forbidden[fi];
-          if (Math.hypot(sx - f.x, sz - f.z) < f.r + 0.32 * scale) return;
-        }
+        if (planner.isForbidden(sx, sz, 0.32 * scale)) return;
         pathStones.positions.push({ x: sx, z: sz });
         pathStones.rotations.push((si % 3) * 0.18 + (side < 0 ? 0.1 : 0));
         pathStones.scales.push(scale);
@@ -200,37 +202,42 @@
     trackDeco(pathStones);
     scene.add(makeInstanced(new THREE.DodecahedronGeometry(0.32, 0), mToon(0xB9B4A6), pathStones, 0, function (x, z) { return hAt(x, z) + 0.06; }));
 
-    // Q-08 landmarks: big blossom tree (A), hollow log arch (B), ruined arch (C)
-    function addLandmarkA() {
-      var x = -7, z = -2, y = hAt(x, z);
-      var g = new THREE.Group();
-      var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.38, 2.2, 8), mToon(0x8D5A2B)); trunk.position.y = 1.1; g.add(trunk);
-      var crown = new THREE.Mesh(new THREE.SphereGeometry(1.5, 10, 8), mToon(0x4CAF50)); crown.position.y = 2.9; g.add(crown);
-      [[0.8,3.4,0.8,0xFFB7D5],[-0.9,3.1,0.5,0xFFD1E8],[0.2,3.8,-0.6,0xFFB7D5],[1.0,2.8,-0.4,0xFFD1E8],[-0.4,3.6,-0.9,0xFFB7D5]].forEach(function (b) {
-        var s = new THREE.Mesh(new THREE.SphereGeometry(0.35, 7, 6), mToon(b[3])); s.position.set(b[0], b[1], b[2]); g.add(s);
-      });
-      g.position.set(x, y, z); scene.add(g);
+    // Authored silhouettes: blossom tree, hollow elderwood and shrine gate.
+    var animatedLandmarks=[];
+    function addLandmarkA(){
+      var x=-7,z=-2,y=hAt(x,z),g=new THREE.Group(),bark=mToon(0x875333),leaf=mToon(0x43864A),petal=mToon(0xF4AFCB);
+      var trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.42,2.45,9),bark);trunk.position.y=1.22;g.add(trunk);
+      for(var i=0;i<3;i++){var root=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.2,1,6),bark),a=i*Math.PI*2/3;root.position.set(Math.cos(a)*0.38,0.32,Math.sin(a)*0.38);root.rotation.z=Math.cos(a)*0.62;root.rotation.x=Math.sin(a)*0.62;g.add(root);}
+      var crown=new THREE.Mesh(new THREE.SphereGeometry(1.42,10,8),leaf);crown.position.y=2.78;g.add(crown);
+      [[-0.72,3.05,0.38],[0.68,3.18,0.32],[0.08,3.62,-0.42],[-0.5,2.7,-0.58],[0.72,2.75,-0.48]].forEach(function(p,i){var m=new THREE.Mesh(new THREE.SphereGeometry(i===2?0.68:0.58,8,6),mToon(i%2?0x5B9A55:0x367A45));m.position.set(p[0],p[1],p[2]);g.add(m);});
+      [[-0.88,3.4,0.2],[0.88,3.52,0.08],[-0.15,4,-0.32],[0.48,3.05,-0.72],[-0.62,2.95,-0.62],[0.05,3.4,0.8]].forEach(function(p,i){var m=new THREE.Mesh(new THREE.SphereGeometry(0.27+(i%2)*0.05,7,5),petal);m.position.set(p[0],p[1],p[2]);g.add(m);});
+      var ring=new THREE.Mesh(new THREE.TorusGeometry(1.05,0.07,5,18),mToon(0xC5B58B));ring.rotation.x=Math.PI/2;ring.position.y=0.08;g.add(ring);g.position.set(x,y,z);scene.add(g);
     }
-    function addLandmarkB() {
-      var x = 7, z = -30, y = hAt(x, z);
-      var g = new THREE.Group();
-      var mat = mToon(0x7A5A46);
-      var l = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 2.2, 8), mat); l.rotation.z = Math.PI / 2; l.position.set(-0.9, 0.45, 0); g.add(l);
-      var r = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 2.2, 8), mat); r.rotation.z = Math.PI / 2; r.position.set(0.9, 0.45, 0); g.add(r);
-      var top = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.5, 1.0), mat); top.position.set(0, 1.0, 0); g.add(top);
-      g.position.set(x, y, z); scene.add(g);
+    function addLandmarkB(){
+      var x=7,z=-30,y=hAt(x,z),g=new THREE.Group(),bark=mToon(0x75513B),moss=mToon(0x547E4A);
+      var base=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.28,2.5,8),bark);base.rotation.z=Math.PI/2;base.position.set(0,0.24,0);g.add(base);
+      var arch=new THREE.Mesh(new THREE.TorusGeometry(1.12,0.25,7,20,Math.PI),bark);arch.position.set(0,1.2,0);g.add(arch);
+      var inner=new THREE.Mesh(new THREE.TorusGeometry(0.72,0.075,6,16,Math.PI),moss);inner.position.set(0,1.2,-0.04);g.add(inner);
+      [[-0.7,1.15,0.12],[0.55,1.5,-0.1],[0,2.1,0.1]].forEach(function(p,i){var m=new THREE.Mesh(new THREE.CylinderGeometry(0.025,0.04,0.72+i*0.16,5),moss);m.position.set(p[0],p[1],p[2]);m.rotation.z=(i-1)*0.18;g.add(m);});
+      [[-1.05,0.34,0.18],[0.92,0.3,-0.12]].forEach(function(p,i){var m=new THREE.Mesh(new THREE.SphereGeometry(0.3,7,5),mToon(i?0x8BA85A:0x9AB96B));m.position.set(p[0],p[1],p[2]);g.add(m);});
+      g.position.set(x,y,z);scene.add(g);
     }
-    function addLandmarkC() {
-      var x = -6, z = -62, y = hAt(x, z);
-      var g = new THREE.Group();
-      var mat = mToon(0x78909C);
-      var p1 = new THREE.Mesh(new THREE.BoxGeometry(0.7, 2.4, 0.7), mat); p1.position.set(-1.1, 1.2, 0); g.add(p1);
-      var p2 = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.8, 0.7), mat); p2.position.set(1.1, 0.9, 0); p2.rotation.z = 0.08; g.add(p2);
-      var top = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.45, 0.8), mat); top.position.set(0, 2.45, 0); top.rotation.z = -0.05; g.add(top);
-      g.position.set(x, y, z); scene.add(g);
+    function addLandmarkC(){
+      var x=-10,z=-68,y=hAt(x,z),g=new THREE.Group(),stone=mToon(0x77858A),pale=mToon(0xA9B1AC);
+      var baseL=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.28,1),pale);baseL.position.set(-1.22,0.14,0);g.add(baseL);
+      var baseR=baseL.clone();baseR.position.x=1.22;g.add(baseR);
+      var p1=new THREE.Mesh(new THREE.CylinderGeometry(0.23,0.36,2.35,7),stone);p1.position.set(-1.22,1.3,0);g.add(p1);
+      var p2=new THREE.Mesh(new THREE.CylinderGeometry(0.23,0.36,2.35,7),stone);p2.position.set(1.22,1.3,0);g.add(p2);
+      var lintel=new THREE.Mesh(new THREE.BoxGeometry(3.15,0.42,0.92),pale);lintel.position.y=2.55;g.add(lintel);
+      var crown=new THREE.Mesh(new THREE.BoxGeometry(3.55,0.18,1.12),stone);crown.position.y=2.84;g.add(crown);
+      var rune=new THREE.Mesh(new THREE.TorusGeometry(0.48,0.065,7,22),mToon(0x9C82E8));rune.position.set(0,2.02,0.5);g.add(rune);
+      var crystal=new THREE.Mesh(new THREE.DodecahedronGeometry(0.34,0),new THREE.MeshBasicMaterial({color:0xB9A4FF,transparent:true,opacity:0.82,depthWrite:false}));crystal.position.set(0,2.02,0.5);g.add(crystal);
+      animatedLandmarks.push({rune:rune,crystal:crystal});g.position.set(x,y,z);scene.add(g);
     }
-    addLandmarkA(); addLandmarkB(); addLandmarkC();
+    addLandmarkA();addLandmarkB();addLandmarkC();
 
-    return { forbidden: forbidden, placements: decoPlacements };
+    return { forbidden:forbidden,forbiddenRects:forbiddenRects,isForbidden:planner.isForbidden,placements:decoPlacements,
+      update:function(time){var t=Number(time)||0;animatedLandmarks.forEach(function(item){if(reducedMotion){item.rune.rotation.y=0;item.crystal.rotation.y=0;item.crystal.scale.setScalar(1);}else{item.rune.rotation.y=t*0.18;item.crystal.rotation.y=-t*0.32;item.crystal.scale.setScalar(1+Math.sin(t*1.7)*0.055);}});}
+    };
   };
 })(window);
