@@ -192,6 +192,7 @@ const mapStub = (f) => {
   if (f.startsWith('game/shared/')) return ALL3.slice();
   if (f === 'game/games/animals.js') return ['animals_smoke'];
   if (f === 'game/sw.js' || f === 'game/offline-manifest.json') return ['hub_smoke'];
+  if (f.startsWith('game/assets/scenes/cat-forest-') && f.endsWith('.svg')) return ['cat_forest_smoke'];
   return [];
 };
 const affected = (changed, throwGit) => loadAffectedMapper({
