@@ -39,6 +39,12 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   /* S1: page boots, the start hook is present */
   check('page boots (startlittle_adventure is a function)', ready === true, String(ready));
 
+  // QG6 visual contract: all primary/gameplay control labels and currentColor SVG icons
+  // use the dark forest foreground against the shared translucent green button surface.
+  const controlInk = JSON.parse(await h.evalv(`JSON.stringify(['i3d-btn-new','i3d-btn-continue','i3d-btn-sword','i3d-btn-shield','i3d-sound-btn'].map(id => { const el = document.getElementById(id); return { id, label: el ? getComputedStyle(el).color : null, icon: el && el.querySelector('svg') ? getComputedStyle(el.querySelector('svg')).color : null }; }))`));
+  const expectedControlInk = 'rgb(16, 40, 25)';
+  check('QG6: control labels and icons use dark forest ink', controlInk.length === 5 && controlInk.every(c => c.label === expectedControlInk && c.icon === expectedControlInk), JSON.stringify(controlInk));
+
   /* WebGL gate — same discipline as racing3d_smoke: never stub, count as SKIP */
   const webglOK = await h.evalv(`(function () {
     try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
