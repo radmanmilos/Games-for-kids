@@ -324,22 +324,31 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   await h.evalv('window.__little_adventure.pause(); window.__little_adventure.teleport(8,-64);');
   await sleep(80);
   const shadowState = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.shadowState())'));
-  const shadowOk = !!shadowState && !!shadowState.hero &&
-    Math.abs(shadowState.target.x - shadowState.hero.x) < 0.01 &&
-    Math.abs(shadowState.target.z - shadowState.hero.z) < 0.01 &&
-    Math.abs(shadowState.light.x - (shadowState.hero.x + 6)) < 0.01 &&
+  const shadowTexel = shadowState ? (shadowState.frustum.right - shadowState.frustum.left) / shadowState.mapSize.width : 0;
+  const shadowOk = !!shadowState && !!shadowState.hero && shadowState.mapSize.width > 0 &&
+    Math.abs(shadowState.target.x - shadowState.hero.x) <= shadowTexel / 2 + 0.001 &&
+    Math.abs(shadowState.target.z - shadowState.hero.z) <= shadowTexel / 2 + 0.001 &&
+    Math.abs(shadowState.light.x - (shadowState.target.x + 6)) < 0.01 &&
     Math.abs(shadowState.light.y - (shadowState.target.y + 14)) < 0.01 &&
-    Math.abs(shadowState.light.z - (shadowState.hero.z + 8)) < 0.01 &&
+    Math.abs(shadowState.light.z - (shadowState.target.z + 8)) < 0.01 &&
     shadowState.frustum.left === -14 && shadowState.frustum.right === 14 &&
     shadowState.frustum.top === 14 && shadowState.frustum.bottom === -14 &&
     shadowState.groundReceives && shadowState.receiverCount > 0 && shadowState.targetInScene;
-  check('W15: shadow frustum follows hero and opaque world receives shadows', shadowOk, JSON.stringify(shadowState));
+  check('W15: shadow frustum follows hero on a stable texel grid', shadowOk, JSON.stringify(shadowState));
+  const expectedShadowSize = shadowState.tier === 'high' ? 1024 : (shadowState.tier === 'medium' ? 512 : 256);
+  const shadowTierOk = shadowState.mapSize.width === expectedShadowSize && shadowState.mapSize.height === expectedShadowSize &&
+    shadowState.directionalEnabled === (shadowState.tier !== 'low') &&
+    (shadowState.tier !== 'low' || shadowState.visibleBlobShadows > 0);
+  check('W17: shadow tier selects bounded map resolution and low-tier blob fallback', shadowTierOk, JSON.stringify(shadowState));
 
   const readability = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.readabilityState())'));
   const readOk = readability.chests.length > 0 && readability.gates.length > 0 && readability.pedestals.length > 0 &&
     readability.chests.every(x => x.halo) && readability.gates.every(x => x.halo) &&
     readability.pedestals.every(x => x.halo && x.ring);
   check('W16: every chest, gate and pedestal exposes its Q-20 readability halo', readOk, JSON.stringify(readability));
+  const readOpacityOk = [...readability.chests, ...readability.gates, ...readability.pedestals]
+    .every(x => Number.isFinite(x.opacity) && x.opacity >= 0 && x.opacity <= 1);
+  check('W18: contextual landmark halo opacity stays finite and within 0–1', readOpacityOk, JSON.stringify(readability));
 
   await h.close();
   process.exit(getFails() ? 1 : 0);

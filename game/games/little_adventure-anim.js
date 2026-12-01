@@ -28,6 +28,24 @@
     return { x: nx, v: nv };
   };
 
+  // Q-19: quantize the shadow target to the shadow-map texel grid.
+  A.shadowMapSizeForTier = (tier) => tier === 'high' ? 1024 : (tier === 'medium' ? 512 : 256);
+  A.snapShadowTarget = (x, z, worldSpan, mapSize) => {
+    const span = Math.max(0.001, Number(worldSpan) || 28);
+    const size = Math.max(1, Math.floor(Number(mapSize) || 1024));
+    const texelSize = span / size;
+    const sx = Math.round((Number.isFinite(x) ? x : 0) / texelSize) * texelSize;
+    const sz = Math.round((Number.isFinite(z) ? z : 0) / texelSize) * texelSize;
+    return { x: sx, z: sz, texelSize, errorX: (Number.isFinite(x) ? x : 0) - sx, errorZ: (Number.isFinite(z) ? z : 0) - sz };
+  };
+
+  // Q-20: normalized proximity weight for contextual landmark emphasis.
+  A.proximityStrength = (distance, range) => {
+    const d = Number.isFinite(distance) ? Math.max(0, distance) : Infinity;
+    const r = Number.isFinite(range) && range > 0 ? range : 1;
+    return A.clamp(1 - d / r, 0, 1);
+  };
+
   A.springChain = (chain, parentVelocity, dt, k, d) => {
     k = k == null ? 80 : k; d = d == null ? 12 : d;
     // chain: array of {x,v,target?}; each follows previous with lag

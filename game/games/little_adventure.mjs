@@ -471,6 +471,13 @@ window.startlittle_adventure = function startlittle_adventure() {
     function applyShadowTier(t) {
       const heroOn = t === 'medium' || t === 'high';
       const actorsOn = t === 'high';
+      const shadowSize = cameraKit && cameraKit.shadowMapSizeForTier ? cameraKit.shadowMapSizeForTier(t) : (t === 'high' ? 1024 : (t === 'medium' ? 512 : 256));
+      if (dir.shadow.mapSize.width !== shadowSize || dir.shadow.mapSize.height !== shadowSize) {
+        dir.shadow.mapSize.set(shadowSize, shadowSize);
+        if (dir.shadow.map) { dir.shadow.map.dispose(); dir.shadow.map = null; }
+        dir.shadow.needsUpdate = true;
+        dir.shadow.camera.updateProjectionMatrix();
+      }
       dir.castShadow = heroOn;
       const hm = window.__laHeroMesh;
       if (hm) hm.traverse((o) => { if (o.isMesh) o.castShadow = heroOn; });
@@ -1324,8 +1331,10 @@ window.startlittle_adventure = function startlittle_adventure() {
         const halo = c.mesh.getObjectByName('readabilityHalo');
         if (halo) {
           const pulse = 0.5 + 0.5 * Math.sin(s.t * 0.003 + id.length);
-          halo.material.opacity = open ? 0.08 : 0.2 + pulse * 0.12;
-          halo.scale.setScalar(0.96 + pulse * 0.06);
+          const distance = Math.hypot(s.hero.x - c.mesh.position.x, s.hero.z - c.mesh.position.z);
+          const proximity = cameraKit && cameraKit.proximityStrength ? cameraKit.proximityStrength(distance, 9) : Math.max(0, 1 - distance / 9);
+          halo.material.opacity = open ? 0.05 : 0.075 + proximity * 0.10 + pulse * 0.035;
+          halo.scale.setScalar(0.96 + proximity * 0.07 + pulse * 0.025);
         }
       }
 
@@ -1375,8 +1384,10 @@ window.startlittle_adventure = function startlittle_adventure() {
         const halo = p.mesh.getObjectByName('readabilityHalo');
         if (halo) {
           const pulse = 0.5 + 0.5 * Math.sin(s.t * 0.003 + id.length);
-          halo.material.opacity = nearGem ? 0.34 + pulse * 0.14 : (lit ? 0.08 : 0.16);
-          halo.scale.setScalar(nearGem ? 1.04 + pulse * 0.08 : 1);
+          const distance = Math.hypot(s.hero.x - p.mesh.position.x, s.hero.z - p.mesh.position.z);
+          const proximity = cameraKit && cameraKit.proximityStrength ? cameraKit.proximityStrength(distance, 8) : Math.max(0, 1 - distance / 8);
+          halo.material.opacity = nearGem ? 0.34 + pulse * 0.08 : (lit ? 0.06 : 0.075 + proximity * 0.07 + pulse * 0.025);
+          halo.scale.setScalar(nearGem ? 1.04 + pulse * 0.08 : 0.96 + proximity * 0.05);
         }
         p.mesh.traverse(o => { if (o.isMesh && o.material && 'emissive' in o.material && o !== p.ring && o !== halo) { if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; } o.material.emissive.setHex(nearGem ? 0x333300 : 0x000000); } });
       }
@@ -1436,8 +1447,12 @@ window.startlittle_adventure = function startlittle_adventure() {
       // Q-19: keep the directional shadow frustum centred on the hero,
       // and place low-tier contact shadows on the sampled terrain surface.
       const heroGroundY = hAt(s.hero.x, s.hero.z);
-      dir.target.position.set(s.hero.x, heroGroundY, s.hero.z);
-      dir.position.set(s.hero.x + 6, heroGroundY + 14, s.hero.z + 8);
+      const shadowSpan = dir.shadow.camera.right - dir.shadow.camera.left;
+      const shadowSnap = cameraKit && cameraKit.snapShadowTarget
+        ? cameraKit.snapShadowTarget(s.hero.x, s.hero.z, shadowSpan, dir.shadow.mapSize.width)
+        : { x: s.hero.x, z: s.hero.z };
+      dir.target.position.set(shadowSnap.x, heroGroundY, shadowSnap.z);
+      dir.position.set(shadowSnap.x + 6, heroGroundY + 14, shadowSnap.z + 8);
       blobShadows.forEach((sh) => {
         const x = sh.target.position.x, z = sh.target.position.z;
         sh.mesh.position.set(x, hAt(x, z) + 0.025, z);
@@ -1496,8 +1511,12 @@ window.startlittle_adventure = function startlittle_adventure() {
       if (game && dir.castShadow) {
         const s = game.state();
         if (s && s.hero) {
-          dir.shadow.camera.position.set(s.hero.x, 10, s.hero.z);
-          dir.target.position.set(s.hero.x, hAt(s.hero.x, s.hero.z), s.hero.z);
+          const shadowSpan = dir.shadow.camera.right - dir.shadow.camera.left;
+          const shadowSnap = cameraKit && cameraKit.snapShadowTarget
+            ? cameraKit.snapShadowTarget(s.hero.x, s.hero.z, shadowSpan, dir.shadow.mapSize.width)
+            : { x: s.hero.x, z: s.hero.z };
+          dir.shadow.camera.position.set(shadowSnap.x, 10, shadowSnap.z);
+          dir.target.position.set(shadowSnap.x, hAt(s.hero.x, s.hero.z), shadowSnap.z);
           dir.target.updateMatrixWorld();
         }
       }
@@ -1681,15 +1700,18 @@ if (!sheetRoot.visible) {
       project: (x, y, z) => { const v = new THREE.Vector3(x, y, z); v.project(camera); return { x: v.x, y: v.y, z: v.z }; },
       shouldSpeak: (key, t) => { const lastSp = window.__laLastSpeech; return !(lastSp && lastSp.key === key && (t - lastSp.time) < 4000); },
       readabilityState: () => ({
-        chests: Object.keys(chestMeshes).map(id => ({ id, halo: !!chestMeshes[id].mesh.getObjectByName('readabilityHalo') })),
-        gates: Object.keys(gateMeshes).map(id => ({ id, halo: !!gateMeshes[id].getObjectByName('keyHalo') })),
-        pedestals: Object.keys(pedestalMeshes).map(id => ({ id, halo: !!pedestalMeshes[id].mesh.getObjectByName('readabilityHalo'), ring: !!pedestalMeshes[id].mesh.getObjectByName('pedestalRing') }))
+        chests: Object.keys(chestMeshes).map(id => { const h = chestMeshes[id].mesh.getObjectByName('readabilityHalo'); return { id, halo: !!h, opacity: h && h.material ? h.material.opacity : null }; }),
+        gates: Object.keys(gateMeshes).map(id => { const h = gateMeshes[id].getObjectByName('keyHalo'); return { id, halo: !!h, visible: !!(h && h.visible), opacity: h && h.material ? h.material.opacity : null }; }),
+        pedestals: Object.keys(pedestalMeshes).map(id => { const h = pedestalMeshes[id].mesh.getObjectByName('readabilityHalo'); return { id, halo: !!h, opacity: h && h.material ? h.material.opacity : null, ring: !!pedestalMeshes[id].mesh.getObjectByName('pedestalRing') }; })
       }),
       shadowState: () => ({
         hero: game ? { x: game.state().hero.x, z: game.state().hero.z } : null,
         target: { x: dir.target.position.x, y: dir.target.position.y, z: dir.target.position.z },
         light: { x: dir.position.x, y: dir.position.y, z: dir.position.z },
         frustum: { left: dir.shadow.camera.left, right: dir.shadow.camera.right, top: dir.shadow.camera.top, bottom: dir.shadow.camera.bottom },
+        mapSize: { width: dir.shadow.mapSize.width, height: dir.shadow.mapSize.height },
+        tier, directionalEnabled: !!dir.castShadow,
+        visibleBlobShadows: blobShadows.filter(b => b.mesh && b.mesh.visible).length,
         groundReceives: !!ground.receiveShadow,
         receiverCount: shadowActors.reduce((n, m) => {
           let count = 0; if (m && m.traverse) m.traverse((o) => { if (o.isMesh && o.receiveShadow) count++; }); return n + count;

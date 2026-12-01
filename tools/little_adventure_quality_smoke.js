@@ -158,6 +158,18 @@ function check(name, ok, info) {
   check('Q-18: high tier particles 250', FX.particleCapFor('high') === 250);
   const nudge = FX.cameraNudge({ x: 0, z: 0 }, { x: 10, z: 0 }, 6, false);
   check('Q-15: cameraNudge moves toward thing', nudge.x > 0, nudge.x);
+  check('Q-19: shadow map tiers use bounded power-of-two sizes',
+    A.shadowMapSizeForTier('high') === 1024 && A.shadowMapSizeForTier('medium') === 512 && A.shadowMapSizeForTier('low') === 256);
+  const shadowSnap = A.snapShadowTarget(1.234, -8.765, 28, 1024);
+  const shadowTexel = 28 / 1024;
+  const shadowSnapOk = Math.abs(shadowSnap.x / shadowTexel - Math.round(shadowSnap.x / shadowTexel)) < 1e-8 &&
+    Math.abs(shadowSnap.z / shadowTexel - Math.round(shadowSnap.z / shadowTexel)) < 1e-8 &&
+    Math.abs(shadowSnap.errorX) <= shadowTexel / 2 + 1e-8 && Math.abs(shadowSnap.errorZ) <= shadowTexel / 2 + 1e-8;
+  check('Q-19: shadow target snaps to texel grid within half a texel', shadowSnapOk, JSON.stringify(shadowSnap));
+  check('Q-20: proximity emphasis clamps and fades linearly',
+    A.proximityStrength(0, 8) === 1 && A.proximityStrength(4, 8) === 0.5 &&
+    A.proximityStrength(8, 8) === 0 && A.proximityStrength(-1, 8) === 1 &&
+    A.proximityStrength(1, 0) === 0);
 
   const cameraRig = A.createCameraRig(cfg.camera, cfg.bounds);
   const cameraStart = A.updateCameraRig(cameraRig, {x:0,z:0,vx:5,vz:0}, 1/60, {groundY:0,zone:'A'});
