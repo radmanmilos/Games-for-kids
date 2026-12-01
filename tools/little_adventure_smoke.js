@@ -349,6 +349,26 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const readOpacityOk = [...readability.chests, ...readability.gates, ...readability.pedestals]
     .every(x => Number.isFinite(x.opacity) && x.opacity >= 0 && x.opacity <= 1);
   check('W18: contextual landmark halo opacity stays finite and within 0–1', readOpacityOk, JSON.stringify(readability));
+  await h.evalv(`(() => {
+    const snap = window.__little_adventure.save();
+    Object.keys(snap.gates).forEach(id => { snap.gates[id] = true; });
+    Object.keys(snap.chests).forEach(id => { snap.chests[id] = true; });
+    Object.keys(snap.bushes).forEach(id => { snap.bushes[id] = true; });
+    Object.keys(snap.items).forEach(id => { snap.items[id] = 'used'; });
+    Object.keys(snap.befriended).forEach(id => { snap.befriended[id] = true; });
+    Object.keys(snap.pedestals).forEach(id => { snap.pedestals[id] = true; });
+    snap.bridge = true; snap.complete = true;
+    window.__little_adventure.load(snap);
+  })()`);
+  await sleep(80);
+  const freePlay = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.freePlayState())'));
+  check('W19: completed save restores to a visible, objective-free free-play state',
+    freePlay.complete && freePlay.visible && freePlay.nextObjective === null, JSON.stringify(freePlay));
+  await h.evalv('window.__little_adventure.reset();');
+  await sleep(80);
+  const resetFreePlay = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.freePlayState())'));
+  check('W20: starting a new game clears the post-win free-play status',
+    !resetFreePlay.complete && !resetFreePlay.visible, JSON.stringify(resetFreePlay));
 
   await h.close();
   process.exit(getFails() ? 1 : 0);

@@ -523,6 +523,7 @@ window.startlittle_adventure = function startlittle_adventure() {
     const blobShadows = [];
     // Q-17 control feedback (start()-scope so updateActors can drive it)
     const swordBtnEl = document.getElementById('i3d-btn-sword');
+    const freePlayEl = document.getElementById('i3d-freeplay');
     const shieldBtnEl = document.getElementById('i3d-btn-shield');
 
     function addBlobShadow(m) {
@@ -1028,6 +1029,9 @@ window.startlittle_adventure = function startlittle_adventure() {
         }
         if (winFX.t > 6) winFX = { t: 6, nextBurst: 999, done: true };
       }
+      // Q-21: keep the world playable after the celebration; this quiet status
+      // chip appears when the bloom finishes, or immediately on a completed save.
+      if (freePlayEl) freePlayEl.hidden = !(!!s.complete && (!winFX || !!winFX.done));
       if (butterflies) {
         for (let i = 0; i < butterflies.length; i++) {
           const b = butterflies[i]; const u = b.userData;
@@ -1699,6 +1703,11 @@ if (!sheetRoot.visible) {
       load: (snap) => { if (game && snap) game.load(snap); },
       project: (x, y, z) => { const v = new THREE.Vector3(x, y, z); v.project(camera); return { x: v.x, y: v.y, z: v.z }; },
       shouldSpeak: (key, t) => { const lastSp = window.__laLastSpeech; return !(lastSp && lastSp.key === key && (t - lastSp.time) < 4000); },
+      freePlayState: () => ({
+        complete: !!(game && game.state().complete),
+        visible: !!(freePlayEl && !freePlayEl.hidden),
+        nextObjective: game ? game.nextObjective() : null
+      }),
       readabilityState: () => ({
         chests: Object.keys(chestMeshes).map(id => { const h = chestMeshes[id].mesh.getObjectByName('readabilityHalo'); return { id, halo: !!h, opacity: h && h.material ? h.material.opacity : null }; }),
         gates: Object.keys(gateMeshes).map(id => { const h = gateMeshes[id].getObjectByName('keyHalo'); return { id, halo: !!h, visible: !!(h && h.visible), opacity: h && h.material ? h.material.opacity : null }; }),

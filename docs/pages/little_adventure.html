@@ -48,6 +48,24 @@
         #i3d-btn-shield.i3d-held {
             box-shadow: 0 0 0 4px rgba(80,216,255,0.55), var(--ps-glow), 0 6px 0 var(--ps-btn-depth);
         }
+        /* --- Q-21: calm post-completion free-play status --- */
+        #i3d-freeplay {
+            position: absolute; top: 2vmin; left: 50%; transform: translateX(-50%);
+            z-index: 28; display: flex; align-items: center; gap: 0.65em;
+            padding: 0.55em 1.05em; border: 1px solid rgba(255,210,63,0.62);
+            border-radius: 999px; background: rgba(255,248,237,0.95); color: #4A3F6B;
+            box-shadow: 0 5px 16px rgba(42,32,64,0.18);
+            font-size: clamp(12px, 2.2vmin, 18px); font-weight: 600;
+            pointer-events: none; white-space: nowrap;
+            animation: i3d-freeplay-in 0.55s ease-out both;
+        }
+        #i3d-freeplay[hidden] { display: none; }
+        @keyframes i3d-freeplay-in {
+            from { opacity: 0; transform: translate(-50%, -0.5rem) scale(0.96); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+        @media (prefers-reduced-motion: reduce) { #i3d-freeplay { animation: none; } }
+
         /* --- Screen-reader live region --- */
         .sr-only {
             position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -73,6 +91,7 @@
     <button class="adv-back ps-back" id="i3d-back" aria-label="Назад"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
     <div id="i3d-view"></div>
     <div id="i3d-vignette"></div>
+    <div id="i3d-freeplay" hidden role="status" aria-live="polite"><span aria-hidden="true">✦</span><span>Слободна игра</span></div>
     <div id="i3d-stick-zone" style="position:absolute; left:0; top:0; width:50%; height:100%; z-index:5; touch-action:none;"></div>
     <div id="i3d-stick-base" style="position:absolute; display:none; width:120px; height:120px; border-radius:50%; background:rgba(255,255,255,0.25); border:2px solid rgba(255,255,255,0.5); transform:translate(-50%,-50%); z-index:6; pointer-events:none;"></div>
     <div id="i3d-stick-knob" style="position:absolute; display:none; width:50px; height:50px; border-radius:50%; background:rgba(74,63,107,0.7); transform:translate(-50%,-50%); z-index:7; pointer-events:none;"></div>

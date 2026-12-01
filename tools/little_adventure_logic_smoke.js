@@ -773,6 +773,39 @@ function check(name, ok, info) {
     check('L77-L84: models load in Node', false, String(e));
   }
 
+  /* ---- Q-21: completion is one-shot, persistent, and leaves free play active ---- */
+  const gComplete = logic.createGame(cfg, 7);
+  const completePrep = gComplete.save();
+  Object.keys(completePrep.gates).forEach(id => { completePrep.gates[id] = true; });
+  Object.keys(completePrep.chests).forEach(id => { completePrep.chests[id] = true; });
+  Object.keys(completePrep.bushes).forEach(id => { completePrep.bushes[id] = true; });
+  Object.keys(completePrep.items).forEach(id => { completePrep.items[id] = 'used'; });
+  Object.keys(completePrep.befriended).forEach(id => { completePrep.befriended[id] = true; });
+  Object.keys(completePrep.pedestals).forEach(id => { completePrep.pedestals[id] = true; });
+  completePrep.bridge = true;
+  completePrep.complete = false;
+  const prepLoaded = gComplete.load(completePrep);
+  gComplete.debug.teleport(cfg.lighthouse.pos[0], cfg.lighthouse.pos[1]);
+  gComplete.step(20, ZERO);
+  const firstCompleteEvents = gComplete.drainEvents().filter(e => e.type === 'complete').length;
+  const completedState = gComplete.state();
+  check('Q-21: lighthouse completion fires once and clears the objective', prepLoaded &&
+    completedState.complete === true && firstCompleteEvents === 1 && gComplete.nextObjective() === null,
+    'completeEvents=' + firstCompleteEvents + ' objective=' + JSON.stringify(gComplete.nextObjective()));
+  gComplete.step(20, ZERO);
+  const repeatCompleteEvents = gComplete.drainEvents().filter(e => e.type === 'complete').length;
+  check('Q-21: completion event does not repeat during free play', repeatCompleteEvents === 0, 'repeat=' + repeatCompleteEvents);
+  const completedSave = gComplete.save();
+  const gRestored = logic.createGame(cfg, 9);
+  const restoredOk = gRestored.load(completedSave);
+  check('Q-21: completed save restores without reintroducing an objective',
+    restoredOk && gRestored.state().complete === true && gRestored.nextObjective() === null);
+  gRestored.debug.teleport(cfg.hero.start[0], cfg.hero.start[1]);
+  const freePlayStartX = gRestored.state().hero.x;
+  gRestored.step(100, { sx: 1, sy: 0 });
+  check('Q-21: hero remains movable after completion', gRestored.state().hero.x > freePlayStartX &&
+    gRestored.state().complete === true, 'x=' + freePlayStartX + '→' + gRestored.state().hero.x);
+  
   /* Summary */
   console.log('\n' + fails + ' check(s) FAILED');
   process.exit(fails ? 1 : 0);
