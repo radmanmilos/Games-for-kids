@@ -548,17 +548,26 @@ resizeCanvas();
 
 // --- Input Controls ---
 const keys = { left: false, right: false, jump: false };
+// A tap can start and end inside one frame; keep it alive long enough to move.
+const TAP_HOLD_MS = 160;
 
 function bindButton(id, keyProp) {
     const el = document.getElementById(id);
+    let pressedAt = 0;
+    let releaseTimer = null;
     const start = (e) => {
         e.preventDefault();
-        initAudio();
+        if (releaseTimer) { clearTimeout(releaseTimer); releaseTimer = null; }
+        pressedAt = performance.now();
+        try { initAudio(); } catch (err) { }
         keys[keyProp] = true;
     };
     const end = (e) => {
         e.preventDefault();
-        keys[keyProp] = false;
+        if (!keys[keyProp]) return;
+        const remaining = Math.max(0, TAP_HOLD_MS - (performance.now() - pressedAt));
+        if (releaseTimer) clearTimeout(releaseTimer);
+        releaseTimer = setTimeout(() => { keys[keyProp] = false; releaseTimer = null; }, remaining);
     };
     el.addEventListener('touchstart', start, {passive: false});
     el.addEventListener('touchend', end, {passive: false});
@@ -566,6 +575,10 @@ function bindButton(id, keyProp) {
     el.addEventListener('mousedown', start);
     el.addEventListener('mouseup', end);
     el.addEventListener('mouseleave', end);
+    // Click-only activation (assistive tech / .click()) has no press to extend.
+    el.addEventListener('click', (e) => {
+        if (!keys[keyProp] && !releaseTimer) { start(e); end(e); }
+    });
     el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(e); } });
     el.addEventListener('keyup', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); end(e); } });
 }

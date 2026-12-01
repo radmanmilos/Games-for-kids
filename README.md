@@ -23,6 +23,7 @@
 
 <p align="center">
   <a href="https://github.com/radmanmilos/Games-for-kids/actions/workflows/ci.yml"><img src="https://github.com/radmanmilos/Games-for-kids/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build and quality checks"></a>
+  <img src="https://img.shields.io/badge/release-4.0.6-438b65" alt="Current release 4.0.6">
   <img src="https://img.shields.io/badge/platform-web%20%2F%20PWA-6b5b86" alt="Web and PWA">
   <img src="https://img.shields.io/badge/language-Serbian%20Cyrillic-6b5b86" alt="Serbian Cyrillic">
   <img src="https://img.shields.io/badge/ads-none-438b65" alt="No ads">
@@ -108,7 +109,7 @@ The authoritative live catalogue is **[game/data/app-registry.js](game/data/app-
 ### Games and exploration
 
 - **Слагалица бомбона** — a playful matching game.
-- **Мала истраживачица** — a gentle exploration adventure.
+- **Мала истраживачица** — a gentle exploration adventure with tap-and-hold movement controls.
 - **Возила**, **Океан**, **Дино** and **Свемир** — themed worlds to explore.
 - **Мала тркачица 3Д** and **Брзи мачак** — action and movement-based play.
 - **Мачја шума** — a quiet collecting and decorating experience.

@@ -1,6 +1,6 @@
 # Task index
 
-One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **470**.
+One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **474**.
 
 1 | DONE | 2026-07-31 | Integrate Paper Kitty into Petrin svet (2026-07-31, Codex) | tasks-001-099.md
 2 | DONE | 2026-07-31 | Share navigation system across mini-games (2026-07-31, Codex) | tasks-001-099.md
@@ -444,3 +444,6 @@ One line per task: `number | status | date | title | archive file`. Every finish
 454 | DONE | 2026-11-25 | Cat Forest improvements: art gaps + play-test + village merge (2026-11-25, OpenCode/Big Pickle) — Base game… | tasks-400-499.md
 468 | DONE | 2026-11-30 | Fix red CI: Cat Forest short-landscape bowl hit-testing + repo/game sync audit (2026-11-30, OpenCode/Big… | tasks-400-499.md
 469 | DONE | 2026-11-30 | Release 4.0.1: version bump, docs sync, CI reconciliation and push (2026-11-30, OpenCode/Big Pickle) — Six… | tasks-400-499.md
+470 | DONE | 2026-11-30 | Little Adventure Level 1: completability harness and progression collision fixes (2026-11-30, ChatGPT/GPT-6)… | tasks-400-499.md
+471 | DONE | 2026-11-30 | Little Adventure: environment, character and camera polish (2026-11-30, ChatGPT/GPT-6) — Q-06/Q-08… | tasks-400-499.md
+472 | DONE | 2026-12-01 | Little Explorer: on-screen movement buttons do not move the hero (2026-12-01, OpenCode/Big Pickle) — root… | tasks-400-499.md

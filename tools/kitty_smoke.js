@@ -58,19 +58,23 @@ const JS = path.join(__dirname, '..', 'game', 'games', 'kitty-standalone.js');
 
   await h.evalv(`document.querySelector('.char-btn[data-character="kitty"]').click()`);
 
-  // Task 329: held input must release on touchcancel and on pause.
+  // Task 329: held input must release on touchcancel and on pause. A tap keeps
+  // its key for TAP_HOLD_MS so a single frame can see it (task 472).
   const touchCancel = await h.evalv(`(() => {
     const btn = document.getElementById('btn-right');
     const before = keys.right;
     btn.dispatchEvent(new TouchEvent('touchstart', { bubbles: true, cancelable: true }));
     const held = keys.right;
     btn.dispatchEvent(new TouchEvent('touchcancel', { bubbles: true, cancelable: true }));
-    const released = keys.right;
-    return { before, held, released };
+    return { before, held };
   })()`);
-  check('task329: touchcancel releases held input',
-    touchCancel && touchCancel.held === true && touchCancel.released === false,
+  check('task329: touchcancel ends the press',
+    touchCancel && touchCancel.held === true,
     JSON.stringify(touchCancel));
+  await h.sleep(200);
+  const touchReleased = await h.evalv(`keys.right === false`);
+  check('task329: touchcancel releases held input after the tap hold',
+    touchReleased === true, String(touchReleased));
 
   // Regression guard (2026-10-02, offline E2E P4): the three play controls and
   // the HUD labels were left in normal flow after the 100%-height canvas inside
@@ -108,6 +112,27 @@ const JS = path.join(__dirname, '..', 'game', 'games', 'kitty-standalone.js');
   check('HUD labels visible: level/world/coin fully on-screen',
     geom && geom.hud.length === 3 && geom.hud.every(c => !c.missing && c.inViewport),
     JSON.stringify(geom && geom.hud));
+
+  // Task 472: a plain click with no held press used to last zero frames, so the
+  // hero never moved. Drive real button events and measure displacement.
+  const tapWalk = await h.evalv(`(() => {
+    worldPos = 0; loadWorld();
+    pipes.length = 0; walkers.length = 0; mice.length = 0;
+    const btn = document.getElementById('btn-right');
+    keys.left = keys.jump = false; keys.right = false;
+    const x0 = player.x;
+    btn.click();
+    const held = keys.right;
+    for (let i = 0; i < 20; i++) stepFrame();
+    const moved = +(player.x - x0).toFixed(1);
+    return { held, moved };
+  })()`);
+  check('task472: clicking the right button (no held press) moves the hero',
+    tapWalk && tapWalk.held === true && tapWalk.moved > 5, JSON.stringify(tapWalk));
+  await h.sleep(200);
+  const tapReleased = await h.evalv(`keys.right === false`);
+  check('task472: tap releases after the short hold',
+    tapReleased === true, String(tapReleased));
 
   // Task 251: the "fun speed" toggle sits under the point counter, a real tap
   // can reach it, and it boots OFF (normal speed is the default for a child).

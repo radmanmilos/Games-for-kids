@@ -10,7 +10,7 @@ Features:
 
 - Side-scrolling platformer
 - Canvas renderer
-- Touch controls
+- Touch controls (task 472: a quick click/tap on ◀/▶ moves the hero via a 160 ms minimum hold; held presses and `touchcancel` release still work)
 - Physics
 - Camera
 - Coins (with glow backing for visibility)

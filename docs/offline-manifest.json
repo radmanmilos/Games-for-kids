@@ -2000,8 +2000,8 @@
     "size": 5268
   },
   "games/kitty-standalone.js": {
-    "sha256": "7ec9713b94a288065dbd0934a400b96b53bec7cfad73e28c603e09d915bf9a2b",
-    "size": 114533
+    "sha256": "4c3823d1e2130f784469efeba90c6f24136d9250e34e0fc380d3c7c11ca5c122",
+    "size": 115276
   },
   "games/little_adventure-anim.js": {
     "sha256": "a7a47a5b74083702cea90d888113ce45e080f2b7b210f9f75e2bb7b16b5ee77a",
@@ -2108,7 +2108,7 @@
     "size": 19519
   },
   "manifest.json": {
-    "sha256": "a7090ea8c87933a3ad7c5e2f79a018e8e8f8fe7cb5e4c2e377e95c3d1b803102",
+    "sha256": "6af9a9905b0fc64d7b54ff111595fbdb3ed4a7091862b51049b482e7dd333f46",
     "size": 621
   },
   "pages/animal_counting.html": {
