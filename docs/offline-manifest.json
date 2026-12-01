@@ -2104,11 +2104,11 @@
     "size": 17659
   },
   "index.html": {
-    "sha256": "8c24c4e6d1bcc779790c81cf477e15154d4aee34219c12bc13fb8882192bb019",
+    "sha256": "93fd550e953d9306611b63cecd89a57ab4bb09b0a7ac2f2d542c041b75667c6e",
     "size": 29598
   },
   "manifest.json": {
-    "sha256": "805cd7cd28a051c01d1400da75c3a09e87e18306c9fd6c3647ef2030fc882413",
+    "sha256": "37b2c08ca1f928cb898ef304e6ba8683bf5703591567546e1db2c9236abb7040",
     "size": 621
   },
   "pages/animal_counting.html": {
