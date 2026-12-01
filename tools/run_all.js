@@ -161,7 +161,7 @@ function allSmokes() {
     .sort();
 }
 
-/* Map a relative game/ path to the set of smoke scripts it affects. */
+/* Map a relative game/ or tools/ path to the smoke scripts it affects. */
 function mapFileToSmokes(rel) {
   rel = newliney(rel);
   if (rel === 'tools/visual-states.json') return ['little_adventure_smoke'];
@@ -232,7 +232,9 @@ function recordResume(name, rec) {
 function smokesForGitDiff(since) {
   let changed;
   try {
-    changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', since, '--', 'game'],
+    // Tool-side review manifests are first-class inputs too: visual-states.json
+    // maps to Little Adventure's browser smoke and release screenshot job.
+    changed = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', since, '--', 'game', 'tools'],
       { encoding: 'utf8', timeout: 10000 }).split(/\r?\n/).filter(Boolean);
   } catch (e) {
     console.error('git diff unavailable (' + e.message + ') — running the whole battery.');
