@@ -326,8 +326,9 @@ function check(name, ok, info) {
   const worldWin = loadClassic('games/little_adventure-world.js');
   const worldKit = worldWin.little_adventureWorld;
   check('Q-08: scatter planner loads', !!worldKit && typeof worldKit.createScatterPlanner === 'function');
-  const scatterA = worldKit.createScatterPlanner(cfg, 12345);
-  const scatterB = worldKit.createScatterPlanner(cfg, 12345);
+  const terrainForScatter = T.generate(cfg, 12345);
+  const scatterA = worldKit.createScatterPlanner(cfg, 12345, terrainForScatter);
+  const scatterB = worldKit.createScatterPlanner(cfg, 12345, terrainForScatter);
   const treesA = scatterA.collectPositions(24, { zMin: -16, zMax: 8, minSpacing: 3.2 });
   const treesB = scatterB.collectPositions(24, { zMin: -16, zMax: 8, minSpacing: 3.2 });
   check('Q-08: seeded tree scatter is deterministic', JSON.stringify(treesA) === JSON.stringify(treesB), treesA.positions.length + ' positions');
@@ -348,6 +349,28 @@ function check(name, ok, info) {
   check('Q-08: flower patches are clustered and exclusion-safe', patch.positions.length >= 20 &&
     patch.positions.every(p => p.x < -3 && p.z >= -12 && p.z <= 8 &&
       scatterA.forbidden.every(f => Math.hypot(p.x-f.x,p.z-f.z) >= f.r)), patch.positions.length + ' flowers');
+  const terrainSafe = placements => placements.every(p =>
+    terrainForScatter.maskAt(p.x, p.z) >= 0.985 &&
+    terrainForScatter.pathAt(p.x, p.z) <= 0.42 &&
+    !['water', 'beach'].includes(terrainForScatter.surfaceAt(p.x, p.z, true).kind));
+  const propSets = [
+    scatterA.collectPositions(35, { zMin: -16, zMax: 8, minSpacing: 3.2 }),
+    scatterA.collectPositions(25, { zMin: -46, zMax: -16, minSpacing: 3.6 }),
+    scatterA.collectPositions(18, { zMin: -80, zMax: -46, minSpacing: 3.8 }),
+    scatterA.collectPositions(145, { minSpacing: 0.9 }),
+    scatterA.collectPositions(34, { minSpacing: 1.35 }),
+    scatterA.collectPositions(22, { zMin: -46, zMax: -16, minSpacing: 1.1 }),
+    scatterA.collectPositions(12, { zMin: -44, zMax: -18, minSpacing: 2.2 }),
+    scatterA.collectPositions(28, { zMin: -45, zMax: -17, minSpacing: 1.4 }),
+    scatterA.collectPositions(8, { zMin: -80, zMax: -46, minSpacing: 2.8 }),
+    scatterA.collectPositions(10, { zMin: -80, zMax: -46, minSpacing: 3.0 }),
+    patch
+  ];
+  const allPropPositions = propSets.flatMap(set => set.positions);
+  check('Q-08: all biome props stay on dry land and off the adventure path', terrainSafe(allPropPositions),
+    allPropPositions.length + ' placements checked');
+  check('Q-08: terrain-aware scatter retains authored density', propSets.every((set, i) => set.positions.length >= [30,22,15,120,28,18,9,22,6,8,25][i]),
+    propSets.map(set => set.positions.length).join('/'));
 
   process.exit(fails ? 1 : 0);
 })();

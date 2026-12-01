@@ -7,7 +7,7 @@
 
   // Pure seeded scatter planner: the renderer and Node smoke share exactly
   // the same exclusion and spacing rules.
-  W.createScatterPlanner = function (cfg, seed) {
+  W.createScatterPlanner = function (cfg, seed, terrain) {
     var rng = mulberry32((seed == null ? 12345 : seed) >>> 0);
     var forbidden = [], forbiddenRects = [];
     function addForbidden(x, z, r) { forbidden.push({ x: x, z: z, r: r + 1.5 }); }
@@ -30,6 +30,14 @@
       if (o.zMin != null && z < o.zMin) return false;
       if (o.zMax != null && z > o.zMax) return false;
       if (isForbidden(x,z,o.extraR||0)) return false;
+      // Decorative props must sit on the island, not the beach/water fade.
+      // Keep the authored adventure lane clear so the winding path reads.
+      if (terrain && terrain.maskAt && terrain.maskAt(x, z) < (o.minLandMask == null ? 0.985 : o.minLandMask)) return false;
+      if (terrain && terrain.pathAt && terrain.pathAt(x, z) > (o.maxPath == null ? 0.42 : o.maxPath)) return false;
+      if (terrain && terrain.surfaceAt) {
+        var surface = terrain.surfaceAt(x, z, true);
+        if (surface.kind === 'water' || surface.kind === 'beach') return false;
+      }
       var spacing = o.minSpacing || 0;
       for (var j = 0; j < positions.length; j++) {
         if (Math.hypot(x - positions[j].x, z - positions[j].z) < spacing) return false;
@@ -70,7 +78,7 @@
     var THREE = opts.THREE, scene = opts.scene, mats = opts.mats, cfg = opts.cfg, terrain = opts.terrain;
     var reducedMotion = !!opts.reducedMotion, waterUniforms = opts.waterUniforms;
     var hAt = function (x, z) { return terrain && terrain.heightAt ? terrain.heightAt(x, z) : 0; };
-    var planner = W.createScatterPlanner(cfg, opts.seed);
+    var planner = W.createScatterPlanner(cfg, opts.seed, terrain);
     var forbidden = planner.forbidden;
     var collectPositions = planner.collectPositions;
     var collectPatch = planner.collectPatch;
