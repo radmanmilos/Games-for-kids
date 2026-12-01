@@ -239,7 +239,7 @@ jobs:
   # It is a blocking pre-Pages gate, but does not create an extra source commit.
   # ---------------------------------------------------------------------------
   visual_little_adventure:
-    name: Little Adventure visual review (4 viewports, 8 states)
+    name: Little Adventure visual review (4 viewports, 9 states + baseline)
     if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(needs.setup.outputs.smokes, 'little_adventure_smoke.js') }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
@@ -256,14 +256,17 @@ jobs:
           node-version: '22'
       - name: Capture Little Adventure release states at four viewports
         run: |
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=INIT
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=START
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=PLAY
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=MEADOW
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=FOREST
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=SHRINE
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=LIGHTHOUSE
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=COMPLETE
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=FREEPLAY
+          node tools/check_little_adventure_capture_manifest.js
         timeout-minutes: 25
       - name: Upload visual review battery
         uses: actions/upload-artifact@v4

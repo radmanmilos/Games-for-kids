@@ -450,16 +450,38 @@ function writeReviewToc({ review, generatedAt }) {
     writeReviewToc({ review, generatedAt });
   }
 
-  fs.writeFileSync(path.join(outDir, 'capture-manifest.json'), JSON.stringify({
+  const captureManifestPath = path.join(outDir, 'capture-manifest.json');
+  let previousManifest = null;
+  if (review && fs.existsSync(captureManifestPath)) {
+    try {
+      const candidate = JSON.parse(fs.readFileSync(captureManifestPath, 'utf8'));
+      if (candidate.schemaVersion === 1 && candidate.mode === 'review' &&
+          candidate.reviewName === review && candidate.commitSha === commitSha) {
+        previousManifest = candidate;
+      }
+    } catch (error) {
+      console.warn(`Ignoring unreadable previous capture manifest: ${error.message}`);
+    }
+  }
+  /* A review battery may be captured by several invocations (one per state).
+     Keep earlier captures from this same commit, replacing only filenames
+     refreshed by the current invocation. A new commit starts a fresh manifest. */
+  const screenshotsByFile = new Map((previousManifest?.screenshots || []).map(item => [item.file, item]));
+  for (const output of outputs) screenshotsByFile.set(output.file, output);
+  const captureManifest = {
     schemaVersion: 1,
     mode: review ? 'review' : 'visual-regression',
     reviewName: review || null,
     commitSha,
     browser,
     generatedAt,
-    pageSet: pages,
-    viewports: Object.fromEntries(sizes.map(size => [size, SIZES[size]])),
-    screenshots: outputs,
-  }, null, 2) + '\n');
+    pageSet: [...new Set([...(previousManifest?.pageSet || []), ...pages])].sort(),
+    viewports: {
+      ...(previousManifest?.viewports || {}),
+      ...Object.fromEntries(sizes.map(size => [size, SIZES[size]])),
+    },
+    screenshots: [...screenshotsByFile.values()].sort((a, b) => a.file.localeCompare(b.file)),
+  };
+  fs.writeFileSync(captureManifestPath, JSON.stringify(captureManifest, null, 2) + '\n');
   console.log(`\nCaptured ${outputs.length} screenshots into ${outDir}`);
 })().catch(e => { console.error('screenshot ERROR:', e); process.exit(1); });

@@ -1,6 +1,6 @@
 # PROGRESS — Quality Plan (Little Adventure)
 
-Live ledger. Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. Last updated: 2026-12-01 (ChatGPT/GPT-6 — QG6 screenshot audit: narrow the completion beam after the 36-capture visual inspection; CI rerun pending).
+Live ledger. Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. Last updated: 2026-12-01 (ChatGPT/GPT-6 — QG6 screenshot manifest accumulation/coverage guard; CI pending).
 
 Base: `main`, manifest 3.0.26 (Q-23 minor bump, user choice 2026-11-26). Original package ledger: `../PROGRESS.md` (IS-00…IS-19 DONE, IS-20 user-led).
 
@@ -181,3 +181,5 @@ Protocol: after each playtest session, change config/data first then small code,
 - 2026-12-01 — ChatGPT/GPT-6 — QG6 final-frame audit: the 2026-12-01 artifact confirmed the real completion bloom, but the lighthouse cone obscured the hero and dominated the frame. Reduced beam scale to 0.72, idle/win opacity to 0.045/0.075 and rotation speed; exposed beam diagnostics, added browser W21 and made the COMPLETE screenshot hook assert the cap. Fresh CI/screenshot artifact pending.
 
 - 2026-12-01 — ChatGPT/GPT-6 — QG6 visual follow-up: reviewed the latest 36 Little Adventure captures (nine states across phone/tablet portrait and landscape). The COMPLETE frame showed the lighthouse cone still dominating the hero despite the earlier opacity/scale cap. Narrowed the cone in all three axes, shortened its reach and moved its origin closer to the lighthouse; W21 and the deterministic COMPLETE hook now assert the actual scale vector and forward offset. Fresh CI and screenshot-artifact review pending; no physical-device or child-playtest evidence is claimed.
+
+- 2026-12-01 — ChatGPT/GPT-6 — QG6 artifact audit after `f2cb606`: the 36 named-state images showed the beam correction visually successful, but `capture-manifest.json` contained only the final FREEPLAY batch because each state invocation overwrote the manifest. The next pass merges captures for the same commit, refreshes the baseline and PLAY state, and adds a blocking 40-image/10-state/four-viewport manifest validator. CI and artifact inspection pending.
