@@ -263,6 +263,53 @@
     outline: .8vmin solid var(--plum); outline-offset: .8vmin;
   }
   .coloring-swatch:active{ transform: scale(.9) translateY(3px); }
+
+/* HUB 474 — storybook launcher refresh. Scoped to the three hub screens. */
+:root{--hub-ink:#40365f;--hub-muted:#756c8e;--hub-paper:#fffaf1;--hub-shadow:0 12px 28px rgba(67,54,91,.12);}
+#app{background:linear-gradient(145deg,#fffaf1 0%,#f7fbf2 52%,#f1f8ff 100%);}
+#hub{justify-content:flex-start;padding:clamp(34px,6vh,72px) 22px 38px;background:radial-gradient(ellipse at 10% 18%,rgba(255,211,94,.20),transparent 28%),radial-gradient(ellipse at 90% 24%,rgba(116,198,232,.18),transparent 30%),radial-gradient(ellipse at 76% 90%,rgba(255,143,169,.15),transparent 28%);}
+#hub-title{position:relative;top:auto;margin:0;text-align:center;color:var(--hub-ink);font-size:clamp(34px,6.2vw,68px);line-height:1.08;letter-spacing:-.035em;text-shadow:0 3px 0 rgba(255,255,255,.85);}
+#hub-title::after{content:"";display:block;width:86px;height:6px;border-radius:8px;margin:13px auto 0;background:linear-gradient(90deg,#ffb65d 0 25%,#7ecb91 25% 50%,#79c9ed 50% 75%,#ef91ad 75%);}
+.hub-welcome{margin:13px 0 0;padding:0 12px;max-width:620px;text-align:center;color:var(--hub-muted);font-size:clamp(15px,2vw,20px);line-height:1.5;font-weight:500;}
+.hub-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,34px);width:min(900px,100%);margin:clamp(28px,6vh,66px) auto 0;padding:0 0 18px;}
+.hub-tile{position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(220px,31vw,330px);padding:24px 20px;border:2px solid rgba(255,255,255,.92);border-radius:30px;gap:12px;color:var(--hub-ink);box-shadow:0 7px 0 rgba(69,58,91,.10),var(--hub-shadow);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,filter .2s ease;}
+.hub-tile::before,.hub-tile::after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;}
+.hub-tile::before{width:190px;height:190px;right:-48px;top:-65px;background:rgba(255,255,255,.24);}
+.hub-tile::after{width:110px;height:110px;left:-35px;bottom:-45px;background:rgba(255,255,255,.18);}
+.hub-tile.tile-learning{background:linear-gradient(145deg,#d6f2c9,#91dca0 70%,#80cf9c);}
+.hub-tile.tile-games{background:linear-gradient(145deg,#ffd2d9,#ff9eb7 65%,#ee8caf);}
+.hub-tile .tile-emojis{position:relative;z-index:1;font-size:clamp(42px,8vw,86px);gap:.12em;}
+.hub-tile .tile-emojis span{filter:drop-shadow(0 5px 2px rgba(65,56,82,.12));}
+.hub-tile .tile-emoji{position:relative;z-index:1;font-size:clamp(76px,13vw,140px);filter:drop-shadow(0 7px 3px rgba(65,56,82,.13));}
+.hub-tile .tile-label{position:relative;z-index:1;margin-top:3px;color:var(--hub-ink);font-size:clamp(27px,4vw,42px);letter-spacing:.075em;text-shadow:none;}
+.hub-tile .tile-note{position:relative;z-index:1;max-width:270px;color:rgba(64,54,95,.82);font-size:clamp(13px,1.55vw,17px);line-height:1.4;font-weight:600;text-align:center;}
+.hub-tile:active{transform:translateY(3px) scale(.985);box-shadow:0 3px 0 rgba(69,58,91,.10),0 7px 18px rgba(67,54,91,.10);}
+@media(hover:hover){.hub-tile:hover{transform:translateY(-5px);box-shadow:0 12px 0 rgba(69,58,91,.08),0 18px 34px rgba(67,54,91,.16);filter:saturate(1.04);}}
+#hub-games,#hub-learning{justify-content:flex-start;align-items:stretch;padding:clamp(72px,9vh,104px) clamp(16px,4vw,52px) 28px;background:radial-gradient(ellipse at 4% 10%,rgba(255,215,125,.17),transparent 27%),radial-gradient(ellipse at 96% 15%,rgba(132,203,232,.16),transparent 30%),linear-gradient(155deg,#fffaf2,#f5f9f4 58%,#f2f8ff);}
+.hub-sub-title{position:relative;top:auto;left:auto;width:100%;margin:0;text-align:center;color:var(--hub-ink);font-size:clamp(28px,4.3vw,48px);line-height:1.15;letter-spacing:-.025em;text-shadow:none;}
+.hub-intro{margin:9px auto 0;text-align:center;color:var(--hub-muted);font-size:clamp(14px,1.8vw,18px);line-height:1.45;}
+#hub-games .hub-grid,#hub-learning .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:clamp(12px,1.8vw,22px);align-items:stretch;justify-items:stretch;width:min(1160px,100%);margin:clamp(20px,3vh,30px) auto 0;padding:8px 4px 40px;}
+#hub-games .hub-btn,#hub-learning .hub-btn{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;width:100%;height:auto;min-height:150px;aspect-ratio:1.04;padding:14px 12px 12px;border:2px solid rgba(255,255,255,.96);border-radius:23px;overflow:hidden;color:var(--hub-ink);box-shadow:0 5px 0 rgba(67,54,91,.10),0 10px 22px rgba(67,54,91,.09),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,filter .18s ease;}
+#hub-games .hub-btn::before,#hub-learning .hub-btn::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.62),transparent 43%);pointer-events:none;}
+#hub-games .hub-btn.sky,#hub-learning .hub-btn.sky{background:linear-gradient(150deg,#d9f3ff,#a9def2);}
+#hub-games .hub-btn.green,#hub-learning .hub-btn.green{background:linear-gradient(150deg,#e1f5d5,#b6e5b2);}
+#hub-games .hub-btn.pink,#hub-learning .hub-btn.pink{background:linear-gradient(150deg,#ffe0e6,#ffc0cf);}
+#hub-games .hub-btn.kitty{background:linear-gradient(150deg,#ffe2ee,#ffc2d7);}
+#hub-games .hub-btn.matching{background:linear-gradient(150deg,#eee4ff,#d6c4ff);}
+#hub-games .hub-btn:not(.sky):not(.green):not(.pink):not(.kitty):not(.matching),#hub-learning .hub-btn:not(.sky):not(.green):not(.pink){background:linear-gradient(150deg,#fff1c9,#ffe1a1);}
+#hub-games .hub-art,#hub-learning .hub-art{display:flex;align-items:center;justify-content:center;width:100%;min-height:78px;flex:1 1 auto;color:var(--hub-ink);font-size:clamp(43px,6vw,70px);line-height:1;filter:drop-shadow(0 5px 2px rgba(67,54,91,.12));}
+#hub-games .hub-art img,#hub-learning .hub-art img{display:block;width:100%;height:100%;max-height:94px;object-fit:contain;pointer-events:none;}
+#hub-games .hub-label,#hub-learning .hub-label{display:flex;align-items:center;justify-content:center;width:100%;min-height:2.35em;color:var(--hub-ink);font-size:clamp(13px,1.35vw,17px);font-weight:700;line-height:1.18;text-align:center;letter-spacing:.005em;overflow-wrap:anywhere;}
+@media(hover:hover){#hub-games .hub-btn:hover,#hub-learning .hub-btn:hover{transform:translateY(-4px);filter:saturate(1.06);box-shadow:0 8px 0 rgba(67,54,91,.08),0 16px 26px rgba(67,54,91,.14);}}
+#hub-games .hub-btn:active,#hub-learning .hub-btn:active{transform:translateY(2px) scale(.985);box-shadow:0 2px 0 rgba(67,54,91,.10),0 5px 12px rgba(67,54,91,.08);}
+#hub-games .hub-btn:focus-visible,#hub-learning .hub-btn:focus-visible,.hub-tile:focus-visible{outline:4px solid #6a5b9a;outline-offset:4px;}
+#hub-games .back-btn,#hub-learning .back-btn{top:18px;left:18px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 4px 12px rgba(67,54,91,.12);}
+#hub-games .back-btn svg,#hub-learning .back-btn svg{width:25px;height:25px;}
+#hub .hub-btn[data-go="game-parent"]{width:54px!important;height:54px!important;right:18px!important;bottom:18px!important;border:2px solid white!important;border-radius:18px!important;background:rgba(255,255,255,.84)!important;box-shadow:0 4px 12px rgba(67,54,91,.12)!important;}
+@media(max-width:600px) and (orientation:portrait){#hub{padding-top:38px;}.hub-tiles{grid-template-columns:1fr;max-width:360px;margin-top:24px;gap:16px;}.hub-tile{height:clamp(190px,25vh,230px);border-radius:26px;}.hub-tile .tile-emojis{font-size:clamp(40px,12vw,62px);}.hub-tile .tile-emoji{font-size:clamp(66px,19vw,92px);}#hub-games,#hub-learning{padding-top:78px;}#hub-games .hub-grid,#hub-learning .hub-grid{grid-template-columns:repeat(2,minmax(0,1fr));}#hub-games .hub-btn,#hub-learning .hub-btn{min-height:142px;}}
+@media(max-height:560px){#hub{padding-top:20px;}#hub-title{font-size:clamp(27px,5.5vw,42px);}.hub-welcome{margin-top:6px;font-size:14px;}.hub-tiles{margin-top:14px;gap:16px;}.hub-tile{height:clamp(145px,40vh,190px);padding:12px;}.hub-tile .tile-emojis{font-size:clamp(34px,9vh,54px);}.hub-tile .tile-emoji{font-size:clamp(54px,16vh,78px);}.hub-tile .tile-label{font-size:clamp(22px,6vh,30px);}#hub-games,#hub-learning{padding-top:64px;}#hub-games .hub-sub-title,#hub-learning .hub-sub-title{font-size:clamp(24px,6vh,32px);}.hub-intro{margin-top:4px;font-size:13px;}#hub-games .hub-grid,#hub-learning .hub-grid{grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-top:12px;padding-bottom:24px;}#hub-games .hub-btn,#hub-learning .hub-btn{min-height:112px;aspect-ratio:1.12;padding:9px;}#hub-games .hub-art,#hub-learning .hub-art{min-height:54px;font-size:42px;}#hub-games .hub-art img,#hub-learning .hub-art img{max-height:62px;}#hub-games .hub-label,#hub-learning .hub-label{font-size:13px;}}
+@media(prefers-reduced-motion:reduce){.hub-tile,#hub-games .hub-btn,#hub-learning .hub-btn{transition:none!important;}}
+
 </style>
 <link rel="stylesheet" href="shared/accessibility.css">
 </head>
@@ -275,9 +322,10 @@
     <div class="blob" style="width:14vmin;height:14vmin;background:var(--green);bottom:14%;right:10%;"></div>
     <div class="blob" style="width:10vmin;height:10vmin;background:var(--pink);bottom:8%;left:14%;"></div>
     <h1 id="hub-title">🌈 Петрин свет</h1>
+    <p class="hub-welcome">Мало место за велике идеје, осмехе и авантуре.</p>
     <div class="hub-tiles">
-      <button class="hub-tile tile-learning" data-go="hub-learning" aria-label="Учење"><span class="tile-emojis"><span>🏫</span><span>📝</span><span>🎹</span><span>🎨</span></span><span class="tile-label">УЧЕЊЕ</span></button>
-      <button class="hub-tile tile-games" data-go="hub-games" aria-label="Игре"><span class="tile-emoji">🎮</span><span class="tile-label">ИГРЕ</span></button>
+      <button class="hub-tile tile-learning" data-go="hub-learning" aria-label="Учење"><span class="tile-emojis"><span>🏫</span><span>📝</span><span>🎹</span><span>🎨</span></span><span class="tile-label">УЧЕЊЕ</span><span class="tile-note">Откривај, испробавај и научи нешто ново</span></button>
+      <button class="hub-tile tile-games" data-go="hub-games" aria-label="Игре"><span class="tile-emoji">🎮</span><span class="tile-label">ИГРЕ</span><span class="tile-note">Кренимо у забаву и мале авантуре</span></button>
     </div>
     <div style="width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:2vmin;gap:8px;">
       <!-- Parent-only actions (offline download, update check, reset progress, audio
@@ -292,6 +340,7 @@
   <div class="screen" id="hub-games">
     <button class="back-btn ps-back" id="hub-games-back" data-go="hub" aria-label="Назад"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
     <h2 class="hub-sub-title">🎮 ИГРЕ</h2>
+    <p class="hub-intro">Изабери своју следећу авантуру.</p>
     <div class="hub-grid">
       <button class="hub-btn kitty" data-go="game-explorer" aria-label="Мала истраживачица"><img src="assets/images/explorer_kitty/01_idle_right.png" alt="Мала истраживачица"></button>
       <button class="hub-btn green" data-go="game-driving" aria-label="Возила">🚗</button>
@@ -313,6 +362,7 @@
   <div class="screen" id="hub-learning">
     <button class="back-btn ps-back" id="hub-learning-back" data-go="hub" aria-label="Назад"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
     <h2 class="hub-sub-title">🧠 УЧЕЊЕ</h2>
+    <p class="hub-intro">Сваки дан је прилика да откријеш нешто ново.</p>
     <div class="hub-grid">
       <button class="hub-btn green" data-go="game-classroom" aria-label="Учионица">🏫</button>
       <button class="hub-btn sky" data-go="game-tracing" aria-label="Писање">✏️</button>
@@ -346,6 +396,18 @@
 <script src="shared/main.js"></script>
 <script>
   (function () {
+    // Give every activity a visible Serbian title while preserving its original
+    // data-go route, aria-label, icon asset and registry-driven navigation.
+    document.querySelectorAll('#hub-games .hub-btn, #hub-learning .hub-btn').forEach((button) => {
+      if (button.hidden || button.querySelector('.hub-label')) return;
+      const artwork = document.createElement('span');
+      artwork.className = 'hub-art';
+      while (button.firstChild) artwork.appendChild(button.firstChild);
+      const label = document.createElement('span');
+      label.className = 'hub-label';
+      label.textContent = button.getAttribute('aria-label') || '';
+      button.append(artwork, label);
+    });
     if (!window.Art) return;
     const paintEl = (el) => {
       const g = (el.textContent || '').trim();
