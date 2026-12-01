@@ -234,7 +234,47 @@ jobs:
           fi
 
   # ---------------------------------------------------------------------------
-  # Job E — extended / manual. Expensive, so it never runs on every push.
+  # Job E — Little Adventure visual review. It captures the release states at
+  # four phone/tablet viewports and uploads the review battery as a CI artifact.
+  # It is a blocking pre-Pages gate, but does not create an extra source commit.
+  # ---------------------------------------------------------------------------
+  visual_little_adventure:
+    name: Little Adventure visual review (4 viewports, 8 states)
+    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(needs.setup.outputs.smokes, 'little_adventure_smoke.js') }}
+    needs: [setup, fast, smoke, release]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: little-adventure-review-main
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Capture Little Adventure release states at four viewports
+        run: |
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=INIT
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=START
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=MEADOW
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=FOREST
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=SHRINE
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=LIGHTHOUSE
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=COMPLETE
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=FREEPLAY
+        timeout-minutes: 25
+      - name: Upload visual review battery
+        uses: actions/upload-artifact@v4
+        with:
+          name: little-adventure-qg6-visual-review
+          path: resources/General_reviews/Screenshot_Review/
+          if-no-files-found: error
+          retention-days: 14
+
+  # ---------------------------------------------------------------------------
+  # Job F — extended / manual. Expensive, so it never runs on every push.
   # ---------------------------------------------------------------------------
   extended:
     name: Extended (Chromium + WebKit device matrix)
@@ -255,7 +295,7 @@ jobs:
         timeout-minutes: 25
 
   # ---------------------------------------------------------------------------
-  # Job F — pages. Publishing used to be GitHub's INTERNAL "pages build
+   # Job G — pages. Publishing used to be GitHub's INTERNAL "pages build
   # deployment" (Pages source = branch main//docs): it fired on every push and
   # no workflow could gate it, so a red run still went live. The source is now
   # "GitHub Actions" (repo setting, switched with task 274) and this job is the
@@ -269,12 +309,12 @@ jobs:
   #   - the event/ref guard keeps PR runs and the weekly schedule from
   #     deploying.
   # `needs` exposes DIRECT dependencies only (lesson project/lessons/
-  # ci-offline.md) — this job reads no needs.*.outputs, so listing all six
+  # ci-offline.md) — this job reads no needs.*.outputs, so listing all seven
   # jobs is purely the gate itself, and tools/validate_workflow.js pins it.
   # ---------------------------------------------------------------------------
   pages:
     name: Deploy Pages (docs/ only when every gate is green)
-    needs: [setup, fast, smoke, release, visual, extended]
+    needs: [setup, fast, smoke, release, visual, visual_little_adventure, extended]
     if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     # Never let a stuck publisher hold the group; queue order keeps an older

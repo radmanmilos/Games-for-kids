@@ -107,7 +107,13 @@
   "little_adventure": {
     "INIT": "true",
     "START": "(() => { const s = document.getElementById('i3d-start'); return !!(s && s.style.display !== 'none'); })()",
-    "PLAY": "(() => { const b = document.getElementById('i3d-btn-new'); if (b) b.click(); const h = window.__little_adventure; if (!h) return false; h.seed(7); h.photo('meadow-wide'); return h.state().webgl === true; })()"
+    "PLAY": "(() => { const b = document.getElementById('i3d-btn-new'); if (b) b.click(); const h = window.__little_adventure; if (!h) return false; h.seed(7); h.photo('meadow-wide'); return h.state().webgl === true; })()",
+    "MEADOW": "(() => { const h = window.__little_adventure; if (!h) return false; h.seed(7); h.photo('meadow-wide'); return h.state().webgl === true; })()",
+    "FOREST": "(() => { const h = window.__little_adventure; if (!h) return false; h.seed(7); h.photo('forest-wide'); return h.state().webgl === true; })()",
+    "SHRINE": "(() => { const h = window.__little_adventure; if (!h) return false; h.seed(7); h.photo('shrine-wide'); return h.state().webgl === true; })()",
+    "LIGHTHOUSE": "(() => { const h = window.__little_adventure; if (!h) return false; h.seed(7); h.photo('lighthouse'); return h.state().webgl === true; })()",
+    "COMPLETE": "(() => { const h = window.__little_adventure; if (!h) return false; h.seed(7); h.photo('complete-bloom'); return h.state().webgl === true; })()",
+    "FREEPLAY": "(() => { const h = window.__little_adventure; if (!h) return false; h.seed(7); h.photo('meadow-wide'); const s = h.save(); Object.keys(s.gates).forEach(k => { s.gates[k] = true; }); Object.keys(s.chests).forEach(k => { s.chests[k] = true; }); Object.keys(s.bushes).forEach(k => { s.bushes[k] = true; }); Object.keys(s.items).forEach(k => { s.items[k] = 'used'; }); Object.keys(s.befriended).forEach(k => { s.befriended[k] = true; }); Object.keys(s.pedestals).forEach(k => { s.pedestals[k] = true; }); s.bridge = true; s.complete = true; h.load(s); return h.freePlayState().complete === true; })()"
   },
   "parent": {
     "INIT": "true"

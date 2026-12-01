@@ -177,6 +177,20 @@ check('Cat Forest screenshot review is gated by the affected Cat Forest smoke', 
 const catForestAssetsMapped = runAllSrc.includes("if (p.startsWith('assets/scenes/cat-forest-') && p.endsWith('.svg')) return ['cat_forest_smoke'];");
 check('Cat Forest scene-art edits enter the visual-review smoke matrix', catForestAssetsMapped,
   catForestAssetsMapped ? 'scene SVGs map to cat_forest_smoke' : 'scene SVGs would skip visual review');
+const laVisualJob = jobs && jobs.visual_little_adventure ? jobs.visual_little_adventure.join('\n') : '';
+const laVisualGated = /contains\(needs\.setup\.outputs\.smokes,\s*'little_adventure_smoke\.js'\)/.test(laVisualJob);
+check('Little Adventure screenshot review is gated by its affected browser smoke', laVisualGated,
+  laVisualGated ? 'uses setup smoke-matrix output' : 'does not use Little Adventure smoke output');
+const laVisualArtifact = /actions\/upload-artifact@v4/.test(laVisualJob);
+check('Little Adventure visual review uploads a durable screenshot artifact', laVisualArtifact,
+  laVisualArtifact ? 'artifact upload present' : 'missing screenshot artifact upload');
+const visualStates = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'visual-states.json'), 'utf8'));
+check('Little Adventure visual states include a completed free-play review state',
+  !!(visualStates.little_adventure && visualStates.little_adventure.FREEPLAY),
+  visualStates.little_adventure && visualStates.little_adventure.FREEPLAY ? 'FREEPLAY state present' : 'missing FREEPLAY state');
+const laVisualStatesMapped = /if \(rel === 'tools\/visual-states\.json'\) return \['little_adventure_smoke'\];/.test(runAllSrc);
+check('visual-state edits trigger the Little Adventure browser smoke', laVisualStatesMapped,
+  laVisualStatesMapped ? 'visual-states.json maps to little_adventure_smoke' : 'missing affected-smoke mapping');
 
 // 6. The publishing gate (task 274, user rule 2026-10-20). The old publisher
 //    was GitHub's internal "pages build deployment" (branch source): it

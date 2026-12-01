@@ -164,6 +164,7 @@ function allSmokes() {
 /* Map a relative game/ path to the set of smoke scripts it affects. */
 function mapFileToSmokes(rel) {
   rel = newliney(rel);
+  if (rel === 'tools/visual-states.json') return ['little_adventure_smoke'];
   const hit = [];
   if (!rel.startsWith('game/')) return hit;
   const p = rel.slice(5);
