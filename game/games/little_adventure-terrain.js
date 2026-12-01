@@ -43,15 +43,24 @@
       return { kind, biome, mask, height, slope, path };
     }
     function colorAt(x, z) {
-      const s = surfaceAt(x, z, true), variation = (hash2(x * 0.7, z * 0.7) - 0.5) * 0.065;
-      let c;
-      if (s.kind === 'water') c = [0.12,0.30,0.43]; else if (s.kind === 'beach') c = [0.72,0.63,0.43];
-      else if (s.kind === 'rock') c = [0.43,0.46,0.43]; else if (s.kind === 'path') c = [0.57,0.43,0.29];
-      else if (s.biome === 'A') c = [0.39,0.69,0.31]; else if (s.biome === 'B') c = [0.23,0.49,0.31]; else c = [0.58,0.55,0.45];
-      if (s.kind === 'beach') {
-        const inland = s.biome === 'A' ? [0.39,0.69,0.31] : (s.biome === 'B' ? [0.23,0.49,0.31] : [0.58,0.55,0.45]);
-        const blend = smooth(0.12,0.98,s.mask)*0.28; c = c.map((v,i)=>mix(v,inland[i],blend));
-      }
+      const s = surfaceAt(x, z, true);
+      const meadow = [0.39,0.69,0.31], forest = [0.23,0.49,0.31], shrine = [0.58,0.55,0.45];
+      const beach = [0.72,0.63,0.43], water = [0.12,0.30,0.43], rock = [0.43,0.46,0.43], path = [0.57,0.43,0.29];
+      // Soften the two biome seams rather than painting hard horizontal bands.
+      const forestShrine = shrine.map((v,i)=>mix(v,forest[i],smooth(-52,-44,z)));
+      const biome = forestShrine.map((v,i)=>mix(v,meadow[i],smooth(-18,-10,z)));
+      // Blend water -> sand -> biome, keeping the shoreline readable without
+      // a one-vertex colour cliff at the land-mask thresholds.
+      const shore = smooth(0.08,0.42,s.mask), inland = smooth(0.62,0.985,s.mask);
+      let c = water.map((v,i)=>mix(v,beach[i],shore));
+      c = c.map((v,i)=>mix(v,biome[i],inland));
+      // Elevated outer shoulders get a muted stone wash; the playable route
+      // stays flat and is overlaid last so it remains visually legible.
+      const rockWeight = smooth(0.52,0.9,s.height) * smooth(0.25,0.7,s.mask);
+      c = c.map((v,i)=>mix(v,rock[i],rockWeight));
+      const pathWeight = smooth(0.15,0.85,s.path) * smooth(0.55,0.95,s.mask);
+      c = c.map((v,i)=>mix(v,path[i],pathWeight));
+      const variation = (hash2(x * 0.24, z * 0.24) - 0.5) * 0.045;
       return c.map(v=>clamp(v+variation,0.02,1));
     }
     const gridW=96,gridH=160,extentX=(hw+margin)*1.45,extentZ=(hd+margin)*1.45;

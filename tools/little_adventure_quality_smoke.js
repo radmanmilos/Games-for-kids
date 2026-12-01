@@ -115,6 +115,17 @@ function check(name, ok, info) {
   check('Q-06: ground mesh extends beyond the playfield into the shoreline', terrain.startX < cfg.bounds.xMin - 10 && terrain.startZ < cfg.bounds.zMin - 10);
   const biomeColors = [terrain.colorAt(5, 0), terrain.colorAt(5, -30), terrain.colorAt(5, -62)];
   check('Q-06: biome palettes are visibly distinct', biomeColors.slice(1).every(c => c.some((v, j) => Math.abs(v - biomeColors[0][j]) > 0.08)));
+  const colorDelta = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+  const pathZ = -30, pathCentre = Math.sin((pathZ + 18) * 0.09) * 0.38 + Math.sin(pathZ * 0.21) * 0.22;
+  const pathSeam = pathCentre + 1.15;
+  const pathSeamDelta = colorDelta(terrain.colorAt(pathSeam - 0.02, pathZ), terrain.colorAt(pathSeam + 0.02, pathZ));
+  const biomeSeamDelta = colorDelta(terrain.colorAt(5, -14.02), terrain.colorAt(5, -13.98));
+  const shoreSeamDelta = colorDelta(terrain.colorAt(36.98, 0), terrain.colorAt(37.02, 0));
+  const sampledColors = terrain.colors.every(v => Number.isFinite(v) && v >= 0.02 && v <= 1);
+  check('Q-06: path edge uses a continuous colour blend', pathSeamDelta < 0.02, pathSeamDelta.toFixed(4));
+  check('Q-06: biome boundary uses a continuous palette blend', biomeSeamDelta < 0.02, biomeSeamDelta.toFixed(4));
+  check('Q-06: shoreline sand transition uses a continuous colour blend', shoreSeamDelta < 0.02, shoreSeamDelta.toFixed(4));
+  check('Q-06: generated terrain colour buffer stays finite and in gamut', sampledColors);
   // flat corridor: |h| <= 0.12 inside bounds
   let flatOk = true;
   for (let x = -20; x <= 20; x += 4) for (let z = -70; z <= 10; z += 4) {
