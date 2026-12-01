@@ -1,6 +1,6 @@
 # PROGRESS — Quality Plan (Little Adventure)
 
-Live ledger. Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. Last updated: 2026-12-01 (ChatGPT/GPT-6 — QG6 contrast guard and real completion-bloom screenshot state; CI pending).
+Live ledger. Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. Last updated: 2026-12-01 (ChatGPT/GPT-6 — QG6 screenshot audit: soften lighthouse completion beam; CI pending).
 
 Base: `main`, manifest 3.0.26 (Q-23 minor bump, user choice 2026-11-26). Original package ledger: `../PROGRESS.md` (IS-00…IS-19 DONE, IS-20 user-led).
 
@@ -177,3 +177,5 @@ Protocol: after each playtest session, change config/data first then small code,
 - 2026-12-01 — ChatGPT/GPT-6 — QG6 capture-hook follow-up: completion is emitted by the game simulation and drained by the renderer on the next frame. The deterministic COMPLETE hook now advances two controlled visual frames before asserting `celebrating`, ensuring the screenshot captures the real bloom. CI/screenshot rerun pending.
 
 - 2026-12-01 — ChatGPT/GPT-6 — CI coverage fix: `run_all.js` had a `tools/visual-states.json` mapping but its affected-file diff was restricted to `game/`, so a state-only screenshot-hook commit selected zero smokes and skipped the screenshot gate. Expanded the diff scope to `game/` + `tools/`; the next CI run must exercise the Little Adventure smoke and visual review. Validation pending.
+
+- 2026-12-01 — ChatGPT/GPT-6 — QG6 final-frame audit: the 2026-12-01 artifact confirmed the real completion bloom, but the lighthouse cone obscured the hero and dominated the frame. Reduced beam scale to 0.72, idle/win opacity to 0.045/0.075 and rotation speed; exposed beam diagnostics, added browser W21 and made the COMPLETE screenshot hook assert the cap. Fresh CI/screenshot artifact pending.

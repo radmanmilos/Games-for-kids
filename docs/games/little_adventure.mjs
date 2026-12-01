@@ -515,6 +515,9 @@ window.startlittle_adventure = function startlittle_adventure() {
     const pedestalMeshes = {}; // id -> {mesh, ring}
     let owlMesh = null;
     let statueMesh = null;
+    const LIGHTHOUSE_BEAM_SCALE = 0.72;
+    const LIGHTHOUSE_BEAM_IDLE_OPACITY = 0.045;
+    const LIGHTHOUSE_BEAM_WIN_OPACITY = 0.075;
     let lighthouseMesh = null;
     let lighthouseLight = null;
     let lighthouseBeam = null;
@@ -612,7 +615,10 @@ window.startlittle_adventure = function startlittle_adventure() {
         shadowActors.push(lighthouseMesh);
         lighthouseMesh.position.set(cfg.lighthouse.pos[0], hAt(cfg.lighthouse.pos[0], cfg.lighthouse.pos[1]), cfg.lighthouse.pos[1]);
         scene.add(lighthouseMesh);
-        lighthouseMesh.traverse((o) => { if (o.name === 'lhLight') lighthouseLight = o; if (o.name === 'lhBeam') lighthouseBeam = o; });
+        lighthouseMesh.traverse((o) => {
+          if (o.name === 'lhLight') lighthouseLight = o;
+          if (o.name === 'lhBeam') { lighthouseBeam = o; lighthouseBeam.scale.setScalar(LIGHTHOUSE_BEAM_SCALE); }
+        });
       }
       (cfg.bushes || []).forEach((b) => {
         const m = models.makeBush();
@@ -1431,9 +1437,9 @@ window.startlittle_adventure = function startlittle_adventure() {
         lighthouseBeam.visible = beamOn;
         if (lighthouseBeam.material) {
           if (!lighthouseBeam.userData.ownMat) { lighthouseBeam.material = lighthouseBeam.material.clone(); lighthouseBeam.userData.ownMat = true; }
-          lighthouseBeam.material.opacity = beamOn ? (winFX ? 0.28 : 0.08) : 0;
+          lighthouseBeam.material.opacity = beamOn ? (winFX ? LIGHTHOUSE_BEAM_WIN_OPACITY : LIGHTHOUSE_BEAM_IDLE_OPACITY) : 0;
         }
-        if (beamOn) lighthouseBeam.rotation.z += dt * (winFX ? 1.8 : 0.8);
+        if (beamOn) lighthouseBeam.rotation.z += dt * (winFX ? 1.0 : 0.55);
       }
 
       // statue mouth charge-glow (Q-13 AC)
@@ -1711,7 +1717,8 @@ if (!sheetRoot.visible) {
       readabilityState: () => ({
         chests: Object.keys(chestMeshes).map(id => { const h = chestMeshes[id].mesh.getObjectByName('readabilityHalo'); return { id, halo: !!h, opacity: h && h.material ? h.material.opacity : null }; }),
         gates: Object.keys(gateMeshes).map(id => { const h = gateMeshes[id].getObjectByName('keyHalo'); return { id, halo: !!h, visible: !!(h && h.visible), opacity: h && h.material ? h.material.opacity : null }; }),
-        pedestals: Object.keys(pedestalMeshes).map(id => { const h = pedestalMeshes[id].mesh.getObjectByName('readabilityHalo'); return { id, halo: !!h, opacity: h && h.material ? h.material.opacity : null, ring: !!pedestalMeshes[id].mesh.getObjectByName('pedestalRing') }; })
+        pedestals: Object.keys(pedestalMeshes).map(id => { const h = pedestalMeshes[id].mesh.getObjectByName('readabilityHalo'); return { id, halo: !!h, opacity: h && h.material ? h.material.opacity : null, ring: !!pedestalMeshes[id].mesh.getObjectByName('pedestalRing') }; }),
+        lighthouseBeam: lighthouseBeam ? { visible: !!lighthouseBeam.visible, opacity: lighthouseBeam.material ? lighthouseBeam.material.opacity : null, scale: lighthouseBeam.scale.x, winOpacity: LIGHTHOUSE_BEAM_WIN_OPACITY } : null
       }),
       shadowState: () => ({
         hero: game ? { x: game.state().hero.x, z: game.state().hero.z } : null,

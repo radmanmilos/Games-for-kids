@@ -355,6 +355,9 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const readOpacityOk = [...readability.chests, ...readability.gates, ...readability.pedestals]
     .every(x => Number.isFinite(x.opacity) && x.opacity >= 0 && x.opacity <= 1);
   check('W18: contextual landmark halo opacity stays finite and within 0–1', readOpacityOk, JSON.stringify(readability));
+  const lighthouseBeam = readability.lighthouseBeam;
+  const lighthouseBeamOk = !!lighthouseBeam && lighthouseBeam.scale <= 0.75 && lighthouseBeam.winOpacity <= 0.08 && Number.isFinite(lighthouseBeam.opacity) && lighthouseBeam.opacity >= 0 && lighthouseBeam.opacity <= 0.08;
+  check('W21: lighthouse completion beam stays compact and translucent', lighthouseBeamOk, JSON.stringify(lighthouseBeam));
   await h.evalv(`(() => {
     const snap = window.__little_adventure.save();
     Object.keys(snap.gates).forEach(id => { snap.gates[id] = true; });
