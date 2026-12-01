@@ -515,7 +515,9 @@ window.startlittle_adventure = function startlittle_adventure() {
     const pedestalMeshes = {}; // id -> {mesh, ring}
     let owlMesh = null;
     let statueMesh = null;
-    const LIGHTHOUSE_BEAM_SCALE = 0.72;
+    const LIGHTHOUSE_BEAM_SCALE = 0.22;
+    const LIGHTHOUSE_BEAM_LENGTH_SCALE = 0.28;
+    const LIGHTHOUSE_BEAM_FORWARD = 1.5;
     const LIGHTHOUSE_BEAM_IDLE_OPACITY = 0.045;
     const LIGHTHOUSE_BEAM_WIN_OPACITY = 0.075;
     let lighthouseMesh = null;
@@ -617,7 +619,7 @@ window.startlittle_adventure = function startlittle_adventure() {
         scene.add(lighthouseMesh);
         lighthouseMesh.traverse((o) => {
           if (o.name === 'lhLight') lighthouseLight = o;
-          if (o.name === 'lhBeam') { lighthouseBeam = o; lighthouseBeam.scale.setScalar(LIGHTHOUSE_BEAM_SCALE); }
+          if (o.name === 'lhBeam') { lighthouseBeam = o; lighthouseBeam.scale.set(LIGHTHOUSE_BEAM_SCALE, LIGHTHOUSE_BEAM_LENGTH_SCALE, LIGHTHOUSE_BEAM_SCALE); lighthouseBeam.position.z = LIGHTHOUSE_BEAM_FORWARD; }
         });
       }
       (cfg.bushes || []).forEach((b) => {
@@ -1718,7 +1720,7 @@ if (!sheetRoot.visible) {
         chests: Object.keys(chestMeshes).map(id => { const h = chestMeshes[id].mesh.getObjectByName('readabilityHalo'); return { id, halo: !!h, opacity: h && h.material ? h.material.opacity : null }; }),
         gates: Object.keys(gateMeshes).map(id => { const h = gateMeshes[id].getObjectByName('keyHalo'); return { id, halo: !!h, visible: !!(h && h.visible), opacity: h && h.material ? h.material.opacity : null }; }),
         pedestals: Object.keys(pedestalMeshes).map(id => { const h = pedestalMeshes[id].mesh.getObjectByName('readabilityHalo'); return { id, halo: !!h, opacity: h && h.material ? h.material.opacity : null, ring: !!pedestalMeshes[id].mesh.getObjectByName('pedestalRing') }; }),
-        lighthouseBeam: lighthouseBeam ? { visible: !!lighthouseBeam.visible, opacity: lighthouseBeam.material ? lighthouseBeam.material.opacity : null, scale: lighthouseBeam.scale.x, winOpacity: LIGHTHOUSE_BEAM_WIN_OPACITY } : null
+        lighthouseBeam: lighthouseBeam ? { visible: !!lighthouseBeam.visible, opacity: lighthouseBeam.material ? lighthouseBeam.material.opacity : null, scale: { x: lighthouseBeam.scale.x, y: lighthouseBeam.scale.y, z: lighthouseBeam.scale.z }, position: { x: lighthouseBeam.position.x, y: lighthouseBeam.position.y, z: lighthouseBeam.position.z }, winOpacity: LIGHTHOUSE_BEAM_WIN_OPACITY } : null
       }),
       shadowState: () => ({
         hero: game ? { x: game.state().hero.x, z: game.state().hero.z } : null,
