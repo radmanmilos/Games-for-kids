@@ -146,23 +146,28 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
       const cs = getComputedStyle(screen);
       const overflows = screen.scrollHeight > screen.clientHeight + 1;
       const userScrollable = cs.overflowY === 'auto' || cs.overflowY === 'scroll';
-      screen.scrollTop = screen.scrollHeight;
       const tiles = [...screen.querySelectorAll('.hub-grid .hub-btn')].filter(t => t.getBoundingClientRect().width > 0);
       const boxes = tiles.map(t => t.getBoundingClientRect());
+      screen.scrollTop = 0;
+      const first = tiles[0].getBoundingClientRect();
+      screen.scrollTop = screen.scrollHeight;
+      const last = tiles[tiles.length - 1].getBoundingClientRect();
+      const firstReachable = first.top >= -1 && first.bottom <= window.innerHeight + 1;
+      const lastReachable = last.top >= -1 && last.bottom <= window.innerHeight + 1;
       return {
         n: tiles.length,
         minSide: Math.round(Math.min(...boxes.map(b => Math.min(b.width, b.height)))),
-        unreachable: boxes.filter(b => b.top < 0 || b.bottom > window.innerHeight + 1).length,
         outsideX: boxes.filter(b => b.left < 0 || b.right > window.innerWidth).length,
+        firstReachable, lastReachable,
         docScrollW: document.documentElement.scrollWidth,
         iw: window.innerWidth,
         overflows, userScrollable,
-        scrollReachable: !overflows || userScrollable
+        scrollReachable: !overflows || (userScrollable && firstReachable && lastReachable)
       };
     })())`));
     check(id + ': phone grid reachable (no horizontal overflow, ≥44px targets, all tiles on screen after scroll)',
       geom.n > 0 && geom.outsideX === 0 && geom.docScrollW <= geom.iw && geom.minSide >= 44 &&
-      geom.unreachable === 0 && geom.scrollReachable, JSON.stringify(geom));
+      geom.scrollReachable, JSON.stringify(geom));
   }
   await h.c.send('Emulation.setDeviceMetricsOverride', { width: 1100, height: 700, deviceScaleFactor: 1, mobile: false });
   await h.evalv(`window.goTo('hub'); true`);
