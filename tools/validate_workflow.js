@@ -192,15 +192,16 @@ const laVisualStatesMapped = /if \(rel === 'tools\/visual-states\.json'\) return
 check('visual-state edits trigger the Little Adventure browser smoke', laVisualStatesMapped,
   laVisualStatesMapped ? 'visual-states.json maps to little_adventure_smoke' : 'missing affected-smoke mapping');
 const hubVisualJob = jobs && jobs.visual_hub ? jobs.visual_hub.join('\n') : '';
-const hubVisualGated = /contains\\(github\\.event\\.head_commit\\.message, 'hub'\\)/.test(hubVisualJob) &&
-  /contains\\(github\\.event\\.head_commit\\.message, '474'\\)/.test(hubVisualJob) &&
-  /contains\\(github\\.event\\.head_commit\\.message, '476'\\)/.test(hubVisualJob);
+const hubVisualGated =
+  hubVisualJob.includes("contains(github.event.head_commit.message, 'hub')") &&
+  hubVisualJob.includes("contains(github.event.head_commit.message, '474')") &&
+  hubVisualJob.includes("contains(github.event.head_commit.message, '476')");
 check('Petrin svet hub visual review is gated for task 474 and 476 hub commits', hubVisualGated,
   hubVisualGated ? 'task 474 + 476 hub-commit gates present' : 'missing hub/task gate');
-const hubVisualCapture = /TASK_ID=474/.test(hubVisualJob) &&
-  /then TASK_ID=476; fi/.test(hubVisualJob) &&
-  /--pages=hub,hub-games,hub-learning --task="\\$TASK_ID"/.test(hubVisualJob) &&
-  /actions\\/upload-artifact@v4/.test(hubVisualJob);
+const hubVisualCapture = hubVisualJob.includes('TASK_ID=474') &&
+  hubVisualJob.includes('then TASK_ID=476; fi') &&
+  hubVisualJob.includes('--pages=hub,hub-games,hub-learning --task="$TASK_ID"') &&
+  hubVisualJob.includes('actions/upload-artifact@v4');
 check('hub visual review captures all three hub surfaces at the four standard viewports and uploads evidence', hubVisualCapture,
   hubVisualCapture ? 'three surfaces + task-aware screenshot artifact present' : 'capture command or artifact upload missing');
 
