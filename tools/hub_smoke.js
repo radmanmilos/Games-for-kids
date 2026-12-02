@@ -182,7 +182,7 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
     })())`));
     check(id + ': phone activity artwork stays clear of every Serbian label',
       artClear.count === geom.n && artClear.problems.length === 0, JSON.stringify(artClear));
-    const iconAudit = JSON.parse(await h.evalv(`JSON.stringify((() => {
+    const iconAudit = await h.evalv(`(() => {
       const problems = [];
       const buttons = [...document.querySelectorAll('#${id} .hub-grid .hub-btn:not([hidden])')];
       buttons.forEach(button => {
@@ -195,7 +195,7 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
         if (art.childElementCount !== 1 || art.textContent.trim()) problems.push(button.dataset.go + ':composite-content');
       });
       return { count: buttons.length, problems };
-    })())`));
+    })()`);
     check(id + ': every activity has exactly one loaded shared-art illustration (no emoji/composite)',
       iconAudit.count === geom.n && iconAudit.problems.length === 0, JSON.stringify(iconAudit));
   }
@@ -480,7 +480,7 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
     return { count: document.querySelectorAll('#hub-games .hub-btn:not([hidden])').length, problems };
   })())`));
   check('short landscape (844x390): activity artwork clears all labels', shortArt.problems.length === 0, JSON.stringify(shortArt));
-  const shortIcons = JSON.parse(await h.evalv(`JSON.stringify((() => {
+  const shortIcons = await h.evalv(`(() => {
     const problems = [];
     const buttons = [...document.querySelectorAll('#hub-games .hub-btn:not([hidden])')];
     buttons.forEach(button => {
@@ -491,7 +491,7 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
           art.childElementCount !== 1 || art.textContent.trim()) problems.push(button.dataset.go);
     });
     return { count: buttons.length, problems };
-  })())`));
+  })()`);
   check('short landscape (844x390): every activity has one loaded painted icon', shortIcons.count === GAMES_EXPECTED.length - RETIRED_ROUTES.length && shortIcons.problems.length === 0, JSON.stringify(shortIcons));
 
   // V21 (§39) — semantic-motion gate. Decorative infinite motion (hub bob/drift,
