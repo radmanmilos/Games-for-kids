@@ -1,6 +1,6 @@
 # Преглед екрана (UI review)
 
-- Генерисано / Generated: 2026-12-01T14:02:19.302Z
+- Генерисано / Generated: 2026-12-02T06:35:56.061Z
 - Поново направи / Regenerate: `node tools/screenshot.js --review=Screenshot_Review`
 - Освежи само промењену страну / Refresh only a changed page: `node tools/screenshot.js --review=Screenshot_Review --pages=<id> --task=<id>`
 
@@ -148,18 +148,18 @@
 | `fastcat_phone-portrait.png` | Брзи мачак | `/pages/fastcat.html` | 390×844 | портрет | — | 17.11.2026. 13:20:06 | 461 |
 | `fastcat_tablet-landscape.png` | Брзи мачак | `/pages/fastcat.html` | 1180×820 | пејзаж | — | 17.11.2026. 13:20:06 | 461 |
 | `fastcat_tablet-portrait.png` | Брзи мачак | `/pages/fastcat.html` | 820×1180 | портрет | — | 17.11.2026. 13:20:06 | 461 |
-| `hub-games_phone-landscape.png` | Игре — под-хаб | `/index.html` | 844×390 | пејзаж | — | 06.11.2026. 12:03:32 | 384 |
-| `hub-games_phone-portrait.png` | Игре — под-хаб | `/index.html` | 390×844 | портрет | — | 06.11.2026. 12:03:32 | 384 |
-| `hub-games_tablet-landscape.png` | Игре — под-хаб | `/index.html` | 1180×820 | пејзаж | — | 06.11.2026. 12:03:32 | 384 |
-| `hub-games_tablet-portrait.png` | Игре — под-хаб | `/index.html` | 820×1180 | портрет | — | 06.11.2026. 12:03:32 | 384 |
-| `hub-learning_phone-landscape.png` | Учење — под-хаб | `/index.html` | 844×390 | пејзаж | — | 06.11.2026. 12:03:32 | 384 |
-| `hub-learning_phone-portrait.png` | Учење — под-хаб | `/index.html` | 390×844 | портрет | — | 06.11.2026. 12:03:32 | 384 |
-| `hub-learning_tablet-landscape.png` | Учење — под-хаб | `/index.html` | 1180×820 | пејзаж | — | 06.11.2026. 12:03:32 | 384 |
-| `hub-learning_tablet-portrait.png` | Учење — под-хаб | `/index.html` | 820×1180 | портрет | — | 06.11.2026. 12:03:32 | 384 |
-| `hub_phone-landscape.png` | Петрин свет — почетна | `/index.html` | 844×390 | пејзаж | — | 05.11.2026. 20:02:59 | 380 |
-| `hub_phone-portrait.png` | Петрин свет — почетна | `/index.html` | 390×844 | портрет | — | 05.11.2026. 20:02:59 | 380 |
-| `hub_tablet-landscape.png` | Петрин свет — почетна | `/index.html` | 1180×820 | пејзаж | — | 05.11.2026. 20:02:59 | 380 |
-| `hub_tablet-portrait.png` | Петрин свет — почетна | `/index.html` | 820×1180 | портрет | — | 05.11.2026. 20:02:59 | 380 |
+| `hub-games_phone-landscape.png` | Игре — под-хаб | `/index.html` | 844×390 | пејзаж | — | 02.12.2026. 06:35:56 | 474 |
+| `hub-games_phone-portrait.png` | Игре — под-хаб | `/index.html` | 390×844 | портрет | — | 02.12.2026. 06:35:56 | 474 |
+| `hub-games_tablet-landscape.png` | Игре — под-хаб | `/index.html` | 1180×820 | пејзаж | — | 02.12.2026. 06:35:56 | 474 |
+| `hub-games_tablet-portrait.png` | Игре — под-хаб | `/index.html` | 820×1180 | портрет | — | 02.12.2026. 06:35:56 | 474 |
+| `hub-learning_phone-landscape.png` | Учење — под-хаб | `/index.html` | 844×390 | пејзаж | — | 02.12.2026. 06:35:56 | 474 |
+| `hub-learning_phone-portrait.png` | Учење — под-хаб | `/index.html` | 390×844 | портрет | — | 02.12.2026. 06:35:56 | 474 |
+| `hub-learning_tablet-landscape.png` | Учење — под-хаб | `/index.html` | 1180×820 | пејзаж | — | 02.12.2026. 06:35:56 | 474 |
+| `hub-learning_tablet-portrait.png` | Учење — под-хаб | `/index.html` | 820×1180 | портрет | — | 02.12.2026. 06:35:56 | 474 |
+| `hub_phone-landscape.png` | Петрин свет — почетна | `/index.html` | 844×390 | пејзаж | — | 02.12.2026. 06:35:56 | 474 |
+| `hub_phone-portrait.png` | Петрин свет — почетна | `/index.html` | 390×844 | портрет | — | 02.12.2026. 06:35:56 | 474 |
+| `hub_tablet-landscape.png` | Петрин свет — почетна | `/index.html` | 1180×820 | пејзаж | — | 02.12.2026. 06:35:56 | 474 |
+| `hub_tablet-portrait.png` | Петрин свет — почетна | `/index.html` | 820×1180 | портрет | — | 02.12.2026. 06:35:56 | 474 |
 | `little_adventure__phone-landscape__PLAY.png` | Мала авантура | `/pages/little_adventure.html` | 844×390 | пејзаж | PLAY | 26.11.2026. 08:38:03 | 453 |
 | `little_adventure__phone-landscape__START.png` | Мала авантура | `/pages/little_adventure.html` | 844×390 | пејзаж | START | 26.11.2026. 08:37:50 | 453 |
 | `little_adventure__phone-portrait__PLAY.png` | Мала авантура | `/pages/little_adventure.html` | 390×844 | портрет | PLAY | 26.11.2026. 08:38:03 | 453 |
