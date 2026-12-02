@@ -365,18 +365,18 @@
     <h2 class="hub-sub-title">🎮 ИГРЕ</h2>
     <p class="hub-intro">Изабери своју следећу авантуру.</p>
     <div class="hub-grid">
-      <button class="hub-btn kitty" data-go="game-explorer" aria-label="Мала истраживачица" data-hub-art="object-girl"></button>
+      <button class="hub-btn kitty" data-go="game-explorer" aria-label="Мала истраживачица" data-hub-art="hub-little-explorer.svg"></button>
       <button class="hub-btn green" data-go="game-driving" aria-label="Возила" data-hub-art="driving-car-side"></button>
       <button class="hub-btn sky" data-go="game-ocean" aria-label="Океан" data-hub-art="fish"></button>
       <button class="hub-btn green" data-go="game-dino" aria-label="Дино" data-hub-art="animal-dinosaur"></button>
       <button class="hub-btn pink" data-go="game-space" aria-label="Свемир" data-hub-art="spaceship"></button>
-      <button class="hub-btn matching" data-go="game-candy" aria-label="Слагалица бомбона" data-hub-art="wrapped-candy"></button>
+      <button class="hub-btn matching" data-go="game-candy" aria-label="Слагалица бомбона" data-hub-art="hub-candy-match.svg"></button>
       <button class="hub-btn matching" data-go="game-memory" aria-label="Памтилица" data-hub-art="playing-cards"></button>
       <button class="hub-btn" data-go="game-puzzle" aria-label="Слагалице" data-hub-art="puzzle-piece"></button>
       <button class="hub-btn sky" data-go="game-racing" aria-label="Мала тркачица" hidden>🏎️</button>
-      <button class="hub-btn sky" data-go="game-racing3d" aria-label="Мала тркачица 3Д" data-hub-art="car"></button>
-      <button class="hub-btn sky" data-go="game-fastcat" aria-label="Брзи мачак" data-hub-art="cat"></button>
-      <button class="hub-btn green" data-go="game-cat-forest" aria-label="Мачја шума" data-hub-art="cat-forest-cat"></button>
+      <button class="hub-btn sky" data-go="game-racing3d" aria-label="Мала тркачица 3Д" data-hub-art="hub-racing3d.svg"></button>
+      <button class="hub-btn sky" data-go="game-fastcat" aria-label="Брзи мачак" data-hub-art="hub-fastcat.svg"></button>
+      <button class="hub-btn green" data-go="game-cat-forest" aria-label="Мачја шума" data-hub-art="hub-cat-forest.svg"></button>
       <button class="hub-btn green" data-go="game-little_adventure" aria-label="Мала авантура" data-hub-art="island"></button>
     </div>
   </div>
@@ -422,17 +422,17 @@
     // One intentional painted illustration per activity. Avoid emoji composites:
     // card artwork is a single offline-first asset, independent of the button label.
     const HUB_ACTIVITY_ART = Object.freeze({
-  "game-explorer": "object-girl",
+  "game-explorer": "hub-little-explorer.svg",
   "game-driving": "driving-car-side",
   "game-ocean": "fish",
   "game-dino": "animal-dinosaur",
   "game-space": "spaceship",
-  "game-candy": "wrapped-candy",
+  "game-candy": "hub-candy-match.svg",
   "game-memory": "playing-cards",
   "game-puzzle": "puzzle-piece",
-  "game-racing3d": "car",
-  "game-fastcat": "cat",
-  "game-cat-forest": "cat-forest-cat",
+  "game-racing3d": "hub-racing3d.svg",
+  "game-fastcat": "hub-fastcat.svg",
+  "game-cat-forest": "hub-cat-forest.svg",
   "game-little_adventure": "island",
   "game-classroom": "school",
   "game-tracing": "pencil",
@@ -457,7 +457,7 @@
       artwork.className = 'hub-art';
       const image = document.createElement('img');
       image.className = 'hub-activity-icon';
-      image.src = window.Art ? window.Art.stemUrl(stem) : 'assets/art/' + stem + '.webp';
+      image.src = stem.endsWith('.svg') ? 'assets/art/' + stem : (window.Art ? window.Art.stemUrl(stem) : 'assets/art/' + stem + '.webp');
       image.alt = '';
       image.draggable = false;
       artwork.appendChild(image);

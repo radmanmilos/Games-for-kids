@@ -184,12 +184,21 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
       artClear.count === geom.n && artClear.problems.length === 0, JSON.stringify(artClear));
     const iconAudit = await h.evalv(`(() => {
       const problems = [];
+      const expectedArt = {
+        'game-explorer': 'hub-little-explorer.svg',
+        'game-fastcat': 'hub-fastcat.svg',
+        'game-cat-forest': 'hub-cat-forest.svg',
+        'game-candy': 'hub-candy-match.svg',
+        'game-racing3d': 'hub-racing3d.svg'
+      };
       const buttons = [...document.querySelectorAll('#${id} .hub-grid .hub-btn:not([hidden])')];
       buttons.forEach(button => {
         const art = button.querySelector('.hub-art');
         const imgs = art ? [...art.querySelectorAll(':scope > img')] : [];
         if (imgs.length !== 1) { problems.push(button.dataset.go + ':expected-one-image-got-' + imgs.length); return; }
         const img = imgs[0];
+        const expected = expectedArt[button.dataset.go];
+        if (expected && !new URL(img.src).pathname.endsWith('/' + expected)) problems.push(button.dataset.go + ':wrong-game-art');
         if (!new URL(img.src).pathname.includes('/assets/art/')) problems.push(button.dataset.go + ':not-shared-art');
         if (!img.complete || img.naturalWidth === 0) problems.push(button.dataset.go + ':image-not-loaded');
         if (art.childElementCount !== 1 || art.textContent.trim()) problems.push(button.dataset.go + ':composite-content');
