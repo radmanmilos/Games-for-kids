@@ -87,7 +87,7 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
   })())`);
   const L = JSON.parse(landing);
   check('landing: title visible, learning first, two labeled tiles, only landing active', L.active === 'hub' && L.title === '🌈 Петрин свет' && L.tiles === 'УЧЕЊЕ,ИГРЕ' && L.tileButtons === 2, landing);
-  check('learning tile shows 4 visible emoji cells (2x2)', L.learnEmojiCount === 4 && L.learnCellsVisible, landing);
+  check('learning tile shows 4 visible illustrated cells (2x2)', L.learnEmojiCount === 4 && L.learnCellsVisible, landing);
   check('learning tile label remains in its label element', L.learnLabel === 'УЧЕЊЕ', landing);
 
   await h.evalv(`document.querySelector('.hub-tile.tile-games').click()`);
@@ -182,6 +182,22 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
     })())`));
     check(id + ': phone activity artwork stays clear of every Serbian label',
       artClear.count === geom.n && artClear.problems.length === 0, JSON.stringify(artClear));
+    const iconAudit = JSON.parse(await h.evalv(`JSON.stringify((() => {
+      const problems = [];
+      const buttons = [...document.querySelectorAll('#${id} .hub-grid .hub-btn:not([hidden])')];
+      buttons.forEach(button => {
+        const art = button.querySelector('.hub-art');
+        const imgs = art ? [...art.querySelectorAll(':scope > img')] : [];
+        if (imgs.length !== 1) { problems.push(button.dataset.go + ':expected-one-image-got-' + imgs.length); return; }
+        const img = imgs[0];
+        if (!/\/assets\/art\//.test(new URL(img.src).pathname)) problems.push(button.dataset.go + ':not-shared-art');
+        if (!img.complete || img.naturalWidth === 0) problems.push(button.dataset.go + ':image-not-loaded');
+        if (art.childElementCount !== 1 || art.textContent.trim()) problems.push(button.dataset.go + ':composite-content');
+      });
+      return { count: buttons.length, problems };
+    })())`));
+    check(id + ': every activity has exactly one loaded shared-art illustration (no emoji/composite)',
+      iconAudit.count === geom.n && iconAudit.problems.length === 0, JSON.stringify(iconAudit));
   }
   await h.c.send('Emulation.setDeviceMetricsOverride', { width: 1100, height: 700, deviceScaleFactor: 1, mobile: false });
   await h.evalv(`window.goTo('hub'); true`);
@@ -463,7 +479,20 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
     });
     return { count: document.querySelectorAll('#hub-games .hub-btn:not([hidden])').length, problems };
   })())`));
-  check('short landscape (844x390): composite artwork clears all activity labels', shortArt.problems.length === 0, JSON.stringify(shortArt));
+  check('short landscape (844x390): activity artwork clears all labels', shortArt.problems.length === 0, JSON.stringify(shortArt));
+  const shortIcons = JSON.parse(await h.evalv(`JSON.stringify((() => {
+    const problems = [];
+    const buttons = [...document.querySelectorAll('#hub-games .hub-btn:not([hidden])')];
+    buttons.forEach(button => {
+      const art = button.querySelector('.hub-art');
+      const imgs = art ? [...art.querySelectorAll(':scope > img')] : [];
+      if (imgs.length !== 1 || !imgs[0].complete || imgs[0].naturalWidth === 0 ||
+          !/\/assets\/art\//.test(new URL(imgs[0].src).pathname) ||
+          art.childElementCount !== 1 || art.textContent.trim()) problems.push(button.dataset.go);
+    });
+    return { count: buttons.length, problems };
+  })())`));
+  check('short landscape (844x390): every activity has one loaded painted icon', shortIcons.count === GAMES_EXPECTED.length - RETIRED_ROUTES.length && shortIcons.problems.length === 0, JSON.stringify(shortIcons));
 
   // V21 (§39) — semantic-motion gate. Decorative infinite motion (hub bob/drift,
   // explorer jump pulse, dino advPulse, candy starGlow) failed the spec's tests

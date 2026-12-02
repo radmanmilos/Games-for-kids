@@ -300,10 +300,7 @@
 #hub-games .hub-btn:not(.sky):not(.green):not(.pink):not(.kitty):not(.matching),#hub-learning .hub-btn:not(.sky):not(.green):not(.pink){background:linear-gradient(150deg,#fff1c9,#ffe1a1);}
 #hub-games .hub-art,#hub-learning .hub-art{display:flex;align-items:center;justify-content:center;width:100%;min-height:78px;flex:1 1 auto;color:var(--hub-ink);font-size:clamp(43px,6vw,70px);line-height:1;filter:drop-shadow(0 5px 2px rgba(67,54,91,.12));}
 #hub-games .hub-art img,#hub-learning .hub-art img{display:block;width:100%;height:100%;max-height:94px;object-fit:contain;pointer-events:none;}
-/* Keep the candy-memory card's four painted faces in a compact 2×2 grid. */
-#hub-games .hub-art .matching-icon{display:grid;grid-template-columns:repeat(2,auto);grid-template-rows:repeat(2,auto);align-items:center;justify-items:center;gap:2px 5px;font-size:25px;line-height:1;}
-#hub-games .hub-art .matching-icon br{display:none;}
-#hub-games .hub-art .matching-icon img{width:26px;height:26px;max-width:none;max-height:26px;}
+#hub-games .hub-activity-icon,#hub-learning .hub-activity-icon{display:block;width:100%;height:100%;max-height:94px;object-fit:contain;pointer-events:none;}
 #hub-games .hub-label,#hub-learning .hub-label{display:flex;align-items:center;justify-content:center;width:100%;min-height:2.35em;color:var(--hub-ink);font-size:clamp(13px,1.35vw,17px);font-weight:700;line-height:1.18;text-align:center;letter-spacing:.005em;overflow-wrap:anywhere;}
 @media(hover:hover){#hub-games .hub-btn:hover,#hub-learning .hub-btn:hover{transform:translateY(-4px);filter:saturate(1.06);box-shadow:0 8px 0 rgba(67,54,91,.08),0 16px 26px rgba(67,54,91,.14);}}
 #hub-games .hub-btn:active,#hub-learning .hub-btn:active{transform:translateY(2px) scale(.985);box-shadow:0 2px 0 rgba(67,54,91,.10),0 5px 12px rgba(67,54,91,.08);}
@@ -332,8 +329,6 @@
   #hub-games .hub-btn,#hub-learning .hub-btn{height:72px;min-height:72px;aspect-ratio:auto;padding:5px 6px;gap:3px;border-radius:14px;}
   #hub-games .hub-art,#hub-learning .hub-art{min-height:30px;font-size:32px;}
   #hub-games .hub-art img,#hub-learning .hub-art img{max-height:38px;}
-  #hub-games .hub-art .matching-icon{gap:1px 3px;font-size:14px;}
-  #hub-games .hub-art .matching-icon img{width:15px;height:15px;max-height:15px;}
   #hub-games .hub-label,#hub-learning .hub-label{min-height:2em;font-size:11px;line-height:1.05;}
 }
 @media(prefers-reduced-motion:reduce){.hub-tile,#hub-games .hub-btn,#hub-learning .hub-btn{transition:none!important;}}
@@ -370,19 +365,19 @@
     <h2 class="hub-sub-title">🎮 ИГРЕ</h2>
     <p class="hub-intro">Изабери своју следећу авантуру.</p>
     <div class="hub-grid">
-      <button class="hub-btn kitty" data-go="game-explorer" aria-label="Мала истраживачица"><img src="assets/images/explorer_kitty/01_idle_right.png" alt="Мала истраживачица"></button>
-      <button class="hub-btn green" data-go="game-driving" aria-label="Возила">🚗</button>
-      <button class="hub-btn sky" data-go="game-ocean" aria-label="Океан">🐟</button>
-      <button class="hub-btn green" data-go="game-dino" aria-label="Дино">🦕</button>
-      <button class="hub-btn pink" data-go="game-space" aria-label="Свемир">🚀</button>
-      <button class="hub-btn matching" data-go="game-candy" aria-label="Слагалица бомбона"><span class="matching-icon">🐱🐶<br>🐶🐱</span></button>
-      <button class="hub-btn matching" data-go="game-memory" aria-label="Памтилица">🃏</button>
-      <button class="hub-btn" data-go="game-puzzle" aria-label="Слагалице">🧩</button>
+      <button class="hub-btn kitty" data-go="game-explorer" aria-label="Мала истраживачица" data-hub-art="object-girl"></button>
+      <button class="hub-btn green" data-go="game-driving" aria-label="Возила" data-hub-art="driving-car-side"></button>
+      <button class="hub-btn sky" data-go="game-ocean" aria-label="Океан" data-hub-art="fish"></button>
+      <button class="hub-btn green" data-go="game-dino" aria-label="Дино" data-hub-art="animal-dinosaur"></button>
+      <button class="hub-btn pink" data-go="game-space" aria-label="Свемир" data-hub-art="spaceship"></button>
+      <button class="hub-btn matching" data-go="game-candy" aria-label="Слагалица бомбона" data-hub-art="wrapped-candy"></button>
+      <button class="hub-btn matching" data-go="game-memory" aria-label="Памтилица" data-hub-art="playing-cards"></button>
+      <button class="hub-btn" data-go="game-puzzle" aria-label="Слагалице" data-hub-art="puzzle-piece"></button>
       <button class="hub-btn sky" data-go="game-racing" aria-label="Мала тркачица" hidden>🏎️</button>
-      <button class="hub-btn sky" data-go="game-racing3d" aria-label="Мала тркачица 3Д">🏎️💨</button>
-      <button class="hub-btn sky" data-go="game-fastcat" aria-label="Брзи мачак">🐱💨</button>
-      <button class="hub-btn green" data-go="game-cat-forest" aria-label="Мачја шума">🐱🌲</button>
-      <button class="hub-btn green" data-go="game-little_adventure" aria-label="Мала авантура">🏝️🛡️</button>
+      <button class="hub-btn sky" data-go="game-racing3d" aria-label="Мала тркачица 3Д" data-hub-art="car"></button>
+      <button class="hub-btn sky" data-go="game-fastcat" aria-label="Брзи мачак" data-hub-art="cat"></button>
+      <button class="hub-btn green" data-go="game-cat-forest" aria-label="Мачја шума" data-hub-art="cat-forest-cat"></button>
+      <button class="hub-btn green" data-go="game-little_adventure" aria-label="Мала авантура" data-hub-art="island"></button>
     </div>
   </div>
 
@@ -392,20 +387,20 @@
     <h2 class="hub-sub-title">🧠 УЧЕЊЕ</h2>
     <p class="hub-intro">Сваки дан је прилика да откријеш нешто ново.</p>
     <div class="hub-grid">
-      <button class="hub-btn green" data-go="game-classroom" aria-label="Учионица">🏫</button>
-      <button class="hub-btn sky" data-go="game-tracing" aria-label="Писање">✏️</button>
-      <button class="hub-btn sky" data-go="game-animals" aria-label="Животиње">🐾</button>
-      <button class="hub-btn pink" data-go="game-shapes" aria-label="Облици">⭐</button>
-      <button class="hub-btn" data-go="game-counting" aria-label="Бројање">🔢</button>
-      <button class="hub-btn sky" data-go="game-coloring" aria-label="Бојење">🎨</button>
-      <button class="hub-btn" data-go="game-piano" aria-label="Клавир">🎹</button>
-      <button class="hub-btn green" data-go="game-compare" aria-label="Више или мање">⚖️</button>
-      <button class="hub-btn pink" data-go="game-sorting" aria-label="Разврставање">🧺</button>
-      <button class="hub-btn sky" data-go="game-phonics" aria-label="Слова и звуци">🔤</button>
-      <button class="hub-btn pink" data-go="game-sequencing" aria-label="Редослед">📆</button>
-      <button class="hub-btn sky" data-go="game-rhythm" aria-label="Ритам">🥁</button>
-      <button class="hub-btn green" data-go="game-spatial" aria-label="Простор">🧭</button>
-      <button class="hub-btn sky" data-go="game-maze" aria-label="Путања">🧩</button>
+      <button class="hub-btn green" data-go="game-classroom" aria-label="Учионица" data-hub-art="school"></button>
+      <button class="hub-btn sky" data-go="game-tracing" aria-label="Писање" data-hub-art="pencil"></button>
+      <button class="hub-btn sky" data-go="game-animals" aria-label="Животиње" data-hub-art="pawprint"></button>
+      <button class="hub-btn pink" data-go="game-shapes" aria-label="Облици" data-hub-art="star"></button>
+      <button class="hub-btn" data-go="game-counting" aria-label="Бројање" data-hub-art="apple"></button>
+      <button class="hub-btn sky" data-go="game-coloring" aria-label="Бојење" data-hub-art="flower"></button>
+      <button class="hub-btn" data-go="game-piano" aria-label="Клавир" data-hub-art="bell"></button>
+      <button class="hub-btn green" data-go="game-compare" aria-label="Више или мање" data-hub-art="medal"></button>
+      <button class="hub-btn pink" data-go="game-sorting" aria-label="Разврставање" data-hub-art="basket"></button>
+      <button class="hub-btn sky" data-go="game-phonics" aria-label="Слова и звуци" data-hub-art="notebook"></button>
+      <button class="hub-btn pink" data-go="game-sequencing" aria-label="Редослед" data-hub-art="clock"></button>
+      <button class="hub-btn sky" data-go="game-rhythm" aria-label="Ритам" data-hub-art="drum"></button>
+      <button class="hub-btn green" data-go="game-spatial" aria-label="Простор" data-hub-art="compass"></button>
+      <button class="hub-btn sky" data-go="game-maze" aria-label="Путања" data-hub-art="puzzle-piece"></button>
     </div>
   </div>
 
@@ -424,47 +419,60 @@
 <script src="shared/main.js"></script>
 <script>
   (function () {
-    // Give every activity a visible Serbian title while preserving its original
-    // data-go route, aria-label, icon asset and registry-driven navigation.
+    // One intentional painted illustration per activity. Avoid emoji composites:
+    // card artwork is a single offline-first asset, independent of the button label.
+    const HUB_ACTIVITY_ART = Object.freeze({
+  "game-explorer": "object-girl",
+  "game-driving": "driving-car-side",
+  "game-ocean": "fish",
+  "game-dino": "animal-dinosaur",
+  "game-space": "spaceship",
+  "game-candy": "wrapped-candy",
+  "game-memory": "playing-cards",
+  "game-puzzle": "puzzle-piece",
+  "game-racing3d": "car",
+  "game-fastcat": "cat",
+  "game-cat-forest": "cat-forest-cat",
+  "game-little_adventure": "island",
+  "game-classroom": "school",
+  "game-tracing": "pencil",
+  "game-animals": "pawprint",
+  "game-shapes": "star",
+  "game-counting": "apple",
+  "game-coloring": "flower",
+  "game-piano": "bell",
+  "game-compare": "medal",
+  "game-sorting": "basket",
+  "game-phonics": "notebook",
+  "game-sequencing": "clock",
+  "game-rhythm": "drum",
+  "game-spatial": "compass",
+  "game-maze": "puzzle-piece"
+});
     document.querySelectorAll('#hub-games .hub-btn, #hub-learning .hub-btn').forEach((button) => {
-      if (button.hidden || button.querySelector('.hub-label')) return;
+      if (button.hidden) return;
+      const stem = HUB_ACTIVITY_ART[button.dataset.go];
+      if (!stem) return;
       const artwork = document.createElement('span');
       artwork.className = 'hub-art';
-      while (button.firstChild) artwork.appendChild(button.firstChild);
+      const image = document.createElement('img');
+      image.className = 'hub-activity-icon';
+      image.src = window.Art ? window.Art.stemUrl(stem) : 'assets/art/' + stem + '.webp';
+      image.alt = '';
+      image.draggable = false;
+      artwork.appendChild(image);
       const label = document.createElement('span');
       label.className = 'hub-label';
       label.textContent = button.getAttribute('aria-label') || '';
-      button.append(artwork, label);
+      button.replaceChildren(artwork, label);
     });
     if (!window.Art) return;
-    const paintEl = (el) => {
-      const g = (el.textContent || '').trim();
-      if (g && g.length <= 4 && window.Art.url(g)) {
-        window.Art.fill(el, g);
-        return;
-      }
-      // Composite text: replace registered glyphs inline, keep the rest.
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-      const nodes = [];
-      while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.forEach((n) => {
-        const txt = n.nodeValue;
-        if (!txt || !txt.trim()) return;
-        const frag = document.createDocumentFragment();
-        let changed = false;
-        Array.from(txt).forEach((ch) => {
-          const u = window.Art.url(ch);
-          if (u) { const img = document.createElement('img'); img.className='art'; img.src=u; img.alt=''; img.draggable=false; frag.appendChild(img); changed = true; }
-          else frag.appendChild(document.createTextNode(ch));
-        });
-        if (changed) n.parentNode.replaceChild(frag, n);
-      });
+    const paintSingle = (el) => {
+      const glyph = (el.textContent || '').trim();
+      if (glyph && window.Art.url(glyph)) window.Art.fill(el, glyph);
     };
-    document.querySelectorAll('.hub-btn, .hub-tile .tile-emoji').forEach(paintEl);
-    document.querySelectorAll('.tile-emojis span').forEach((s) => {
-      const g = (s.textContent || '').trim();
-      if (g && window.Art.url(g)) window.Art.fill(s, g);
-    });
+    document.querySelectorAll('.hub-tile .tile-emoji').forEach(paintSingle);
+    document.querySelectorAll('.tile-emojis span').forEach(paintSingle);
   })();
 </script>
 </body>
