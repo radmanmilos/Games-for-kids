@@ -141,8 +141,13 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
 
   // photo() preset smoke (state valid after each)
   let photoOk = true;
-  for (const name of ['meadow-wide','shrine-wide','lighthouse']) {
-    const r = await h.evalv(`(function(){ try { window.__little_adventure.photo(${JSON.stringify(name)}); return window.__little_adventure.state().webgl === true; } catch(e){ return false; } })()`);
+  for (const name of ['meadow-wide', 'shrine-wide', 'lighthouse']) {
+    const expr = name === 'meadow-wide'
+      ? `(function(){ try { window.__little_adventure.photo("meadow-wide"); return window.__little_adventure.state().webgl === true; } catch(e){ return false; } })()`
+      : name === 'shrine-wide'
+        ? `(function(){ try { window.__little_adventure.photo("shrine-wide"); return window.__little_adventure.state().webgl === true; } catch(e){ return false; } })()`
+        : `(function(){ try { window.__little_adventure.photo("lighthouse"); return window.__little_adventure.state().webgl === true; } catch(e){ return false; } })()`;
+    const r = await h.evalv(expr);
     if (r !== true) { photoOk = false; console.log('  photo failed:', name, r); }
   }
   // Q-08: decoration placement exclusion (seeded, deterministic)

@@ -300,9 +300,11 @@ jobs:
         with:
           node-version: '22'
       - name: Capture landing, games and learning hubs at four viewports
+        env:
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           TASK_ID=474
-          if [[ "${{ github.event.head_commit.message }}" == *"476"* ]]; then TASK_ID=476; fi
+          if [[ "$HEAD_COMMIT_MESSAGE" == *"476"* ]]; then TASK_ID=476; fi
           node tools/screenshot.js --review=Screenshot_Review --pages=hub,hub-games,hub-learning --task="$TASK_ID"
         timeout-minutes: 15
       - name: Upload hub visual review
@@ -313,6 +315,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Commit refreshed hub screenshots and provenance
+        env:
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -321,7 +325,7 @@ jobs:
             echo "Petrin svet hub review screenshots are already current."
           else
             TASK_ID=474
-            if [[ "${{ github.event.head_commit.message }}" == *"476"* ]]; then TASK_ID=476; fi
+            if [[ "$HEAD_COMMIT_MESSAGE" == *"476"* ]]; then TASK_ID=476; fi
             git commit -m "chore(hub): refresh task ${TASK_ID} visual review battery [skip ci]"
             git fetch origin main
             git rebase origin/main
