@@ -191,6 +191,15 @@ check('Little Adventure visual states include a completed free-play review state
 const laVisualStatesMapped = /if \(rel === 'tools\/visual-states\.json'\) return \['little_adventure_smoke'\];/.test(runAllSrc);
 check('visual-state edits trigger the Little Adventure browser smoke', laVisualStatesMapped,
   laVisualStatesMapped ? 'visual-states.json maps to little_adventure_smoke' : 'missing affected-smoke mapping');
+const hubVisualJob = jobs && jobs.visual_hub ? jobs.visual_hub.join('\n') : '';
+const hubVisualGated = /contains\(github\.event\.head_commit\.message, 'hub'\)/.test(hubVisualJob) &&
+  /contains\(github\.event\.head_commit\.message, '474'\)/.test(hubVisualJob);
+check('Petrin svet hub visual review is limited to task 474 hub commits', hubVisualGated,
+  hubVisualGated ? 'task 474 hub-commit gate present' : 'missing hub/task gate');
+const hubVisualCapture = /--pages=hub,hub-games,hub-learning --task=474/.test(hubVisualJob) &&
+  /actions\/upload-artifact@v4/.test(hubVisualJob);
+check('hub visual review captures all three hub surfaces at the four standard viewports and uploads evidence', hubVisualCapture,
+  hubVisualCapture ? 'three surfaces + screenshot artifact present' : 'capture command or artifact upload missing');
 
 // 6. The publishing gate (task 274, user rule 2026-10-20). The old publisher
 //    was GitHub's internal "pages build deployment" (branch source): it
