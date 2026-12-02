@@ -190,7 +190,7 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
         const imgs = art ? [...art.querySelectorAll(':scope > img')] : [];
         if (imgs.length !== 1) { problems.push(button.dataset.go + ':expected-one-image-got-' + imgs.length); return; }
         const img = imgs[0];
-        if (!/\/assets\/art\//.test(new URL(img.src).pathname)) problems.push(button.dataset.go + ':not-shared-art');
+        if (!new URL(img.src).pathname.includes('/assets/art/')) problems.push(button.dataset.go + ':not-shared-art');
         if (!img.complete || img.naturalWidth === 0) problems.push(button.dataset.go + ':image-not-loaded');
         if (art.childElementCount !== 1 || art.textContent.trim()) problems.push(button.dataset.go + ':composite-content');
       });
@@ -487,7 +487,7 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
       const art = button.querySelector('.hub-art');
       const imgs = art ? [...art.querySelectorAll(':scope > img')] : [];
       if (imgs.length !== 1 || !imgs[0].complete || imgs[0].naturalWidth === 0 ||
-          !/\/assets\/art\//.test(new URL(imgs[0].src).pathname) ||
+          !new URL(imgs[0].src).pathname.includes('/assets/art/') ||
           art.childElementCount !== 1 || art.textContent.trim()) problems.push(button.dataset.go);
     });
     return { count: buttons.length, problems };
