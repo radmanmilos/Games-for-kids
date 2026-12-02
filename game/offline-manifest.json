@@ -387,21 +387,21 @@
     "sha256": "0ea13106982275dda311ea66ea1d2f8b3e242fed8c612f0343d4d6571f31d96c",
     "size": 23594
   },
-  "assets/art/hub-candy-match.svg": {
-    "sha256": "781a9cb9caf581142d11e2810b81cfad5ef90c9126ab4637361bed618d6cb640",
-    "size": 3531
-  },
-  "assets/art/hub-cat-forest.svg": {
-    "sha256": "5f6bbae21980f55c282476e8ebcec11db03090ce99c58dff5a10a89b36ced250",
-    "size": 2153
+  "assets/art/hub-little-explorer.svg": {
+    "sha256": "68f765c757a3d6f295922b46acdc31eb26164945a70d26e8d1305b0ad3f5e8b9",
+    "size": 2001
   },
   "assets/art/hub-fastcat.svg": {
     "sha256": "a1c745227f0b63ee4173e1e692d4bb6c49fdd2a2ef1a6c6768b8732cf8a8a67e",
     "size": 1941
   },
-  "assets/art/hub-little-explorer.svg": {
-    "sha256": "68f765c757a3d6f295922b46acdc31eb26164945a70d26e8d1305b0ad3f5e8b9",
-    "size": 2001
+  "assets/art/hub-cat-forest.svg": {
+    "sha256": "5f6bbae21980f55c282476e8ebcec11db03090ce99c58dff5a10a89b36ced250",
+    "size": 2153
+  },
+  "assets/art/hub-candy-match.svg": {
+    "sha256": "bcdd1727bda86eea16a20e5c1fe0ff13e9b205edcbfed65445b9ec6b60066358",
+    "size": 3293
   },
   "assets/art/hub-racing3d.svg": {
     "sha256": "827dcfa787f1d7d5c8ed750e2f1882272a8fe16da304dd23fa8c46c4106f75d7",
@@ -979,21 +979,21 @@
     "sha256": "086625d6bfcdb28bb32d193e307af8fe483bda143c9776b47486bdaca0564a4b",
     "size": 5952
   },
-  "assets/audio/speech/cetiri_krave.mp3": {
-    "sha256": "000aa17331896e02ebd8913e3a1c1fce2e64fd1a685f3d8e1b60dccd214a7ecf",
-    "size": 11904
-  },
   "assets/audio/speech/cetiri.mp3": {
     "sha256": "fb1529487ad4d2ae8dbffc89b65766c962f3ac08e8387e83d962af98d727d335",
     "size": 7872
   },
-  "assets/audio/speech/cetrnaest_slonova.mp3": {
-    "sha256": "a390def4d92d29759cc112caf33944be5d3f7c5a61529189783b456e1aa9cf5b",
-    "size": 15168
+  "assets/audio/speech/cetiri_krave.mp3": {
+    "sha256": "000aa17331896e02ebd8913e3a1c1fce2e64fd1a685f3d8e1b60dccd214a7ecf",
+    "size": 11904
   },
   "assets/audio/speech/cetrnaest.mp3": {
     "sha256": "48d7718b3d9734fc31a981ca4752f028edc88718fbe33aa804a0497ae0cae64a",
     "size": 10176
+  },
+  "assets/audio/speech/cetrnaest_slonova.mp3": {
+    "sha256": "a390def4d92d29759cc112caf33944be5d3f7c5a61529189783b456e1aa9cf5b",
+    "size": 15168
   },
   "assets/audio/speech/ch.mp3": {
     "sha256": "4feb0b289a85bc7f2bcca56ee0a0874388b24684a5604d2d9dbc1a59142fc2b9",
@@ -1031,29 +1031,29 @@
     "sha256": "e91d800f0513ec14b8782f2f37978126fe85562a0c7bcc99d3dbd921828d5432",
     "size": 6336
   },
-  "assets/audio/speech/deset_svinja.mp3": {
-    "sha256": "e3868efb2888c9d08489cba748a86b15ccfac80d34a27fc73323ffbd3513b6f3",
-    "size": 11136
-  },
   "assets/audio/speech/deset.mp3": {
     "sha256": "b9c0f740dee532183c63a53c40de4dc0cbc6a9962e1c498fe5c23d5515dcce9e",
     "size": 8064
   },
-  "assets/audio/speech/devet_zaba.mp3": {
-    "sha256": "fd1a25e0a80bea02b6b70c577b5d1afb4861085121e23355d479ca5a6c63f51d",
-    "size": 11328
+  "assets/audio/speech/deset_svinja.mp3": {
+    "sha256": "e3868efb2888c9d08489cba748a86b15ccfac80d34a27fc73323ffbd3513b6f3",
+    "size": 11136
   },
   "assets/audio/speech/devet.mp3": {
     "sha256": "45a30aac94a13ecbe71f3e7b8578bccbe9ca208c77c8746172abf956a46bfac4",
     "size": 7104
   },
-  "assets/audio/speech/devetnaest_svinja.mp3": {
-    "sha256": "08fb30fbcf04716ed045a5837b7d75fc4600c3116d8ddf00e5e16341fc261d1a",
-    "size": 13632
+  "assets/audio/speech/devet_zaba.mp3": {
+    "sha256": "fd1a25e0a80bea02b6b70c577b5d1afb4861085121e23355d479ca5a6c63f51d",
+    "size": 11328
   },
   "assets/audio/speech/devetnaest.mp3": {
     "sha256": "076bca4193f29e8cb537afc8c465979085fd510305f4284b8afeb4b273c700e0",
     "size": 10944
+  },
+  "assets/audio/speech/devetnaest_svinja.mp3": {
+    "sha256": "08fb30fbcf04716ed045a5837b7d75fc4600c3116d8ddf00e5e16341fc261d1a",
+    "size": 13632
   },
   "assets/audio/speech/dj.mp3": {
     "sha256": "321b3265457920482424f0c31806a7f49cdc967b2418ee1404b647cb075f77fd",
@@ -1067,29 +1067,29 @@
     "sha256": "4ad43f561e7d1f608c8ca4c1f6c40248401e9fab1e1ef8ca877ffcfda60936f8",
     "size": 7488
   },
-  "assets/audio/speech/dva_psa.mp3": {
-    "sha256": "6290971126f100c10f96d8ca6e023840000d29f6530ef409dfa928c0bb77ae54",
-    "size": 8448
-  },
   "assets/audio/speech/dva.mp3": {
     "sha256": "0b2a95d413e385931f174f73c414b24c789ceb7176036c631ad01622127a92e8",
     "size": 5952
   },
-  "assets/audio/speech/dvadeset_pasa.mp3": {
-    "sha256": "16bfdc7c8bbf1a83bdad4449d94103b288cbe536a91843307a17ed1f1aa5654d",
-    "size": 13632
+  "assets/audio/speech/dva_psa.mp3": {
+    "sha256": "6290971126f100c10f96d8ca6e023840000d29f6530ef409dfa928c0bb77ae54",
+    "size": 8448
   },
   "assets/audio/speech/dvadeset.mp3": {
     "sha256": "605f43808d4dbb1a95d0a41280d82b9c0396d539f8c3cb912bea50a8f98c159d",
     "size": 10176
   },
-  "assets/audio/speech/dvanaest_macaka.mp3": {
-    "sha256": "244acc1628c4e67c2a474582db575117d4b2acda08445e0b17fd156a6020694b",
-    "size": 15168
+  "assets/audio/speech/dvadeset_pasa.mp3": {
+    "sha256": "16bfdc7c8bbf1a83bdad4449d94103b288cbe536a91843307a17ed1f1aa5654d",
+    "size": 13632
   },
   "assets/audio/speech/dvanaest.mp3": {
     "sha256": "2169fe9b7e8fa1e4919b11cb4cd360f17e8c42d79927c4f68dbaebda321d6e15",
     "size": 9984
+  },
+  "assets/audio/speech/dvanaest_macaka.mp3": {
+    "sha256": "244acc1628c4e67c2a474582db575117d4b2acda08445e0b17fd156a6020694b",
+    "size": 15168
   },
   "assets/audio/speech/dz.mp3": {
     "sha256": "f0df23bc66204cdcecd9d4d1651e41f614e91042fa35b2b2dfa21a0a36e8cc7c",
@@ -1151,21 +1151,21 @@
     "sha256": "d9cd56bc055ed4dcf81860236342a92f71c3948b70abe25429ca9798baa849ed",
     "size": 15597
   },
-  "assets/audio/speech/jedan_pas.mp3": {
-    "sha256": "ba6ef1dda5dd8dccc76d5755d479fce27c7fe0297d5f8742653f30cd1dd49b6a",
-    "size": 9984
-  },
   "assets/audio/speech/jedan.mp3": {
     "sha256": "8bd0150223539c893dbbf8f5bcd2a4cfd57a446352c15ccc76b51180135494b0",
     "size": 7296
   },
-  "assets/audio/speech/jedanaest_pasa.mp3": {
-    "sha256": "2aae0e3aaade0c7f277520dd2af72d361fbb9faae0b9d2917b11141dcdb48758",
-    "size": 14208
+  "assets/audio/speech/jedan_pas.mp3": {
+    "sha256": "ba6ef1dda5dd8dccc76d5755d479fce27c7fe0297d5f8742653f30cd1dd49b6a",
+    "size": 9984
   },
   "assets/audio/speech/jedanaest.mp3": {
     "sha256": "da33cf47ee7f66ca61eb5171bd368e9ab9b087fda208144d15e386975db2286b",
     "size": 10176
+  },
+  "assets/audio/speech/jedanaest_pasa.mp3": {
+    "sha256": "2aae0e3aaade0c7f277520dd2af72d361fbb9faae0b9d2917b11141dcdb48758",
+    "size": 14208
   },
   "assets/audio/speech/jesen.mp3": {
     "sha256": "2779250d6ade63d9ae69a3093efc02e3143199d6688548e5c3a54b8fc178d1b4",
@@ -1291,21 +1291,21 @@
     "sha256": "66b120e4997fc1bcb7526493c3fcfa7a84c468a26d433ffcdab647363564a180",
     "size": 5760
   },
-  "assets/audio/speech/osam_konja.mp3": {
-    "sha256": "347b91d41aaa9f30110db063ea7eec1e576c7845a2a88d5c22aca8346dafd6ee",
-    "size": 10560
-  },
   "assets/audio/speech/osam.mp3": {
     "sha256": "6ad437fa689deaabffe511f37aec210bd0662e1846e1f21cd808193ee62c61dd",
     "size": 7488
   },
-  "assets/audio/speech/osamnaest_zaba.mp3": {
-    "sha256": "054c630223a732399ebcc5ad48f7760a54417393ff0de326f92b5ba2edb38586",
-    "size": 14016
+  "assets/audio/speech/osam_konja.mp3": {
+    "sha256": "347b91d41aaa9f30110db063ea7eec1e576c7845a2a88d5c22aca8346dafd6ee",
+    "size": 10560
   },
   "assets/audio/speech/osamnaest.mp3": {
     "sha256": "3cb8d58e6d419e43252e8f16e1af2aaa7426ecbb666f1564e94341a04fc5d6b5",
     "size": 10176
+  },
+  "assets/audio/speech/osamnaest_zaba.mp3": {
+    "sha256": "054c630223a732399ebcc5ad48f7760a54417393ff0de326f92b5ba2edb38586",
+    "size": 14016
   },
   "assets/audio/speech/ovca.mp3": {
     "sha256": "06648b5512eacbd5e8190607348eb3e3cbf2addbb63e5955437787417288b2d9",
@@ -1323,21 +1323,21 @@
     "sha256": "211f8f8eef4369ca4b682c2d53a155581dd16b16941a671ffe62c6d794f6fe7e",
     "size": 6912
   },
-  "assets/audio/speech/pet_slonova.mp3": {
-    "sha256": "d6609f0b2ccf9438e91177ee7dd89c4a2607cea30715d890d0ac18f1ff6124cf",
-    "size": 10368
-  },
   "assets/audio/speech/pet.mp3": {
     "sha256": "f636b46daa1956bfcd07a9135be28dbacfcb9122d01ba02795d1b3c227d82f05",
     "size": 5568
   },
-  "assets/audio/speech/petnaest_lavova.mp3": {
-    "sha256": "b3166243fe12414396221976560b98679fd648ccd4eaa9f7ac1d0c5d7e9ddc6d",
-    "size": 13056
+  "assets/audio/speech/pet_slonova.mp3": {
+    "sha256": "d6609f0b2ccf9438e91177ee7dd89c4a2607cea30715d890d0ac18f1ff6124cf",
+    "size": 10368
   },
   "assets/audio/speech/petnaest.mp3": {
     "sha256": "25dc6a710f79debf8b27af6859e6b16245637a8d5902e8662e47c13be62e1b60",
     "size": 8832
+  },
+  "assets/audio/speech/petnaest_lavova.mp3": {
+    "sha256": "b3166243fe12414396221976560b98679fd648ccd4eaa9f7ac1d0c5d7e9ddc6d",
+    "size": 13056
   },
   "assets/audio/speech/piramida.mp3": {
     "sha256": "fd22b9d6b2766ba57364595510e65d3196664ff3f46c7e1bd028529e2fa95d5f",
@@ -1367,41 +1367,41 @@
     "sha256": "f6e9364ca12d3f216c274bcb2c26c79159d8fcad2ee05fb30482f4b34a2a7a79",
     "size": 6720
   },
-  "assets/audio/speech/sedam_pataka.mp3": {
-    "sha256": "f0ca0b7608d69e8535fce47db483a29b869cfdd30aadbe0a4b931793ffbc69ca",
-    "size": 12480
-  },
   "assets/audio/speech/sedam.mp3": {
     "sha256": "2e9ea1b4d1da8cb224734c4814805ea1d9a4a33025308ab8c6e3b9f864e78598",
     "size": 8256
   },
-  "assets/audio/speech/sedamnaest_konja.mp3": {
-    "sha256": "c2b22149de405fc18f5fa2cdf54ac4ef88754961dfb37ec84ae4ca9eee250e90",
-    "size": 13824
+  "assets/audio/speech/sedam_pataka.mp3": {
+    "sha256": "f0ca0b7608d69e8535fce47db483a29b869cfdd30aadbe0a4b931793ffbc69ca",
+    "size": 12480
   },
   "assets/audio/speech/sedamnaest.mp3": {
     "sha256": "b32779c7e03cce5307c7ef645eb8ee248cc7e16e41a65f56230a7ef1b770b782",
     "size": 11328
   },
+  "assets/audio/speech/sedamnaest_konja.mp3": {
+    "sha256": "c2b22149de405fc18f5fa2cdf54ac4ef88754961dfb37ec84ae4ca9eee250e90",
+    "size": 13824
+  },
   "assets/audio/speech/sesir.mp3": {
     "sha256": "578ecb16e7d81915ae133b24cbd3756da4bcea15379e0168555503ba13436efd",
     "size": 8064
-  },
-  "assets/audio/speech/sesnaest_pataka.mp3": {
-    "sha256": "1262d1537022b43ff0bc6eea301eafeaf1c3f25a857e74c4d06b91721cff1723",
-    "size": 14400
   },
   "assets/audio/speech/sesnaest.mp3": {
     "sha256": "0733f31c21d96c3b11ec963ee39455e7717bd2168aecb3f4c9595fa753d748e2",
     "size": 9984
   },
-  "assets/audio/speech/sest_lavova.mp3": {
-    "sha256": "d1c09853dd313a6ef0101834a0593c7d7bd01cbaf8b44fb972eec9e82adfc938",
-    "size": 10944
+  "assets/audio/speech/sesnaest_pataka.mp3": {
+    "sha256": "1262d1537022b43ff0bc6eea301eafeaf1c3f25a857e74c4d06b91721cff1723",
+    "size": 14400
   },
   "assets/audio/speech/sest.mp3": {
     "sha256": "cbcf49fb2b07ac5d9adccc9b2510ba37c406b67e58d5e4849aafa1e4ad6ffc65",
     "size": 7680
+  },
+  "assets/audio/speech/sest_lavova.mp3": {
+    "sha256": "d1c09853dd313a6ef0101834a0593c7d7bd01cbaf8b44fb972eec9e82adfc938",
+    "size": 10944
   },
   "assets/audio/speech/sh.mp3": {
     "sha256": "a9aa097a1a330ab077d6709904a270ef924c2c5bf16fc8d4563e5d3f646900f2",
@@ -1435,21 +1435,21 @@
     "sha256": "570df53ecc7b6d3103fbb0f3634033253573943ebbfbd5921ba2e5a87857b096",
     "size": 7104
   },
-  "assets/audio/speech/tri_macke.mp3": {
-    "sha256": "950dad6719542b845807346acb065898198ddfd529cab3f713ff0952745ec0f1",
-    "size": 9600
-  },
   "assets/audio/speech/tri.mp3": {
     "sha256": "88a52fbf5dcb2b9718b584b6dd3caeff23c32f031519624480703dde54ce8164",
     "size": 6144
   },
-  "assets/audio/speech/trinaest_krava.mp3": {
-    "sha256": "0f412d78503803a81afd692207c6e23ffdf57567414fea8326e2422e40bfbc6a",
-    "size": 13056
+  "assets/audio/speech/tri_macke.mp3": {
+    "sha256": "950dad6719542b845807346acb065898198ddfd529cab3f713ff0952745ec0f1",
+    "size": 9600
   },
   "assets/audio/speech/trinaest.mp3": {
     "sha256": "867846139cf388f411492ac170ac0dfca683a4f0c951d10466367fff633daf7b",
     "size": 9600
+  },
+  "assets/audio/speech/trinaest_krava.mp3": {
+    "sha256": "0f412d78503803a81afd692207c6e23ffdf57567414fea8326e2422e40bfbc6a",
+    "size": 13056
   },
   "assets/audio/speech/trougao.mp3": {
     "sha256": "84622fa35d2f3ff72ac7446dca91528cbe3135ffac4784fe8a83ef37b4a387f7",
@@ -1559,30 +1559,6 @@
     "sha256": "e01106f9d7d7e730e6df2937e9072a838b8de961cfcf64a800d8076db26eeaf9",
     "size": 729411
   },
-  "assets/images/explorer_kitty/01_idle_right.png": {
-    "sha256": "223e3e0236f521eb962fd066cf085a67c6ad07c9c3a07d705b2e10c57733a83f",
-    "size": 95629
-  },
-  "assets/images/explorer_kitty/02_walk_right.png": {
-    "sha256": "8a10abc385d0312ed268b303c80ae437a57c8149a65cf6734cdb39e6f7a131db",
-    "size": 81214
-  },
-  "assets/images/explorer_kitty/03_run_right.png": {
-    "sha256": "49a484931293d1f46411b101c2aa9a988d8ae44f5e2437e3e9090ae0298265b8",
-    "size": 77769
-  },
-  "assets/images/explorer_kitty/04_idle_right_b.png": {
-    "sha256": "e08086a20ff2c8a9186a6fbcdbc9537c1fde0e98e30e6f8ed26edc0d2a06127a",
-    "size": 92177
-  },
-  "assets/images/explorer_kitty/05_jump_right.png": {
-    "sha256": "6e546ac09f12e900d9759160bfa09382fcfa1d73e57d9b7226f7cf02e5a3cd02",
-    "size": 74695
-  },
-  "assets/images/explorer_kitty/06_idle_right_c.png": {
-    "sha256": "6fc288b1b13420ef37dd40fbf879400305c37c19c6ad62ea356345fa424c0249",
-    "size": 90262
-  },
   "assets/images/explorer/01_idle_right.png": {
     "sha256": "2b57af337ea4cfd0bc1f762062a35f91fc42e7e9c6b7e77774670acdd1350c4d",
     "size": 78697
@@ -1606,6 +1582,30 @@
   "assets/images/explorer/06_idle_right_c.png": {
     "sha256": "8000439cfdaa764f0fb75522aeaa79b4eb45962c6ad09d8e4a6c687e984166c1",
     "size": 75758
+  },
+  "assets/images/explorer_kitty/01_idle_right.png": {
+    "sha256": "223e3e0236f521eb962fd066cf085a67c6ad07c9c3a07d705b2e10c57733a83f",
+    "size": 95629
+  },
+  "assets/images/explorer_kitty/02_walk_right.png": {
+    "sha256": "8a10abc385d0312ed268b303c80ae437a57c8149a65cf6734cdb39e6f7a131db",
+    "size": 81214
+  },
+  "assets/images/explorer_kitty/03_run_right.png": {
+    "sha256": "49a484931293d1f46411b101c2aa9a988d8ae44f5e2437e3e9090ae0298265b8",
+    "size": 77769
+  },
+  "assets/images/explorer_kitty/04_idle_right_b.png": {
+    "sha256": "e08086a20ff2c8a9186a6fbcdbc9537c1fde0e98e30e6f8ed26edc0d2a06127a",
+    "size": 92177
+  },
+  "assets/images/explorer_kitty/05_jump_right.png": {
+    "sha256": "6e546ac09f12e900d9759160bfa09382fcfa1d73e57d9b7226f7cf02e5a3cd02",
+    "size": 74695
+  },
+  "assets/images/explorer_kitty/06_idle_right_c.png": {
+    "sha256": "6fc288b1b13420ef37dd40fbf879400305c37c19c6ad62ea356345fa424c0249",
+    "size": 90262
   },
   "assets/lib/three.module.min.js": {
     "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee",
