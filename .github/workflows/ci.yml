@@ -279,11 +279,11 @@ jobs:
   # ---------------------------------------------------------------------------
   # Job F — Petrin svet hub visual review. The launcher is a set of three
   # surfaces inside index.html, so refresh all three at the four standard
-  # phone/tablet viewports whenever task 474 changes the hub.
+  # phone/tablet viewports for hub tasks 474 and 476.
   # ---------------------------------------------------------------------------
   visual_hub:
     name: Petrin svet hub visual review (4 viewports, 3 surfaces)
-    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'hub') && contains(github.event.head_commit.message, '474') }}
+    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'hub') && (contains(github.event.head_commit.message, '474') || contains(github.event.head_commit.message, '476')) }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -300,7 +300,10 @@ jobs:
         with:
           node-version: '22'
       - name: Capture landing, games and learning hubs at four viewports
-        run: node tools/screenshot.js --review=Screenshot_Review --pages=hub,hub-games,hub-learning --task=474
+        run: |
+          TASK_ID=474
+          if [[ "${{ github.event.head_commit.message }}" == *"476"* ]]; then TASK_ID=476; fi
+          node tools/screenshot.js --review=Screenshot_Review --pages=hub,hub-games,hub-learning --task="$TASK_ID"
         timeout-minutes: 15
       - name: Upload hub visual review
         uses: actions/upload-artifact@v4
@@ -317,7 +320,9 @@ jobs:
           if git diff --cached --quiet; then
             echo "Petrin svet hub review screenshots are already current."
           else
-            git commit -m "chore(hub): refresh task 474 visual review battery [skip ci]"
+            TASK_ID=474
+            if [[ "${{ github.event.head_commit.message }}" == *"476"* ]]; then TASK_ID=476; fi
+            git commit -m "chore(hub): refresh task ${TASK_ID} visual review battery [skip ci]"
             git fetch origin main
             git rebase origin/main
             git push origin HEAD:main
