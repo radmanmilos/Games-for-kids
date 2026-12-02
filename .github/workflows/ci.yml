@@ -277,6 +277,53 @@ jobs:
           retention-days: 14
 
   # ---------------------------------------------------------------------------
+  # Job F — Petrin svet hub visual review. The launcher is a set of three
+  # surfaces inside index.html, so refresh all three at the four standard
+  # phone/tablet viewports whenever task 474 changes the hub.
+  # ---------------------------------------------------------------------------
+  visual_hub:
+    name: Petrin svet hub visual review (4 viewports, 3 surfaces)
+    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'hub') && contains(github.event.head_commit.message, '474') }}
+    needs: [setup, fast, smoke, release]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency:
+      group: petrin-svet-hub-review-main
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Capture landing, games and learning hubs at four viewports
+        run: node tools/screenshot.js --review=Screenshot_Review --pages=hub,hub-games,hub-learning --task=474
+        timeout-minutes: 15
+      - name: Upload hub visual review
+        uses: actions/upload-artifact@v4
+        with:
+          name: petrin-svet-hub-visual-review
+          path: resources/General_reviews/Screenshot_Review/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Commit refreshed hub screenshots and provenance
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resources/General_reviews/Screenshot_Review
+          if git diff --cached --quiet; then
+            echo "Petrin svet hub review screenshots are already current."
+          else
+            git commit -m "chore(hub): refresh task 474 visual review battery [skip ci]"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+
+  # ---------------------------------------------------------------------------
   # Job F — extended / manual. Expensive, so it never runs on every push.
   # ---------------------------------------------------------------------------
   extended:
@@ -317,7 +364,7 @@ jobs:
   # ---------------------------------------------------------------------------
   pages:
     name: Deploy Pages (docs/ only when every gate is green)
-    needs: [setup, fast, smoke, release, visual, visual_little_adventure, extended]
+    needs: [setup, fast, smoke, release, visual, visual_little_adventure, visual_hub, extended]
     if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     # Never let a stuck publisher hold the group; queue order keeps an older
