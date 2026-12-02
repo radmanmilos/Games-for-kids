@@ -1,21 +1,23 @@
 # Project status
 
-Updated: 2026-12-01
+Updated: 2026-12-02
 Repository: radmanmilos/Games-for-kids
 Branch: main
-Release: version 4.0.6 (Little Explorer tap controls fix; pushed to main by the owner's explicit request).
+Release: version 4.0.6 (Task 476 changes hub artwork only; no game-logic or version bump).
 
 ## Current state
 
-- Code gates for 4.0.6 are green locally: `node tools/kitty_smoke.js` 55/0 (including a real button-click displacement check), `node tools/check_fast.js` 10/10. Offline inventories and the `docs/` mirror were regenerated after the manifest version bump; the fast gate confirms both are current.
-- CI 46660829669 on the previous head passed Fast, all 33 smoke legs, Release QA, CodeQL and the 40-capture Little Adventure visual review job (10 states × 4 viewports, all files present in the artifact). Only Deploy Pages failed: `actions/upload-pages-artifact@v5` succeeded (51 MB artifact), then `actions/deploy-pages@v5` reported a transient artifact-metadata API error. No code failure; the next push reruns deployment.
-- Task 470 (Little Adventure Level 1 completability) is closed: all three seeds finish (88.7/167.8/94.3 sim-s), logic smoke 126/0, level smoke 7/0, CI green on `55ecf40`/`46455996330`.
-- Task 471 (Little Adventure environment/character/camera polish, 4.0.5) is closed for automatable work: Q-19 shadows, Q-20 halos, Q-21 completion status, Q-22/Q-23 capture guards and the completion-beam fixes are on `main`. CI 46657168771 and 46639165897 are green; the 46660829669 visual battery captured all states. Remaining visual/device/child gates are owner-run.
-- Task 472 (this release) fixed the Little Explorer ◀/▶/jump buttons: taps now hold the input for 160 ms and click-only activation works; audio init can no longer suppress the key write. README, project game notes, tools README, manifest version and generated mirrors are updated.
-- Cat Forest tasks 468/469 are done; task 467 retains owner visual/device/child gates. Little Explorer art/gate work (435–452) remains as listed in `project/tasks/ACTIVE.md`.
+- Task 476 is complete: five new self-contained SVG hub illustrations represent Little Explorer, Fast Cat, Cat Forest, Candy Match and Racing 3D. The five routes load their assigned art; activity routes and labels are unchanged.
+- Both game/ and docs/ contain the SVG assets. The offline manifests and service-worker cache lists are synchronized; the index checksum and all five SVG checksums/sizes were refreshed.
+- tools/hub_smoke.js now verifies the intended artwork for the five routes. CI run 46914648135 passed Setup, Fast, the dedicated Petrin svet hub visual review and Deploy Pages.
+- The screenshot battery captured the landing, Games and Learning hubs at phone portrait, phone landscape, tablet portrait and tablet landscape. The 12 screenshots and provenance were committed by d24111f749fd213fc04cec5e074587dbd8ebb0e5 in resources/General_reviews/Screenshot_Review/. The Games hub screenshots were visually inspected; the five new icons are distinct, contained and readable at all four viewports.
+- Task 474's earlier hub redesign was also visually reviewed; the user reported that those screenshots looked good.
+- The extended Chromium/WebKit matrix, Release QA, Little Adventure visual review, Cat Forest visual review and affected smoke matrix were skipped by this push workflow. They are not claimed as run.
+- Pages deployment succeeded. Current main head at this status update: d24111f749fd213fc04cec5e074587dbd8ebb0e5.
 
 ## Verification discipline
 
-- Fast gate and the canonical game smoke were run locally after the final code change; generated artifacts were rebuilt with `node tools/build_offline.js` and `bash tools/sync-docs.sh`, never hand-edited.
-- `node tools/check_release.js` finished green: 41 tools, 1751 checks, 0 fail. Two earlier full-battery runs had only load flakes in untouched games (classroom, puzzle, racing3d, parent); each passed on isolated rerun. Validation state is recorded in `tools/.cache/task472-validation.md`. Post-push CI verification is the last automated check.
-- No real-tablet, audio-listening, accessibility or child-playtest claim is made here. Those are tracked in task 473 and are the only work left for the owner.
+- CI Fast passed syntax, registry/metadata, workflow validation, generated artifacts, offline inventory, art integrity and hub smoke.
+- The dedicated hub visual-review job passed and uploaded artifact petrin-svet-hub-visual-review (run 46914648135).
+- No local repository test suite, extended cross-browser matrix, Release QA, real-device test, child play-test, audio-listening test or owner aesthetic sign-off for the new illustrations is claimed.
+- The new illustrations are stylized hub artwork rather than exact crops of the runtime sprite sheets; the user explicitly requested the artwork generation and commit/push, but separate aesthetic approval of this latest set has not yet been recorded.
