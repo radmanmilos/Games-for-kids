@@ -299,6 +299,10 @@
 #hub-games .hub-btn:not(.sky):not(.green):not(.pink):not(.kitty):not(.matching),#hub-learning .hub-btn:not(.sky):not(.green):not(.pink){background:linear-gradient(150deg,#fff1c9,#ffe1a1);}
 #hub-games .hub-art,#hub-learning .hub-art{display:flex;align-items:center;justify-content:center;width:100%;min-height:78px;flex:1 1 auto;color:var(--hub-ink);font-size:clamp(43px,6vw,70px);line-height:1;filter:drop-shadow(0 5px 2px rgba(67,54,91,.12));}
 #hub-games .hub-art img,#hub-learning .hub-art img{display:block;width:100%;height:100%;max-height:94px;object-fit:contain;pointer-events:none;}
+/* Keep the candy-memory card's four painted faces in a compact 2×2 grid. */
+#hub-games .hub-art .matching-icon{display:grid;grid-template-columns:repeat(2,auto);grid-template-rows:repeat(2,auto);align-items:center;justify-items:center;gap:2px 5px;font-size:25px;line-height:1;}
+#hub-games .hub-art .matching-icon br{display:none;}
+#hub-games .hub-art .matching-icon img{width:26px;height:26px;max-width:none;max-height:26px;}
 #hub-games .hub-label,#hub-learning .hub-label{display:flex;align-items:center;justify-content:center;width:100%;min-height:2.35em;color:var(--hub-ink);font-size:clamp(13px,1.35vw,17px);font-weight:700;line-height:1.18;text-align:center;letter-spacing:.005em;overflow-wrap:anywhere;}
 @media(hover:hover){#hub-games .hub-btn:hover,#hub-learning .hub-btn:hover{transform:translateY(-4px);filter:saturate(1.06);box-shadow:0 8px 0 rgba(67,54,91,.08),0 16px 26px rgba(67,54,91,.14);}}
 #hub-games .hub-btn:active,#hub-learning .hub-btn:active{transform:translateY(2px) scale(.985);box-shadow:0 2px 0 rgba(67,54,91,.10),0 5px 12px rgba(67,54,91,.08);}
@@ -327,6 +331,8 @@
   #hub-games .hub-btn,#hub-learning .hub-btn{height:72px;min-height:72px;aspect-ratio:auto;padding:5px 6px;gap:3px;border-radius:14px;}
   #hub-games .hub-art,#hub-learning .hub-art{min-height:30px;font-size:32px;}
   #hub-games .hub-art img,#hub-learning .hub-art img{max-height:38px;}
+  #hub-games .hub-art .matching-icon{gap:1px 3px;font-size:14px;}
+  #hub-games .hub-art .matching-icon img{width:15px;height:15px;max-height:15px;}
   #hub-games .hub-label,#hub-learning .hub-label{min-height:2em;font-size:11px;line-height:1.05;}
 }
 @media(prefers-reduced-motion:reduce){.hub-tile,#hub-games .hub-btn,#hub-learning .hub-btn{transition:none!important;}}

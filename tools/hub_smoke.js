@@ -168,6 +168,20 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
     check(id + ': phone grid reachable (no horizontal overflow, ≥44px targets, all tiles on screen after scroll)',
       geom.n > 0 && geom.outsideX === 0 && geom.docScrollW <= geom.iw && geom.minSide >= 44 &&
       geom.scrollReachable, JSON.stringify(geom));
+    const artClear = JSON.parse(await h.evalv(`JSON.stringify((() => {
+      const root = document.getElementById('${id}');
+      const problems = [];
+      root.querySelectorAll('.hub-grid .hub-btn:not([hidden])').forEach(button => {
+        const art = button.querySelector('.hub-art'), label = button.querySelector('.hub-label');
+        if (!art || !label) { problems.push(button.dataset.go + ':missing-art-or-label'); return; }
+        const ar = art.getBoundingClientRect(), lr = label.getBoundingClientRect();
+        if (ar.bottom > lr.top + 1) problems.push(button.dataset.go + ':art-box');
+        art.querySelectorAll('img').forEach(img => { if (img.getBoundingClientRect().bottom > lr.top + 1) problems.push(button.dataset.go + ':image-over-label'); });
+      });
+      return { count: root.querySelectorAll('.hub-grid .hub-btn:not([hidden])').length, problems };
+    })())`));
+    check(id + ': phone activity artwork stays clear of every Serbian label',
+      artClear.count === geom.n && artClear.problems.length === 0, JSON.stringify(artClear));
   }
   await h.c.send('Emulation.setDeviceMetricsOverride', { width: 1100, height: 700, deviceScaleFactor: 1, mobile: false });
   await h.evalv(`window.goTo('hub'); true`);
@@ -438,6 +452,18 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
   })())`);
   const S = JSON.parse(shortVp);
   check('short landscape (844x390): every visible games button is inside the viewport, racing3d included', S.bad.length === 0 && S.racing3dBottom <= S.vh + 1, shortVp);
+  const shortArt = JSON.parse(await h.evalv(`JSON.stringify((() => {
+    const problems = [];
+    document.querySelectorAll('#hub-games .hub-btn:not([hidden])').forEach(button => {
+      const art = button.querySelector('.hub-art'), label = button.querySelector('.hub-label');
+      if (!art || !label) { problems.push(button.dataset.go + ':missing-art-or-label'); return; }
+      const lr = label.getBoundingClientRect();
+      if (art.getBoundingClientRect().bottom > lr.top + 1) problems.push(button.dataset.go + ':art-box');
+      art.querySelectorAll('img').forEach(img => { if (img.getBoundingClientRect().bottom > lr.top + 1) problems.push(button.dataset.go + ':image-over-label'); });
+    });
+    return { count: document.querySelectorAll('#hub-games .hub-btn:not([hidden])').length, problems };
+  })())`));
+  check('short landscape (844x390): composite artwork clears all activity labels', shortArt.problems.length === 0, JSON.stringify(shortArt));
 
   // V21 (§39) — semantic-motion gate. Decorative infinite motion (hub bob/drift,
   // explorer jump pulse, dino advPulse, candy starGlow) failed the spec's tests
