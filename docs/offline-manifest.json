@@ -1968,8 +1968,8 @@
     "size": 20395
   },
   "games/cat_forest.js": {
-    "sha256": "5f1fce268f9729bd5d15fdf1fac4c9ab65b9e47286b364ad06047ef55a5d18bd",
-    "size": 88468
+    "sha256": "e4d3e31c9650691b9004e64ec6a727b18c5e2c9c0f5a441ef59d06d1db877ca5",
+    "size": 88558
   },
   "games/classroom.js": {
     "sha256": "12d741c329ab9e7f85439dc1fd9136b740910f36e7ea6f363657deb7093f6713",
@@ -2044,8 +2044,8 @@
     "size": 19146
   },
   "games/little_adventure.mjs": {
-    "sha256": "c5e2101a2ad470c5925b1ba04ff3b244ef77a4eeb50ec6554fe226567f27f15c",
-    "size": 92973
+    "sha256": "308af97decbec2c1a7d3ce1f68ad9b4e23890cea26f356c9d8df15c27f06979a",
+    "size": 93340
   },
   "games/maze.js": {
     "sha256": "78fc91cd8afbc36f55d5a339ccd66431577b104b70219592841b52e3023800c0",
@@ -2104,8 +2104,8 @@
     "size": 17659
   },
   "index.html": {
-    "sha256": "eb10084d795405d984b87635b550ab7eb6fbd90b56c41a08ee56fd9ff0d2b557",
-    "size": 31633
+    "sha256": "9bb341570a1e85880b0fb05e898843c30ec37823e7ff1d2a16099e19b9b05f5c",
+    "size": 31707
   },
   "manifest.json": {
     "sha256": "37b2c08ca1f928cb898ef304e6ba8683bf5703591567546e1db2c9236abb7040",
@@ -2128,8 +2128,8 @@
     "size": 14607
   },
   "pages/cat_forest.html": {
-    "sha256": "09309990c23a5887bac84dd17b0ebf36d88f1a0653da08590380c81e1701c1e3",
-    "size": 34534
+    "sha256": "aa11e59f57f0d86cf1cca3da444d74f79244e51109e3665c04164abe72177725",
+    "size": 34554
   },
   "pages/classroom.html": {
     "sha256": "7a9245cc1193d5c9a3ff7662399632a9cbb144269138954d2ee044cd913d2b16",

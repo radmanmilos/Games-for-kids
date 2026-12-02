@@ -320,7 +320,7 @@
     cursor:pointer;font-size:clamp(48px,9vmin,76px);display:none;place-items:center;}
   #cf-fishing-spot{top:66%;}
   #cf-gather-spot{top:72%;}
-  #cf-fishing-spot::before{content:"🐟";}
+  #cf-fishing-spot::before{content:attr(data-e);}
   #cf-gather-spot::before{content:"🪵";}
   #app[data-scene="pond"] #cf-fishing-spot,
   #app[data-scene="woodland"] #cf-gather-spot{display:grid;}
@@ -493,7 +493,7 @@
     <button id="cf-pond-back" aria-label="Назад у село"></button>
     <button id="cf-wood-back" aria-label="Назад у село"></button>
     <button id="cf-workshop-back" aria-label="Назад у село"></button>
-    <button id="cf-fishing-spot" aria-label="Улови рибу"></button>
+    <button id="cf-fishing-spot" data-e="🐟" aria-label="Улови рибу"></button>
     <div id="cf-fish-basket" class="cf-resource-basket" aria-hidden="true"></div>
     <button id="cf-gather-spot" aria-label="Сакупи дрва"></button>
     <div id="cf-wood-basket" class="cf-resource-basket" aria-hidden="true"></div>

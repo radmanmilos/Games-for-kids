@@ -649,7 +649,8 @@
       document.querySelectorAll('.cf-tree'),
       document.querySelectorAll('.cf-star'),
       document.querySelectorAll('.cf-book-empty'),
-      [els.rainBtn]
+      [els.rainBtn],
+      [els.pondSpot]
     ];
     for (var l = 0; l < lists.length; l++) {
       for (var i = 0; i < lists[l].length; i++) {
@@ -1462,7 +1463,7 @@ var WOOD_BASKET_CAP = 50;
       drag.moved = true;
       var r = drag.el.getBoundingClientRect();
       var g = drag.el.cloneNode(true);
-      g.className = 'cf-treat cf-ghost'; // size rules only — no live classes
+      g.className = 'cf-treat cf-ghost' + (drag.el.classList.contains('art-painted') ? ' art-painted' : ''); // size rules only — no live classes
       g.removeAttribute('aria-pressed');
       g.setAttribute('aria-hidden', 'true');
       g.setAttribute('tabindex', '-1');

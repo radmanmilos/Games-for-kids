@@ -290,6 +290,7 @@
 .hub-intro{margin:9px auto 0;text-align:center;color:var(--hub-muted);font-size:clamp(14px,1.8vw,18px);line-height:1.45;}
 #hub-games .hub-grid,#hub-learning .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:clamp(12px,1.8vw,22px);align-items:stretch;justify-items:stretch;width:min(1160px,100%);margin:clamp(20px,3vh,30px) auto 0;padding:8px 4px 40px;}
 #hub-games .hub-btn,#hub-learning .hub-btn{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;width:100%;height:auto;min-height:150px;aspect-ratio:1.04;padding:14px 12px 12px;border:2px solid rgba(255,255,255,.96);border-radius:23px;overflow:hidden;color:var(--hub-ink);box-shadow:0 5px 0 rgba(67,54,91,.10),0 10px 22px rgba(67,54,91,.09),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s ease,filter .18s ease;}
+#hub-games .hub-btn[hidden],#hub-learning .hub-btn[hidden]{display:none;}
 #hub-games .hub-btn::before,#hub-learning .hub-btn::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.62),transparent 43%);pointer-events:none;}
 #hub-games .hub-btn.sky,#hub-learning .hub-btn.sky{background:linear-gradient(150deg,#d9f3ff,#a9def2);}
 #hub-games .hub-btn.green,#hub-learning .hub-btn.green{background:linear-gradient(150deg,#e1f5d5,#b6e5b2);}

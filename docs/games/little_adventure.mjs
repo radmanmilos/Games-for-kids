@@ -460,6 +460,9 @@ window.startlittle_adventure = function startlittle_adventure() {
     }
     const input = { sx: 0, sy: 0, swing: false, shield: false };
     let keyX = 0, keyY = 0;
+    const keysDown = new Set();
+    let stickActive = false;
+    function clearKeys() { keysDown.clear(); keyX = 0; keyY = 0; }
     let forceSlow = false;
     let lastFrame = performance.now();
     let frameMs = 16;
@@ -809,6 +812,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       window.pointerDrag(stickZone, {
         down(e) {
           stickOrigin = { x: e.clientX, y: e.clientY };
+          stickActive = true;
           stickBase.style.display = 'block';
           stickBase.style.left = e.clientX + 'px';
           stickBase.style.top = e.clientY + 'px';
@@ -827,12 +831,14 @@ window.startlittle_adventure = function startlittle_adventure() {
         },
         up() {
           stickOrigin = null;
+          stickActive = false;
           input.sx = 0; input.sy = 0;
           stickBase.style.display = 'none';
           stickKnob.style.display = 'none';
         },
         cancel() {
           stickOrigin = null;
+          stickActive = false;
           input.sx = 0; input.sy = 0;
           stickBase.style.display = 'none';
           stickKnob.style.display = 'none';
@@ -854,7 +860,6 @@ window.startlittle_adventure = function startlittle_adventure() {
 
       const keyMap = { ArrowUp: [0,-1], ArrowDown: [0,1], ArrowLeft: [-1,0], ArrowRight: [1,0],
         w: [0,-1], s: [0,1], a: [-1,0], d: [1,0], W: [0,-1], S: [0,1], A: [-1,0], D: [1,0] };
-      const keysDown = new Set();
       function updateKeys() {
         keyX = 0; keyY = 0;
         for (const k of keysDown) {
@@ -1610,7 +1615,11 @@ if (!sheetRoot.visible) {
       if (!paused && !gallery && game) {
         const sm = Math.hypot(input.sx, input.sy);
         const km = Math.hypot(keyX, keyY);
-        if (km > sm) { input.sx = keyX; input.sy = keyY; }
+        if (stickActive) {
+          if (km > sm) { input.sx = keyX; input.sy = keyY; }
+        } else {
+          input.sx = keyX; input.sy = keyY;
+        }
         if (dragHint && dragHint.style.display !== 'none' && (Math.abs(input.sx)+Math.abs(input.sy) > 0.05)) hideDragHint(true);
         stepGame(frameMs);
       }
@@ -1645,12 +1654,12 @@ if (!sheetRoot.visible) {
       paused = false;
     }, false);
 
-    window.addEventListener('blur', () => { paused = true; input.sx = 0; input.sy = 0; input.swing = false; input.shield = false; const po = document.getElementById('i3d-pause'); if (po) po.style.display = 'flex'; });
+    window.addEventListener('blur', () => { paused = true; input.sx = 0; input.sy = 0; input.swing = false; input.shield = false; clearKeys(); stickActive = false; const po = document.getElementById('i3d-pause'); if (po) po.style.display = 'flex'; });
     document.addEventListener('contextmenu', (e) => e.preventDefault());
     document.addEventListener('visibilitychange', () => {
       const ac = window.audioBuses && window.audioBuses.getAudioContext ? window.audioBuses.getAudioContext() : null;
       if (document.hidden) {
-        paused = true; input.sx = 0; input.sy = 0; input.swing = false; input.shield = false;
+        paused = true; input.sx = 0; input.sy = 0; input.swing = false; input.shield = false; clearKeys(); stickActive = false;
         const po = document.getElementById('i3d-pause'); if (po) po.style.display = 'flex';
         if (ac && ac.state === 'running' && ac.suspend) ac.suspend().catch(() => {});
       } else if (ac && ac.state === 'suspended' && ac.resume) {
@@ -1659,7 +1668,7 @@ if (!sheetRoot.visible) {
     });
 
     const pauseOverlay = document.getElementById('i3d-pause');
-    if (pauseOverlay) pauseOverlay.addEventListener('click', () => { pauseOverlay.style.display = 'none'; paused = false; });
+    if (pauseOverlay) pauseOverlay.addEventListener('click', () => { pauseOverlay.style.display = 'none'; paused = false; clearKeys(); });
     function disposeObject(obj) {
       if (!obj) return;
       if (obj.geometry) obj.geometry.dispose();
