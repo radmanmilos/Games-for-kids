@@ -387,25 +387,25 @@
     "sha256": "0ea13106982275dda311ea66ea1d2f8b3e242fed8c612f0343d4d6571f31d96c",
     "size": 23594
   },
-  "assets/art/hub-candy-match.svg": {
-    "sha256": "bcdd1727bda86eea16a20e5c1fe0ff13e9b205edcbfed65445b9ec6b60066358",
-    "size": 3293
+  "assets/art/hub-candy-match.webp": {
+    "sha256": "fa2203cb05a34c88b7a806ccb6983f1d61434f50d8603342d522f70b11f2d7be",
+    "size": 24910
   },
-  "assets/art/hub-cat-forest.svg": {
-    "sha256": "5f6bbae21980f55c282476e8ebcec11db03090ce99c58dff5a10a89b36ced250",
-    "size": 2153
+  "assets/art/hub-cat-forest.webp": {
+    "sha256": "96236da2600ffb3d00125522c34863f17e8e99ed3f09112871ae3bf7bdf346fc",
+    "size": 22436
   },
-  "assets/art/hub-fastcat.svg": {
-    "sha256": "a1c745227f0b63ee4173e1e692d4bb6c49fdd2a2ef1a6c6768b8732cf8a8a67e",
-    "size": 1941
+  "assets/art/hub-fastcat.webp": {
+    "sha256": "0fcb20a2542f35503bce387e42a8983a65840b92e46158e89261fd66bec476d2",
+    "size": 21868
   },
-  "assets/art/hub-little-explorer.svg": {
-    "sha256": "68f765c757a3d6f295922b46acdc31eb26164945a70d26e8d1305b0ad3f5e8b9",
-    "size": 2001
+  "assets/art/hub-little-explorer.webp": {
+    "sha256": "ec13e7095bc5483eb31cd670a4fbd4079c28b6e5386b41a3a4c786ced66abeca",
+    "size": 17646
   },
-  "assets/art/hub-racing3d.svg": {
-    "sha256": "827dcfa787f1d7d5c8ed750e2f1882272a8fe16da304dd23fa8c46c4106f75d7",
-    "size": 2318
+  "assets/art/hub-racing3d.webp": {
+    "sha256": "83c7bbfa218d931517295e0d12901317f5020f26d2b32fbc11b4ee60e1f5cfd5",
+    "size": 15882
   },
   "assets/art/ice-cube.webp": {
     "sha256": "b374affc65767a50da52f1732c303d21714c33f55746f1d7fa09f027ecf079c0",
@@ -2124,8 +2124,8 @@
     "size": 17659
   },
   "index.html": {
-    "sha256": "cce1ef24c72312564d6c22bb511ccf571869febc6d1c4473a9b8d130afe037af",
-    "size": 31906
+    "sha256": "395738fc0154d6220d679ea2601ed9ecf193e69a77319111008c7495f67ca77a",
+    "size": 31914
   },
   "manifest.json": {
     "sha256": "37b2c08ca1f928cb898ef304e6ba8683bf5703591567546e1db2c9236abb7040",
@@ -2320,8 +2320,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "04157a8bfa64f287e581b1a7ac10e38ad188a6a95118bcfec273654f2e4e83e2",
-    "size": 19320
+    "sha256": "be9b7af07a58600b1bff097786e30c87c9ce75f1a2c4e68e7bdce72d54e1e03b",
+    "size": 19325
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",

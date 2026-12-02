@@ -185,11 +185,11 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
     const iconAudit = await h.evalv(`(() => {
       const problems = [];
       const expectedArt = {
-        'game-explorer': 'hub-little-explorer.svg',
-        'game-fastcat': 'hub-fastcat.svg',
-        'game-cat-forest': 'hub-cat-forest.svg',
-        'game-candy': 'hub-candy-match.svg',
-        'game-racing3d': 'hub-racing3d.svg'
+        'game-explorer': 'hub-little-explorer.webp',
+        'game-fastcat': 'hub-fastcat.webp',
+        'game-cat-forest': 'hub-cat-forest.webp',
+        'game-candy': 'hub-candy-match.webp',
+        'game-racing3d': 'hub-racing3d.webp'
       };
       const buttons = [...document.querySelectorAll('#${id} .hub-grid .hub-btn:not([hidden])')];
       buttons.forEach(button => {

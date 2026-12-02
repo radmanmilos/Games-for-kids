@@ -634,3 +634,15 @@ Lesson recorded in `project/lessons/asset-generation.md`; the gate that prevents
 
 **Task 429 reconciliation note:** 18 candidates are user-authorized (8 terrain + 10 pipe), and all 18 prompt files now use the mandatory brief header and exact --- prompt --- marker. Local WIP/duplicate checks and final preflight remain pending. Four prompt files exist outside that list: terrain-summer-top, terrain-savanna-top, terrain-water-top, and pipe-japan. All 11 current worlds define ground and pipe data, but these four may already exist in the gitignored local WIP bundle. Verify the local bundle before generating or marking them complete. The separate moving-platform family remains proposed.
 
+## Hub art refresh - Task 477 (2026-12-02, OpenCode/Big Pickle)
+
+| File | Status | Notes |
+|---|---|---|
+| `game/assets/art/hub-little-explorer.webp` | INTEGRATED / OWNER-APPROVED | 512x512 transparent WebP. Cloudflare `@cf/black-forest-labs/flux-2-klein-4b`; subject `game/assets/images/explorer/05_jump_right.png`; style refs bear+star. |
+| `game/assets/art/hub-fastcat.webp` | INTEGRATED / OWNER-APPROVED | 512x512 transparent WebP. Subject `game/assets/images/explorer_kitty/03_run_right.png`; style refs bear+star. |
+| `game/assets/art/hub-cat-forest.webp` | INTEGRATED / OWNER-APPROVED | 512x512 transparent WebP. Subject from `game/assets/art/cat-forest-tabby.webp`; style refs bear+star; compact cat+woodland vignette. |
+| `game/assets/art/hub-candy-match.webp` | INTEGRATED / OWNER-APPROVED | 512x512 transparent WebP. Final v4 composed deterministically (no Cloudflare) from existing `game/assets/art/cat.webp` and `game/assets/art/dog.webp` in 2x2 diagonal layout: cat,dog / dog,cat, per owner direction. |
+| `game/assets/art/hub-racing3d.webp` | INTEGRATED / OWNER-APPROVED | 512x512 transparent WebP. Subject from local WebGL Racing 3D capture (heuristic crop); style refs bear+star. |
+
+WIP candidates/cutouts/subjects/contact sheets in git-ignored `tools/.cache/regen/`. Old `hub-*.svg` files removed from game/docs; hub mappings updated in `game/index.html` and `tools/hub_smoke.js`.
+

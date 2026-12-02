@@ -2,17 +2,15 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "a31ff23bc10ed93bc248b9d0d50ac447f5d54c20",
+  "commitSha": "a11629ebb3bc405917a38554f89500f27e05831b",
   "browser": {
-    "product": "Chrome/158.0.8127.0",
-    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "product": "Chrome/158.0.8127.107",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-02T15:29:30.406Z",
+  "generatedAt": "2026-12-02T22:29:48.601Z",
   "pageSet": [
-    "hub",
-    "hub-games",
-    "hub-learning"
+    "hub"
   ],
   "viewports": {
     "phone-portrait": {
@@ -48,7 +46,7 @@
       "state": null,
       "width": 844,
       "height": 390,
-      "bytes": 208023
+      "bytes": 203853
     },
     {
       "file": "hub_phone-portrait.png",
@@ -57,7 +55,7 @@
       "state": null,
       "width": 390,
       "height": 844,
-      "bytes": 206374
+      "bytes": 202244
     },
     {
       "file": "hub_tablet-landscape.png",
@@ -66,7 +64,7 @@
       "state": null,
       "width": 1180,
       "height": 820,
-      "bytes": 498592
+      "bytes": 497784
     },
     {
       "file": "hub_tablet-portrait.png",
@@ -75,79 +73,7 @@
       "state": null,
       "width": 820,
       "height": 1180,
-      "bytes": 459725
-    },
-    {
-      "file": "hub-games_phone-landscape.png",
-      "page": "hub-games",
-      "size": "phone-landscape",
-      "state": null,
-      "width": 844,
-      "height": 390,
-      "bytes": 201301
-    },
-    {
-      "file": "hub-games_phone-portrait.png",
-      "page": "hub-games",
-      "size": "phone-portrait",
-      "state": null,
-      "width": 390,
-      "height": 844,
-      "bytes": 253837
-    },
-    {
-      "file": "hub-games_tablet-landscape.png",
-      "page": "hub-games",
-      "size": "tablet-landscape",
-      "state": null,
-      "width": 1180,
-      "height": 820,
-      "bytes": 474569
-    },
-    {
-      "file": "hub-games_tablet-portrait.png",
-      "page": "hub-games",
-      "size": "tablet-portrait",
-      "state": null,
-      "width": 820,
-      "height": 1180,
-      "bytes": 488883
-    },
-    {
-      "file": "hub-learning_phone-landscape.png",
-      "page": "hub-learning",
-      "size": "phone-landscape",
-      "state": null,
-      "width": 844,
-      "height": 390,
-      "bytes": 218143
-    },
-    {
-      "file": "hub-learning_phone-portrait.png",
-      "page": "hub-learning",
-      "size": "phone-portrait",
-      "state": null,
-      "width": 390,
-      "height": 844,
-      "bytes": 268834
-    },
-    {
-      "file": "hub-learning_tablet-landscape.png",
-      "page": "hub-learning",
-      "size": "tablet-landscape",
-      "state": null,
-      "width": 1180,
-      "height": 820,
-      "bytes": 541299
-    },
-    {
-      "file": "hub-learning_tablet-portrait.png",
-      "page": "hub-learning",
-      "size": "tablet-portrait",
-      "state": null,
-      "width": 820,
-      "height": 1180,
-      "bytes": 567518
+      "bytes": 457829
     }
   ]
 }

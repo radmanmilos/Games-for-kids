@@ -1470,3 +1470,10 @@ Distinct new illustration concepts: **30** (14 Cat Forest, 6 ocean, 2 dino/jungl
 - [x] **Capture bug found while reviewing.** `update()` re-drives `cameraX` every frame (`game/games/kitty-standalone.js:1407`), so the first close-up capture set slid off the pit and the vision model judged ground tiles instead -> phantom "cream stripe" and "vertical seam" verdicts. `tools/.cache/task458_review_shots.js` now pauses the game (`setPaused(true)`), draws once and maps game coords through the canvas rect.
 - [x] **Vision verdicts on the corrected crops** (nemotron-3.5-super-vl-free): water ACCEPT (side-view surface line, fish, matches the world), spikes ACCEPT (9-10 pointed spikes, dark bed, clean edges), lava ACCEPT (wavy crest, dark orange, clean edges).
 - [x] **Gates.** `build_offline.js` 499/498, `sync-docs.sh` 500 files, `check_fast.js` 10/10 green, `check_release.js` green.
+
+## Hub art refresh - Task 477 (2026-12-02, OpenCode/Big Pickle)
+
+- Owner-approved runtime integration of five Games hub illustrations. Four generated via Cloudflare Workers AI (`@cf/black-forest-labs/flux-2-klein-4b`, bear+star style refs, actual game subject refs): `hub-little-explorer.webp`, `hub-fastcat.webp`, `hub-cat-forest.webp`, `hub-racing3d.webp`.
+- Candy Match revised per owner feedback: final `hub-candy-match.webp` composed deterministically from existing `game/assets/art/cat.webp` and `game/assets/art/dog.webp` (2x2 diagonal: cat,dog / dog,cat), no Cloudflare.
+- Runtime: added 5 WebPs to `game/assets/art/`, removed old `hub-*.svg`, updated `game/index.html` mappings + extension-aware hub art rendering, updated `tools/hub_smoke.js`.
+- Docs/offline: rebuilt offline manifests, synced `docs/`, refreshed `Screenshot_Review` hub captures (task 477). WIP candidates/subjects/contact sheets remain in git-ignored `tools/.cache/regen/`.

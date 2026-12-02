@@ -1,6 +1,6 @@
 # Task 477 — Five game-hub illustrations in the Little Play art family
 
-**Status:** NEW — approved for generation and implementation planning; generated art and runtime approval are still pending.  
+**Status:** DONE (2026-12-02, OpenCode/Big Pickle) — five hub illustrations owner-approved and integrated. Four generated via Cloudflare Workers AI (`@cf/black-forest-labs/flux-2-klein-4b`); Candy Match final v4 composed deterministically from existing `cat.webp`/`dog.webp` per owner direction. Runtime/docs/offline/screenshots/smokes/gates completed before commit.  
 **Repository baseline checked:** `main` at `922d39f3218a3f38f5331f57d0c919b765dc84be` (2026-12-02).  
 **Owner request:** Replace the five rejected vector-style hub illustrations with genuine raster artwork generated through the project's existing Cloudflare Workers AI pipeline, then use the approved artwork on the corresponding Games hub buttons.
 
