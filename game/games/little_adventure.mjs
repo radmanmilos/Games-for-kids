@@ -862,7 +862,7 @@ window.startlittle_adventure = function startlittle_adventure() {
         activePuzzleId=id;paused=true;puzzleTitleEl.textContent=puzzle.title;puzzleHintEl.textContent=puzzle.hint;
         puzzleProgressEl.textContent='Посматрај приказ.';puzzlePanelEl.classList.remove('i3d-puzzle-solved');puzzleReplayEl.disabled=false;puzzleChoicesEl.innerHTML='';
         renderPuzzleProgress(puzzle,[]);
-        puzzle.symbols.forEach((symbol)=>{
+        puzzle.symbols.slice().reverse().forEach((symbol)=>{
           const button=document.createElement('button');button.type='button';button.className='i3d-puzzle-choice';
           button.dataset.symbolId=symbol.id;button.setAttribute('aria-label',symbol.label);button.innerHTML=puzzleSymbolSvg(puzzle.id,symbol.id);
           button.addEventListener('click',()=>{

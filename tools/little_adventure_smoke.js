@@ -177,7 +177,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     })()`);
     check(`EX: photo ${photoName} selects its own location`, location === expectedLocation, `location=${location}`);
   }
-  for (const [photoName, expectedLocation] of [['puzzle-baker','house_baker'],['puzzle-cave','cave_depths'],['puzzle-castle','castle_hall']]) {
+  for (const [photoName, expectedLocation, firstChoice] of [['puzzle-baker','house_baker','yellow'],['puzzle-cave','cave_depths','red'],['puzzle-castle','castle_hall','star']]) {
     const puzzleState = await h.evalv(`(function(){
       const hook=window.__little_adventure; if(!hook) return {location:null,visible:false};
       hook.photo("${photoName}");
@@ -192,10 +192,10 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       const labels=choices.every(b=>!!b.getAttribute('aria-label'));
       const icons=choices.every(b=>b.textContent.trim()===''&&!!b.querySelector('svg'));
       const targets=choices.every(b=>{const r=b.getBoundingClientRect();return r.width>=72&&r.height>=72;});
-      return {hidden,labels,icons,targets,count:choices.length,sequence:document.querySelectorAll('#i3d-puzzle-sequence svg').length,slots:document.querySelectorAll('#i3d-puzzle-progress-slots .i3d-puzzle-progress-slot').length,disabled:choices.every(b=>b.disabled),replay:!!document.querySelector('#i3d-puzzle-replay svg'),close:!!document.querySelector('#i3d-puzzle-close svg'),dialog:panel.getAttribute('role')==='dialog'};
+      return {hidden,labels,icons,targets,count:choices.length,firstChoice:choices[0]?.dataset.symbolId,sequence:document.querySelectorAll('#i3d-puzzle-sequence svg').length,slots:document.querySelectorAll('#i3d-puzzle-progress-slots .i3d-puzzle-progress-slot').length,disabled:choices.every(b=>b.disabled),replay:!!document.querySelector('#i3d-puzzle-replay svg'),close:!!document.querySelector('#i3d-puzzle-close svg'),dialog:panel.getAttribute('role')==='dialog'};
     })()`);
     check(`EX: ${photoName} puzzle demonstrates an icon-only pattern with large accessible choices`,
-      demo.hidden&&demo.labels&&demo.icons&&demo.targets&&demo.count===3&&demo.sequence===3&&demo.slots===3&&demo.disabled&&demo.replay&&demo.close&&demo.dialog,JSON.stringify(demo));
+      demo.hidden&&demo.labels&&demo.icons&&demo.targets&&demo.count===3&&demo.firstChoice===firstChoice&&demo.sequence===3&&demo.slots===3&&demo.disabled&&demo.replay&&demo.close&&demo.dialog,JSON.stringify(demo));
     await sleep(2500);
     const ready = await h.evalv(`(function(){
       const choices=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
@@ -213,7 +213,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   await h.evalv("delete window.__visualAdvance; window.__little_adventure.photo('puzzle-baker');");
   await sleep(2500);
   const wrongPuzzle = await h.evalv(`(function(){
-    const button=document.querySelectorAll('#i3d-puzzle-choices button')[1];
+    const button=Array.from(document.querySelectorAll('#i3d-puzzle-choices button')).find(b=>b.dataset.symbolId==='red');
     if(button)button.click();
     const state=window.__little_adventure.state().expansion;
     return {progress:state.puzzleProgress.baker_colors||[],panel:document.getElementById('i3d-puzzle-panel').style.display,cue:!!button&&button.classList.contains('i3d-puzzle-wrong')};
