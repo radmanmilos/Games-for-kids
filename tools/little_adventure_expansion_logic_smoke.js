@@ -65,5 +65,25 @@ check('wrong puzzle symbol resets sequence', puzzleGame.inputPuzzle('baker_color
 check('puzzle accepts sequence with progress feedback', puzzleGame.inputPuzzle('baker_colors','blue').status === 'progress' && puzzleGame.inputPuzzle('baker_colors','red').status === 'progress');
 check('puzzle solves and awards item at final symbol', puzzleGame.inputPuzzle('baker_colors','yellow').status === 'solved' && puzzleGame.hasItem('attic_token') && puzzleGame.state().puzzles.baker_colors);
 
+const defs = g.definitions();
+const knownLocations = Object.keys(defs.locations);
+const contentLists = [defs.coins, defs.chests, defs.puzzles, defs.enemies, defs.locks];
+const contentIntegrity = contentLists.every(list => list.every(item => knownLocations.includes(item.location))) &&
+  contentLists.every(list => new Set(list.map(item => item.id)).size === list.length);
+check('all authored expansion content has unique IDs and valid locations', contentIntegrity);
+const supportedRoles = ['mossling','bat','stone_guardian','scout','armored_guard','wisp'];
+check('each enemy uses a supported visual role', defs.enemies.every(enemy => supportedRoles.includes(enemy.role)));
+
+const revisit = api.create();
+revisit.enter('cave_mouth');
+revisit.defeatEnemy('cave_bat');
+const defeatedSave = revisit.save();
+revisit.exit();
+revisit.enter('cave_mouth');
+check('defeated enemy stays absent after leaving and re-entering', revisit.state().defeatedEnemies.cave_bat && !revisit.defeatEnemy('cave_bat'));
+const defeatedRestore = api.create();
+check('defeated enemy remains absent after save/load', defeatedRestore.load(defeatedSave) &&
+  defeatedRestore.state().defeatedEnemies.cave_bat && !defeatedRestore.defeatEnemy('cave_bat'));
+
 console.log('little_adventure_expansion_logic_smoke: ' + passes + ' passed, ' + fails + ' failed');
 process.exit(fails ? 1 : 0);
