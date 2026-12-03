@@ -94,3 +94,8 @@ Adaptive step-down only (never up). Per-zone measured proof: `resources/General_
 - **Enemies:** mossling, bat, stone guardian, scout, armoured guard and wisp. Their silhouettes and idle animations differ (hop/leaf sway, wing flap, slow rock, scout turn/scarf sway, shield/crest sway and spinning wisp halo). A successful wooden-sword hit triggers a short soft puff and permanently hides that enemy for the saved playthrough. This is a gentle game interaction, not a health/damage system: no blood, gore, hero damage or game-over.
 - **Interaction:** the context button changes to «Уђи», «Изађи», «Отвори», «Откључај» or «Слагалица» based on the nearby authored target. Keyboard interaction uses E/Enter; Escape closes a puzzle panel.
 - **Pure logic verification:** `node tools/little_adventure_expansion_logic_smoke.js`. Browser/rendering verification remains separate in `node tools/little_adventure_smoke.js`; real-device feel and visual approval are not implied by Node tests.
+
+
+## Portrait tablet orientation
+
+On portrait tablets (viewport width at least 520px), the Serbian rotate-device overlay sits above all game panels, including sequence puzzles. The puzzle remains paused beneath it until the device is rotated to landscape.
