@@ -185,10 +185,18 @@ const laVisualFeatureBranch = /startsWith\(github\.ref,\s*'refs\/heads\/feature\
 check('Little Adventure screenshot review is available on feature branches before merge', laVisualFeatureBranch,
   laVisualFeatureBranch ? 'feature branches capture visual evidence pre-PR' : 'feature branch visual review is main-only');
 const laVisualArtifact = /actions\/upload-artifact@v4/.test(laVisualJob);
-const requiredLaStates = ["BAKER","TINKER","CAVE_ENTRANCE","CAVE_DEPTHS","CASTLE_COURTYARD","CASTLE_HALL","CASTLE_TOWER","BAKER_PUZZLE","CAVE_PUZZLE","CASTLE_PUZZLE","COIN_HUD","CAVE_ENEMY","CASTLE_ENEMY","CAVE_ENEMY_DEFEATED"];
-const missingLaStates = requiredLaStates.filter(state => !laVisualJob.includes('--state=' + state));
-check('Little Adventure visual review captures all expansion rooms, puzzles and enemy states', missingLaStates.length === 0,
-  missingLaStates.length ? 'missing: ' + missingLaStates.join(', ') : 'all 14 expansion states are captured');
+const requiredCoreLaStates = ["INIT","START","PLAY","MEADOW","FOREST","SHRINE","LIGHTHOUSE","COMPLETE","FREEPLAY"];
+const requiredExpansionLaStates = ["BAKER","TINKER","CAVE_ENTRANCE","CAVE_DEPTHS","CASTLE_COURTYARD","CASTLE_HALL","CASTLE_TOWER","BAKER_PUZZLE","CAVE_PUZZLE","CASTLE_PUZZLE","COIN_HUD","CAVE_ENEMY","CASTLE_ENEMY","CAVE_ENEMY_DEFEATED"];
+const laStateBatches = [...laVisualJob.matchAll(/--states=([A-Z0-9_,]+)/g)].map(match => match[1].split(','));
+const hasCoreLaBatch = laStateBatches.some(batch => requiredCoreLaStates.every(state => batch.includes(state)));
+const hasExpansionLaBatch = laStateBatches.some(batch => requiredExpansionLaStates.every(state => batch.includes(state)));
+const missingLaStates = requiredExpansionLaStates.filter(state => !laStateBatches.some(batch => batch.includes(state)));
+check('Little Adventure visual review captures all expansion rooms, puzzles and enemy states', hasExpansionLaBatch && missingLaStates.length === 0,
+  missingLaStates.length ? 'missing: ' + missingLaStates.join(', ') : 'all 14 expansion states are captured in a batch');
+check('Little Adventure visual review batches original and expansion states separately', laStateBatches.length === 2 && hasCoreLaBatch && hasExpansionLaBatch,
+  laStateBatches.length === 2 && hasCoreLaBatch && hasExpansionLaBatch
+    ? '9 original + 14 expansion states in two batches (task provenance preserved)'
+    : `expected two complete state batches; found ${laStateBatches.length}`);
 const captureManifestValidator = fs.readFileSync(path.join(ROOT, 'tools', 'check_little_adventure_capture_manifest.js'), 'utf8');
 const missingCaptureStates = requiredLaStates.filter(state => !captureManifestValidator.includes("'" + state + "'"));
 check('Little Adventure capture-manifest validator requires every expansion state', missingCaptureStates.length === 0,
