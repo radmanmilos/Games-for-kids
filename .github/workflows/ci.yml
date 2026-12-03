@@ -280,7 +280,7 @@ jobs:
   # the single final PR together with the game changes.
   commit_little_adventure_review:
     name: Commit Little Adventure review captures (feature branch only)
-    if: ${{ needs.visual_little_adventure.result == 'success' && startsWith(github.ref, 'refs/heads/feature/') }}
+    if: ${{ always() && needs.visual_little_adventure.result == 'success' && startsWith(github.ref, 'refs/heads/feature/') }}
     needs: [visual_little_adventure]
     runs-on: ubuntu-24.04
     permissions:

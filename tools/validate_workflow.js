@@ -211,6 +211,9 @@ check('Little Adventure capture-manifest validator requires every named state', 
   missingCaptureStates.length ? 'missing: ' + missingCaptureStates.join(', ') : 'all expansion states are required');
 const laReviewCommitJob = jobs && jobs.commit_little_adventure_review ? jobs.commit_little_adventure_review.join('\n') : '';
 const laReviewCommitFeatureOnly = /needs\.visual_little_adventure\.result\s*==\s*'success'/.test(laReviewCommitJob) && /startsWith\(github\.ref,\s*'refs\/heads\/feature\/'\)/.test(laReviewCommitJob);
+const laReviewCommitRunsAfterSkippedNeeds = /if:\s*\$\{\{\s*always\(\)\s*&&\s*needs\.visual_little_adventure\.result/.test(laReviewCommitJob);
+check('Little Adventure screenshot writeback runs after skipped upstream jobs when visual capture succeeds', laReviewCommitRunsAfterSkippedNeeds,
+  laReviewCommitRunsAfterSkippedNeeds ? 'always() preserves successful visual capture writeback' : 'missing always() before visual job result check');
 const laReviewCommitWrites = /contents:\s*write/.test(laReviewCommitJob) && /git push origin/.test(laReviewCommitJob);
 check('Little Adventure screenshot folder commits only to feature branches', laReviewCommitFeatureOnly && laReviewCommitWrites,
   laReviewCommitFeatureOnly && laReviewCommitWrites ? 'feature-only writeback is configured' : 'screenshot writeback must be feature-only');

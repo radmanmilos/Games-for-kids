@@ -45,6 +45,9 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const expectedControlInk = 'rgb(16, 40, 25)';
   check('QG6: control labels and icons use dark forest ink', controlInk.length === 5 && controlInk.every(c => c.label === expectedControlInk && c.icon === expectedControlInk), JSON.stringify(controlInk));
 
+  const orientationLayers = JSON.parse(await h.evalv(`JSON.stringify((() => {\n    const hint = document.getElementById('i3d-landscape-hint');\n    const puzzle = document.getElementById('i3d-puzzle-panel');\n    return { hint: Number(getComputedStyle(hint).zIndex), puzzle: Number(getComputedStyle(puzzle).zIndex) };\n  })())`));
+  check('portrait orientation lock overlays the puzzle dialog', orientationLayers.hint > orientationLayers.puzzle, JSON.stringify(orientationLayers));
+
   /* WebGL gate — same discipline as racing3d_smoke: never stub, count as SKIP */
   const webglOK = await h.evalv(`(function () {
     try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
