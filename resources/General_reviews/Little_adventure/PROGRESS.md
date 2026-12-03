@@ -1,6 +1,6 @@
 | IS-18 | 4 | Full battery + offline + screenshots (**gate G4**) | IS-17 | DONE | 483 | Kilo/beam-free | 2026-11-24 | check_fast 10/10, run_all 137/137, check_release fast+smoke, touch interruption pass |
 
-Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** One row per card; newest notes at the bottom of *Log*. Last updated: 2026-11-24 (all cards IS-00..IS-19 complete; IS-20 user-led).
+Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** One row per card; newest notes at the bottom of *Log*. Last updated: 2026-12-03 (original IS-00..IS-19 complete; island expansion EX-00 recorded, EX-01..EX-05 remain in progress pending final browser/visual gates and user playtesting).
 
 Repo base when the plan was written: `main` @ `a9360af`, manifest 3.0.19. Next repo task number at that time: **464** (take the live number from `project/tasks/INDEX.md`).
 
