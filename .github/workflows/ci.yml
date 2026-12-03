@@ -425,7 +425,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
 
@@ -442,4 +442,14 @@ jobs:
 
       - name: Publish (runs only when nothing above failed)
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before Pages retry (transient artifact lookup)
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 15
+
+      - name: Publish retry (runs only when first attempt failed)
+        id: deployment2
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5

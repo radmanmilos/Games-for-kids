@@ -24,8 +24,9 @@ Follow-up correction commit `9939c59` raised the portrait orientation overlay ab
 
 ## CI status (main)
 
-- Main CI run [47202831238](https://github.com/radmanmilos/Games-for-kids/actions/runs/47202831238) (`Merge Little Adventure island expansion`, push to `main`) failed only in **Deploy Pages**: `upload-pages-artifact` succeeded but `deploy-pages@v5` reported "No artifacts named \"github-pages\" were found..." (transient artifact lookup/API failure). All Fast/Smoke/Release QA/visual jobs were green.
-- Failed-job rerun on 2026-12-03 failed again: rerunning the deploy job re-uploaded `github-pages`, producing two artifacts and `deploy-pages@v5` error "Multiple artifacts named \"github-pages\" were unexpectedly found..." A fresh push (new CI run) avoids this rerun artifact collision; fix in progress.
+- Main CI run [47202831238](https://github.com/radmanmilos/Games-for-kids/actions/runs/47202831238) (`Merge Little Adventure island expansion`, push to `main`) failed only in **Deploy Pages**: `deploy-pages@v5` reported "No artifacts named \"github-pages\" were found..." after successful upload (transient artifact lookup). All Fast/Smoke/Release QA/visual jobs were green.
+- Failed-job rerun failed with duplicate-artifact collision (rerun re-uploaded `github-pages`, count 2).
+- Fresh run [47208003753](https://github.com/radmanmilos/Games-for-kids/actions/runs/47208003753) (docs-only push) hit the same transient "artifact not found" on Deploy Pages. Workflow hardened with one 15s-delayed retry around `deploy-pages@v5` in `.github/workflows/ci.yml`; awaiting green CI on the next push.
 
 ## Remaining owner-run gates
 
