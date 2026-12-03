@@ -26,7 +26,8 @@ Follow-up correction commit `9939c59` raised the portrait orientation overlay ab
 
 - Main CI run [47202831238](https://github.com/radmanmilos/Games-for-kids/actions/runs/47202831238) (`Merge Little Adventure island expansion`, push to `main`) failed only in **Deploy Pages**: `deploy-pages@v5` reported "No artifacts named \"github-pages\" were found..." after successful upload (transient artifact lookup). All Fast/Smoke/Release QA/visual jobs were green.
 - Failed-job rerun failed with duplicate-artifact collision (rerun re-uploaded `github-pages`, count 2).
-- Fresh run [47208003753](https://github.com/radmanmilos/Games-for-kids/actions/runs/47208003753) (docs-only push) hit the same transient "artifact not found" on Deploy Pages. Workflow hardened with one 15s-delayed retry around `deploy-pages@v5` in `.github/workflows/ci.yml`; awaiting green CI on the next push.
+- Fresh run [47208003753](https://github.com/radmanmilos/Games-for-kids/actions/runs/47208003753) (docs-only push) hit the same transient "artifact not found" on Deploy Pages. Workflow hardened with one 15s-delayed retry around `deploy-pages@v5` in `.github/workflows/ci.yml`.
+- Run [47208799911](https://github.com/radmanmilos/Games-for-kids/actions/runs/47208799911) failed on unrelated `kitty_smoke.js` timing flake (task329/task472 tap-hold release asserted after fixed 200ms; `TAP_HOLD_MS` is 160ms). Smoke hardened to poll up to 500ms; local `kitty_smoke` 55/0. Awaiting green CI on next push.
 
 ## Remaining owner-run gates
 

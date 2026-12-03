@@ -71,8 +71,11 @@ const JS = path.join(__dirname, '..', 'game', 'games', 'kitty-standalone.js');
   check('task329: touchcancel ends the press',
     touchCancel && touchCancel.held === true,
     JSON.stringify(touchCancel));
-  await h.sleep(200);
-  const touchReleased = await h.evalv(`keys.right === false`);
+  let touchReleased = false;
+  for (let i = 0; i < 10 && !touchReleased; i++) {
+    await h.sleep(50);
+    touchReleased = await h.evalv(`keys.right === false`);
+  }
   check('task329: touchcancel releases held input after the tap hold',
     touchReleased === true, String(touchReleased));
 
@@ -129,8 +132,11 @@ const JS = path.join(__dirname, '..', 'game', 'games', 'kitty-standalone.js');
   })()`);
   check('task472: clicking the right button (no held press) moves the hero',
     tapWalk && tapWalk.held === true && tapWalk.moved > 5, JSON.stringify(tapWalk));
-  await h.sleep(200);
-  const tapReleased = await h.evalv(`keys.right === false`);
+  let tapReleased = false;
+  for (let i = 0; i < 10 && !tapReleased; i++) {
+    await h.sleep(50);
+    tapReleased = await h.evalv(`keys.right === false`);
+  }
   check('task472: tap releases after the short hold',
     tapReleased === true, String(tapReleased));
 
