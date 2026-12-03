@@ -2001,6 +2001,7 @@ if (!sheetRoot.visible) {
         if (expansion) expansion.reset();
         if (puzzlePanelEl) puzzlePanelEl.style.display = 'none';
         activePuzzleId = null;
+        if (coinCounterEl) coinCounterEl.style.display = 'none';
         const so = document.getElementById('i3d-start');
         if (so) so.style.display = 'none';
 
