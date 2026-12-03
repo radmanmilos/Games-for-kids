@@ -415,7 +415,7 @@ window.startlittle_adventure = function startlittle_adventure() {
 
     let game = null;
     let expansion = window.little_adventureExpansion ? window.little_adventureExpansion.create() : null;
-    const expansionDefs = expansion ? expansionDefs : null;
+    const expansionDefs = expansion ? expansion.definitions() : null;
     let paused = false;
     let currentPhoto = null;
     let currentSheet = null;
