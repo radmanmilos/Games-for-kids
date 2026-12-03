@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "335a7fb5c41c481dd408b04b115092f4737c9792",
+  "commitSha": "4b05c5481cf382d991ec1831f437b540b916a9f5",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-03T11:45:14.494Z",
+  "generatedAt": "2026-12-03T14:25:08.938Z",
   "pageSet": [
     "little_adventure"
   ],
@@ -838,7 +838,7 @@
       "state": "PLAY",
       "width": 820,
       "height": 1180,
-      "bytes": 79706
+      "bytes": 76634
     },
     {
       "file": "little_adventure__tablet-portrait__SHRINE.png",
