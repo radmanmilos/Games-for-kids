@@ -185,6 +185,10 @@ const laVisualFeatureBranch = /startsWith\(github\.ref,\s*'refs\/heads\/feature\
 check('Little Adventure screenshot review is available on feature branches before merge', laVisualFeatureBranch,
   laVisualFeatureBranch ? 'feature branches capture visual evidence pre-PR' : 'feature branch visual review is main-only');
 const laVisualArtifact = /actions\/upload-artifact@v4/.test(laVisualJob);
+const requiredLaStates = ["BAKER","TINKER","CAVE_ENTRANCE","CAVE_DEPTHS","CASTLE_COURTYARD","CASTLE_HALL","CASTLE_TOWER","BAKER_PUZZLE","CAVE_PUZZLE","CASTLE_PUZZLE","COIN_HUD","CAVE_ENEMY","CASTLE_ENEMY","CAVE_ENEMY_DEFEATED"];
+const missingLaStates = requiredLaStates.filter(state => !laVisualJob.includes('--state=' + state));
+check('Little Adventure visual review captures all expansion rooms, puzzles and enemy states', missingLaStates.length === 0,
+  missingLaStates.length ? 'missing: ' + missingLaStates.join(', ') : 'all 14 expansion states are captured');
 check('Little Adventure visual review uploads a durable screenshot artifact', laVisualArtifact,
   laVisualArtifact ? 'artifact upload present' : 'missing screenshot artifact upload');
 const visualStates = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'visual-states.json'), 'utf8'));

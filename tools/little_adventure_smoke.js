@@ -155,6 +155,11 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('Q-08: decoration placements outside forbidden zones', decoRaw && decoRaw.bad === 0 && decoRaw.n > 100, decoRaw ? `bad=${decoRaw.bad} n=${decoRaw.n}` : 'missing');
 
   check('Q-00: photo() works for presets', photoOk, '');
+  const reviewStates = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'visual-states.json'), 'utf8')).little_adventure || {};
+  const requiredReviewStates = ["BAKER","TINKER","CAVE_ENTRANCE","CAVE_DEPTHS","CASTLE_COURTYARD","CASTLE_HALL","CASTLE_TOWER","BAKER_PUZZLE","CAVE_PUZZLE","CASTLE_PUZZLE","COIN_HUD","CAVE_ENEMY","CASTLE_ENEMY","CAVE_ENEMY_DEFEATED"];
+  const missingReviewStates = requiredReviewStates.filter(state => !reviewStates[state]);
+  check('EX: screenshot review manifest covers every expansion room and interaction', missingReviewStates.length === 0,
+    missingReviewStates.length ? 'missing: ' + missingReviewStates.join(', ') : 'all 14 expansion states registered');
 
   const expansionRoomPhotos = [
     ['house-baker','house_baker'], ['house-tinker','house_tinker'],
