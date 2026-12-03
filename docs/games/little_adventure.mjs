@@ -822,6 +822,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       function appendPuzzleIcon(target,puzzleId,symbolId,className,delay) {
         const wrapper=document.createElement('span');wrapper.className=className;
         if(typeof delay==='number')wrapper.style.animationDelay=delay+'ms';
+        if(typeof window.__visualAdvance==='function'){wrapper.style.animation='none';wrapper.style.opacity='1';}
         wrapper.innerHTML=puzzleSymbolSvg(puzzleId,symbolId);target.appendChild(wrapper);return wrapper;
       }
       function renderPuzzleProgress(puzzle,progress) {
@@ -835,15 +836,20 @@ window.startlittle_adventure = function startlittle_adventure() {
         }
       }
       function playPuzzleDemo(puzzle) {
-        const token=++puzzleDemoToken,answer=puzzle.answer.split('-'),stepDelay=520;
+        const captureMode=typeof window.__visualAdvance==='function';
+        const token=++puzzleDemoToken,answer=puzzle.answer.split('-'),stepDelay=captureMode?0:700;
         puzzleSequenceEl.innerHTML='';
-        puzzleChoicesEl.querySelectorAll('button').forEach((button)=>{button.disabled=true;button.classList.remove('i3d-puzzle-picked');});
+        puzzleChoicesEl.querySelectorAll('button').forEach((button)=>{button.disabled=true;});
         answer.forEach((symbolId,index)=>appendPuzzleIcon(puzzleSequenceEl,puzzle.id,symbolId,'i3d-puzzle-sequence-symbol',index*stepDelay));
+        if(captureMode){
+          puzzleChoicesEl.querySelectorAll('button').forEach((button)=>{button.disabled=false;});
+          return;
+        }
         window.setTimeout(()=>{
           if(token!==puzzleDemoToken||activePuzzleId!==puzzle.id)return;
           puzzleSequenceEl.innerHTML='';
           puzzleChoicesEl.querySelectorAll('button').forEach((button)=>{button.disabled=false;});
-        },(answer.length-1)*stepDelay+760);
+        },(answer.length-1)*stepDelay+900);
       }
       function closeExpansionPuzzle() {
         puzzleDemoToken++;
@@ -854,7 +860,7 @@ window.startlittle_adventure = function startlittle_adventure() {
         if(!expansion||!puzzlePanelEl||!puzzleSequenceEl||!puzzleProgressSlotsEl)return false;
         const puzzle=expansionDefs.puzzles.find((p)=>p.id===id);if(!puzzle)return false;
         activePuzzleId=id;paused=true;puzzleTitleEl.textContent=puzzle.title;puzzleHintEl.textContent=puzzle.hint;
-        puzzleProgressEl.textContent='Посматрај приказ.';puzzlePanelEl.classList.remove('i3d-puzzle-solved');puzzleChoicesEl.innerHTML='';
+        puzzleProgressEl.textContent='Посматрај приказ.';puzzlePanelEl.classList.remove('i3d-puzzle-solved');puzzleReplayEl.disabled=false;puzzleChoicesEl.innerHTML='';
         renderPuzzleProgress(puzzle,[]);
         puzzle.symbols.forEach((symbol)=>{
           const button=document.createElement('button');button.type='button';button.className='i3d-puzzle-choice';
@@ -864,11 +870,12 @@ window.startlittle_adventure = function startlittle_adventure() {
             const progress=expansion.state().puzzleProgress[id]||[];
             if(result.status==='solved'){
               renderPuzzleProgress(puzzle,puzzle.answer.split('-'));
-              puzzleProgressEl.textContent='Браво! Слагалица је решена.';puzzlePanelEl.classList.add('i3d-puzzle-solved');
+              puzzleProgressEl.textContent='Браво! Слагалица је решена.';puzzlePanelEl.classList.add('i3d-puzzle-solved');puzzleReplayEl.disabled=true;
               puzzleChoicesEl.querySelectorAll('button').forEach((b)=>{b.disabled=true;});saveNow();playSfx('pedestalFill');
             }else if(result.status==='reset'){
               puzzleProgressEl.textContent='Покушај поново.';button.classList.add('i3d-puzzle-wrong');
               window.setTimeout(()=>button.classList.remove('i3d-puzzle-wrong'),520);
+              puzzleChoicesEl.querySelectorAll('button').forEach((b)=>b.classList.remove('i3d-puzzle-picked'));
               renderPuzzleProgress(puzzle,[]);playPuzzleDemo(puzzle);
             }else{
               renderPuzzleProgress(puzzle,progress);puzzleProgressEl.textContent='Добро!';button.classList.add('i3d-puzzle-picked');

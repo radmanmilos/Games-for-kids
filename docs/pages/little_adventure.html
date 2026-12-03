@@ -80,6 +80,7 @@
         #i3d-puzzle-panel .i3d-puzzle-close,#i3d-puzzle-panel .i3d-puzzle-replay { display:grid; place-items:center; border:0; border-radius:1rem; color:#4A3F6B; background:#E8E0D2; cursor:pointer; }
         #i3d-puzzle-panel .i3d-puzzle-close { grid-column:2; grid-row:1; width:48px; height:48px; }
         #i3d-puzzle-panel .i3d-puzzle-replay { grid-column:1 / -1; justify-self:center; width:56px; height:48px; }
+        #i3d-puzzle-panel .i3d-puzzle-replay:disabled { opacity:.45; cursor:default; }
         #i3d-puzzle-panel .i3d-puzzle-close svg { width:24px; height:24px; } #i3d-puzzle-panel .i3d-puzzle-replay svg { width:30px; height:30px; }
         .i3d-puzzle-sequence,.i3d-puzzle-progress-slots,.i3d-puzzle-choices { grid-column:1 / -1; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:clamp(.45rem,2vmin,.9rem); min-height:3.5rem; }
         .i3d-puzzle-sequence { padding:.35rem 0 .1rem; }

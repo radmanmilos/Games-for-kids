@@ -196,15 +196,22 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     })()`);
     check(`EX: ${photoName} puzzle demonstrates an icon-only pattern with large accessible choices`,
       demo.hidden&&demo.labels&&demo.icons&&demo.targets&&demo.count===3&&demo.sequence===3&&demo.slots===3&&demo.disabled&&demo.replay&&demo.close&&demo.dialog,JSON.stringify(demo));
-    await sleep(2100);
+    await sleep(2500);
     const ready = await h.evalv(`(function(){
       const choices=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
       return {sequence:document.querySelectorAll('#i3d-puzzle-sequence svg').length,enabled:choices.length===3&&choices.every(b=>!b.disabled)};
     })()`);
     check(`EX: ${photoName} puzzle waits for the demonstration before accepting taps`,ready.sequence===0&&ready.enabled,JSON.stringify(ready));
   }
-  await h.evalv("window.__little_adventure.photo('puzzle-baker');");
-  await sleep(2100);
+  await h.evalv("window.__visualAdvance=()=>0; window.__little_adventure.photo('puzzle-baker');");
+  const capturePuzzle = await h.evalv(`(function(){
+    const choices=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
+    const symbols=Array.from(document.querySelectorAll('#i3d-puzzle-sequence .i3d-puzzle-sequence-symbol'));
+    return {sequence:symbols.length,static:symbols.length===3&&symbols.every(x=>x.style.animation==='none'&&x.style.opacity==='1'),enabled:choices.length===3&&choices.every(b=>!b.disabled)};
+  })()`);
+  check('EX: screenshot capture keeps the complete visual puzzle pattern visible',capturePuzzle.sequence===3&&capturePuzzle.static&&capturePuzzle.enabled,JSON.stringify(capturePuzzle));
+  await h.evalv("delete window.__visualAdvance; window.__little_adventure.photo('puzzle-baker');");
+  await sleep(2500);
   const wrongPuzzle = await h.evalv(`(function(){
     const button=document.querySelectorAll('#i3d-puzzle-choices button')[1];
     if(button)button.click();
@@ -212,14 +219,33 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     return {progress:state.puzzleProgress.baker_colors||[],panel:document.getElementById('i3d-puzzle-panel').style.display,cue:!!button&&button.classList.contains('i3d-puzzle-wrong')};
   })()`);
   check('EX: wrong puzzle choice gives a gentle cue and restarts the visual demonstration',wrongPuzzle.progress.length===0&&wrongPuzzle.panel==='grid'&&wrongPuzzle.cue,JSON.stringify(wrongPuzzle));
-  await sleep(2100);
+  await sleep(2500);
+  const firstStep = await h.evalv(`(function(){
+    const buttons=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
+    buttons.find(b=>b.dataset.symbolId==='blue').click();
+    const state=window.__little_adventure.state().expansion;
+    return {progress:(state.puzzleProgress.baker_colors||[]).length,filled:document.querySelectorAll('#i3d-puzzle-progress-slots .i3d-puzzle-progress-icon').length,picked:buttons.find(b=>b.dataset.symbolId==='blue').classList.contains('i3d-puzzle-picked')};
+  })()`);
+  check('EX: first correct choice fills one visual progress slot',firstStep.progress===1&&firstStep.filled===1&&firstStep.picked,JSON.stringify(firstStep));
+  await h.evalv("document.getElementById('i3d-puzzle-replay').click();");
+  const replayStarted = await h.evalv(`(function(){
+    const choices=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
+    return {sequence:document.querySelectorAll('#i3d-puzzle-sequence svg').length,disabled:choices.every(b=>b.disabled)};
+  })()`);
+  check('EX: replay repeats the pattern and temporarily disables choices',replayStarted.sequence===3&&replayStarted.disabled,JSON.stringify(replayStarted));
+  await sleep(2500);
+  const replayRestored = await h.evalv(`(function(){
+    const buttons=Array.from(document.querySelectorAll('#i3d-puzzle-choices button')),state=window.__little_adventure.state().expansion;
+    return {progress:(state.puzzleProgress.baker_colors||[]).length,filled:document.querySelectorAll('#i3d-puzzle-progress-slots .i3d-puzzle-progress-icon').length,picked:buttons.find(b=>b.dataset.symbolId==='blue').classList.contains('i3d-puzzle-picked'),enabled:buttons.every(b=>!b.disabled)};
+  })()`);
+  check('EX: replay preserves the correct progress and selected visual',replayRestored.progress===1&&replayRestored.filled===1&&replayRestored.picked&&replayRestored.enabled,JSON.stringify(replayRestored));
   const solvedPuzzle = await h.evalv(`(function(){
     const hook=window.__little_adventure,buttons=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
-    ['blue','red','yellow'].forEach(id=>buttons.find(b=>b.dataset.symbolId===id).click());
+    ['red','yellow'].forEach(id=>buttons.find(b=>b.dataset.symbolId===id).click());
     const state=hook.state().expansion;
-    return {solved:state.puzzles.baker_colors===true,reward:state.inventory.indexOf('attic_token')!==-1,filled:document.querySelectorAll('#i3d-puzzle-progress-slots .i3d-puzzle-progress-icon').length};
+    return {solved:state.puzzles.baker_colors===true,reward:state.inventory.indexOf('attic_token')!==-1,filled:document.querySelectorAll('#i3d-puzzle-progress-slots .i3d-puzzle-progress-icon').length,replayDisabled:document.getElementById('i3d-puzzle-replay').disabled,choicesDisabled:buttons.every(b=>b.disabled)};
   })()`);
-  check('EX: completing the visual sequence preserves the baker reward and fills every progress slot',solvedPuzzle.solved&&solvedPuzzle.reward&&solvedPuzzle.filled===3,JSON.stringify(solvedPuzzle));
+  check('EX: completing the visual sequence preserves the baker reward and fills every progress slot',solvedPuzzle.solved&&solvedPuzzle.reward&&solvedPuzzle.filled===3&&solvedPuzzle.replayDisabled&&solvedPuzzle.choicesDisabled,JSON.stringify(solvedPuzzle));
   const coinHud = await h.evalv(`(function(){
     const hook=window.__little_adventure; if(!hook) return {coins:0,visible:false,text:''};
     hook.photo('coin-hud');
