@@ -39,6 +39,11 @@ check('duplicate and unknown coin IDs rejected', !restored.load(Object.assign({}
 check('invalid puzzle/chest/enemy IDs rejected', !restored.load(Object.assign({}, saved, { puzzles:{ unknown:true } })) &&
   !restored.load(Object.assign({}, saved, { chests:{ unknown:true } })) &&
   !restored.load(Object.assign({}, saved, { enemies:{ unknown:true } })));
+const castleGame = api.create();
+castleGame.enter('castle_gate');
+check('castle great hall is locked without royal key', !castleGame.enter('great_hall'));
+castleGame.openChest('chest_courtyard');
+check('royal key unlocks castle great hall', castleGame.unlock('castle_inner_gate') && castleGame.enter('great_hall').location === 'castle_hall');
 check('door exits are defined and connect to known locations', Object.keys(g.definitions().locations).every(id =>
   g.definitions().locations[id].exits.every(exit => !!g.definitions().locations[exit.to])));
 
@@ -50,5 +55,6 @@ const bonusLoad = api.create();
 check('coin rewards from chests survive save/load', bonusLoad.load(bonusSave) && bonusLoad.state().coins === 5);
 check('return stack rejects excessive depth and non-finite coordinates', !bonusLoad.load(Object.assign({}, bonusSave, { stack: new Array(13).fill({ location:'island', spawn:[0,0] }) })) &&
   !bonusLoad.load(Object.assign({}, bonusSave, { stack:[{ location:'island', spawn:[Infinity,0] }] })));
-\nconsole.log('little_adventure_expansion_logic_smoke: ' + passes + ' passed, ' + fails + ' failed');
+
+console.log('little_adventure_expansion_logic_smoke: ' + passes + ' passed, ' + fails + ' failed');
 process.exit(fails ? 1 : 0);
