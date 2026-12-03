@@ -17,7 +17,7 @@
         stone: 0x9AA0A6, grassA: 0x9BD37A, grassB: 0x6FB35A, shrine: 0xD9D2C0,
         water: 0x6EC6E8, gemRed: 0xE5484D, gemGreen: 0x3FBF6F, gemBlue: 0x3E8EF7,
         white: 0xFFFFFF, black: 0x222222, brown: 0x8B5A2B, tan: 0xD2B48C,
-        red: 0xD32F2F, orange: 0xFF8C00, grey: 0x808080, darkGreen: 0x2E7D32
+        red: 0xD32F2F, orange: 0xFF8C00, grey: 0x808080, darkGreen: 0x2E7D32, wallCream: 0xF2D4A7, roofRed: 0xC96B59, roofBlue: 0x5E83A6, windowBlue: 0x8AD5E5, caveDark: 0x30394D, crystal: 0x75D7E8, castleStone: 0x9296A8, banner: 0x7956A5
       };
 
       function group() { return new THREE.Group(); }
@@ -221,6 +221,118 @@
         return g;
       }
 
+
+      function makeCoin() {
+        const g = group();
+        const rim = mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.1, 12), mat(P.gold));
+        rim.rotation.x = Math.PI / 2; g.add(rim);
+        const face = mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.105, 12), mat(0xFFE58A));
+        face.rotation.x = Math.PI / 2; face.position.z = 0.012; g.add(face);
+        const mark = mesh(new THREE.SphereGeometry(0.12, 6, 4), mat(P.gold));
+        mark.position.z = 0.08; g.add(mark);
+        return g;
+      }
+
+      function makeHouse(style) {
+        const g = group();
+        const wall = style === 'tinker' ? 0xC5E1D1 : P.wallCream;
+        const roof = style === 'tinker' ? P.roofBlue : P.roofRed;
+        const base = mesh(new THREE.BoxGeometry(5.2, 0.35, 4.5), mat(P.stone));
+        base.position.y = 0.18; g.add(base);
+        const wallMat = mat(wall), roofMat = mat(roof);
+        const left = mesh(new THREE.BoxGeometry(0.28, 2.3, 4.1), wallMat); left.position.set(-2.25, 1.35, 0); g.add(left);
+        const right = mesh(new THREE.BoxGeometry(0.28, 2.3, 4.1), wallMat); right.position.set(2.25, 1.35, 0); g.add(right);
+        const back = mesh(new THREE.BoxGeometry(4.5, 2.3, 0.28), wallMat); back.position.set(0, 1.35, -1.9); g.add(back);
+        const frontL = mesh(new THREE.BoxGeometry(1.35, 2.3, 0.28), wallMat); frontL.position.set(-1.55, 1.35, 1.9); g.add(frontL);
+        const frontR = mesh(new THREE.BoxGeometry(1.35, 2.3, 0.28), wallMat); frontR.position.set(1.55, 1.35, 1.9); g.add(frontR);
+        const lintel = mesh(new THREE.BoxGeometry(1.55, 0.35, 0.3), wallMat); lintel.position.set(0, 2.33, 1.9); g.add(lintel);
+        const roofL = mesh(new THREE.BoxGeometry(2.7, 0.25, 4.9), roofMat); roofL.position.set(-1.15, 2.65, 0); roofL.rotation.z = -0.42; g.add(roofL);
+        const roofR = mesh(new THREE.BoxGeometry(2.7, 0.25, 4.9), roofMat); roofR.position.set(1.15, 2.65, 0); roofR.rotation.z = 0.42; g.add(roofR);
+        const door = mesh(new THREE.BoxGeometry(1.0, 1.85, 0.12), mat(P.wood)); door.position.set(0, 1.05, 2.02); g.add(door);
+        const knob = mesh(new THREE.SphereGeometry(0.07, 6, 4), mat(P.gold)); knob.position.set(0.32, 1.05, 2.11); g.add(knob);
+        [-1.45, 1.45].forEach((x) => {
+          const frame = mesh(new THREE.BoxGeometry(0.82, 0.82, 0.12), mat(P.wood)); frame.position.set(x, 1.65, 2.05); g.add(frame);
+          const pane = mesh(new THREE.BoxGeometry(0.62, 0.62, 0.08), mat(P.windowBlue, { emissive: P.windowBlue, emissiveIntensity: 0.08 })); pane.position.set(x, 1.65, 2.13); g.add(pane);
+        });
+        const chimney = mesh(new THREE.BoxGeometry(0.55, 1.25, 0.55), mat(P.stone)); chimney.position.set(1.55, 3.0, -1.1); g.add(chimney);
+        return g;
+      }
+
+      function makeCaveEntrance() {
+        const g = group();
+        const dark = mesh(new THREE.SphereGeometry(1.6, 10, 8), mat(P.caveDark));
+        dark.scale.set(1.35, 1.35, 0.28); dark.position.set(0, 1.45, 0); g.add(dark);
+        [[-1.8,0.7,0],[1.8,0.7,0],[-1.25,2.3,0],[0,2.8,0],[1.25,2.3,0]].forEach((p,i) => {
+          const rock = mesh(new THREE.DodecahedronGeometry(0.85 + (i%2)*0.18, 0), mat(i%2 ? P.stone : 0x687386));
+          rock.position.set(p[0],p[1],p[2]); rock.scale.set(1.1,1.15,0.75); g.add(rock);
+        });
+        const crystal = mesh(new THREE.OctahedronGeometry(0.45,0), mat(P.crystal,{emissive:P.crystal,emissiveIntensity:0.28}));
+        crystal.position.set(-2.1,0.8,0.45); g.add(crystal);
+        const crystal2 = crystal.clone(); crystal2.position.set(2.05,0.55,0.4); crystal2.scale.setScalar(0.72); g.add(crystal2);
+        return g;
+      }
+
+      function makeCastle() {
+        const g = group();
+        const stone = mat(P.castleStone), roof = mat(P.purple), gold = mat(P.gold);
+        const wall = mesh(new THREE.BoxGeometry(9,3.5,0.8), stone); wall.position.set(0,1.75,-1.7); g.add(wall);
+        [-3.5,3.5].forEach((x) => {
+          const tower = mesh(new THREE.CylinderGeometry(1.15,1.35,5.8,8), stone); tower.position.set(x,2.9,-1.2); g.add(tower);
+          const cap = mesh(new THREE.ConeGeometry(1.35,1.8,8), roof); cap.position.set(x,6.6,-1.2); g.add(cap);
+          const flag = mesh(new THREE.BoxGeometry(0.08,1.25,0.75), gold); flag.position.set(x,7.6,-1.2); g.add(flag);
+        });
+        const gate = mesh(new THREE.BoxGeometry(2.2,2.6,0.45), mat(P.wood)); gate.position.set(0,1.3,-1.2); g.add(gate);
+        for(let i=0;i<7;i++){const merlon=mesh(new THREE.BoxGeometry(0.8,0.65,0.9),stone);merlon.position.set(-3+i,3.8,-1.7);g.add(merlon);}
+        return g;
+      }
+
+      function makeInterior(kind) {
+        const g = group();
+        const isCave = kind === 'cave', isCastle = kind === 'castle';
+        const floorMat = mat(isCave ? 0x646C78 : (isCastle ? 0xA9A7B8 : 0xC9A77B));
+        const wallMat = mat(isCave ? 0x515B6B : (isCastle ? 0xB6B8C8 : 0xEBD6B5));
+        const floor = mesh(new THREE.BoxGeometry(isCastle?12:10,0.3,isCastle?10:8),floorMat); floor.position.y=0.15;g.add(floor);
+        const back=mesh(new THREE.BoxGeometry(isCastle?12:10,3.4,0.35),wallMat);back.position.set(0,1.85,-(isCastle?5:4));g.add(back);
+        [-1,1].forEach(side=>{const w=mesh(new THREE.BoxGeometry(0.35,3.4,isCastle?10:8),wallMat);w.position.set(side*(isCastle?6:5),1.85,0);g.add(w);});
+        const frontL=mesh(new THREE.BoxGeometry(isCastle?4.5:3.7,3.4,0.35),wallMat);frontL.position.set(-(isCastle?3.75:3.15),1.85,isCastle?5:4);g.add(frontL);
+        const frontR=frontL.clone();frontR.position.x=-frontL.position.x;g.add(frontR);
+        if(isCave){
+          for(let i=0;i<5;i++){const stal=mesh(new THREE.ConeGeometry(0.5+(i%2)*0.2,1.8+(i%3)*0.4,6),mat(0x7D8795));stal.position.set(-4+i*2,0.9,-1.5+(i%2));g.add(stal);}
+          for(let i=0;i<3;i++){const cry=mesh(new THREE.OctahedronGeometry(0.48,0),mat(P.crystal,{emissive:P.crystal,emissiveIntensity:0.32}));cry.position.set(-3+i*3,1.1,1);g.add(cry);}
+        }else if(isCastle){
+          for(let i=0;i<4;i++){const col=mesh(new THREE.CylinderGeometry(0.32,0.42,3.2,8),mat(P.castleStone));col.position.set(-4+i*2.65,1.75,-1);g.add(col);}
+          const throne=mesh(new THREE.BoxGeometry(1.6,2.1,1.0),mat(P.purple));throne.position.set(0,1.2,-3.3);g.add(throne);
+          const seat=mesh(new THREE.BoxGeometry(1.9,0.25,1.1),mat(P.gold));seat.position.set(0,1.05,-2.9);g.add(seat);
+        }else{
+          const table=mesh(new THREE.BoxGeometry(2.1,0.22,1.3),mat(P.wood));table.position.set(0,1.0,-0.6);g.add(table);
+          for(const x of [-0.8,0.8])for(const z of [-1, -0.2]){const leg=mesh(new THREE.BoxGeometry(0.16,0.9,0.16),mat(P.wood));leg.position.set(x,0.5,z);g.add(leg);}
+          const bed=mesh(new THREE.BoxGeometry(2.6,0.55,1.5),mat(0xA9B9D5));bed.position.set(-2.8,0.55,-2.3);g.add(bed);
+          const shelf=mesh(new THREE.BoxGeometry(2.4,1.7,0.35),mat(P.wood));shelf.position.set(3.4,1.0,-3.2);g.add(shelf);
+        }
+        return g;
+      }
+
+      function makeExpansionEnemy(role) {
+        const g = group();
+        const colors = { mossling:0x78B96A, bat:0x7C668E, stone_guardian:0x7E8794, scout:0xD68A5E, armored_guard:0x687A9B, wisp:0x8EDCE8 };
+        const color = colors[role] || P.grumpy;
+        const body = mesh(role === 'stone_guardian' ? new THREE.DodecahedronGeometry(0.75,0) : new THREE.SphereGeometry(0.65,10,8),mat(color));
+        body.position.y = role === 'wisp' ? 1.15 : 0.65; g.add(body);
+        const eyeMat = mat(0x222222);
+        [-0.18,0.18].forEach(x=>{const eye=mesh(new THREE.SphereGeometry(0.08,6,4),eyeMat);eye.position.set(x,role==='wisp'?1.22:0.78,0.55);g.add(eye);});
+        if(role==='bat'){
+          [-1,1].forEach(side=>{const wing=mesh(new THREE.ConeGeometry(0.6,1.5,5),mat(color));wing.position.set(side*0.8,0.9,0);wing.rotation.z=side*1.15;g.add(wing);});
+        }else if(role==='mossling'){
+          const leaf=mesh(new THREE.ConeGeometry(0.35,0.7,5),mat(P.darkGreen));leaf.position.set(0,1.25,0);g.add(leaf);
+        }else if(role==='armored_guard'){
+          const helm=mesh(new THREE.ConeGeometry(0.5,0.55,6),mat(P.gold));helm.position.y=1.25;g.add(helm);
+          const shield=mesh(new THREE.BoxGeometry(0.5,0.7,0.16),mat(P.purple));shield.position.set(0.65,0.7,0.2);g.add(shield);
+        }else if(role==='wisp'){
+          const halo=mesh(new THREE.TorusGeometry(0.8,0.06,6,12),mat(P.crystal,{emissive:P.crystal,emissiveIntensity:0.35}));halo.position.y=1.15;g.add(halo);
+        }
+        return g;
+      }
+
       function makeBridgeSegment(i) {
         const colors = [P.gemRed, P.gemGreen, P.gemBlue, P.gold, P.purple];
         const g = group();
@@ -303,6 +415,7 @@
         makeHero, makeSword, makeShield, makeOwl, makeGrumpy, makeKey, makeGem,
         makeChest, makeGate, makePedestal, makeStatue, makeAcorn, makeLighthouse,
         makeBridgeSegment, makeTree, makeBush, makeRock, makeFlower, makeBlobShadow,
+        makeCoin, makeHouse, makeCaveEntrance, makeCastle, makeInterior, makeExpansionEnemy,
         palette: P
       };
     }

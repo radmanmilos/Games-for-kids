@@ -559,7 +559,9 @@ window.startlittle_adventure = function startlittle_adventure() {
         models.makePedestal('green'), models.makePedestal('blue'), models.makeStatue(),
         models.makeAcorn(), models.makeLighthouse(), models.makeBridgeSegment(0),
         models.makeTree(), models.makeBush(), models.makeRock(), models.makeFlower(),
-        models.makeBlobShadow()
+        models.makeBlobShadow(), models.makeCoin(), models.makeHouse('baker'), models.makeCaveEntrance(),
+        models.makeCastle(), models.makeInterior('house'), models.makeInterior('cave'), models.makeInterior('castle'),
+        models.makeExpansionEnemy('bat'), models.makeExpansionEnemy('stone_guardian')
       ];
       let x = -items.length * 1.2;
       items.forEach((m) => {
@@ -567,7 +569,7 @@ window.startlittle_adventure = function startlittle_adventure() {
         galleryRoot.add(m);
         x += 2.4;
       });
-      camera.position.set(0, 8, 18);
+      camera.position.set(0, 10, Math.max(18, items.length * 0.78));
       camera.lookAt(0, 1, 0);
     } else {
       // World dressing (Q-08)
