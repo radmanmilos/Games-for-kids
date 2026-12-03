@@ -41,5 +41,14 @@ check('invalid puzzle/chest/enemy IDs rejected', !restored.load(Object.assign({}
   !restored.load(Object.assign({}, saved, { enemies:{ unknown:true } })));
 check('door exits are defined and connect to known locations', Object.keys(g.definitions().locations).every(id =>
   g.definitions().locations[id].exits.every(exit => !!g.definitions().locations[exit.to])));
-console.log('little_adventure_expansion_logic_smoke: ' + passes + ' passed, ' + fails + ' failed');
+
+const bonusGame = api.create();
+bonusGame.enter('door_tinker');
+bonusGame.openChest('chest_tinker');
+const bonusSave = bonusGame.save();
+const bonusLoad = api.create();
+check('coin rewards from chests survive save/load', bonusLoad.load(bonusSave) && bonusLoad.state().coins === 5);
+check('return stack rejects excessive depth and non-finite coordinates', !bonusLoad.load(Object.assign({}, bonusSave, { stack: new Array(13).fill({ location:'island', spawn:[0,0] }) })) &&
+  !bonusLoad.load(Object.assign({}, bonusSave, { stack:[{ location:'island', spawn:[Infinity,0] }] })));
+\nconsole.log('little_adventure_expansion_logic_smoke: ' + passes + ' passed, ' + fails + ' failed');
 process.exit(fails ? 1 : 0);

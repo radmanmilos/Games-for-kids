@@ -81,6 +81,10 @@
     }
     return true;
   }
+  var ALL_COIN_IDS = ids(COINS);
+  CHESTS.forEach(function (chest) {
+    if (chest.reward.kind === 'coins') for (var i = 0; i < chest.reward.amount; i++) ALL_COIN_IDS.push('chestcoin_' + chest.id + '_' + i);
+  });
   function emptyFlags(list) {
     var out = {};
     list.forEach(function (x) { out[x.id] = false; });
@@ -158,13 +162,13 @@
     }
     function load(data) {
       if (data == null) { reset(); return true; }
-      if (!data || data.v !== 1 || !own(LOCATIONS, data.location) || !Array.isArray(data.stack) ||
-          !uniqueKnown(data.coins, ids(COINS)) || !uniqueKnown(data.inventory, ['brass_key','moon_crystal','royal_key','attic_token','sun_gem','crown_shard'])) return false;
+      if (!data || data.v !== 1 || !own(LOCATIONS, data.location) || !Array.isArray(data.stack) || data.stack.length > 12 ||
+          !uniqueKnown(data.coins, ALL_COIN_IDS) || !uniqueKnown(data.inventory, ['brass_key','moon_crystal','royal_key','attic_token','sun_gem','crown_shard'])) return false;
       var knownLocations = Object.keys(LOCATIONS);
       for (var i = 0; i < data.stack.length; i++) {
         var frame = data.stack[i];
         if (!frame || knownLocations.indexOf(frame.location) < 0 || !Array.isArray(frame.spawn) || frame.spawn.length !== 2 ||
-            typeof frame.spawn[0] !== 'number' || typeof frame.spawn[1] !== 'number') return false;
+            typeof frame.spawn[0] !== 'number' || typeof frame.spawn[1] !== 'number' || !isFinite(frame.spawn[0]) || !isFinite(frame.spawn[1])) return false;
       }
       function validFlags(value, known) {
         if (!value || typeof value !== 'object' || Array.isArray(value)) return false;

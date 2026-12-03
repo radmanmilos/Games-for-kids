@@ -60,3 +60,5 @@ Owner-approved scope: village, enterable houses, caves, playable castle interior
 ### Log
 - 2026-12-03 — ChatGPT/GPT-6 — EX-00 claimed. Confirmed repository main and feature branch both pointed to 8843da4 at start. No game code changed in this governance stage; docs-only commit will be checked with the repository docs validators once CI is available.
 
+
+- 2026-12-03 — ChatGPT/GPT-6 — EX-01 location/reward state committed (`42cfc0c`); follow-up hardening adds validation for chest coin rewards and bounded return-stack data. Node smoke authored but not executed in this environment; no test result claimed.

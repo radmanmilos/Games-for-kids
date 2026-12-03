@@ -219,3 +219,5 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 - Work is authorized on `feature/little-adventure-island-expansion`; push incremental commits to GitHub and open one PR only after the whole expansion is complete.
 - Plan and progress ledger: `resources/General_reviews/Little_adventure/` (EX-00 … EX-05).
 
+
+- The 2026-12-03 island expansion decisions D16–D21 explicitly supersede the 2026-11-23 v1 limits on coins/counters, linear one-island scope and friendly-creature-only outcomes. The hero still cannot be hurt; defeated creatures use gentle puff/disappear feedback, and existing v1 saves must remain loadable.
