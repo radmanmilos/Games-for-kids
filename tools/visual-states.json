@@ -1,5 +1,5 @@
 {
-  "_comment": "Per-game deterministic state hooks for tools/screenshot.js --state=<id>. Each hook is a JavaScript expression evaluated in the page context that drives the page into a named state and returns true on success. Hooks must be deterministic — no reliance on random timing. Add new games here; screenshot.js needs no change. A page with only INIT has no simple deterministic gameplay state (drag-only or continuous-action games), so only its default capture is part of the battery.",
+  "_comment": "Per-game deterministic state hooks for tools/screenshot.js --state=<id> or --states=<id,id,...>. Each hook is a JavaScript expression evaluated in the page context that drives the page into a named state and returns true on success. Hooks must be deterministic — no reliance on random timing. Add new games here; screenshot.js needs no change. A page with only INIT has no simple deterministic gameplay state (drag-only or continuous-action games), so only its default capture is part of the battery.",
   "hub": {
     "INIT": "true"
   },

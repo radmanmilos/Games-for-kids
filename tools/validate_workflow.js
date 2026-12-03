@@ -198,8 +198,9 @@ check('Little Adventure visual review batches original and expansion states sepa
     ? '9 original + 14 expansion states in two batches (task provenance preserved)'
     : `expected two complete state batches; found ${laStateBatches.length}`);
 const captureManifestValidator = fs.readFileSync(path.join(ROOT, 'tools', 'check_little_adventure_capture_manifest.js'), 'utf8');
+const requiredLaStates = [...requiredCoreLaStates, ...requiredExpansionLaStates];
 const missingCaptureStates = requiredLaStates.filter(state => !captureManifestValidator.includes("'" + state + "'"));
-check('Little Adventure capture-manifest validator requires every expansion state', missingCaptureStates.length === 0,
+check('Little Adventure capture-manifest validator requires every named state', missingCaptureStates.length === 0,
   missingCaptureStates.length ? 'missing: ' + missingCaptureStates.join(', ') : 'all expansion states are required');
 const laReviewCommitJob = jobs && jobs.commit_little_adventure_review ? jobs.commit_little_adventure_review.join('\n') : '';
 const laReviewCommitFeatureOnly = /needs\.visual_little_adventure\.result\s*==\s*'success'/.test(laReviewCommitJob) && /startsWith\(github\.ref,\s*'refs\/heads\/feature\/'\)/.test(laReviewCommitJob);
