@@ -286,13 +286,22 @@
         return g;
       }
 
-      function makeInterior(kind) {
+      function makeInterior(kind, dualExit) {
         const g = group();
         const isCave = kind === 'cave', isCastle = kind === 'castle';
         const floorMat = mat(isCave ? 0x646C78 : (isCastle ? 0xA9A7B8 : 0xC9A77B));
         const wallMat = mat(isCave ? 0x515B6B : (isCastle ? 0xB6B8C8 : 0xEBD6B5));
         const floor = mesh(new THREE.BoxGeometry(isCastle?12:10,0.3,isCastle?10:8),floorMat); floor.position.y=0.15;g.add(floor);
-        const back=mesh(new THREE.BoxGeometry(isCastle?12:10,3.4,0.35),wallMat);back.position.set(0,1.85,-(isCastle?5:4));g.add(back);
+        const roomWidth = isCastle ? 12 : 10;
+        const backZ = -(isCastle ? 5 : 4);
+        if (dualExit) {
+          const backSide = (roomWidth - 2.8) / 2;
+          const backL = mesh(new THREE.BoxGeometry(backSide,3.4,0.35),wallMat); backL.position.set(-(backSide/2+1.4),1.85,backZ); g.add(backL);
+          const backR = backL.clone(); backR.position.x = -backL.position.x; g.add(backR);
+          const backLintel = mesh(new THREE.BoxGeometry(2.8,0.45,0.35),wallMat); backLintel.position.set(0,3.32,backZ); g.add(backLintel);
+        } else {
+          const back=mesh(new THREE.BoxGeometry(roomWidth,3.4,0.35),wallMat);back.position.set(0,1.85,backZ);g.add(back);
+        }
         [-1,1].forEach(side=>{const w=mesh(new THREE.BoxGeometry(0.35,3.4,isCastle?10:8),wallMat);w.position.set(side*(isCastle?6:5),1.85,0);g.add(w);});
         const frontL=mesh(new THREE.BoxGeometry(isCastle?4.5:3.7,3.4,0.35),wallMat);frontL.position.set(-(isCastle?3.75:3.15),1.85,isCastle?5:4);g.add(frontL);
         const frontR=frontL.clone();frontR.position.x=-frontL.position.x;g.add(frontR);
