@@ -221,3 +221,4 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 
 
 - The 2026-12-03 island expansion decisions D16–D21 explicitly supersede the 2026-11-23 v1 limits on coins/counters, linear one-island scope and friendly-creature-only outcomes. The hero still cannot be hurt; defeated creatures use gentle puff/disappear feedback, and existing v1 saves must remain loadable.
+- 2026-12-03 — Little Adventure expansion puzzles are word-free for young children: show a short visual sequence, then matching large illustrated choices; use icons for progress/replay and non-punitive retry. Keep Serbian Cyrillic accessible labels for assistive technology; preserve puzzle IDs, answers, rewards and save compatibility. (Owner approval in project chat.)

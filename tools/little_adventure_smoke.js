@@ -185,7 +185,41 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       return {location:hook.state().expansion && hook.state().expansion.location,visible:!!panel && panel.style.display==='grid'};
     })()`);
     check(`EX: photo ${photoName} opens the matching puzzle panel`, puzzleState.location === expectedLocation && puzzleState.visible, JSON.stringify(puzzleState));
+    const demo = await h.evalv(`(function(){
+      const choices=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
+      const panel=document.getElementById('i3d-puzzle-panel');
+      const hidden=['i3d-puzzle-title','i3d-puzzle-hint','i3d-puzzle-progress'].every(id=>document.getElementById(id).classList.contains('sr-only'));
+      const labels=choices.every(b=>!!b.getAttribute('aria-label'));
+      const icons=choices.every(b=>b.textContent.trim()===''&&!!b.querySelector('svg'));
+      const targets=choices.every(b=>{const r=b.getBoundingClientRect();return r.width>=72&&r.height>=72;});
+      return {hidden,labels,icons,targets,count:choices.length,sequence:document.querySelectorAll('#i3d-puzzle-sequence svg').length,slots:document.querySelectorAll('#i3d-puzzle-progress-slots .i3d-puzzle-progress-slot').length,disabled:choices.every(b=>b.disabled),replay:!!document.querySelector('#i3d-puzzle-replay svg'),close:!!document.querySelector('#i3d-puzzle-close svg'),dialog:panel.getAttribute('role')==='dialog'};
+    })()`);
+    check(`EX: ${photoName} puzzle demonstrates an icon-only pattern with large accessible choices`,
+      demo.hidden&&demo.labels&&demo.icons&&demo.targets&&demo.count===3&&demo.sequence===3&&demo.slots===3&&demo.disabled&&demo.replay&&demo.close&&demo.dialog,JSON.stringify(demo));
+    await sleep(2100);
+    const ready = await h.evalv(`(function(){
+      const choices=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
+      return {sequence:document.querySelectorAll('#i3d-puzzle-sequence svg').length,enabled:choices.length===3&&choices.every(b=>!b.disabled)};
+    })()`);
+    check(`EX: ${photoName} puzzle waits for the demonstration before accepting taps`,ready.sequence===0&&ready.enabled,JSON.stringify(ready));
   }
+  await h.evalv("window.__little_adventure.photo('puzzle-baker');");
+  await sleep(2100);
+  const wrongPuzzle = await h.evalv(`(function(){
+    const button=document.querySelectorAll('#i3d-puzzle-choices button')[1];
+    if(button)button.click();
+    const state=window.__little_adventure.state().expansion;
+    return {progress:state.puzzleProgress.baker_colors||[],panel:document.getElementById('i3d-puzzle-panel').style.display,cue:!!button&&button.classList.contains('i3d-puzzle-wrong')};
+  })()`);
+  check('EX: wrong puzzle choice gives a gentle cue and restarts the visual demonstration',wrongPuzzle.progress.length===0&&wrongPuzzle.panel==='grid'&&wrongPuzzle.cue,JSON.stringify(wrongPuzzle));
+  await sleep(2100);
+  const solvedPuzzle = await h.evalv(`(function(){
+    const hook=window.__little_adventure,buttons=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
+    ['blue','red','yellow'].forEach(id=>buttons.find(b=>b.dataset.symbolId===id).click());
+    const state=hook.state().expansion;
+    return {solved:state.puzzles.baker_colors===true,reward:state.inventory.indexOf('attic_token')!==-1,filled:document.querySelectorAll('#i3d-puzzle-progress-slots .i3d-puzzle-progress-icon').length};
+  })()`);
+  check('EX: completing the visual sequence preserves the baker reward and fills every progress slot',solvedPuzzle.solved&&solvedPuzzle.reward&&solvedPuzzle.filled===3,JSON.stringify(solvedPuzzle));
   const coinHud = await h.evalv(`(function(){
     const hook=window.__little_adventure; if(!hook) return {coins:0,visible:false,text:''};
     hook.photo('coin-hud');

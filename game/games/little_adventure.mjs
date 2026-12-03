@@ -542,9 +542,13 @@ window.startlittle_adventure = function startlittle_adventure() {
     const puzzleTitleEl = document.getElementById('i3d-puzzle-title');
     const puzzleHintEl = document.getElementById('i3d-puzzle-hint');
     const puzzleProgressEl = document.getElementById('i3d-puzzle-progress');
+    const puzzleSequenceEl = document.getElementById('i3d-puzzle-sequence');
+    const puzzleProgressSlotsEl = document.getElementById('i3d-puzzle-progress-slots');
     const puzzleChoicesEl = document.getElementById('i3d-puzzle-choices');
     const puzzleCloseEl = document.getElementById('i3d-puzzle-close');
+    const puzzleReplayEl = document.getElementById('i3d-puzzle-replay');
     let activePuzzleId = null;
+    let puzzleDemoToken = 0;
     let openExpansionPuzzleRef = null;
     const expansionRoomRoots = {};
     const expansionCoinMeshes = {};
@@ -800,43 +804,79 @@ window.startlittle_adventure = function startlittle_adventure() {
       const soundBtn = document.getElementById('i3d-sound-btn');
       soundOn = true;
       try { soundOn = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) { soundOn = true; }
+      function puzzleSymbolSvg(puzzleId,symbolId) {
+        const start='<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">',end='</svg>';
+        if(puzzleId==='baker_colors'){
+          const colors={blue:'#4D9DE0',red:'#E96B68',yellow:'#F2C94C'},color=colors[symbolId]||'#B9A9D0';
+          return start+'<path d="M18 30h28l-4 27H22z" fill="#E8C99F" stroke="#98704F" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 30c-5-6-1-14 7-13 3-10 17-10 20 0 8-1 12 7 7 13z" fill="'+color+'" stroke="#785D57" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 22c3-4 7-5 11-3" fill="none" stroke="#FFF8ED" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="13" r="3" fill="#FFF8ED"/>'+end;
+        }
+        if(puzzleId==='cave_crystals'){
+          const colors={green:'#66BD83',blue:'#58A8E7',red:'#E87570'},color=colors[symbolId]||'#A99BCB';
+          return start+'<path d="M32 5 49 25 41 57 23 57 15 25z" fill="'+color+'" stroke="#34566C" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 5v52M15 25l17 10 17-10M23 57l9-22 9 22" fill="none" stroke="#EAF8FF" stroke-width="2.5" stroke-linejoin="round" opacity=".9"/><path d="M32 5 32 35 15 25z" fill="#FFF" opacity=".18"/>'+end;
+        }
+        if(symbolId==='sun')return start+'<path d="M32 3v9M32 52v9M3 32h9M52 32h9M11.5 11.5l6.4 6.4M46.1 46.1l6.4 6.4M52.5 11.5l-6.4 6.4M17.9 46.1l-6.4-6.4" stroke="#E7A93A" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="15" fill="#F6C94E" stroke="#D88B31" stroke-width="2.5"/><circle cx="27" cy="29" r="2" fill="#76533B"/><circle cx="37" cy="29" r="2" fill="#76533B"/><path d="M26 37q6 6 12 0" fill="none" stroke="#76533B" stroke-width="2.5" stroke-linecap="round"/>'+end;
+        if(symbolId==='moon')return start+'<path d="M45 8C25 9 17 34 31 49c7 8 19 7 26 1C41 57 21 45 23 27 24 17 33 9 45 8z" fill="#8FA9D7" stroke="#586E9E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="42" cy="22" r="2.5" fill="#F7E9B7"/>'+end;
+        if(symbolId==='star')return start+'<path d="m32 5 7.8 17 18.2 2.2-13.4 12.4 3.5 18L32 45.5 15.9 54.6l3.5-18L6 24.2 24.2 22z" fill="#F4C84D" stroke="#C58B32" stroke-width="2.5" stroke-linejoin="round"/><path d="m32 13 5 12 12 1.5" fill="none" stroke="#FFF8ED" stroke-width="2.5" stroke-linecap="round"/>'+end;
+        return start+'<circle cx="32" cy="32" r="22" fill="#B9A9D0"/>'+end;
+      }
+      function appendPuzzleIcon(target,puzzleId,symbolId,className,delay) {
+        const wrapper=document.createElement('span');wrapper.className=className;
+        if(typeof delay==='number')wrapper.style.animationDelay=delay+'ms';
+        wrapper.innerHTML=puzzleSymbolSvg(puzzleId,symbolId);target.appendChild(wrapper);return wrapper;
+      }
+      function renderPuzzleProgress(puzzle,progress) {
+        if(!puzzleProgressSlotsEl)return;
+        puzzleProgressSlotsEl.innerHTML='';
+        const total=puzzle.answer.split('-').length;
+        for(let i=0;i<total;i++){
+          const slot=document.createElement('span');slot.className='i3d-puzzle-progress-slot';slot.setAttribute('aria-hidden','true');
+          if(progress[i])appendPuzzleIcon(slot,puzzle.id,progress[i],'i3d-puzzle-progress-icon');
+          puzzleProgressSlotsEl.appendChild(slot);
+        }
+      }
+      function playPuzzleDemo(puzzle) {
+        const token=++puzzleDemoToken,answer=puzzle.answer.split('-'),stepDelay=520;
+        puzzleSequenceEl.innerHTML='';
+        puzzleChoicesEl.querySelectorAll('button').forEach((button)=>{button.disabled=true;button.classList.remove('i3d-puzzle-picked');});
+        answer.forEach((symbolId,index)=>appendPuzzleIcon(puzzleSequenceEl,puzzle.id,symbolId,'i3d-puzzle-sequence-symbol',index*stepDelay));
+        window.setTimeout(()=>{
+          if(token!==puzzleDemoToken||activePuzzleId!==puzzle.id)return;
+          puzzleSequenceEl.innerHTML='';
+          puzzleChoicesEl.querySelectorAll('button').forEach((button)=>{button.disabled=false;});
+        },(answer.length-1)*stepDelay+760);
+      }
       function closeExpansionPuzzle() {
-        if(puzzlePanelEl)puzzlePanelEl.style.display='none';
+        puzzleDemoToken++;
+        if(puzzlePanelEl){puzzlePanelEl.style.display='none';puzzlePanelEl.classList.remove('i3d-puzzle-solved');}
         activePuzzleId=null;paused=false;
       }
       function openExpansionPuzzle(id) {
-        if(!expansion||!puzzlePanelEl)return false;
-        const puzzle=expansionDefs.puzzles.find((p)=>p.id===id);
-        if(!puzzle)return false;
-        activePuzzleId=id;paused=true;
-        puzzleTitleEl.textContent=puzzle.title;
-        puzzleHintEl.textContent=puzzle.hint;
-        puzzleProgressEl.textContent='Изабери редослед';
-        puzzleChoicesEl.innerHTML='';
+        if(!expansion||!puzzlePanelEl||!puzzleSequenceEl||!puzzleProgressSlotsEl)return false;
+        const puzzle=expansionDefs.puzzles.find((p)=>p.id===id);if(!puzzle)return false;
+        activePuzzleId=id;paused=true;puzzleTitleEl.textContent=puzzle.title;puzzleHintEl.textContent=puzzle.hint;
+        puzzleProgressEl.textContent='Посматрај приказ.';puzzlePanelEl.classList.remove('i3d-puzzle-solved');puzzleChoicesEl.innerHTML='';
+        renderPuzzleProgress(puzzle,[]);
         puzzle.symbols.forEach((symbol)=>{
-          const button=document.createElement('button');
-          button.type='button';button.textContent=symbol.label;
-          button.setAttribute('aria-label',symbol.label);
-          button.style.cssText='border:0;border-radius:1rem;padding:0.85rem 1.1rem;min-width:5.5rem;background:#E6DCCB;color:#2D3C2B;font-size:1rem;font-weight:700;cursor:pointer;';
+          const button=document.createElement('button');button.type='button';button.className='i3d-puzzle-choice';
+          button.dataset.symbolId=symbol.id;button.setAttribute('aria-label',symbol.label);button.innerHTML=puzzleSymbolSvg(puzzle.id,symbol.id);
           button.addEventListener('click',()=>{
-            const result=expansion.inputPuzzle(id,symbol.id);
-            if(!result)return;
+            const result=expansion.inputPuzzle(id,symbol.id);if(!result)return;
             const progress=expansion.state().puzzleProgress[id]||[];
-            const labels=progress.map((key)=>puzzle.symbols.find((x)=>x.id===key)?.label||key);
             if(result.status==='solved'){
-              puzzleProgressEl.textContent='Одлично! Слагалица је решена.';
-              puzzleChoicesEl.querySelectorAll('button').forEach((b)=>{b.disabled=true;b.style.opacity='0.55';});
-              saveNow();playSfx('pedestalFill');
+              renderPuzzleProgress(puzzle,puzzle.answer.split('-'));
+              puzzleProgressEl.textContent='Браво! Слагалица је решена.';puzzlePanelEl.classList.add('i3d-puzzle-solved');
+              puzzleChoicesEl.querySelectorAll('button').forEach((b)=>{b.disabled=true;});saveNow();playSfx('pedestalFill');
             }else if(result.status==='reset'){
-              puzzleProgressEl.textContent='Пробај поново — почни испочетка.';
+              puzzleProgressEl.textContent='Покушај поново.';button.classList.add('i3d-puzzle-wrong');
+              window.setTimeout(()=>button.classList.remove('i3d-puzzle-wrong'),520);
+              renderPuzzleProgress(puzzle,[]);playPuzzleDemo(puzzle);
             }else{
-              puzzleProgressEl.textContent='Редослед: '+labels.join(' · ');
+              renderPuzzleProgress(puzzle,progress);puzzleProgressEl.textContent='Добро!';button.classList.add('i3d-puzzle-picked');
             }
           });
           puzzleChoicesEl.appendChild(button);
         });
-        puzzlePanelEl.style.display='grid';
-        return true;
+        puzzlePanelEl.style.display='grid';puzzleCloseEl.focus();playPuzzleDemo(puzzle);return true;
       }
       openExpansionPuzzleRef = openExpansionPuzzle;
       function tryExpansionInteract() {
@@ -969,6 +1009,10 @@ window.startlittle_adventure = function startlittle_adventure() {
       });
       if (interactBtnEl) interactBtnEl.addEventListener('click', tryExpansionInteract);
       if (puzzleCloseEl) puzzleCloseEl.addEventListener('click', closeExpansionPuzzle);
+      if (puzzleReplayEl) puzzleReplayEl.addEventListener('click',()=>{
+        const puzzle=expansionDefs.puzzles.find((p)=>p.id===activePuzzleId);
+        if(puzzle)playPuzzleDemo(puzzle);
+      });
       // if no save, hide continue already
 
       // Input wiring (IS-11)

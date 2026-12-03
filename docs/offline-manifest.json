@@ -2068,8 +2068,8 @@
     "size": 19146
   },
   "games/little_adventure.mjs": {
-    "sha256": "465212105b912e4778f1682243c93a412e4c8020264da4a0e06f2e22b04cc70e",
-    "size": 113034
+    "sha256": "e41913853d97059de517895a1e13bc3a5ab846daf4adb90cabaa56f403daca86",
+    "size": 117806
   },
   "games/maze.js": {
     "sha256": "78fc91cd8afbc36f55d5a339ccd66431577b104b70219592841b52e3023800c0",
@@ -2132,7 +2132,7 @@
     "size": 31914
   },
   "manifest.json": {
-    "sha256": "37b2c08ca1f928cb898ef304e6ba8683bf5703591567546e1db2c9236abb7040",
+    "sha256": "74b07ef3fd44085fc587d3afd2266629c9b1cc20c35ed693bd36421c58b608f3",
     "size": 621
   },
   "pages/animal_counting.html": {
@@ -2184,8 +2184,8 @@
     "size": 14166
   },
   "pages/little_adventure.html": {
-    "sha256": "0b98fe0f7ffd7f06fcbbc29060c4f7bd1dc1656ac459b6275eb34910486a6feb",
-    "size": 12872
+    "sha256": "117b19b64820dc90ed3eb55a77c70f8a52277de0e5fc53a8a8b4ff3bbcee15f3",
+    "size": 16552
   },
   "pages/matching_game.html": {
     "sha256": "7a73924813a6c965f45915665cc74ef9db993d377e3fb28d019b9385d3f4f49a",

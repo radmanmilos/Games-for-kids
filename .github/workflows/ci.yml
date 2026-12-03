@@ -264,7 +264,7 @@ jobs:
         run: |
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --states=INIT,START,PLAY,MEADOW,FOREST,SHRINE,LIGHTHOUSE,COMPLETE,FREEPLAY
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=478 --states=BAKER,TINKER,CAVE_ENTRANCE,CAVE_DEPTHS,CASTLE_COURTYARD,CASTLE_HALL,CASTLE_TOWER,BAKER_PUZZLE,CAVE_PUZZLE,CASTLE_PUZZLE,COIN_HUD,CAVE_ENEMY,CASTLE_ENEMY,CAVE_ENEMY_DEFEATED
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=482 --states=BAKER,TINKER,CAVE_ENTRANCE,CAVE_DEPTHS,CASTLE_COURTYARD,CASTLE_HALL,CASTLE_TOWER,BAKER_PUZZLE,CAVE_PUZZLE,CASTLE_PUZZLE,COIN_HUD,CAVE_ENEMY,CASTLE_ENEMY,CAVE_ENEMY_DEFEATED
           node tools/check_little_adventure_capture_manifest.js
         timeout-minutes: 40
       - name: Upload visual review battery

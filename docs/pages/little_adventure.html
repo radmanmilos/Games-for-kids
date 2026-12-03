@@ -74,6 +74,28 @@
             position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
             overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
         }
+        /* --- Little Adventure: word-free visual sequence puzzles --- */
+        #i3d-puzzle-panel { width:min(92vw,40rem); max-height:90vh; overflow-y:auto; padding:clamp(.9rem,3vmin,1.4rem); grid-template-columns:1fr auto; align-items:center; gap:clamp(.55rem,2vmin,.9rem); }
+        #i3d-puzzle-panel.i3d-puzzle-solved { box-shadow:0 0 0 4px rgba(244,200,77,.75),0 1rem 3rem rgba(20,35,25,.3); }
+        #i3d-puzzle-panel .i3d-puzzle-close,#i3d-puzzle-panel .i3d-puzzle-replay { display:grid; place-items:center; border:0; border-radius:1rem; color:#4A3F6B; background:#E8E0D2; cursor:pointer; }
+        #i3d-puzzle-panel .i3d-puzzle-close { grid-column:2; grid-row:1; width:48px; height:48px; }
+        #i3d-puzzle-panel .i3d-puzzle-replay { grid-column:1 / -1; justify-self:center; width:56px; height:48px; }
+        #i3d-puzzle-panel .i3d-puzzle-close svg { width:24px; height:24px; } #i3d-puzzle-panel .i3d-puzzle-replay svg { width:30px; height:30px; }
+        .i3d-puzzle-sequence,.i3d-puzzle-progress-slots,.i3d-puzzle-choices { grid-column:1 / -1; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:clamp(.45rem,2vmin,.9rem); min-height:3.5rem; }
+        .i3d-puzzle-sequence { padding:.35rem 0 .1rem; }
+        .i3d-puzzle-sequence-symbol { display:grid; place-items:center; width:clamp(2.8rem,7vmin,3.7rem); height:clamp(2.8rem,7vmin,3.7rem); opacity:.45; }
+        .i3d-puzzle-sequence-symbol svg,.i3d-puzzle-progress-icon svg { width:100%; height:100%; }
+        .i3d-puzzle-progress-slot { display:grid; place-items:center; width:clamp(3rem,7.5vmin,3.8rem); height:clamp(3rem,7.5vmin,3.8rem); border:2px dashed #C8BDAA; border-radius:1rem; background:rgba(232,224,210,.42); }
+        .i3d-puzzle-progress-icon { display:block; width:84%; height:84%; }
+        .i3d-puzzle-choice { display:grid; place-items:center; width:clamp(76px,12vw,100px); height:clamp(76px,12vw,100px); padding:.55rem; border:3px solid #D7CBB8; border-radius:1.25rem; background:#F3EADB; box-shadow:0 5px 0 #D3C4AE; cursor:pointer; touch-action:manipulation; }
+        .i3d-puzzle-choice svg { width:100%; height:100%; } .i3d-puzzle-choice:disabled { opacity:.7; cursor:default; }
+        .i3d-puzzle-choice.i3d-puzzle-picked { border-color:#75A987; background:#E4F1E5; box-shadow:0 5px 0 #A9C8AD; }
+        .i3d-puzzle-choice.i3d-puzzle-wrong { animation:i3d-puzzle-gentle-no .48s ease-in-out; border-color:#D8A18F; background:#F8E8DF; }
+        .i3d-puzzle-choice:focus-visible,#i3d-puzzle-panel button:focus-visible { outline:4px solid #4A83C2; outline-offset:3px; }
+        @keyframes i3d-puzzle-reveal { 0%{opacity:.35;transform:scale(.78)} 55%{opacity:1;transform:scale(1.14)} 100%{opacity:1;transform:scale(1)} }
+        @keyframes i3d-puzzle-gentle-no { 0%,100%{transform:translateX(0)} 30%{transform:translateX(-4px)} 70%{transform:translateX(4px)} }
+        @media (prefers-reduced-motion:no-preference) { .i3d-puzzle-sequence-symbol { animation:i3d-puzzle-reveal .42s ease-out both; } }
+        @media (prefers-reduced-motion:reduce) { .i3d-puzzle-sequence-symbol,.i3d-puzzle-choice.i3d-puzzle-wrong { animation:none; opacity:1; } }
         /* --- Landscape lock hint (portrait tablets) --- */
         #i3d-landscape-hint {
             display: none; position: absolute; inset: 0; z-index: 40;
@@ -100,12 +122,15 @@
     <div id="i3d-stick-knob" style="position:absolute; display:none; width:50px; height:50px; border-radius:50%; background:rgba(74,63,107,0.7); transform:translate(-50%,-50%); z-index:7; pointer-events:none;"></div>
     <button id="i3d-btn-sword" class="ps-btn ps-btn--control" aria-label="Мач" style="position:absolute; right:20vmin; bottom:10vmin; width:16vmin; height:16vmin; z-index:20;"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M6.9 20.8l-3.7-3.7 11.3-11.3 1.4 1.4-9 9 2.3 2.3 9-9 1.4 1.4-11.3 11.3-1.4-1.4zM18 4l2 2-2 2-2-2 2-2z"/></svg></button>
     <button id="i3d-btn-interact" class="ps-btn ps-btn--control" aria-label="Интеракција" style="display:none; position:absolute; right:4vmin; bottom:22vmin; min-width:18vmin; height:9vmin; padding:0 2vmin; z-index:22; font-size:3.4vmin; pointer-events:auto;"><span>Уђи</span></button>
-    <div id="i3d-puzzle-panel" role="dialog" aria-modal="true" aria-labelledby="i3d-puzzle-title" style="display:none; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(88vw,34rem); z-index:60; padding:1.5rem; border-radius:1.4rem; background:rgba(255,249,239,0.97); color:#2D3C2B; box-shadow:0 1rem 3rem rgba(20,35,25,0.3); display:none; gap:0.8rem; text-align:center;">
-      <button id="i3d-puzzle-close" type="button" aria-label="Затвори слагалицу" style="justify-self:end; border:0; border-radius:1rem; padding:0.5rem 0.8rem; background:#E8E0D2; color:#2D3C2B; font-size:1rem;">Затвори</button>
-      <h2 id="i3d-puzzle-title" style="margin:0; font-size:1.35rem;">Слагалица</h2>
-      <p id="i3d-puzzle-hint" style="margin:0; font-size:1rem;"></p>
-      <p id="i3d-puzzle-progress" aria-live="polite" style="margin:0; min-height:1.5em; font-weight:700;">Изабери редослед</p>
-      <div id="i3d-puzzle-choices" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.55rem;"></div>
+    <div id="i3d-puzzle-panel" role="dialog" aria-modal="true" aria-labelledby="i3d-puzzle-title" aria-describedby="i3d-puzzle-hint" style="display:none; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:60; border-radius:1.5rem; background:rgba(255,249,239,0.98); color:#2D3C2B; box-shadow:0 1rem 3rem rgba(20,35,25,0.3); gap:0.8rem; text-align:center;">
+      <button id="i3d-puzzle-close" class="i3d-puzzle-close" type="button" aria-label="Затвори слагалицу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+      <h2 id="i3d-puzzle-title" class="sr-only">Слагалица</h2>
+      <p id="i3d-puzzle-hint" class="sr-only"></p>
+      <p id="i3d-puzzle-progress" class="sr-only" aria-live="polite">Посматрај приказ.</p>
+      <div id="i3d-puzzle-sequence" role="group" aria-label="Погледај приказ" class="i3d-puzzle-sequence"></div>
+      <div id="i3d-puzzle-progress-slots" role="group" aria-label="Твој редослед" class="i3d-puzzle-progress-slots"></div>
+      <div id="i3d-puzzle-choices" class="i3d-puzzle-choices"></div>
+      <button id="i3d-puzzle-replay" class="i3d-puzzle-replay" type="button" aria-label="Понови приказ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 12-2L20 12M4 12l2.4 5a7 7 0 0 0 12-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
     <div id="i3d-coins" aria-live="polite" style="display:none; position:absolute; left:4vmin; top:3vmin; z-index:24; padding:1.4vmin 2.2vmin; border-radius:2vmin; background:rgba(255,248,237,0.9); color:#2D3C2B; font-size:3.4vmin; font-weight:700; pointer-events:none;">Новчићи: 0</div>
     <button id="i3d-btn-shield" class="ps-btn ps-btn--control" aria-label="Штит" style="position:absolute; right:4vmin; bottom:4vmin; width:14vmin; height:14vmin; z-index:20;"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></button>
