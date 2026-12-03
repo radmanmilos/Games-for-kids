@@ -160,6 +160,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const missingReviewStates = requiredReviewStates.filter(state => !reviewStates[state]);
   check('EX: screenshot review manifest covers every expansion room and interaction', missingReviewStates.length === 0,
     missingReviewStates.length ? 'missing: ' + missingReviewStates.join(', ') : 'all 14 expansion states registered');
+  check('EX: all Little Adventure visual states are registered', Object.keys(reviewStates).length === 23, 'states=' + Object.keys(reviewStates).length);
 
   const expansionRoomPhotos = [
     ['house-baker','house_baker'], ['house-tinker','house_tinker'],
