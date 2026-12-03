@@ -164,28 +164,28 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     ['enemy-castle','castle_hall']
   ];
   for (const [photoName, expectedLocation] of expansionRoomPhotos) {
-    const result = JSON.parse(await h.evalv(\`JSON.stringify((function(){
+    const result = JSON.parse(await h.evalv(`JSON.stringify((function(){
       const hook=window.__little_adventure; if(!hook) return {location:null};
-      hook.photo("\${photoName}");
+      hook.photo("${photoName}");
       return {location:hook.state().expansion && hook.state().expansion.location};
-    })())\`));
-    check(\`EX: photo \${photoName} selects its own location\`, result.location === expectedLocation, \`location=\${result.location}\`);
+    })())`));
+    check(`EX: photo ${photoName} selects its own location`, result.location === expectedLocation, `location=${result.location}`);
   }
   for (const [photoName, expectedLocation] of [['puzzle-baker','house_baker'],['puzzle-cave','cave_depths'],['puzzle-castle','castle_hall']]) {
-    const result = JSON.parse(await h.evalv(\`JSON.stringify((function(){
+    const result = JSON.parse(await h.evalv(`JSON.stringify((function(){
       const hook=window.__little_adventure; if(!hook) return {location:null,visible:false};
-      hook.photo("\${photoName}");
+      hook.photo("${photoName}");
       const panel=document.getElementById('i3d-puzzle-panel');
       return {location:hook.state().expansion && hook.state().expansion.location,visible:!!panel && panel.style.display==='grid'};
-    })())\`));
-    check(\`EX: photo \${photoName} opens the matching puzzle panel\`, result.location === expectedLocation && result.visible, JSON.stringify(result));
+    })())`));
+    check(`EX: photo ${photoName} opens the matching puzzle panel`, result.location === expectedLocation && result.visible, JSON.stringify(result));
   }
-  const coinHud = JSON.parse(await h.evalv(\`JSON.stringify((function(){
+  const coinHud = JSON.parse(await h.evalv(`JSON.stringify((function(){
     const hook=window.__little_adventure; if(!hook) return {coins:0,visible:false,text:''};
     hook.photo('coin-hud');
     const el=document.getElementById('i3d-coins');
     return {coins:hook.state().expansion.coins,visible:!!el && el.style.display==='block',text:el?el.textContent:''};
-  })())\`));
+  })())`));
   check('EX: coin HUD photo shows collected total', coinHud.coins === 2 && coinHud.visible && coinHud.text.indexOf('2') !== -1, JSON.stringify(coinHud));
 
   // W3: closed gate blocks
