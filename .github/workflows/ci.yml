@@ -13,7 +13,7 @@ name: CI
 #              push with no gate at all).
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/little-adventure-island-expansion']
   pull_request:
     branches: [main]
   workflow_dispatch:
