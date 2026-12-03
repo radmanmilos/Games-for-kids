@@ -25,7 +25,7 @@ Rules: a check is `PASS`, `SKIP(reason)` (counted, printed) or `UNVERIFIED — n
 
 ## §2A Expansion logic battery (`little_adventure_expansion_logic_smoke.js`)
 
-The focused expansion battery currently contains 28 assertions: initial island state; unknown exit rejection; proximity detection; distinct house entry and return; position-based transitions; one-time/location-scoped coin pickup; chest item and coin rewards; one-time puzzle rewards; invalid puzzle answers/symbols and sequence reset/progress; one-shot, location-scoped enemy puff; key-locked cave and castle routes; complete location graph; save round-trip for location/coins/keys/chests/puzzles/defeated enemies; legacy core-only save defaulting; invalid location/IDs/duplicates/return-stack depth/coordinates rejected without mutating active state. This Node battery does not verify Three.js rendering or touch feel.
+The focused expansion battery currently contains 32 assertions: initial island state; unknown exit rejection; proximity detection; distinct house entry and return; position-based transitions; one-time/location-scoped coin pickup; chest item and coin rewards; one-time puzzle rewards; invalid puzzle answers/symbols and sequence reset/progress; one-shot, location-scoped enemy puff; key-locked cave and castle routes; complete location graph; save round-trip for location/coins/keys/chests/puzzles/defeated enemies; legacy core-only save defaulting; invalid location/IDs/duplicates/return-stack depth/coordinates rejected without mutating active state; authored content IDs/locations are unique and valid; all six enemy roles are supported; a defeated enemy stays absent after room re-entry and save/load. This Node battery does not verify Three.js rendering or touch feel.
 
 ## §3 Shell battery (`little_adventure_smoke.js`, real everywhere) — S1…S10
 
@@ -34,6 +34,14 @@ S1 page boots with no console errors, `startlittle_adventure` is a function · S
 ## §4 WebGL battery (same file, behind the gate) — W1…W21
 
 W1 `__little_adventure` exists and `state().webgl` · W2 hero moves with `setStick`+`step` and stops on release · W3 closed gate blocks in the real scene · W4 start budget: draw calls ≤ 220, triangles ≤ 130 000, shader programs ≤ 40, live scene materials ≤ 160 and shared material cache ≤ 96; the eight original zone-centre checks keep draw calls ≤ 260 · W5 original gate/chest/pedestal meshes match logic · W6 fx table covers every event type · W7 particles alive ≤ 24 in a 60 s flail · W8 reduced-motion response · W9 speech keys + 4 s repeat guard · W10 beacon tracks `nextObjective` · W11 save round trip through real `localStorage`; corrupt value ⇒ fresh · W12 pause on `visibilitychange`, resume only after touch · W13 context lost/restored does not throw (`WEBGL_lose_context`) · W14 adaptive DPR steps down once, never up · W15–W21 camera/shadow stability, contextual landmark halos, compact completion beam, and completed-save free-play/new-game reset. Poll to named phases, not fixed long `step(N)`.
+
+## §4A Expansion browser battery (same `little_adventure_smoke.js`)
+
+The browser battery adds 18 expansion assertions: nine deterministic room-photo routes (two houses, two cave locations, three castle locations and two enemy locations); three puzzle-panel/photo states; coin HUD total and visibility; renderer save shape with expansion v1; renderer load round-trip of location/key inventory; legacy core-only save defaults to island; a real sword swing hides the cave bat mesh; a fresh render keeps the defeated bat hidden. It also checks that all 14 expansion visual states are registered.
+
+## §4B Visual review capture battery
+
+The feature-branch visual-review job captures the original nine named states plus 14 expansion states and a baseline, each at four standard viewports (96 images). The capture-manifest validator requires all 24 state names. On the feature branch, the generated `Screenshot_Review` folder, provenance and table of contents are committed back to the branch only after the visual job succeeds; main remains read-only.
 
 ## §5 Manual playtest protocol (`[USER-RUN]`, a child ~4–6 on the real tablet)
 
