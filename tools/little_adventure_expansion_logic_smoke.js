@@ -1,0 +1,45 @@
+/* EX-01 deterministic location, inventory, chest, puzzle and enemy persistence tests. */
+const fs = require('fs');
+const path = require('path');
+const src = fs.readFileSync(path.join(__dirname, '..', 'game', 'games', 'little_adventure-expansion.js'), 'utf8');
+const win = {};
+new Function('window', src)(win);
+const api = win.little_adventureExpansion;
+let fails = 0, passes = 0;
+function check(name, ok, detail) {
+  if (ok) { passes++; console.log('PASS ' + name); }
+  else { fails++; console.log('FAIL ' + name + (detail ? ' [' + detail + ']' : '')); }
+}
+const g = api.create();
+check('starts in overworld', g.state().location === 'island');
+check('cannot enter an unknown door', g.enter('missing') === false);
+check('enters a house as a distinct location', g.enter('door_baker').location === 'house_baker');
+check('return stack restores the island', g.exit().location === 'island');
+check('coin collection increments exactly once', g.collectCoin('coin_village_01') && !g.collectCoin('coin_village_01') && g.state().coins === 1);
+check('coins cannot be collected from the wrong location', !g.collectCoin('coin_baker_01'));
+g.enter('door_baker');
+check('house chest awards brass key once', g.openChest('chest_baker').id === 'brass_key' && !g.openChest('chest_baker') && g.hasItem('brass_key'));
+check('puzzle rejects incorrect answer', !g.solvePuzzle('baker_colors','red-blue-yellow'));
+check('puzzle rewards correct solution once', g.solvePuzzle('baker_colors','blue-red-yellow') && !g.solvePuzzle('baker_colors','blue-red-yellow') && g.hasItem('attic_token'));
+check('enemy defeat is one-shot and location-scoped', g.defeatEnemy('village_mossling') === false);
+g.exit(); g.enter('cave_mouth');
+check('cave enemy puffs once', g.defeatEnemy('cave_bat') && !g.defeatEnemy('cave_bat'));
+check('cave passage opens a separate chamber', g.enter('deep_passage').location === 'cave_depths');
+const saved = g.save();
+const restored = api.create();
+check('save round-trip preserves location, coins, keys, chests, puzzles and defeated enemies', restored.load(saved) &&
+  restored.state().location === 'cave_depths' && restored.state().coins === 1 &&
+  restored.hasItem('brass_key') && restored.state().chests.chest_baker &&
+  restored.state().puzzles.baker_colors && restored.state().defeatedEnemies.cave_bat);
+check('old v1 game save without expansion data defaults safely', api.create().load(null));
+const before = JSON.stringify(restored.save());
+check('invalid location rejected without mutating current state', !restored.load(Object.assign({}, saved, { location:'unknown_room' })) && JSON.stringify(restored.save()) === before);
+check('duplicate and unknown coin IDs rejected', !restored.load(Object.assign({}, saved, { coins:['coin_village_01','coin_village_01'] })) &&
+  !restored.load(Object.assign({}, saved, { coins:['counterfeit_coin'] })));
+check('invalid puzzle/chest/enemy IDs rejected', !restored.load(Object.assign({}, saved, { puzzles:{ unknown:true } })) &&
+  !restored.load(Object.assign({}, saved, { chests:{ unknown:true } })) &&
+  !restored.load(Object.assign({}, saved, { enemies:{ unknown:true } })));
+check('door exits are defined and connect to known locations', Object.keys(g.definitions().locations).every(id =>
+  g.definitions().locations[id].exits.every(exit => !!g.definitions().locations[exit.to])));
+console.log('little_adventure_expansion_logic_smoke: ' + passes + ' passed, ' + fails + ' failed');
+process.exit(fails ? 1 : 0);
