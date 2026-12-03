@@ -558,6 +558,15 @@ window.startlittle_adventure = function startlittle_adventure() {
       blobShadows.push({ mesh: sh, target: m });
     }
 
+    function locationGroundY(locationId,x,z) {
+      const loc=expansionDefs&&expansionDefs.locations[locationId];
+      return loc&&loc.kind!=='overworld'?hAt(loc.center[0],loc.center[1]):hAt(x,z);
+    }
+    function expansionGroundY(x,z) {
+      const loc=expansion&&expansionDefs?expansionDefs.locations[expansion.state().location]:null;
+      return loc&&loc.kind!=='overworld'?hAt(loc.center[0],loc.center[1]):hAt(x,z);
+    }
+
     function addExpansionCollision() {
       if (!expansion || !Array.isArray(cfg.walls)) return;
       const defs = expansionDefs;
@@ -575,7 +584,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       }
       Object.keys(defs.locations).forEach((id)=>{if(id!=='island')room('exp_'+id,defs.locations[id]);});
       function outerHouse(id,x,z) {
-        const hw=2.25,hd=2.0,side=(hw*2-door)/2;
+        const hw=2.25,hd=2.0,outerDoor=1.8,side=(hw*2-outerDoor)/2;
         wall(id+'_left',x-hw+t/2,z,t,hd*2);
         wall(id+'_right',x+hw-t/2,z,t,hd*2);
         wall(id+'_back',x,z-hd+t/2,hw*2,t);
@@ -602,22 +611,22 @@ window.startlittle_adventure = function startlittle_adventure() {
         scene.add(root);expansionRoomRoots[id]=root;
       });
       defs.coins.forEach((coin)=>{
-        const mesh=models.makeCoin();mesh.position.set(coin.pos[0],hAt(coin.pos[0],coin.pos[1])+0.9,coin.pos[1]);
+        const mesh=models.makeCoin();mesh.position.set(coin.pos[0],locationGroundY(coin.location,coin.pos[0],coin.pos[1])+0.9,coin.pos[1]);
         scene.add(mesh);expansionCoinMeshes[coin.id]={mesh:mesh,phase:coin.pos[0]*0.17+coin.pos[1]*0.11};
       });
       defs.chests.forEach((chest)=>{
-        const mesh=models.makeChest();mesh.position.set(chest.pos[0],hAt(chest.pos[0],chest.pos[1]),chest.pos[1]);
+        const mesh=models.makeChest();mesh.position.set(chest.pos[0],locationGroundY(chest.location,chest.pos[0],chest.pos[1]),chest.pos[1]);
         scene.add(mesh);let lid=null;mesh.traverse((o)=>{if(o.name==='lid')lid=o;});
         expansionChestMeshes[chest.id]={mesh:mesh,lid:lid};shadowActors.push(mesh);
       });
       defs.enemies.forEach((enemy)=>{
-        const mesh=models.makeExpansionEnemy(enemy.role);mesh.position.set(enemy.pos[0],hAt(enemy.pos[0],enemy.pos[1]),enemy.pos[1]);
+        const mesh=models.makeExpansionEnemy(enemy.role);mesh.position.set(enemy.pos[0],locationGroundY(enemy.location,enemy.pos[0],enemy.pos[1]),enemy.pos[1]);
         scene.add(mesh);expansionEnemyMeshes[enemy.id]={mesh:mesh,phase:enemy.pos[0]*0.21+enemy.pos[1]*0.13};
         shadowActors.push(mesh);addBlobShadow(mesh);
       });
       defs.puzzles.forEach((puzzle)=>{
         const mesh=models.makePedestal(puzzle.id.indexOf('cave')===0?'green':(puzzle.id.indexOf('castle')===0?'blue':'red'));
-        mesh.position.set(puzzle.pos[0],hAt(puzzle.pos[0],puzzle.pos[1]),puzzle.pos[1]);
+        mesh.position.set(puzzle.pos[0],locationGroundY(puzzle.location,puzzle.pos[0],puzzle.pos[1]),puzzle.pos[1]);
         scene.add(mesh);expansionPuzzleMeshes[puzzle.id]=mesh;shadowActors.push(mesh);
       });
     }
@@ -1059,7 +1068,7 @@ window.startlittle_adventure = function startlittle_adventure() {
           const visible=coin.location===loc&&ex.collectedCoins.indexOf(coin.id)<0;entry.mesh.visible=visible;
           if(visible){
             entry.phase+=dt*2.2;entry.mesh.rotation.y+=dt*1.5;
-            entry.mesh.position.y=hAt(coin.pos[0],coin.pos[1])+0.9+Math.sin(entry.phase)*0.12;
+            entry.mesh.position.y=locationGroundY(coin.location,coin.pos[0],coin.pos[1])+0.9+Math.sin(entry.phase)*0.12;
             if(Math.hypot(s.hero.x-coin.pos[0],s.hero.z-coin.pos[1])<1.15&&expansion.collectCoin(coin.id)){saveNow();playSfx('pickup');}
           }
         });
@@ -1072,13 +1081,13 @@ window.startlittle_adventure = function startlittle_adventure() {
           const entry=expansionEnemyMeshes[enemy.id];if(!entry)return;
           const visible=enemy.location===loc&&!ex.defeatedEnemies[enemy.id];entry.mesh.visible=visible;
           if(visible){
-            entry.phase+=dt*1.7;entry.mesh.position.y=hAt(enemy.pos[0],enemy.pos[1])+(enemy.role==='wisp'?1.1:0)+Math.sin(entry.phase)*0.08;
+            entry.phase+=dt*1.7;entry.mesh.position.y=locationGroundY(enemy.location,enemy.pos[0],enemy.pos[1])+(enemy.role==='wisp'?1.1:0)+Math.sin(entry.phase)*0.08;
             const dx=enemy.pos[0]-s.hero.x,dz=enemy.pos[1]-s.hero.z,dist=Math.hypot(dx,dz);
             const facing=s.hero.facing||0,dot=dx*Math.cos(facing)+dz*Math.sin(facing);
             if((s.hero.swingT||0)>0&&dist<2.4&&dot>0&&expansion.defeatEnemy(enemy.id)){
               entry.mesh.visible=false;saveNow();playSfx('befriend');
               const puffCount=reducedMotion?3:7;let made=0;
-              for(const p of particles){if(made>=puffCount)break;if(!p.alive){p.alive=true;p.x=enemy.pos[0]+(Math.random()-0.5)*0.6;p.y=hAt(enemy.pos[0],enemy.pos[1])+0.55;p.z=enemy.pos[1]+(Math.random()-0.5)*0.6;p.vx=(Math.random()-0.5)*1.1;p.vy=0.7+Math.random()*0.7;p.vz=(Math.random()-0.5)*1.1;p.life=420+Math.random()*250;p.color=0xC8F0D8;p.additive=false;made++;}}
+              for(const p of particles){if(made>=puffCount)break;if(!p.alive){p.alive=true;p.x=enemy.pos[0]+(Math.random()-0.5)*0.6;p.y=locationGroundY(enemy.location,enemy.pos[0],enemy.pos[1])+0.55;p.z=enemy.pos[1]+(Math.random()-0.5)*0.6;p.vx=(Math.random()-0.5)*1.1;p.vy=0.7+Math.random()*0.7;p.vz=(Math.random()-0.5)*1.1;p.life=420+Math.random()*250;p.color=0xC8F0D8;p.additive=false;made++;}}
             }
           }
         });
@@ -1410,7 +1419,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       partA.geo.attributes.color.needsUpdate = true;
 
       if (heroMesh) {
-        heroMesh.position.set(s.hero.x, hAt(s.hero.x, s.hero.z), s.hero.z);
+        heroMesh.position.set(s.hero.x, expansionGroundY(s.hero.x, s.hero.z), s.hero.z);
         heroMesh.rotation.y = -s.hero.facing + Math.PI / 2;
         const moving = Math.hypot(s.hero.vx || 0, s.hero.vz || 0) > 0.6;
         if (moving && !reducedMotion) {
@@ -1420,7 +1429,7 @@ window.startlittle_adventure = function startlittle_adventure() {
             let dn = 0;
             for (const p of particles) {
               if (dn >= 2) break;
-              if (!p.alive) { p.alive = true; p.x = s.hero.x + (Math.random()-0.5)*0.3; p.y = hAt(s.hero.x, s.hero.z)+0.05; p.z = s.hero.z + (Math.random()-0.5)*0.3; p.vx = (Math.random()-0.5)*0.4; p.vy = 0.3+Math.random()*0.3; p.vz = (Math.random()-0.5)*0.4; p.life = 450; p.color = 0xD2B48C; p.additive = false; dn++; }
+              if (!p.alive) { p.alive = true; p.x = s.hero.x + (Math.random()-0.5)*0.3; p.y = expansionGroundY(s.hero.x, s.hero.z)+0.05; p.z = s.hero.z + (Math.random()-0.5)*0.3; p.vx = (Math.random()-0.5)*0.4; p.vy = 0.3+Math.random()*0.3; p.vz = (Math.random()-0.5)*0.4; p.life = 450; p.color = 0xD2B48C; p.additive = false; dn++; }
             }
           }
         } else { footstepAcc = 0; }
