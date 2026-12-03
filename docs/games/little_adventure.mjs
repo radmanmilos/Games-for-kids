@@ -621,7 +621,8 @@ window.startlittle_adventure = function startlittle_adventure() {
       });
       defs.enemies.forEach((enemy)=>{
         const mesh=models.makeExpansionEnemy(enemy.role);mesh.position.set(enemy.pos[0],locationGroundY(enemy.location,enemy.pos[0],enemy.pos[1]),enemy.pos[1]);
-        scene.add(mesh);expansionEnemyMeshes[enemy.id]={mesh:mesh,phase:enemy.pos[0]*0.21+enemy.pos[1]*0.13};
+        const parts={};mesh.traverse((node)=>{if(node.name)parts[node.name]=node;});
+        scene.add(mesh);expansionEnemyMeshes[enemy.id]={mesh:mesh,phase:enemy.pos[0]*0.21+enemy.pos[1]*0.13,parts:parts,role:enemy.role};
         shadowActors.push(mesh);addBlobShadow(mesh);
       });
       defs.puzzles.forEach((puzzle)=>{
@@ -1081,7 +1082,32 @@ window.startlittle_adventure = function startlittle_adventure() {
           const entry=expansionEnemyMeshes[enemy.id];if(!entry)return;
           const visible=enemy.location===loc&&!ex.defeatedEnemies[enemy.id];entry.mesh.visible=visible;
           if(visible){
-            entry.phase+=dt*1.7;entry.mesh.position.y=locationGroundY(enemy.location,enemy.pos[0],enemy.pos[1])+(enemy.role==='wisp'?1.1:0)+Math.sin(entry.phase)*0.08;
+            entry.phase+=dt*1.7;
+            const baseY=locationGroundY(enemy.location,enemy.pos[0],enemy.pos[1]);
+            const bob=enemy.role==='mossling'?Math.max(0,Math.sin(entry.phase*2.4))*0.16:
+              (enemy.role==='bat'?Math.sin(entry.phase*2.2)*0.14:(enemy.role==='wisp'?Math.sin(entry.phase*1.5)*0.18:Math.sin(entry.phase)*0.05));
+            entry.mesh.position.y=baseY+(enemy.role==='wisp'?1.1:0)+bob;
+            const parts=entry.parts||{};
+            if(enemy.role==='bat'){
+              if(parts.wingL)parts.wingL.rotation.z=-1.15-Math.sin(entry.phase*9)*0.62;
+              if(parts.wingR)parts.wingR.rotation.z=1.15+Math.sin(entry.phase*9)*0.62;
+            }else if(enemy.role==='mossling'){
+              if(parts.body)parts.body.scale.y=1+Math.max(0,Math.sin(entry.phase*2.4))*0.08;
+              if(parts.leaf)parts.leaf.rotation.z=Math.sin(entry.phase*1.8)*0.12;
+            }else if(enemy.role==='stone_guardian'){
+              entry.mesh.rotation.z=Math.sin(entry.phase*0.55)*0.035;
+              if(parts.body)parts.body.rotation.y=Math.sin(entry.phase*0.7)*0.12;
+            }else if(enemy.role==='scout'){
+              entry.mesh.rotation.y=Math.sin(entry.phase*0.9)*0.2;
+              if(parts.scarf)parts.scarf.rotation.z=Math.sin(entry.phase*1.6)*0.12;
+            }else if(enemy.role==='armored_guard'){
+              if(parts.shield)parts.shield.rotation.z=Math.sin(entry.phase*1.1)*0.08;
+              if(parts.crest)parts.crest.rotation.z=Math.sin(entry.phase*1.4)*0.06;
+            }else if(enemy.role==='wisp'){
+              if(parts.halo)parts.halo.rotation.z=entry.phase*0.8;
+              if(parts.tail)parts.tail.rotation.x=Math.PI+Math.sin(entry.phase)*0.12;
+              entry.mesh.rotation.y=Math.sin(entry.phase*0.6)*0.16;
+            }
             const dx=enemy.pos[0]-s.hero.x,dz=enemy.pos[1]-s.hero.z,dist=Math.hypot(dx,dz);
             const facing=s.hero.facing||0,dot=dx*Math.cos(facing)+dz*Math.sin(facing);
             if((s.hero.swingT||0)>0&&dist<2.4&&dot>0&&expansion.defeatEnemy(enemy.id)){
@@ -1972,8 +1998,66 @@ if (!sheetRoot.visible) {
         if (!game) return;
         paused = true;
         game = logic.createGame(cfg, 7);
+        if (expansion) expansion.reset();
+        if (puzzlePanelEl) puzzlePanelEl.style.display = 'none';
+        activePuzzleId = null;
         const so = document.getElementById('i3d-start');
         if (so) so.style.display = 'none';
+
+        const enter = (id) => {
+          const moved = expansion && expansion.enter(id);
+          if (moved && game.debug) game.debug.teleport(moved.spawn[0], moved.spawn[1]);
+          return !!moved;
+        };
+        const leave = () => {
+          const moved = expansion && expansion.exit();
+          if (moved && game.debug) game.debug.teleport(moved.spawn[0], moved.spawn[1]);
+          return !!moved;
+        };
+        const toCaveDepths = () => {
+          enter('door_baker'); expansion.openChest('chest_baker'); leave();
+          enter('cave_mouth'); expansion.unlock('cave_iron_door'); enter('deep_passage');
+        };
+        const toCastleHall = () => {
+          enter('castle_gate'); expansion.openChest('chest_courtyard');
+          expansion.unlock('castle_inner_gate'); enter('great_hall');
+        };
+        const expansionPhotos = [
+          'house-baker','house-tinker','cave-entrance','cave-depths',
+          'castle-courtyard','castle-hall','castle-tower',
+          'puzzle-baker','puzzle-cave','puzzle-castle','coin-hud',
+          'enemy-cave','enemy-castle'
+        ];
+        if (expansionPhotos.indexOf(name) !== -1) {
+          if (name === 'house-baker' || name === 'puzzle-baker') enter('door_baker');
+          else if (name === 'house-tinker') enter('door_tinker');
+          else if (name === 'cave-entrance' || name === 'enemy-cave') enter('cave_mouth');
+          else if (name === 'cave-depths' || name === 'puzzle-cave') toCaveDepths();
+          else if (name === 'castle-courtyard') enter('castle_gate');
+          else if (name === 'castle-hall' || name === 'puzzle-castle' || name === 'enemy-castle') toCastleHall();
+          else if (name === 'castle-tower') { toCastleHall(); enter('tower_stairs'); }
+          const centre = expansion.state().locationData.center;
+          if (game.debug) game.debug.teleport(centre[0], centre[1] + 1.6);
+          if (name === 'enemy-cave' && game.debug) game.debug.teleport(18, -27);
+          if (name === 'enemy-castle' && game.debug) game.debug.teleport(-7, -51);
+          if (name === 'coin-hud') {
+            expansion.collectCoin('coin_village_01');
+            expansion.collectCoin('coin_village_02');
+            if (game.debug) game.debug.teleport(0, -10);
+          }
+          syncExpansionVisibility();
+          if (name === 'puzzle-baker') { game.debug.teleport(14, -4); openExpansionPuzzle('baker_colors'); }
+          if (name === 'puzzle-cave') { game.debug.teleport(16, -40); openExpansionPuzzle('cave_crystals'); }
+          if (name === 'puzzle-castle') { game.debug.teleport(-5, -52); openExpansionPuzzle('castle_stars'); }
+          stepGame(50);
+          if (name === 'coin-hud' && coinCounterEl) {
+            coinCounterEl.style.display = 'block';
+            coinCounterEl.textContent = 'Новчићи: ' + expansion.state().coins;
+          }
+          currentPhoto = name;
+          return;
+        }
+
         const presets = {
           'hero-front': [0, 8], 'hero-side': [0, 8], 'hero-34': [0, 8],
           'meadow-wide': [0, 8], 'meadow-flowers': [0, 8],
@@ -1988,6 +2072,7 @@ if (!sheetRoot.visible) {
         };
         const p = presets[name] || [0, 8];
         if (game.debug) game.debug.teleport(p[0], p[1]);
+        syncExpansionVisibility();
         stepGame(50);
         currentPhoto = name || null;
       },

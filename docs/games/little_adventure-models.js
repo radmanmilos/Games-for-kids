@@ -445,22 +445,43 @@
         const colors = { mossling:P.hatGreen, bat:P.purple, stone_guardian:P.stone, scout:P.peach, armored_guard:P.gemBlue, wisp:P.water };
         const color = colors[role] || P.grumpy;
         const body = mesh(role === 'stone_guardian' ? new THREE.DodecahedronGeometry(0.75,0) : new THREE.SphereGeometry(0.65,10,8),mat(color));
-        body.position.y = role === 'wisp' ? 1.15 : 0.65; g.add(body);
+        body.name='body';body.position.y = role === 'wisp' ? 1.15 : 0.65; g.add(body);
         const eyeMat = mat(P.black);
-        [-0.18,0.18].forEach(x=>{const eye=mesh(new THREE.SphereGeometry(0.08,6,4),eyeMat);eye.position.set(x,role==='wisp'?1.22:0.78,0.55);g.add(eye);});
+        [-0.18,0.18].forEach((x,i)=>{const eye=mesh(new THREE.SphereGeometry(0.08,6,4),eyeMat);eye.name=i?'eyeR':'eyeL';eye.position.set(x,role==='wisp'?1.22:0.78,0.55);g.add(eye);});
         if(role==='bat'){
-          [-1,1].forEach(side=>{const wing=mesh(new THREE.ConeGeometry(0.6,1.5,5),mat(color));wing.position.set(side*0.8,0.9,0);wing.rotation.z=side*1.15;g.add(wing);});
+          [-1,1].forEach(side=>{
+            const wing=mesh(new THREE.ConeGeometry(0.6,1.5,5),mat(color));
+            wing.name=side<0?'wingL':'wingR';wing.position.set(side*0.8,0.9,0);wing.rotation.z=side*1.15;g.add(wing);
+          });
         }else if(role==='mossling'){
-          const leaf=mesh(new THREE.ConeGeometry(0.35,0.7,5),mat(P.darkGreen));leaf.position.set(0,1.25,0);g.add(leaf);
+          const leaf=mesh(new THREE.ConeGeometry(0.35,0.7,5),mat(P.darkGreen));leaf.name='leaf';leaf.position.set(0,1.25,0);g.add(leaf);
+          const sprout=mesh(new THREE.ConeGeometry(0.16,0.35,5),mat(P.grassA));sprout.name='sprout';sprout.position.set(0.38,0.95,0.12);sprout.rotation.z=-0.45;g.add(sprout);
+        }else if(role==='stone_guardian'){
+          [-0.62,0.62].forEach((x,i)=>{
+            const shoulder=mesh(new THREE.DodecahedronGeometry(0.42,0),mat(P.stone));
+            shoulder.name=i?'shoulderR':'shoulderL';shoulder.position.set(x,0.85,0);g.add(shoulder);
+          });
+          [-0.28,0.28].forEach((x,i)=>{
+            const moss=mesh(new THREE.SphereGeometry(0.16,6,4),mat(P.grassA));
+            moss.name=i?'mossR':'mossL';moss.position.set(x,1.12,0.56);g.add(moss);
+          });
+        }else if(role==='scout'){
+          const scarf=mesh(new THREE.TorusGeometry(0.42,0.1,5,10),mat(P.red));
+          scarf.name='scarf';scarf.position.set(0,0.96,0.05);scarf.rotation.x=Math.PI/2;g.add(scarf);
+          const pack=mesh(new THREE.BoxGeometry(0.55,0.62,0.3),mat(P.wood));
+          pack.name='pack';pack.position.set(0,0.72,-0.55);g.add(pack);
+          const cap=mesh(new THREE.ConeGeometry(0.38,0.45,6),mat(P.gold));
+          cap.name='cap';cap.position.set(0,1.25,0);g.add(cap);
         }else if(role==='armored_guard'){
-          const helm=mesh(new THREE.ConeGeometry(0.5,0.55,6),mat(P.gold));helm.position.y=1.25;g.add(helm);
-          const shield=mesh(new THREE.BoxGeometry(0.5,0.7,0.16),mat(P.purple));shield.position.set(0.65,0.7,0.2);g.add(shield);
+          const helm=mesh(new THREE.ConeGeometry(0.5,0.55,6),mat(P.gold));helm.name='helm';helm.position.y=1.25;g.add(helm);
+          const shield=mesh(new THREE.BoxGeometry(0.5,0.7,0.16),mat(P.purple));shield.name='shield';shield.position.set(0.65,0.7,0.2);g.add(shield);
+          const crest=mesh(new THREE.BoxGeometry(0.12,0.5,0.12),mat(P.red));crest.name='crest';crest.position.set(0,1.55,0);g.add(crest);
         }else if(role==='wisp'){
-          const halo=mesh(new THREE.TorusGeometry(0.8,0.06,6,12),mat(P.water));halo.position.y=1.15;g.add(halo);
+          const halo=mesh(new THREE.TorusGeometry(0.8,0.06,6,12),mat(P.gold));halo.name='halo';halo.position.y=1.15;g.add(halo);
+          const tail=mesh(new THREE.ConeGeometry(0.28,0.72,7),mat(P.water));tail.name='tail';tail.position.set(0,0.42,-0.1);tail.rotation.x=Math.PI;g.add(tail);
         }
         return g;
       }
-
       function makeBridgeSegment(i) {
         const colors = [P.gemRed, P.gemGreen, P.gemBlue, P.gold, P.purple];
         const g = group();
