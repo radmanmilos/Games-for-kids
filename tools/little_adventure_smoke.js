@@ -169,39 +169,38 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     ['enemy-castle','castle_hall']
   ];
   for (const [photoName, expectedLocation] of expansionRoomPhotos) {
-    const result = JSON.parse(await h.evalv(`JSON.stringify((function(){
-      const hook=window.__little_adventure; if(!hook) return {location:null};
+    const location = await h.evalv(`(function(){
+      const hook=window.__little_adventure; if(!hook) return null;
       hook.photo("${photoName}");
-      return {location:hook.state().expansion && hook.state().expansion.location};
-    })())`));
-    check(`EX: photo ${photoName} selects its own location`, result.location === expectedLocation, `location=${result.location}`);
+      return hook.state().expansion && hook.state().expansion.location;
+    })()`);
+    check(`EX: photo ${photoName} selects its own location`, location === expectedLocation, `location=${location}`);
   }
   for (const [photoName, expectedLocation] of [['puzzle-baker','house_baker'],['puzzle-cave','cave_depths'],['puzzle-castle','castle_hall']]) {
-    const result = JSON.parse(await h.evalv(`JSON.stringify((function(){
+    const puzzleState = await h.evalv(`(function(){
       const hook=window.__little_adventure; if(!hook) return {location:null,visible:false};
       hook.photo("${photoName}");
       const panel=document.getElementById('i3d-puzzle-panel');
       return {location:hook.state().expansion && hook.state().expansion.location,visible:!!panel && panel.style.display==='grid'};
-    })())`));
-    check(`EX: photo ${photoName} opens the matching puzzle panel`, result.location === expectedLocation && result.visible, JSON.stringify(result));
+    })()`);
+    check(`EX: photo ${photoName} opens the matching puzzle panel`, puzzleState.location === expectedLocation && puzzleState.visible, JSON.stringify(puzzleState));
   }
-  const coinHud = JSON.parse(await h.evalv(`JSON.stringify((function(){
+  const coinHud = await h.evalv(`(function(){
     const hook=window.__little_adventure; if(!hook) return {coins:0,visible:false,text:''};
     hook.photo('coin-hud');
     const el=document.getElementById('i3d-coins');
     return {coins:hook.state().expansion.coins,visible:!!el && el.style.display==='block',text:el?el.textContent:''};
-  })())`));
-
+  })()`);
   check('EX: coin HUD photo shows collected total', coinHud.coins === 2 && coinHud.visible && coinHud.text.indexOf('2') !== -1, JSON.stringify(coinHud));
 
   await h.evalv("window.__little_adventure.photo('cave-depths');");
-  const expansionSave = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.save())'));
+  const expansionSave = await h.evalv('window.__little_adventure.save()');
   check('EX: renderer save contains expansion v1 at the active room', !!expansionSave.expansion && expansionSave.expansion.v === 1 && expansionSave.expansion.location === 'cave_depths' && expansionSave.expansion.inventory.indexOf('brass_key') !== -1, JSON.stringify(expansionSave.expansion));
-  await h.evalv("window.__little_adventure.photo('house-tinker'); window.__little_adventure.load(" + JSON.stringify(expansionSave) + ");");
-  const expansionRestore = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.state().expansion)'));
+  await h.evalv(`window.__little_adventure.photo('house-tinker'); window.__little_adventure.load(${JSON.stringify(expansionSave)});`);
+  const expansionRestore = await h.evalv('window.__little_adventure.state().expansion');
   check('EX: renderer load restores expansion room and inventory', expansionRestore.location === 'cave_depths' && expansionRestore.inventory.indexOf('brass_key') !== -1, JSON.stringify(expansionRestore));
   const legacySave = Object.assign({}, expansionSave); delete legacySave.expansion;
-  await h.evalv("window.__little_adventure.load(" + JSON.stringify(legacySave) + ");");
+  await h.evalv(`window.__little_adventure.load(${JSON.stringify(legacySave)});`);
   const legacyRestore = await h.evalv('window.__little_adventure.state().expansion.location');
   check('EX: renderer accepts legacy core-only save', legacyRestore === 'island', `location=${legacyRestore}`);
 
@@ -209,11 +208,10 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   await sleep(180);
   await h.evalv("window.__little_adventure.setStick(0,0); window.__little_adventure.swing();");
   await sleep(220);
-  const enemyHit = JSON.parse(await h.evalv('JSON.stringify({defeated:window.__little_adventure.state().expansion.defeatedEnemies.cave_bat,mesh:window.__little_adventure.meshState().expansionEnemies.cave_bat.visible})'));
+  const enemyHit = await h.evalv('({defeated:window.__little_adventure.state().expansion.defeatedEnemies.cave_bat,mesh:window.__little_adventure.meshState().expansionEnemies.cave_bat.visible})');
   check('EX: sword hit hides cave enemy in renderer', enemyHit.defeated === true && enemyHit.mesh === false, JSON.stringify(enemyHit));
-  const enemyDefeatedPhoto = JSON.parse(await h.evalv(`JSON.stringify((function(){ window.__little_adventure.photo('enemy-defeated'); var s=window.__little_adventure.state().expansion; var m=window.__little_adventure.meshState().expansionEnemies.cave_bat; return {location:s.location,defeated:s.defeatedEnemies.cave_bat,visible:m.visible}; })())`));
+  const enemyDefeatedPhoto = await h.evalv(`(function(){ window.__little_adventure.photo('enemy-defeated'); var s=window.__little_adventure.state().expansion; var m=window.__little_adventure.meshState().expansionEnemies.cave_bat; return {location:s.location,defeated:s.defeatedEnemies.cave_bat,visible:m.visible}; })()`);
   check('EX: defeated enemy remains hidden in a new room render', enemyDefeatedPhoto.location === 'cave_entrance' && enemyDefeatedPhoto.defeated === true && enemyDefeatedPhoto.visible === false, JSON.stringify(enemyDefeatedPhoto));
-
   // W3: closed gate blocks
   await h.evalv('window.__little_adventure.seed(7); window.__little_adventure.pause(); window.__little_adventure.teleport(0,-14);');
   await h.evalv('window.__little_adventure.setStick(0,-1); for(let i=0;i<20;i++) window.__little_adventure.step(50); window.__little_adventure.setStick(0,0);');
