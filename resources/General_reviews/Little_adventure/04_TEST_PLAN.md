@@ -37,7 +37,7 @@ W1 `__little_adventure` exists and `state().webgl` · W2 hero moves with `setSti
 
 ## §4A Expansion browser battery (same `little_adventure_smoke.js`)
 
-The browser battery adds 18 expansion assertions: nine deterministic room-photo routes (two houses, two cave locations, three castle locations and two enemy locations); three puzzle-panel/photo states; coin HUD total and visibility; renderer save shape with expansion v1; renderer load round-trip of location/key inventory; legacy core-only save defaults to island; a real sword swing hides the cave bat mesh; a fresh render keeps the defeated bat hidden. It also checks that all 14 expansion visual states are registered.
+The browser battery adds 19 expansion assertions: nine deterministic room-photo routes (two houses, two cave locations, three castle locations and two enemy locations); three puzzle-panel/photo states; coin HUD total and visibility; renderer save shape with expansion v1; renderer load round-trip of location/key inventory; legacy core-only save defaults to island; a real sword swing hides the cave bat mesh; a fresh render keeps the defeated bat hidden. It also checks that all 14 expansion visual states are registered.
 
 ## §4B Visual review capture battery
 
