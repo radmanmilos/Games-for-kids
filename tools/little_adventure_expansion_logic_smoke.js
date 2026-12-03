@@ -58,5 +58,12 @@ check('coin rewards from chests survive save/load', bonusLoad.load(bonusSave) &&
 check('return stack rejects excessive depth and non-finite coordinates', !bonusLoad.load(Object.assign({}, bonusSave, { stack: new Array(13).fill({ location:'island', spawn:[0,0] }) })) &&
   !bonusLoad.load(Object.assign({}, bonusSave, { stack:[{ location:'island', spawn:[Infinity,0] }] })));
 
+const puzzleGame = api.create();
+puzzleGame.enter('door_baker');
+check('puzzle rejects invalid symbols', puzzleGame.inputPuzzle('baker_colors','moon') === false);
+check('wrong puzzle symbol resets sequence', puzzleGame.inputPuzzle('baker_colors','red').status === 'reset' && puzzleGame.state().puzzleProgress.baker_colors.length === 0);
+check('puzzle accepts sequence with progress feedback', puzzleGame.inputPuzzle('baker_colors','blue').status === 'progress' && puzzleGame.inputPuzzle('baker_colors','red').status === 'progress');
+check('puzzle solves and awards item at final symbol', puzzleGame.inputPuzzle('baker_colors','yellow').status === 'solved' && puzzleGame.hasItem('attic_token') && puzzleGame.state().puzzles.baker_colors);
+
 console.log('little_adventure_expansion_logic_smoke: ' + passes + ' passed, ' + fails + ' failed');
 process.exit(fails ? 1 : 0);

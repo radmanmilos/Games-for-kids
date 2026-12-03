@@ -51,9 +51,9 @@
     { id: 'chest_tower', location: 'castle_tower', pos:[5,-52], reward: { kind: 'coins', amount: 10 } }
   ];
   var PUZZLES = [
-    { id: 'baker_colors', location: 'house_baker', pos:[14,-4], answer: 'blue-red-yellow', reward: 'attic_token' },
-    { id: 'cave_crystals', location: 'cave_depths', pos:[16,-40], answer: 'green-blue-red', reward: 'sun_gem' },
-    { id: 'castle_stars', location: 'castle_hall', pos:[-5,-52], answer: 'sun-moon-star', reward: 'crown_shard' }
+    { id:'baker_colors', location:'house_baker', pos:[14,-4], title:'Боје у пекари', hint:'Погледај траке изнад полице и понови њихов редослед.', answer:'blue-red-yellow', reward:'attic_token', symbols:[{id:'blue',label:'Плава'},{id:'red',label:'Црвена'},{id:'yellow',label:'Жута'}] },
+    { id:'cave_crystals', location:'cave_depths', pos:[16,-40], title:'Светлећи кристали', hint:'Прати светла од најслабијег ка најјачем.', answer:'green-blue-red', reward:'sun_gem', symbols:[{id:'green',label:'Зелена'},{id:'blue',label:'Плава'},{id:'red',label:'Црвена'}] },
+    { id:'castle_stars', location:'castle_hall', pos:[-5,-52], title:'Звездана врата', hint:'Погледај знакове на стубовима и запамти редослед.', answer:'sun-moon-star', reward:'crown_shard', symbols:[{id:'sun',label:'Сунце'},{id:'moon',label:'Месец'},{id:'star',label:'Звезда'}] }
   ];
   var ENEMIES = [
     { id:'village_mossling', location:'island', role:'mossling', pos:[0,-20] },
@@ -93,6 +93,7 @@
     var location = 'island', stack = [], coins = [], inventory = [];
     var chests = emptyFlags(CHESTS), puzzles = emptyFlags(PUZZLES), enemies = emptyFlags(ENEMIES), locks = emptyFlags(LOCKS);
     var events = [];
+    var puzzleProgress = {};
 
     function emit(type, id, extra) {
       var e = { type: type, id: id };
@@ -154,6 +155,25 @@
       puzzles[id] = true; addItem(puzzle.reward);
       emit('puzzleSolved', id, { reward: puzzle.reward }); return true;
     }
+    function inputPuzzle(id, symbol) {
+      var puzzle = PUZZLES.filter(function (x) { return x.id === id; })[0];
+      if (!puzzle || puzzle.location !== location || puzzles[id] || puzzle.symbols.map(function (x) { return x.id; }).indexOf(symbol) < 0) return false;
+      var sequence = puzzle.answer.split('-'), progress = (puzzleProgress[id] || []).slice();
+      if (symbol !== sequence[progress.length]) {
+        puzzleProgress[id] = [];
+        emit('puzzleReset', id);
+        return { status:'reset', step:0, total:sequence.length };
+      }
+      progress.push(symbol);
+      if (progress.length === sequence.length) {
+        puzzleProgress[id] = [];
+        solvePuzzle(id, puzzle.answer);
+        return { status:'solved', step:sequence.length, total:sequence.length };
+      }
+      puzzleProgress[id] = progress;
+      emit('puzzleStep', id, { step:progress.length, total:sequence.length });
+      return { status:'progress', step:progress.length, total:sequence.length };
+    }
     function defeatEnemy(id) {
       var enemy = ENEMIES.filter(function (x) { return x.id === id; })[0];
       if (!enemy || enemy.location !== location || enemies[id]) return false;
@@ -168,7 +188,7 @@
       return {
         location: location, locationData: current(), returnDepth: stack.length,
         coins: coins.length, collectedCoins: coins.slice(), inventory: inventory.slice(),
-        chests: copy(chests), puzzles: copy(puzzles), defeatedEnemies: copy(enemies), locks: copy(locks)
+        chests: copy(chests), puzzles: copy(puzzles), puzzleProgress: copy(puzzleProgress), defeatedEnemies: copy(enemies), locks: copy(locks)
       };
     }
     function save() {
@@ -199,16 +219,16 @@
         var src = [data.chests,data.puzzles,data.enemies,data.locks][n];
         Object.keys(src).forEach(function (k) { dst[k] = src[k]; });
       });
-      events.length = 0; return true;
+      events.length = 0; puzzleProgress = {}; return true;
     }
     function reset() {
       location = 'island'; stack = []; coins = []; inventory = [];
       chests = emptyFlags(CHESTS); puzzles = emptyFlags(PUZZLES); enemies = emptyFlags(ENEMIES); locks = emptyFlags(LOCKS);
-      events.length = 0;
+      events.length = 0; puzzleProgress = {};
     }
     function drainEvents() { var out = events.slice(); events.length = 0; return out; }
     return { state: state, save: save, load: load, reset: reset, enter: enter, exit: exit, nearbyExit: nearbyExit, interact: interact,
-      collectCoin: collectCoin, openChest: openChest, solvePuzzle: solvePuzzle,
+      collectCoin: collectCoin, openChest: openChest, solvePuzzle: solvePuzzle, inputPuzzle: inputPuzzle,
       defeatEnemy: defeatEnemy, unlock: unlock, hasItem: function (id) { return inventory.indexOf(id) >= 0; },
       drainEvents: drainEvents, definitions: function () { return { locations: copy(LOCATIONS), coins: copy(COINS), chests: copy(CHESTS), puzzles: copy(PUZZLES), enemies: copy(ENEMIES), locks: copy(LOCKS) }; } };
   }
