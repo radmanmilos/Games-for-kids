@@ -1,23 +1,40 @@
 # Project status
 
-Updated: 2026-12-02
+Updated: 2026-12-03
 Repository: radmanmilos/Games-for-kids
-Branch: main
-Release: version 4.0.6 (Task 476 changes hub artwork only; no game-logic or version bump).
+Active branch: `feature/little-adventure-island-expansion`
+Branch head at this status update: `0c0d920371ae63d12b2805defb62d8ebde04a235`
+Feature-branch manifest version: `4.0.8` (not merged to main or released).
 
-## Current state
+## Current work
 
-- Task 476 is complete: five new self-contained SVG hub illustrations represent Little Explorer, Fast Cat, Cat Forest, Candy Match and Racing 3D. The five routes load their assigned art; activity routes and labels are unchanged.
-- Both game/ and docs/ contain the SVG assets. The offline manifests and service-worker cache lists are synchronized; the index checksum and all five SVG checksums/sizes were refreshed.
-- tools/hub_smoke.js now verifies the intended artwork for the five routes. CI run 46914648135 passed Setup, Fast, the dedicated Petrin svet hub visual review and Deploy Pages.
-- The screenshot battery captured the landing, Games and Learning hubs at phone portrait, phone landscape, tablet portrait and tablet landscape. The 12 screenshots and provenance were committed by d24111f749fd213fc04cec5e074587dbd8ebb0e5 in resources/General_reviews/Screenshot_Review/. The Games hub screenshots were visually inspected; the five new icons are distinct, contained and readable at all four viewports.
-- Task 474's earlier hub redesign was also visually reviewed; the user reported that those screenshots looked good.
-- The extended Chromium/WebKit matrix, Release QA, Little Adventure visual review, Cat Forest visual review and affected smoke matrix were skipped by this push workflow. They are not claimed as run.
-- Pages deployment succeeded. Current main head at this status update: d24111f749fd213fc04cec5e074587dbd8ebb0e5.
+Little Adventure expansion tasks EX-01 through EX-05 remain in progress. This session implemented the owner-approved, word-free puzzle presentation for the bakery, cave and castle sequence puzzles:
 
-## Verification discipline
+- Each puzzle demonstrates its answer as a short animated visual sequence, then hides it before the child responds.
+- The same illustrated choices appear in a different order, so the child must recall the pattern rather than tap left-to-right.
+- Large touch targets, icon-only progress slots, replay and close controls, gentle retry feedback, and preserved partial progress on replay.
+- Serbian Cyrillic labels and instructions remain available to screen readers but are not shown as visual instructions.
+- Puzzle IDs, answer sequences, reward state and save compatibility are preserved.
+- Screenshot capture mode holds the complete sequence as a static visual so the screenshot battery does not capture an intermediate animation frame.
 
-- CI Fast passed syntax, registry/metadata, workflow validation, generated artifacts, offline inventory, art integrity and hub smoke.
-- The dedicated hub visual-review job passed and uploaded artifact petrin-svet-hub-visual-review (run 46914648135).
-- No local repository test suite, extended cross-browser matrix, Release QA, real-device test, child play-test, audio-listening test or owner aesthetic sign-off for the new illustrations is claimed.
-- The new illustrations are stylized hub artwork rather than exact crops of the runtime sprite sheets; the user explicitly requested the artwork generation and commit/push, but separate aesthetic approval of this latest set has not yet been recorded.
+## Verification evidence
+
+CI run [47157759930](https://github.com/radmanmilos/Games-for-kids/actions/runs/47157759930), commit `72f2700`, completed successfully:
+
+- Fast gate: passed.
+- Little Adventure browser smoke: **91/91 passed**, no browser runtime errors.
+- Offline Release QA: **155/155 passed** across 26 games.
+- Accessibility report: zero critical, serious, moderate or minor violations.
+- Registry, route-contract and game-file mapping guards: passed.
+- Extended Chromium/WebKit device matrix: skipped; no cross-browser device-matrix result is claimed.
+
+The first word-free UI commit and later refinements are on the feature branch. The latest visual-review trigger is commit `0c0d920`. Older visual capture run [47154715977](https://github.com/radmanmilos/Games-for-kids/actions/runs/47154715977) is still running against an earlier version of the puzzle presentation. Latest-code visual-review run [47159079518](https://github.com/radmanmilos/Games-for-kids/actions/runs/47159079518) is queued behind it. Screenshot review and screenshot writeback are therefore **not yet verified**.
+
+## Remaining gates
+
+- Inspect the latest four-viewport puzzle screenshots after run 47159079518 completes; do not treat the older run as visual sign-off.
+- Perform a physical Android-tablet interaction/performance check.
+- Conduct a real child playtest to verify that the visual demonstration, replay icon, progress slots and gentle retry are intuitive without reading.
+- Keep EX-04 and EX-05 IN PROGRESS until the remaining gates have evidence.
+
+No main-branch changes, pull request, release, physical-device test or child playtest were performed in this session.
