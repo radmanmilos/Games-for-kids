@@ -286,9 +286,11 @@
         return g;
       }
 
-      function makeInterior(kind, dualExit, roomWidthArg, roomDepthArg) {
+      function makeInterior(kind, dualExit, roomWidthArg, roomDepthArg, variant) {
         const g = group();
+        const variantId = variant || kind;
         const isCave = kind === 'cave', isCastle = kind === 'castle';
+        const isBaker = variantId === 'house_baker', isTinker = variantId === 'house_tinker';
         const floorMat = mat(isCave ? P.stone : (isCastle ? P.stone : P.tan));
         const wallMat = mat(isCave ? P.stone : (isCastle ? P.stone : P.cream));
         const roomWidth = roomWidthArg || (isCastle ? 12 : 10);
@@ -307,22 +309,137 @@
         const frontSide=(roomWidth-2.8)/2;
         const frontL=mesh(new THREE.BoxGeometry(frontSide,3.4,0.35),wallMat);frontL.position.set(-(frontSide/2+1.4),1.85,roomDepth/2);g.add(frontL);
         const frontR=frontL.clone();frontR.position.x=-frontL.position.x;g.add(frontR);
+
+        function addBox(w,h,d,color,x,y,z) {
+          const m=mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);g.add(m);return m;
+        }
+        function addCylinder(rt,rb,h,color,x,y,z,segments) {
+          const m=mesh(new THREE.CylinderGeometry(rt,rb,h,segments||10),mat(color));m.position.set(x,y,z);g.add(m);return m;
+        }
+        function addSphere(rx,ry,rz,color,x,y,z) {
+          const m=mesh(new THREE.SphereGeometry(1,8,6),mat(color));m.scale.set(rx,ry,rz);m.position.set(x,y,z);g.add(m);return m;
+        }
+
         if(isCave){
-          for(let i=0;i<5;i++){const stal=mesh(new THREE.ConeGeometry(0.5+(i%2)*0.2,1.8+(i%3)*0.4,6),mat(P.stone));stal.position.set(-4+i*2,0.9,-1.5+(i%2));g.add(stal);}
-          for(let i=0;i<3;i++){const cry=mesh(new THREE.OctahedronGeometry(0.48,0),mat(P.gemBlue));cry.position.set(-3+i*3,1.1,1);g.add(cry);}
+          for(let i=0;i<5;i++){
+            const stal=mesh(new THREE.ConeGeometry(0.5+(i%2)*0.2,1.8+(i%3)*0.4,6),mat(P.stone));
+            stal.position.set(-4+i*2,0.9,-1.5+(i%2));g.add(stal);
+          }
+          if(variantId==='cave_entrance'){
+            for(let i=0;i<3;i++){
+              const cry=mesh(new THREE.OctahedronGeometry(0.48-i*0.06,0),mat(P.gemBlue));
+              cry.position.set(i===0?-4.2:(i===1?3.8:0.5),0.85+i*0.12,1.2-i*1.1);g.add(cry);
+            }
+            [-4.7,4.7].forEach(x=>{
+              const stem=addCylinder(0.09,0.13,1.4,P.wood,x,1.2,-3.6,6);
+              stem.rotation.z=0.12;
+              addSphere(0.22,0.25,0.22,P.gold,x,1.95,-3.6);
+            });
+          }else{
+            // Three in-world crystals reveal the puzzle order: weakest to strongest.
+            const colors=[P.grassA,P.gemBlue,P.red], heights=[0.72,1.18,1.72];
+            for(let i=0;i<3;i++){
+              const baseX=-3+i*3;
+              addCylinder(0.46,0.58,0.28,P.stone,baseX,0.3,-3.35,7);
+              const cry=mesh(new THREE.OctahedronGeometry(0.42+i*0.12,0),mat(colors[i]));
+              cry.position.set(baseX,0.52+heights[i]*0.55,-3.35);cry.scale.y=heights[i];g.add(cry);
+              addSphere(0.12,0.12,0.12,colors[i],baseX,2.45,-3.55);
+            }
+            for(let i=0;i<4;i++){
+              const point=mesh(new THREE.ConeGeometry(0.35,1.2,5),mat(P.stone));
+              point.position.set(-4.5+i*3,2.9,1.8);point.rotation.z=Math.PI;g.add(point);
+            }
+          }
         }else if(isCastle){
-          for(let i=0;i<4;i++){const col=mesh(new THREE.CylinderGeometry(0.32,0.42,3.2,8),mat(P.stone));col.position.set(-4+i*2.65,1.75,-1);g.add(col);}
-          const throne=mesh(new THREE.BoxGeometry(1.6,2.1,1.0),mat(P.purple));throne.position.set(0,1.2,-3.3);g.add(throne);
-          const seat=mesh(new THREE.BoxGeometry(1.9,0.25,1.1),mat(P.gold));seat.position.set(0,1.05,-2.9);g.add(seat);
+          if(variantId==='castle_courtyard'){
+            // Open courtyard: a low fountain, pennants and planted corners.
+            addCylinder(1.45,1.6,0.32,P.stone,0,0.32,0,10);
+            addCylinder(1.12,1.22,0.16,P.water,0,0.56,0,10);
+            addCylinder(0.28,0.38,0.95,P.stone,0,1.05,0,8);
+            addSphere(0.28,0.34,0.28,P.water,0,1.62,0);
+            [-1,1].forEach(side=>{
+              addCylinder(0.52,0.62,0.35,P.wood,side*4.4,0.32,2.7,7);
+              addSphere(0.42,0.58,0.42,P.grassA,side*4.4,0.72,2.7);
+              addSphere(0.14,0.18,0.14,P.gold,side*4.4,1.28,2.7);
+              addBox(0.12,1.6,0.12,P.wood,side*4.7,1.8,-3.3);
+              addBox(0.9,0.65,0.08,side<0?P.red:P.gemBlue,side*4.7,2.65,-3.3);
+            });
+          }else if(variantId==='castle_hall'){
+            // The three wall emblems reveal the puzzle sequence: sun, moon, star.
+            for(let i=0;i<4;i++){
+              const x=-4.1+i*2.7;
+              addCylinder(0.32,0.42,3.2,P.stone,x,1.75,-1,8);
+              addCylinder(0.5,0.5,0.22,P.gold,x,3.48,-1,8);
+            }
+            const throne=mesh(new THREE.BoxGeometry(1.6,2.1,1.0),mat(P.purple));throne.position.set(0,1.2,-3.3);g.add(throne);
+            const seat=mesh(new THREE.BoxGeometry(1.9,0.25,1.1),mat(P.gold));seat.position.set(0,1.05,-2.9);g.add(seat);
+            const emblems=[P.gold,P.gemBlue,P.happy];
+            for(let i=0;i<3;i++){
+              const x=-3.2+i*3.2;
+              addCylinder(0.72,0.72,0.12,P.purple,x,2.55,-4.35,10).rotation.x=Math.PI/2;
+              if(i===0){
+                addSphere(0.32,0.32,0.12,emblems[i],x,2.55,-4.46);
+                for(let ray=0;ray<8;ray++){
+                  const a=ray*Math.PI/4, r=0.52;
+                  const spike=mesh(new THREE.ConeGeometry(0.1,0.32,5),mat(emblems[i]));
+                  spike.position.set(x+Math.cos(a)*r,2.55+Math.sin(a)*r,-4.46);spike.rotation.z=-a;g.add(spike);
+                }
+              }else if(i===1){
+                addSphere(0.34,0.34,0.13,emblems[i],x,2.55,-4.46);
+                addSphere(0.31,0.34,0.14,P.purple,x+0.16,2.67,-4.55);
+              }else{
+                const star=mesh(new THREE.OctahedronGeometry(0.46,0),mat(emblems[i]));
+                star.position.set(x,2.55,-4.48);g.add(star);
+              }
+            }
+          }else{
+            // Tower: spiral stair, telescope and star chart make it an observatory.
+            for(let i=0;i<8;i++){
+              const a=0.5+i*0.82, radius=2.4;
+              const step=addBox(1.25,0.16,0.72,P.stone,Math.cos(a)*radius,0.28+i*0.18,Math.sin(a)*radius);
+              step.rotation.y=-a;
+            }
+            const tube=addCylinder(0.16,0.23,1.55,P.gemBlue,3.15,1.35,-2.35,8);
+            tube.rotation.z=-0.78;
+            addCylinder(0.3,0.3,0.12,P.gold,2.72,1.78,-2.35,8).rotation.z=-0.78;
+            addBox(2.1,1.35,0.16,P.purple,0,2.2,-3.72);
+            addCylinder(0.68,0.68,0.12,P.gemBlue,0,2.2,-3.62,10).rotation.x=Math.PI/2;
+            [-0.55,0.45].forEach((x,i)=>{
+              const star=mesh(new THREE.OctahedronGeometry(0.18+i*0.06,0),mat(P.gold));
+              star.position.set(x,2.35+(i?0.28:-0.2),-3.52);g.add(star);
+            });
+          }
+        }else if(isBaker){
+          // Bakery: oven, bread table and coloured ribbons reveal its sequence puzzle.
+          addBox(1.35,1.35,0.95,P.stone,-3.35,0.83,-2.75);
+          addBox(0.82,0.58,0.1,P.black,-3.35,0.82,-2.23);
+          addBox(2.65,0.2,1.15,P.wood,0,1.0,-1.15);
+          [-1.05,1.05].forEach(x=>[-0.42,0.42].forEach(z=>addBox(0.14,0.9,0.14,P.wood,x,0.5,-1.15+z)));
+          [-0.72,0,0.72].forEach(x=>addSphere(0.36,0.2,0.24,P.tan,x,1.2,-1.15));
+          addBox(3.2,0.18,0.3,P.wood,0,2.05,-3.55);
+          [-1,0,1].forEach((x,i)=>addBox(0.3,0.78,0.12,[P.gemBlue,P.red,P.gold][i],x,2.63,-3.66));
+          addBox(0.7,0.75,0.55,P.tan,3.5,0.45,2.5);
+        }else if(isTinker){
+          // Workshop: gears, a tool board and workbench distinguish it from the bakery.
+          addBox(3.4,0.22,1.0,P.wood,0,1.0,-2.85);
+          [-1.35,1.35].forEach(x=>[-0.38,0.38].forEach(z=>addBox(0.16,0.9,0.16,P.wood,x,0.5,-2.85+z)));
+          addBox(3.1,1.05,0.14,P.tan,0,2.45,-3.65);
+          [-2.7,2.7].forEach((x,i)=>{
+            const gear=mesh(new THREE.TorusGeometry(0.62,0.12,6,12),mat(i?P.gemBlue:P.gold));
+            gear.position.set(x,2.2,-3.52);g.add(gear);
+            addCylinder(0.18,0.18,0.2,P.stone,x,2.2,-3.42,8).rotation.x=Math.PI/2;
+          });
+          [-1.1,0,1.1].forEach((x,i)=>addBox(0.12,0.72,0.12,[P.red,P.gold,P.gemBlue][i],x,2.48,-3.5));
+          addBox(0.85,0.8,0.7,P.stone,-3.8,0.55,2.6);
+          addCylinder(0.42,0.42,0.12,P.gold,3.65,0.45,2.5,8);
         }else{
           const table=mesh(new THREE.BoxGeometry(2.1,0.22,1.3),mat(P.wood));table.position.set(0,1.0,-0.6);g.add(table);
-          for(const x of [-0.8,0.8])for(const z of [-1, -0.2]){const leg=mesh(new THREE.BoxGeometry(0.16,0.9,0.16),mat(P.wood));leg.position.set(x,0.5,z);g.add(leg);}
+          for(const x of [-0.8,0.8])for(const z of [-1,-0.2]){const leg=mesh(new THREE.BoxGeometry(0.16,0.9,0.16),mat(P.wood));leg.position.set(x,0.5,z);g.add(leg);}
           const bed=mesh(new THREE.BoxGeometry(2.6,0.55,1.5),mat(P.gemBlue));bed.position.set(-2.8,0.55,-2.3);g.add(bed);
           const shelf=mesh(new THREE.BoxGeometry(2.4,1.7,0.35),mat(P.wood));shelf.position.set(3.4,1.0,-3.2);g.add(shelf);
         }
         return g;
       }
-
       function makeExpansionEnemy(role) {
         const g = group();
         const colors = { mossling:P.hatGreen, bat:P.purple, stone_guardian:P.stone, scout:P.peach, armored_guard:P.gemBlue, wisp:P.water };

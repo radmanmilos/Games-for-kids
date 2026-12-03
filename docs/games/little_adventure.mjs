@@ -606,7 +606,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       Object.keys(defs.locations).forEach((id)=>{
         if(id==='island')return;
         const loc=defs.locations[id],root=new THREE.Group(),w=loc.bounds[1]-loc.bounds[0],d=loc.bounds[3]-loc.bounds[2];
-        const room=models.makeInterior(loc.kind,loc.exits.length>1,w,d);
+        const room=models.makeInterior(loc.kind,loc.exits.length>1,w,d,id);
         root.add(room);root.position.set(loc.center[0],hAt(loc.center[0],loc.center[1]),loc.center[1]);root.visible=false;
         scene.add(root);expansionRoomRoots[id]=root;
       });
