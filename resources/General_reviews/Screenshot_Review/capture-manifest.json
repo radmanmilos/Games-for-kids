@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "f081a5f11dfe09b04509234053d8490890d7cad4",
+  "commitSha": "9939c59bcafbc7912fd249b71214a6a3f31e6825",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-03T17:23:47.647Z",
+  "generatedAt": "2026-12-03T19:03:56.027Z",
   "pageSet": [
     "little_adventure"
   ],
@@ -46,7 +46,7 @@
       "state": "BAKER_PUZZLE",
       "width": 844,
       "height": 390,
-      "bytes": 101680
+      "bytes": 104196
     },
     {
       "file": "little_adventure__phone-landscape__BAKER.png",
@@ -91,7 +91,7 @@
       "state": "CASTLE_PUZZLE",
       "width": 844,
       "height": 390,
-      "bytes": 99937
+      "bytes": 104053
     },
     {
       "file": "little_adventure__phone-landscape__CASTLE_TOWER.png",
@@ -145,7 +145,7 @@
       "state": "CAVE_PUZZLE",
       "width": 844,
       "height": 390,
-      "bytes": 102425
+      "bytes": 106135
     },
     {
       "file": "little_adventure__phone-landscape__COIN_HUD.png",
@@ -253,7 +253,7 @@
       "state": "BAKER_PUZZLE",
       "width": 390,
       "height": 844,
-      "bytes": 80105
+      "bytes": 82386
     },
     {
       "file": "little_adventure__phone-portrait__BAKER.png",
@@ -298,7 +298,7 @@
       "state": "CASTLE_PUZZLE",
       "width": 390,
       "height": 844,
-      "bytes": 86314
+      "bytes": 90282
     },
     {
       "file": "little_adventure__phone-portrait__CASTLE_TOWER.png",
@@ -352,7 +352,7 @@
       "state": "CAVE_PUZZLE",
       "width": 390,
       "height": 844,
-      "bytes": 82432
+      "bytes": 85993
     },
     {
       "file": "little_adventure__phone-portrait__COIN_HUD.png",
@@ -460,7 +460,7 @@
       "state": "BAKER_PUZZLE",
       "width": 1180,
       "height": 820,
-      "bytes": 232656
+      "bytes": 235837
     },
     {
       "file": "little_adventure__tablet-landscape__BAKER.png",
@@ -505,7 +505,7 @@
       "state": "CASTLE_PUZZLE",
       "width": 1180,
       "height": 820,
-      "bytes": 224538
+      "bytes": 229710
     },
     {
       "file": "little_adventure__tablet-landscape__CASTLE_TOWER.png",
@@ -559,7 +559,7 @@
       "state": "CAVE_PUZZLE",
       "width": 1180,
       "height": 820,
-      "bytes": 213540
+      "bytes": 218231
     },
     {
       "file": "little_adventure__tablet-landscape__COIN_HUD.png",
@@ -667,7 +667,7 @@
       "state": "BAKER_PUZZLE",
       "width": 820,
       "height": 1180,
-      "bytes": 78640
+      "bytes": 72353
     },
     {
       "file": "little_adventure__tablet-portrait__BAKER.png",
@@ -712,7 +712,7 @@
       "state": "CASTLE_PUZZLE",
       "width": 820,
       "height": 1180,
-      "bytes": 81966
+      "bytes": 74614
     },
     {
       "file": "little_adventure__tablet-portrait__CASTLE_TOWER.png",
@@ -766,7 +766,7 @@
       "state": "CAVE_PUZZLE",
       "width": 820,
       "height": 1180,
-      "bytes": 81113
+      "bytes": 73836
     },
     {
       "file": "little_adventure__tablet-portrait__COIN_HUD.png",
@@ -811,7 +811,7 @@
       "state": "INIT",
       "width": 820,
       "height": 1180,
-      "bytes": 165944
+      "bytes": 108323
     },
     {
       "file": "little_adventure__tablet-portrait__LIGHTHOUSE.png",
@@ -856,7 +856,7 @@
       "state": "START",
       "width": 820,
       "height": 1180,
-      "bytes": 165944
+      "bytes": 108323
     },
     {
       "file": "little_adventure__tablet-portrait__TINKER.png",
@@ -901,7 +901,7 @@
       "state": null,
       "width": 820,
       "height": 1180,
-      "bytes": 156466
+      "bytes": 103475
     }
   ]
 }
