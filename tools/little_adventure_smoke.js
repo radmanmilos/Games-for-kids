@@ -204,6 +204,12 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const legacyRestore = await h.evalv('window.__little_adventure.state().expansion.location');
   check('EX: renderer accepts legacy core-only save', legacyRestore === 'island', `location=${legacyRestore}`);
 
+  await h.evalv("window.__little_adventure.photo('enemy-cave'); window.__little_adventure.resume(); window.__little_adventure.setStick(1,0);");
+  await sleep(180);
+  await h.evalv("window.__little_adventure.setStick(0,0); window.__little_adventure.swing();");
+  await sleep(220);
+  const enemyHit = await h.evalv('({defeated:window.__little_adventure.state().expansion.defeatedEnemies.cave_bat,mesh:window.__little_adventure.meshState().expansionEnemies.cave_bat.visible})');
+  check('EX: sword hit hides cave enemy in renderer', enemyHit.defeated === true && enemyHit.mesh === false, JSON.stringify(enemyHit));
   const enemyDefeatedPhoto = await h.evalv(`(function(){ window.__little_adventure.photo('enemy-defeated'); var s=window.__little_adventure.state().expansion; var m=window.__little_adventure.meshState().expansionEnemies.cave_bat; return {location:s.location,defeated:s.defeatedEnemies.cave_bat,visible:m.visible}; })()`);
   check('EX: defeated enemy remains hidden in a new room render', enemyDefeatedPhoto.location === 'cave_entrance' && enemyDefeatedPhoto.defeated === true && enemyDefeatedPhoto.visible === false, JSON.stringify(enemyDefeatedPhoto));
   // W3: closed gate blocks
