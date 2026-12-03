@@ -239,8 +239,8 @@ jobs:
   # It is a blocking pre-Pages gate, but does not create an extra source commit.
   # ---------------------------------------------------------------------------
   visual_little_adventure:
-    name: Little Adventure visual review (4 viewports, 9 states + baseline)
-    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(needs.setup.outputs.smokes, 'little_adventure_smoke.js') }}
+    name: Little Adventure visual review (4 viewports, 23 states + baseline)
+    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/feature/')) && contains(needs.setup.outputs.smokes, 'little_adventure_smoke.js') }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
     timeout-minutes: 30

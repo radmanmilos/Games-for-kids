@@ -181,6 +181,9 @@ const laVisualJob = jobs && jobs.visual_little_adventure ? jobs.visual_little_ad
 const laVisualGated = /contains\(needs\.setup\.outputs\.smokes,\s*'little_adventure_smoke\.js'\)/.test(laVisualJob);
 check('Little Adventure screenshot review is gated by its affected browser smoke', laVisualGated,
   laVisualGated ? 'uses setup smoke-matrix output' : 'does not use Little Adventure smoke output');
+const laVisualFeatureBranch = /startsWith\(github\.ref,\s*'refs\/heads\/feature\/'\)/.test(laVisualJob);
+check('Little Adventure screenshot review is available on feature branches before merge', laVisualFeatureBranch,
+  laVisualFeatureBranch ? 'feature branches capture visual evidence pre-PR' : 'feature branch visual review is main-only');
 const laVisualArtifact = /actions\/upload-artifact@v4/.test(laVisualJob);
 check('Little Adventure visual review uploads a durable screenshot artifact', laVisualArtifact,
   laVisualArtifact ? 'artifact upload present' : 'missing screenshot artifact upload');
