@@ -210,3 +210,12 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 ## Little Adventure Level 1 expansion (2026-11-30)
 
 - The user's Level 1 notes and uploaded plan authorize the side-to-side sword, larger right-edge sword control, enemy puff/disappear behaviour, and a fully completable expanded first level. The earlier friendly-follower enemy rule is retired. Keep save schema v1 backward compatible; no score, counters, damage, fail states or child-facing text outside Serbian Cyrillic. Visual review artifacts and owner approval are still required at the plan's look gates. (Source: user, 2026-11-26/28 and 2026-11-30.)
+
+## little_adventure island expansion (2026-12-03)
+
+- Owner-approved scope: add a village with enterable houses, cave network, playable castle interiors, collectible coins with a visible total, keys, item-bearing treasure chests, multiple puzzles, and varied enemies.
+- Defeated enemies puff/disappear and remain absent for the saved playthrough; retain no hero damage, health, lives, blood/gore or game-over.
+- Existing v1 saves must continue loading through validated backward-compatible migration.
+- Work is authorized on `feature/little-adventure-island-expansion`; push incremental commits to GitHub and open one PR only after the whole expansion is complete.
+- Plan and progress ledger: `resources/General_reviews/Little_adventure/` (EX-00 … EX-05).
+

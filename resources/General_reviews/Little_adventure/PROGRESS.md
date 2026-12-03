@@ -43,3 +43,20 @@ Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. "Repo #" is
 
 - 2026-11-24 — Kilo/openrouter/free — IS-00 DONE: decisions confirmed (D1 "Мала авантура" per user), plan package installed & committed (2077646), DECISIONS.md + STATUS.md sections added per 05 §5, baseline recorded. ✅ `check_fast` 10/10 green. ✅ `node tools/check_docs.js` green. Not verified: Chrome/WebGL behaviour, real tablet performance (no game/ changes made in IS-00).
 - 2026-11-23 — Claude/Sonnet 5.5 — plan package written (README, 00–06, PROGRESS). No `game/` or `tools/` file touched. Not verified: Chrome/WebGL behaviour, CI state, tablet performance.
+
+## Island expansion track (2026-12-03)
+
+Owner-approved scope: village, enterable houses, caves, playable castle interiors, coins, keys, treasure chests with item rewards, multiple puzzles, enemy variants and permanent puff/disappear defeat state. Preserve child-friendly no-damage/no-game-over rules and backward compatibility with save v1.
+
+| Repo task | Expansion card | Status | Evidence |
+| --- | --- | --- | --- |
+| 478 | EX-00 Governance and scope update | IN PROGRESS | Branch created from main @ 8843da4; this commit records the approved requirements |
+| 479 | EX-01 Location graph and save migration | NEW | Not started |
+| 480 | EX-02 Playable island structures | NEW | Not started |
+| 481 | EX-03 Inventory, treasure and enemy lifecycle | NEW | Not started |
+| 482 | EX-04 Puzzle set | NEW | Not started |
+| 483 | EX-05 Integration and release verification | NEW | Not started |
+
+### Log
+- 2026-12-03 — ChatGPT/GPT-6 — EX-00 claimed. Confirmed repository main and feature branch both pointed to 8843da4 at start. No game code changed in this governance stage; docs-only commit will be checked with the repository docs validators once CI is available.
+

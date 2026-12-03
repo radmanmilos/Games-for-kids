@@ -128,3 +128,15 @@ Boot guarded by `booted`; `visibilitychange` hidden / `blur` ⇒ pause + `resetI
 New game ⇒ touch exactly: `game/data/serbian.js` (`titles.little_adventure`), `game/data/app-registry.js` (entry below), `game/index.html` (hub tile), `tools/little_adventure_smoke.js`, `tools/little_adventure_logic_smoke.js`, `tools/run_all.js` mapping (config/logic/models stems → both smokes; read lines ~80–135 first), `tools/offline_smoke.mjs` (entry + the racing3d no-WebGL special-case), `tools/visual-states.json`, `tools/validate_pages.js` (per-page required-id list if applicable), docs (`project/games/little_adventure.md`, `project/reference/GAME_MATRIX.md`, `INVENTORY_MATRIX.md`, `folder-structure.md`, `ASSET_BUDGET.md`, `SAFETY_PRIVACY_AUDIT.md`, `tools/README.md`, `project/DECISIONS.md`), generated artifacts via printed fix commands, `docs/` via `tools/sync-docs.sh`. Find every spot with: `grep -rIl "cat_forest" --exclude-dir=docs --exclude-dir=archive --exclude-dir=resources --exclude-dir=node_modules --exclude-dir=.git .` and mirror each hit.
 
 Registry entry: `{ id:'little_adventure', path:'pages/little_adventure.html', category:'games', title: window.SERBIAN.titles.little_adventure, smoke:'little_adventure_smoke', screenshot:true, offline:true, toddler:false, route:'game-little_adventure', hubOrder:13, hubGroup:'games', back:'i3d-back', start:'startlittle_adventure' }`. Hub tile: `<button class="hub-btn green" data-go="game-little_adventure" aria-label="Мала авантура" hidden>🏝️🛡️</button>` — **`hidden` until IS-19** (Gate G4), so a half-built game is never published by accident.
+
+## §14 Island expansion architecture (owner-approved 2026-12-03)
+
+The expansion extends the existing island without replacing the original outdoor adventure.
+
+- Model the overworld, village houses, cave chambers and castle rooms as explicit location IDs with deterministic entrances/exits and safe return positions.
+- Keep location transitions, coin/key inventory, chest state, puzzle state and enemy lifecycle in the pure logic layer; the Three.js renderer displays the active location and its actors.
+- Treat every enterable building as a real playable location, not a decorative doorway or modal overlay. Interiors need traversable floor plans, collision boundaries, interactive props, at least one meaningful gameplay interaction and a clear exit.
+- Keep the save format backward-compatible with existing v1 saves. Validate location IDs, item IDs, opened chests, collected coins, solved puzzles and defeated enemies before applying persisted state.
+- Add focused Node logic tests before wiring renderer interactions. Then add shell/WebGL checks and screenshot capture for overworld plus each interior at the project review viewports.
+- Preserve the original fixed camera, touch controls, no-damage hero, reduced-motion support, offline operation and performance budgets unless a documented decision explicitly changes them.
+

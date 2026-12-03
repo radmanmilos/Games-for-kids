@@ -210,3 +210,36 @@ Each card is self-contained: an AI that reads `README.md`, this card and the fil
 - **Size** S per round · **Depends** IS-19 · **ACTIVE title** `little_adventure: playtest round N`
 - **Protocol:** TP §5. After each session the user brings observations; the AI changes **only config values** where possible (speeds, ranges, cooldowns, bump distance, notice radius, camera offset, counts) and records each round's decisions in `PROGRESS.md` and `project/games/little_adventure.md`. Gate **G5** decides ship/tune/cut.
 - **AC:** 1. Every change is traceable to an observation. 2. Smokes re-run green after each round. 3. No locked rule (PS §2) is weakened without a new user decision.
+
+---
+
+# Island expansion task cards (EX-00 … EX-05, owner-approved 2026-12-03)
+
+These cards extend IS-00 … IS-20. They do not authorize removing existing controls, accessibility, offline or no-damage rules.
+
+## EX-00 — Governance and scope update (repo task 478)
+- **Status:** IN PROGRESS.
+- **Goal:** make the new owner-approved scope authoritative and preserve the old save format.
+- **Files:** PS, TD, roadmap, this task file, decisions, progress ledger, repo task index.
+- **Acceptance:** coins and visible coin total are explicitly allowed; defeated enemies disappear permanently for the saved playthrough with a gentle non-gory effect; enterable houses/caves/castle and multiple puzzles are required; original v1 saves remain loadable; task 479 is the next task.
+
+## EX-01 — Location graph and save migration (repo task 479)
+- **Goal:** add deterministic location IDs, entrances/exits, return positions, location-local bounds and validated progress persistence.
+- **Acceptance:** old v1 saves load into the overworld with default expansion progress; new saves round-trip; invalid location/item/puzzle IDs are rejected safely; transitions cannot strand the player; Node tests cover every entrance and exit.
+
+## EX-02 — Playable island structures (repo task 480)
+- **Goal:** build a coherent village, several enterable houses, a cave network and a castle. Every interior is a separate traversable location.
+- **Acceptance:** structures are visually distinguishable and reachable; each interior has floor, collision, lighting/visual identity, props, at least one interaction or secret, and a reliable exit; no doorway is merely decorative; reduced-motion and low-tier rendering remain supported.
+
+## EX-03 — Inventory, treasure and enemy lifecycle (repo task 481)
+- **Goal:** add coins, keys, treasure chests with item rewards, varied enemy roles and a permanent defeated state.
+- **Acceptance:** coins increment a validated total exactly once; keys open only their intended locks; chests open once and award their configured reward once; defeated enemies puff/disappear and stay absent after save/load; no hero damage, health, lives or game-over.
+
+## EX-04 — Puzzle set (repo task 482)
+- **Goal:** add multiple age-appropriate puzzles across the house, cave and castle locations.
+- **Acceptance:** at least one distinct puzzle mechanic in each destination group; discoverable hints, immediate feedback and clear solved state; rewards are useful; a deterministic completion bot can finish without inaccessible dependencies or consumable soft-locks.
+
+## EX-05 — Integration and release verification (repo task 483)
+- **Goal:** integrate all locations with the existing game loop, UI, audio, save/load and review process.
+- **Acceptance:** all Node, shell, WebGL-available and project release checks recorded; existing v1 save regression passes; screenshot review covers overworld, house, cave and castle interiors at 4 viewports; manual tablet/child checks remain explicitly marked if not run; hub visibility changes only with the required release approval.
+

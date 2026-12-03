@@ -32,3 +32,17 @@ IS-03 ‖ IS-02 (different files). IS-04 → IS-05 → IS-06 → IS-07 are seque
 ## What could be cut if time or usage runs out (in this order)
 
 Objective arrow (keep the beacon) → rainbow bridge animation (swap for instant) → boss multi-hit mood colour → adaptive DPR → keyboard controls. **Never cut:** the no-fail rules, saving, reduced-motion handling, the no-WebGL fallback, or the Node logic tests.
+
+## Island expansion track (owner-approved 2026-12-03)
+
+| Repo task | Stage | Outcome | Verification |
+| --- | --- | --- | --- |
+| 478 | Governance and product update | Record the approved scope, superseded rules, task ledger and compatibility constraints | Docs validation |
+| 479 | Location and save foundation | Deterministic location graph, enter/exit transitions, safe spawn points, backward-compatible save migration | Node logic tests |
+| 480 | Island structures and interiors | Village, enterable houses, cave entrances/chambers and castle with distinct playable layouts | Model tests, WebGL/screenshot review |
+| 481 | Collectibles and enemy lifecycle | Coins, keys, treasure chests, item rewards, enemy variants and permanent per-playthrough puff/disappear | Node logic tests |
+| 482 | Puzzle gameplay | Multiple puzzles with hints, feedback, rewards and no soft-lock paths | Puzzle and completion-bot tests |
+| 483 | Integration and release verification | UI feedback, audio, performance, save regression, screenshots, CI and manual gates | Full project checks + user/device review |
+
+Tasks are split into independently reviewable commits. Keep the branch on GitHub after each completed stage; open one PR only after task 483 is complete and the evidence is recorded.
+
