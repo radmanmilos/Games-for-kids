@@ -22,6 +22,7 @@
  *        re-shoots that page without touching the rest.
  *        node tools/screenshot.js --review=<name> [--task=<id>]
  *        node tools/screenshot.js --review=<name> --pages=animals --task=250
+ *        node tools/screenshot.js --review=<name> --pages=little_adventure --states=INIT,PLAY,MEADOW
  *
  *      - capture-manifest.json — a record of THE LAST capture run only: its
  *        `pageSet`, `generatedAt` and `commitSha`. A `--pages` refresh rewrites it
@@ -236,6 +237,15 @@ function writeReviewToc({ review, generatedAt }) {
   const defaultSizes = review ? REVIEW_SIZES : Object.keys(SIZES);
   const pages = selectedArg('pages', Object.keys(pageSource));
   const sizes = selectedArg('sizes', defaultSizes);
+  const singleState = flagArg('state');
+  const batchStates = flagArg('states');
+  if (singleState !== null && batchStates !== null) throw new Error('Use either --state or --states, not both');
+  const stateArgs = batchStates !== null ? batchStates.split(',') : [singleState];
+  if (!stateArgs.length || stateArgs.some(state => state !== null && !state.trim())) {
+    throw new Error('--states must contain one or more comma-separated state ids');
+  }
+  if (new Set(stateArgs).size !== stateArgs.length) throw new Error('--states contains duplicate state ids');
+  const stateMap = stateArgs.some(Boolean) ? require('./visual-states.json') : null;
   const unknownPages = pages.filter(page => !pageSource[page]);
   const unknownSizes = sizes.filter(size => !SIZES[size]);
   if (unknownPages.length || unknownSizes.length) {
@@ -293,6 +303,9 @@ function writeReviewToc({ review, generatedAt }) {
       for (const size of sizes) {
         const viewport = SIZES[size];
         await h.c.send('Emulation.setDeviceMetricsOverride', viewport);
+        /* A batch keeps one Chrome process alive for several deterministic states.
+           Each state still gets a fresh page load so hooks cannot leak mutations. */
+        for (const stateArg of stateArgs) {
         await h.navigate(`http://127.0.0.1:${h.port}${url}`);
         const loaded = await h.waitFor(
           `location.pathname === ${JSON.stringify(url)} && document.readyState === 'complete'`,
@@ -369,8 +382,6 @@ function writeReviewToc({ review, generatedAt }) {
    `<page>__<viewport>__<state>.png` per the spec's naming convention. The state
    map is per-game and lives beside this tool so a new game never needs a change
    here. Without --state the behaviour is byte-identical to before. */
-  const stateArg = selectedArg('state', null);
-  const stateMap = stateArg ? require('./visual-states.json') : null;
   const stateHook = stateMap && stateMap[page] ? stateMap[page][stateArg] : null;
   if (stateArg && !stateHook) {
     throw new Error(`Unknown state "${stateArg}" for "${page}". Known: ${Object.keys(stateMap[page] || {}).join(', ') || '(none)'}`);
@@ -430,6 +441,7 @@ function writeReviewToc({ review, generatedAt }) {
         fs.writeFileSync(target, bytes);
         outputs.push({ file, page, size, state: stateArg || null, width, height, bytes: bytes.length });
         console.log(`CAPTURE ${file}  ${width}x${height}  ${Math.round(bytes.length / 1024)}KB`);
+        }
       }
     }
   } finally {
