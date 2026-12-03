@@ -1,23 +1,31 @@
 # Project status
 
-Updated: 2026-12-02
+Updated: 2026-12-03
 Repository: radmanmilos/Games-for-kids
-Branch: main
-Release: version 4.0.6 (Task 476 changes hub artwork only; no game-logic or version bump).
+Active branch: `feature/little-adventure-island-expansion`
+Feature branch head before documentation sync: `5d2e4ea5f7d36d7e20e072c64d31d00a301f14d5`
+Manifest version: `4.0.8` on the feature branch (not yet merged/released at time of this note).
 
-## Current state
+## Little Adventure island expansion
 
-- Task 476 is complete: five new self-contained SVG hub illustrations represent Little Explorer, Fast Cat, Cat Forest, Candy Match and Racing 3D. The five routes load their assigned art; activity routes and labels are unchanged.
-- Both game/ and docs/ contain the SVG assets. The offline manifests and service-worker cache lists are synchronized; the index checksum and all five SVG checksums/sizes were refreshed.
-- tools/hub_smoke.js now verifies the intended artwork for the five routes. CI run 46914648135 passed Setup, Fast, the dedicated Petrin svet hub visual review and Deploy Pages.
-- The screenshot battery captured the landing, Games and Learning hubs at phone portrait, phone landscape, tablet portrait and tablet landscape. The 12 screenshots and provenance were committed by d24111f749fd213fc04cec5e074587dbd8ebb0e5 in resources/General_reviews/Screenshot_Review/. The Games hub screenshots were visually inspected; the five new icons are distinct, contained and readable at all four viewports.
-- Task 474's earlier hub redesign was also visually reviewed; the user reported that those screenshots looked good.
-- The extended Chromium/WebKit matrix, Release QA, Little Adventure visual review, Cat Forest visual review and affected smoke matrix were skipped by this push workflow. They are not claimed as run.
-- Pages deployment succeeded. Current main head at this status update: d24111f749fd213fc04cec5e074587dbd8ebb0e5.
+The owner-approved village/island expansion is implemented on the feature branch. It includes enterable themed interiors, caves and castle spaces, coins/keys/chests and rewards, enemy lifecycle changes, and bakery/cave/castle word-free illustrated sequence puzzles. Save compatibility, puzzle IDs, answers and rewards were preserved.
 
-## Verification discipline
+Final automated verification on the correction code commit `9939c59bcafbc7912fd249b71214a6a3f31e6825`:
 
-- CI Fast passed syntax, registry/metadata, workflow validation, generated artifacts, offline inventory, art integrity and hub smoke.
-- The dedicated hub visual-review job passed and uploaded artifact petrin-svet-hub-visual-review (run 46914648135).
-- No local repository test suite, extended cross-browser matrix, Release QA, real-device test, child play-test, audio-listening test or owner aesthetic sign-off for the new illustrations is claimed.
-- The new illustrations are stylized hub artwork rather than exact crops of the runtime sprite sheets; the user explicitly requested the artwork generation and commit/push, but separate aesthetic approval of this latest set has not yet been recorded.
+- CI run [47174144589](https://github.com/radmanmilos/Games-for-kids/actions/runs/47174144589): overall success.
+- Fast gate passed.
+- All affected smoke jobs passed; Little Adventure browser smoke **92/92**.
+- Offline Release QA **155/155** across 26 games; accessibility impact totals critical=0, serious=0, moderate=0, minor=0.
+- The extended Chromium/WebKit device matrix was skipped; it is not counted as passed.
+- Four-viewport visual capture completed successfully. Screenshot artifact `little-adventure-qg6-visual-review` was uploaded.
+- Screenshot writeback succeeded: commit `5d2e4ea5f7d36d7e20e072c64d31d00a301f14d5` refreshed the screenshot review index and captures.
+- The bakery, cave and castle puzzle screenshots were inspected across phone/tablet portrait and landscape. The portrait-tablet orientation warning visibly overlays the puzzle dialog; sequence symbols and shuffled choices are visible in the reviewed layouts.
+
+Follow-up correction commit `9939c59` raised the portrait orientation overlay above the puzzle dialog (z-index 70 vs 60), added a browser assertion for that stacking order, strengthened the screenshot-writeback workflow condition with `always()`, and updated mirrored page/offline-manifest data.
+
+## Remaining owner-run gates
+
+- Physical Android-tablet interaction, performance and layout check.
+- Real child playtest and owner feedback/tuning decision.
+
+These manual checks have **not** been performed or inferred from browser automation. They remain open after merge. The extended Chromium/WebKit matrix was skipped. No release is claimed until the owner completes the manual gates and approves the outcome.

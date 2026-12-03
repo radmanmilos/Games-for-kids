@@ -178,10 +178,45 @@ const catForestAssetsMapped = runAllSrc.includes("if (p.startsWith('assets/scene
 check('Cat Forest scene-art edits enter the visual-review smoke matrix', catForestAssetsMapped,
   catForestAssetsMapped ? 'scene SVGs map to cat_forest_smoke' : 'scene SVGs would skip visual review');
 const laVisualJob = jobs && jobs.visual_little_adventure ? jobs.visual_little_adventure.join('\n') : '';
-const laVisualGated = /contains\(needs\.setup\.outputs\.smokes,\s*'little_adventure_smoke\.js'\)/.test(laVisualJob);
-check('Little Adventure screenshot review is gated by its affected browser smoke', laVisualGated,
-  laVisualGated ? 'uses setup smoke-matrix output' : 'does not use Little Adventure smoke output');
+const laVisualOptIn =
+  laVisualJob.includes("contains(github.event.head_commit.message, '[visual-review]')") &&
+  laVisualJob.includes("github.event_name == 'workflow_dispatch' && inputs.visual_review == true") &&
+  !/contains\(needs\.setup\.outputs\.smokes/.test(laVisualJob);
+check('Little Adventure full screenshot review is opt-in, not an automatic affected-smoke gate', laVisualOptIn,
+  laVisualOptIn ? 'push marker or explicit manual input required' : 'visual capture can run automatically or lacks an opt-in path');
+const manualVisualInput =
+  /workflow_dispatch:\s*\n\s+inputs:\s*\n\s+visual_review:\s*\n[\s\S]*?required: false\s*\n\s+default: false\s*\n\s+type: boolean/.test(y);
+check('manual workflow dispatch exposes a default-off visual_review boolean', manualVisualInput,
+  manualVisualInput ? 'manual input is opt-in and defaults false' : 'missing default-off visual_review input');
+const laVisualFeatureBranch = /startsWith\(github\.ref,\s*'refs\/heads\/feature\/'\)/.test(laVisualJob);
+check('Little Adventure screenshot review is available on feature branches before merge', laVisualFeatureBranch,
+  laVisualFeatureBranch ? 'feature branches capture visual evidence pre-PR' : 'feature branch visual review is main-only');
 const laVisualArtifact = /actions\/upload-artifact@v4/.test(laVisualJob);
+const requiredCoreLaStates = ["INIT","START","PLAY","MEADOW","FOREST","SHRINE","LIGHTHOUSE","COMPLETE","FREEPLAY"];
+const requiredExpansionLaStates = ["BAKER","TINKER","CAVE_ENTRANCE","CAVE_DEPTHS","CASTLE_COURTYARD","CASTLE_HALL","CASTLE_TOWER","BAKER_PUZZLE","CAVE_PUZZLE","CASTLE_PUZZLE","COIN_HUD","CAVE_ENEMY","CASTLE_ENEMY","CAVE_ENEMY_DEFEATED"];
+const laStateBatches = [...laVisualJob.matchAll(/--states=([A-Z0-9_,]+)/g)].map(match => match[1].split(','));
+const hasCoreLaBatch = laStateBatches.some(batch => requiredCoreLaStates.every(state => batch.includes(state)));
+const hasExpansionLaBatch = laStateBatches.some(batch => requiredExpansionLaStates.every(state => batch.includes(state)));
+const missingLaStates = requiredExpansionLaStates.filter(state => !laStateBatches.some(batch => batch.includes(state)));
+check('Little Adventure visual review captures all expansion rooms, puzzles and enemy states', hasExpansionLaBatch && missingLaStates.length === 0,
+  missingLaStates.length ? 'missing: ' + missingLaStates.join(', ') : 'all 14 expansion states are captured in a batch');
+check('Little Adventure visual review batches original and expansion states separately', laStateBatches.length === 2 && hasCoreLaBatch && hasExpansionLaBatch,
+  laStateBatches.length === 2 && hasCoreLaBatch && hasExpansionLaBatch
+    ? '9 original + 14 expansion states in two batches (task provenance preserved)'
+    : `expected two complete state batches; found ${laStateBatches.length}`);
+const captureManifestValidator = fs.readFileSync(path.join(ROOT, 'tools', 'check_little_adventure_capture_manifest.js'), 'utf8');
+const requiredLaStates = [...requiredCoreLaStates, ...requiredExpansionLaStates];
+const missingCaptureStates = requiredLaStates.filter(state => !captureManifestValidator.includes("'" + state + "'"));
+check('Little Adventure capture-manifest validator requires every named state', missingCaptureStates.length === 0,
+  missingCaptureStates.length ? 'missing: ' + missingCaptureStates.join(', ') : 'all expansion states are required');
+const laReviewCommitJob = jobs && jobs.commit_little_adventure_review ? jobs.commit_little_adventure_review.join('\n') : '';
+const laReviewCommitFeatureOnly = /needs\.visual_little_adventure\.result\s*==\s*'success'/.test(laReviewCommitJob) && /startsWith\(github\.ref,\s*'refs\/heads\/feature\/'\)/.test(laReviewCommitJob);
+const laReviewCommitRunsAfterSkippedNeeds = /if:\s*\$\{\{\s*always\(\)\s*&&\s*needs\.visual_little_adventure\.result/.test(laReviewCommitJob);
+check('Little Adventure screenshot writeback runs after skipped upstream jobs when visual capture succeeds', laReviewCommitRunsAfterSkippedNeeds,
+  laReviewCommitRunsAfterSkippedNeeds ? 'always() preserves successful visual capture writeback' : 'missing always() before visual job result check');
+const laReviewCommitWrites = /contents:\s*write/.test(laReviewCommitJob) && /git push origin/.test(laReviewCommitJob);
+check('Little Adventure screenshot folder commits only to feature branches', laReviewCommitFeatureOnly && laReviewCommitWrites,
+  laReviewCommitFeatureOnly && laReviewCommitWrites ? 'feature-only writeback is configured' : 'screenshot writeback must be feature-only');
 check('Little Adventure visual review uploads a durable screenshot artifact', laVisualArtifact,
   laVisualArtifact ? 'artifact upload present' : 'missing screenshot artifact upload');
 const visualStates = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'visual-states.json'), 'utf8'));
@@ -191,6 +226,12 @@ check('Little Adventure visual states include a completed free-play review state
 const laVisualStatesMapped = /if \(rel === 'tools\/visual-states\.json'\) return \['little_adventure_smoke'\];/.test(runAllSrc);
 check('visual-state edits trigger the Little Adventure browser smoke', laVisualStatesMapped,
   laVisualStatesMapped ? 'visual-states.json maps to little_adventure_smoke' : 'missing affected-smoke mapping');
+const laCaptureInputsMapped =
+  /'tools\/screenshot\.js'/.test(runAllSrc) &&
+  /f === 'tools\/visual-states\.json'/.test(runAllSrc) &&
+  /f === 'tools\/check_little_adventure_capture_manifest\.js'/.test(runAllSrc);
+check('Little Adventure visual capture harness and manifest edits trigger fresh browser evidence', laCaptureInputsMapped,
+  laCaptureInputsMapped ? 'screenshot harness escalates CI; state and manifest edits select Little Adventure smoke' : 'capture input changes can skip visual review');
 const hubVisualJob = jobs && jobs.visual_hub ? jobs.visual_hub.join('\n') : '';
 const hubVisualGated =
   hubVisualJob.includes("contains(github.event.head_commit.message, 'hub')") &&

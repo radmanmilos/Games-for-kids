@@ -7,7 +7,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const REVIEW_DIR = path.join(ROOT, 'resources', 'General_reviews', 'Screenshot_Review');
 const MANIFEST_PATH = path.join(REVIEW_DIR, 'capture-manifest.json');
-const STATES = ['BASELINE', 'INIT', 'START', 'PLAY', 'MEADOW', 'FOREST', 'SHRINE', 'LIGHTHOUSE', 'COMPLETE', 'FREEPLAY'];
+const STATES = ['BASELINE', 'INIT', 'START', 'PLAY', 'MEADOW', 'FOREST', 'SHRINE', 'LIGHTHOUSE', 'COMPLETE', 'FREEPLAY', 'BAKER', 'TINKER', 'CAVE_ENTRANCE', 'CAVE_DEPTHS', 'CASTLE_COURTYARD', 'CASTLE_HALL', 'CASTLE_TOWER', 'BAKER_PUZZLE', 'CAVE_PUZZLE', 'CASTLE_PUZZLE', 'COIN_HUD', 'CAVE_ENEMY', 'CASTLE_ENEMY', 'CAVE_ENEMY_DEFEATED'];
 const VIEWPORTS = {
   'phone-portrait': { width: 390, height: 844 },
   'phone-landscape': { width: 844, height: 390 },

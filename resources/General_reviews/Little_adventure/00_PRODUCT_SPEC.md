@@ -107,3 +107,17 @@ Speech never repeats within 4 s of the same key; sword/bump sounds do not trigge
 ## §9 Out of scope (v1)
 
 Music; multiple islands/worlds; dungeons; bombs/bows/arrows; hearts/health; inventory screen; map screen; dialogue text boxes; day/night; weather; multiplayer; cutscene camera; gamepad support; GLTF/asset files; unlockables/cosmetics; leaderboards; any network use. Anything here needs a new user decision first.
+
+## §10 Owner-approved island expansion (2026-12-03)
+
+The owner has explicitly expanded the original v1 scope. This section supersedes the conflicting restrictions in §2 and the corresponding D5/D6/D9 decisions in `05_DECISIONS_AND_RISKS.md`; it does not remove the original safety and accessibility rules that do not conflict.
+
+- **Island destinations:** retain the existing outdoor island and add a cozy village with enterable houses, a cave network, and a castle. Each enterable structure opens a distinct playable interior/location with its own layout, props, secrets, interactions and exit back to the island.
+- **Exploration rewards:** add collectible coins, keys and treasure chests containing useful items. Coins may have a visible collected total; this is the explicit exception to the old no-counter rule. Keys remain puzzle/access items rather than consumables that can soft-lock progress.
+- **Puzzles:** add multiple age-appropriate environmental puzzles across houses, caves and castle rooms (for example, color/order, light/reflection, switches and simple spatial patterns), with discoverable hints and clear feedback.
+- **Creatures:** add distinct enemy behaviours and variants. When an enemy is defeated, it performs a brief gentle puff/sparkle effect and is removed from the active location; it must not respawn in that location during the same saved playthrough. No blood, gore, frightening death imagery, hero damage, health, lives or game-over.
+- **Child-friendly presentation remains mandatory:** ages ~4–6, gentle readable silhouettes, calm feedback, Serbian Cyrillic for all visible text and speech, no jump scares or loud peaks, no network/analytics/ads, no new libraries, and fixed-angle camera unless a separate approved design change is recorded.
+- **Persistence:** existing save schema v1 must continue loading. New progress is added through a validated backward-compatible migration/defaulting strategy; malformed saves must fail safely without losing a playable fresh game.
+- **Implementation:** preserve the existing Three.js primitive-built style and pure Node-testable game rules. Every location, transition, collectible, chest, puzzle and enemy lifecycle must be represented in deterministic testable logic where practical; rendering must remain a projection of game state.
+- **Release gate:** do not unhide or ship the hub tile as part of this expansion until automated checks, screenshot review artifacts, and required user/device checks are complete.
+

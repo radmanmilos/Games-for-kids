@@ -10,17 +10,23 @@
 | D2 | Fixed-angle camera that follows the hero; no rotation/zoom. | APPROVED |
 | D3 | Joystick for movement plus sword and shield buttons. Floating joystick style is the default. | joystick APPROVED · floating style DEFAULT |
 | D4 | Heroes and characters are 3D low-poly, built from three.js primitives; no 2D sprites, no emoji in the scene. | APPROVED |
-| D5 | Light fighting with a wooden sword and shield; **the hero cannot be hurt; grumpy creatures turn friendly** (no death, no fail state). | APPROVED |
-| D6 | Keys and gems are puzzle items, not score; no counters anywhere. | APPROVED |
+| D5 | Original v1 rule: grumpy creatures turn friendly. | **SUPERSEDED 2026-12-03** by D16; no hero damage/fail state remains. |
+| D6 | Original v1 rule: keys/gems only; no counters. | **SUPERSEDED 2026-12-03** by D17; coins and a visible coin total are now allowed. |
 | D7 | Carry model: unlimited carry (max 5 exist), auto-use at targets, no inventory UI, cannot be lost. | DEFAULT |
 | D8 | v1 has no music; synth SFX + Serbian speech only. | DEFAULT |
-| D9 | Age ~4–6, `toddler:false`; one island, three linear zones, ~8–12 min first playthrough. | DEFAULT |
+| D9 | Original v1 scope: one island, three linear zones. | **SUPERSEDED 2026-12-03** by D16–D20; age target and gentle presentation remain. |
 | D10 | Progress saved in one validated `localStorage` key; start screen has «Настави» / «Нова авантура». | DEFAULT |
 | D11 | Hub tile stays `hidden` until Gate G4 (a half-built game is never published). | DEFAULT |
 | D12 | AIs leave work uncommitted; the user commits and pushes (AGENTS rule; Cat Forest later amended its D11 — the user may do the same here). | DEFAULT |
 | D13 | Performance targets: 60 fps goal / 30 fps floor, draw calls ≤ 150, triangles ≤ 60 k, DPR ≤ 1.5 with one adaptive step-down. Real numbers come from the tablet. | DEFAULT |
 | D14 | Serbian speech wording in PS §7 is a proposal; a Serbian speaker approves it at G3. | **OPEN** (G3) |
 | D15 | Not copying Nintendo IP: no names/triforce/look-alikes/melodies. | APPROVED (rule of the plan) |
+| D16 | Add a village, enterable houses, cave network and playable castle interiors as separate locations. | **APPROVED 2026-12-03** |
+| D17 | Add collectible coins (with a visible total), keys and treasure chests containing items. | **APPROVED 2026-12-03** |
+| D18 | Add multiple age-appropriate puzzles across houses, caves and castle. | **APPROVED 2026-12-03** |
+| D19 | Add enemy variants; defeated enemies puff/disappear and remain absent for the saved playthrough. No blood/gore, hero damage, health, lives or game-over. | **APPROVED 2026-12-03** |
+| D20 | Keep existing save v1 compatible; extend via validated backward-compatible migration. | **APPROVED 2026-12-03** |
+| D21 | Commit and push progress to `feature/little-adventure-island-expansion`; open exactly one PR after the full expansion is complete. | **APPROVED 2026-12-03** |
 
 ## §2 Risks and mitigations
 
@@ -59,3 +65,8 @@ Locked rules live in PS §2. Weakening one needs a new user decision recorded in
 - Hub tile hidden until the user approves shipping (G4). Plan: `resources/General_reviews/little_adventure/`.
 
 **`project/STATUS.md` — one pointer line:** `little_adventure (3D adventure) plan package installed: resources/General_reviews/little_adventure/ — ledger PROGRESS.md; next card per that file.`
+
+## §6 Expansion change control (2026-12-03)
+
+D16–D21 are direct owner decisions and supersede only the conflicting v1 rules identified in their rows. The unchanged hard rules remain in force. The new coin total is the only newly approved visible counter; do not add score, XP, timers, lives, health or fail states. The original v1 save schema must load without a reset.
+

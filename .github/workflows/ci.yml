@@ -13,10 +13,16 @@ name: CI
 #              push with no gate at all).
 on:
   push:
-    branches: [main]
+    branches: [main, 'feature/little-adventure-island-expansion']
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      visual_review:
+        description: 'Run the full Little Adventure screenshot battery (slow; use only after visual changes).'
+        required: false
+        default: false
+        type: boolean
   schedule:
     # Weekly so the expensive layer still runs when nobody is pushing.
     - cron: '23 5 * * 1'
@@ -234,16 +240,16 @@ jobs:
           fi
 
   # ---------------------------------------------------------------------------
-  # Job E — Little Adventure visual review. It captures the release states at
-  # four phone/tablet viewports and uploads the review battery as a CI artifact.
-  # It is a blocking pre-Pages gate, but does not create an extra source commit.
+  # Job E — Little Adventure visual review. Expensive full capture is opt-in:
+  # add [visual-review] to a push commit message, or manually dispatch with
+  # visual_review=true. Routine gameplay CI never starts this screenshot battery.
   # ---------------------------------------------------------------------------
   visual_little_adventure:
-    name: Little Adventure visual review (4 viewports, 9 states + baseline)
-    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(needs.setup.outputs.smokes, 'little_adventure_smoke.js') }}
+    name: Little Adventure visual review (4 viewports, 23 states + baseline, batched)
+    if: ${{ always() && !failure() && !cancelled() && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/feature/')) && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[visual-review]')) || (github.event_name == 'workflow_dispatch' && inputs.visual_review == true)) }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     concurrency:
       group: little-adventure-review-main
       cancel-in-progress: false
@@ -254,20 +260,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
-      - name: Capture Little Adventure release states at four viewports
+      - name: Capture Little Adventure release and expansion states at four viewports
         run: |
           node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=INIT
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=START
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=PLAY
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=MEADOW
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=FOREST
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=SHRINE
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=LIGHTHOUSE
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=COMPLETE
-          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --state=FREEPLAY
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=471 --states=INIT,START,PLAY,MEADOW,FOREST,SHRINE,LIGHTHOUSE,COMPLETE,FREEPLAY
+          node tools/screenshot.js --review=Screenshot_Review --pages=little_adventure --task=482 --states=BAKER,TINKER,CAVE_ENTRANCE,CAVE_DEPTHS,CASTLE_COURTYARD,CASTLE_HALL,CASTLE_TOWER,BAKER_PUZZLE,CAVE_PUZZLE,CASTLE_PUZZLE,COIN_HUD,CAVE_ENEMY,CASTLE_ENEMY,CAVE_ENEMY_DEFEATED
           node tools/check_little_adventure_capture_manifest.js
-        timeout-minutes: 25
+        timeout-minutes: 40
       - name: Upload visual review battery
         uses: actions/upload-artifact@v4
         with:
@@ -275,6 +274,41 @@ jobs:
           path: resources/General_reviews/Screenshot_Review/
           if-no-files-found: error
           retention-days: 14
+
+  # Commit the generated Little Adventure review battery only on the active feature
+  # branch. Main stays read-only; the feature branch carries its screenshots into
+  # the single final PR together with the game changes.
+  commit_little_adventure_review:
+    name: Commit Little Adventure review captures (feature branch only)
+    if: ${{ always() && needs.visual_little_adventure.result == 'success' && startsWith(github.ref, 'refs/heads/feature/') }}
+    needs: [visual_little_adventure]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: little-adventure-qg6-visual-review
+          path: artifacts
+      - name: Commit refreshed screenshot review folder
+        run: |
+          set -euo pipefail
+          source_dir=artifacts
+          if [ -d artifacts/Screenshot_Review ]; then source_dir=artifacts/Screenshot_Review; fi
+          cp -a "$source_dir"/. resources/General_reviews/Screenshot_Review/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resources/General_reviews/Screenshot_Review
+          if git diff --cached --quiet; then
+            echo "Screenshot review folder already current"
+            exit 0
+          fi
+          git commit -m "docs(screenshots): refresh Little Adventure review captures (task 478) [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
   # ---------------------------------------------------------------------------
   # Job F — Petrin svet hub visual review. The launcher is a set of three
@@ -373,7 +407,7 @@ jobs:
   # ---------------------------------------------------------------------------
   pages:
     name: Deploy Pages (docs/ only when every gate is green)
-    needs: [setup, fast, smoke, release, visual, visual_little_adventure, visual_hub, extended]
+    needs: [setup, fast, smoke, release, visual, visual_little_adventure, visual_hub, extended, commit_little_adventure_review]
     if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     # Never let a stuck publisher hold the group; queue order keeps an older

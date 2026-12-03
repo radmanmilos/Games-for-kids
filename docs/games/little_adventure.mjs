@@ -414,6 +414,8 @@ window.startlittle_adventure = function startlittle_adventure() {
     const cameraRig = cameraKit && cameraKit.createCameraRig ? cameraKit.createCameraRig(cfg.camera, cfg.bounds) : null;
 
     let game = null;
+    let expansion = window.little_adventureExpansion ? window.little_adventureExpansion.create() : null;
+    const expansionDefs = expansion ? expansion.definitions() : null;
     let paused = false;
     let currentPhoto = null;
     let currentSheet = null;
@@ -430,12 +432,13 @@ window.startlittle_adventure = function startlittle_adventure() {
         const raw = localStorage.getItem(SAVE_KEY);
         if (!raw) return null;
         const obj = JSON.parse(raw);
-        return logic.validateSave ? logic.validateSave(obj, cfg) : obj;
+        const core = logic.validateSave ? logic.validateSave(obj, cfg) : obj;
+        return core ? { core: core, expansion: obj.expansion || null } : null;
       } catch (e) { return null; }
     }
     function saveNow() {
       if (!game) return;
-      try { localStorage.setItem(SAVE_KEY, JSON.stringify(game.save())); } catch (e) {}
+      try { const snapshot = game.save(); if (expansion) snapshot.expansion = expansion.save(); localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot)); } catch (e) {}
     }
     function playSfx(name) {
       if (!soundOn || !window.audioBuses) return;
@@ -533,11 +536,116 @@ window.startlittle_adventure = function startlittle_adventure() {
     const swordBtnEl = document.getElementById('i3d-btn-sword');
     const freePlayEl = document.getElementById('i3d-freeplay');
     const shieldBtnEl = document.getElementById('i3d-btn-shield');
+    const interactBtnEl = document.getElementById('i3d-btn-interact');
+    const coinCounterEl = document.getElementById('i3d-coins');
+    const puzzlePanelEl = document.getElementById('i3d-puzzle-panel');
+    const puzzleTitleEl = document.getElementById('i3d-puzzle-title');
+    const puzzleHintEl = document.getElementById('i3d-puzzle-hint');
+    const puzzleProgressEl = document.getElementById('i3d-puzzle-progress');
+    const puzzleSequenceEl = document.getElementById('i3d-puzzle-sequence');
+    const puzzleProgressSlotsEl = document.getElementById('i3d-puzzle-progress-slots');
+    const puzzleChoicesEl = document.getElementById('i3d-puzzle-choices');
+    const puzzleCloseEl = document.getElementById('i3d-puzzle-close');
+    const puzzleReplayEl = document.getElementById('i3d-puzzle-replay');
+    let activePuzzleId = null;
+    let puzzleDemoToken = 0;
+    let openExpansionPuzzleRef = null;
+    const expansionRoomRoots = {};
+    const expansionCoinMeshes = {};
+    const expansionChestMeshes = {};
+    const expansionEnemyMeshes = {};
+    const expansionPuzzleMeshes = {};
+    let expansionStructureRoot = null;
 
     function addBlobShadow(m) {
       const sh = models.makeBlobShadow();
       scene.add(sh);
       blobShadows.push({ mesh: sh, target: m });
+    }
+
+    function locationGroundY(locationId,x,z) {
+      const loc=expansionDefs&&expansionDefs.locations[locationId];
+      return loc&&loc.kind!=='overworld'?hAt(loc.center[0],loc.center[1]):hAt(x,z);
+    }
+    function expansionGroundY(x,z) {
+      const loc=expansion&&expansionDefs?expansionDefs.locations[expansion.state().location]:null;
+      return loc&&loc.kind!=='overworld'?hAt(loc.center[0],loc.center[1]):hAt(x,z);
+    }
+
+    function addExpansionCollision() {
+      if (!expansion || !Array.isArray(cfg.walls)) return;
+      const defs = expansionDefs;
+      const t = 0.4, door = 2.8;
+      function wall(id,x,z,w,d) { if (w > 0.2 && d > 0.2) cfg.walls.push({ id:id, x:x, z:z, w:w, d:d }); }
+      function room(id,loc) {
+        const c=loc.center,b=loc.bounds,x0=c[0]+b[0],x1=c[0]+b[1],z0=c[1]+b[2],z1=c[1]+b[3];
+        wall(id+'_left',x0+t/2,c[1],t,z1-z0);
+        wall(id+'_right',x1-t/2,c[1],t,z1-z0);
+        const side=(x1-x0-door)/2;
+        wall(id+'_front_l',x0+side/2,z1-t/2,side,t);
+        wall(id+'_front_r',x1-side/2,z1-t/2,side,t);
+        if(loc.exits.length>1){wall(id+'_back_l',x0+side/2,z0+t/2,side,t);wall(id+'_back_r',x1-side/2,z0+t/2,side,t);}
+        else wall(id+'_back',c[0],z0+t/2,x1-x0,t);
+      }
+      Object.keys(defs.locations).forEach((id)=>{if(id!=='island')room('exp_'+id,defs.locations[id]);});
+      function outerHouse(id,x,z) {
+        const hw=2.25,hd=2.0,outerDoor=1.8,side=(hw*2-outerDoor)/2;
+        wall(id+'_left',x-hw+t/2,z,t,hd*2);
+        wall(id+'_right',x+hw-t/2,z,t,hd*2);
+        wall(id+'_back',x,z-hd+t/2,hw*2,t);
+        wall(id+'_front_l',x-side/2,z+hd-t/2,side,t);
+        wall(id+'_front_r',x+side/2,z+hd-t/2,side,t);
+      }
+      outerHouse('exp_baker_exterior',13,-5);
+      outerHouse('exp_tinker_exterior',-13,-5);
+    }
+
+    function buildExpansionScene() {
+      if (!expansion) return;
+      const defs = expansionDefs;
+      expansionStructureRoot = new THREE.Group(); scene.add(expansionStructureRoot);
+      const baker = models.makeHouse('baker'); baker.position.set(13,hAt(13,-5),-5); expansionStructureRoot.add(baker); shadowActors.push(baker); addBlobShadow(baker);
+      const tinker = models.makeHouse('tinker'); tinker.position.set(-13,hAt(-13,-5),-5); expansionStructureRoot.add(tinker); shadowActors.push(tinker); addBlobShadow(tinker);
+      const cave = models.makeCaveEntrance(); cave.position.set(18,hAt(18,-34),-34); expansionStructureRoot.add(cave); shadowActors.push(cave); addBlobShadow(cave);
+      const castle = models.makeCastle(); castle.position.set(-18,hAt(-18,-64),-64); expansionStructureRoot.add(castle); shadowActors.push(castle); addBlobShadow(castle);
+      Object.keys(defs.locations).forEach((id)=>{
+        if(id==='island')return;
+        const loc=defs.locations[id],root=new THREE.Group(),w=loc.bounds[1]-loc.bounds[0],d=loc.bounds[3]-loc.bounds[2];
+        const room=models.makeInterior(loc.kind,loc.exits.length>1,w,d,id);
+        root.add(room);root.position.set(loc.center[0],hAt(loc.center[0],loc.center[1]),loc.center[1]);root.visible=false;
+        scene.add(root);expansionRoomRoots[id]=root;
+      });
+      defs.coins.forEach((coin)=>{
+        const mesh=models.makeCoin();mesh.position.set(coin.pos[0],locationGroundY(coin.location,coin.pos[0],coin.pos[1])+0.9,coin.pos[1]);
+        scene.add(mesh);expansionCoinMeshes[coin.id]={mesh:mesh,phase:coin.pos[0]*0.17+coin.pos[1]*0.11};
+      });
+      defs.chests.forEach((chest)=>{
+        const mesh=models.makeChest();mesh.position.set(chest.pos[0],locationGroundY(chest.location,chest.pos[0],chest.pos[1]),chest.pos[1]);
+        scene.add(mesh);let lid=null;mesh.traverse((o)=>{if(o.name==='lid')lid=o;});
+        expansionChestMeshes[chest.id]={mesh:mesh,lid:lid};shadowActors.push(mesh);
+      });
+      defs.enemies.forEach((enemy)=>{
+        const mesh=models.makeExpansionEnemy(enemy.role);mesh.position.set(enemy.pos[0],locationGroundY(enemy.location,enemy.pos[0],enemy.pos[1]),enemy.pos[1]);
+        const parts={};mesh.traverse((node)=>{if(node.name)parts[node.name]=node;});
+        scene.add(mesh);expansionEnemyMeshes[enemy.id]={mesh:mesh,phase:enemy.pos[0]*0.21+enemy.pos[1]*0.13,parts:parts,role:enemy.role};
+        shadowActors.push(mesh);addBlobShadow(mesh);
+      });
+      defs.puzzles.forEach((puzzle)=>{
+        const mesh=models.makePedestal(puzzle.id.indexOf('cave')===0?'green':(puzzle.id.indexOf('castle')===0?'blue':'red'));
+        mesh.position.set(puzzle.pos[0],locationGroundY(puzzle.location,puzzle.pos[0],puzzle.pos[1]),puzzle.pos[1]);
+        scene.add(mesh);expansionPuzzleMeshes[puzzle.id]=mesh;shadowActors.push(mesh);
+      });
+    }
+
+    function syncExpansionVisibility() {
+      if (!expansion) return;
+      const state=expansion.state(),loc=state.location,defs=expansionDefs;
+      if(expansionStructureRoot)expansionStructureRoot.visible=loc==='island';
+      Object.keys(expansionRoomRoots).forEach((id)=>{expansionRoomRoots[id].visible=id===loc;});
+      defs.coins.forEach((coin)=>{const e=expansionCoinMeshes[coin.id];if(e)e.mesh.visible=coin.location===loc&&state.collectedCoins.indexOf(coin.id)<0;});
+      defs.chests.forEach((chest)=>{const e=expansionChestMeshes[chest.id];if(e)e.mesh.visible=chest.location===loc;});
+      defs.enemies.forEach((enemy)=>{const e=expansionEnemyMeshes[enemy.id];if(e)e.mesh.visible=enemy.location===loc&&!state.defeatedEnemies[enemy.id];});
+      defs.puzzles.forEach((puzzle)=>{const e=expansionPuzzleMeshes[puzzle.id];if(e)e.visible=puzzle.location===loc;});
     }
 
     let startOverlay = null;
@@ -557,7 +665,9 @@ window.startlittle_adventure = function startlittle_adventure() {
         models.makePedestal('green'), models.makePedestal('blue'), models.makeStatue(),
         models.makeAcorn(), models.makeLighthouse(), models.makeBridgeSegment(0),
         models.makeTree(), models.makeBush(), models.makeRock(), models.makeFlower(),
-        models.makeBlobShadow()
+        models.makeBlobShadow(), models.makeCoin(), models.makeHouse('baker'), models.makeCaveEntrance(),
+        models.makeCastle(), models.makeInterior('house'), models.makeInterior('cave'), models.makeInterior('castle'),
+        models.makeExpansionEnemy('bat'), models.makeExpansionEnemy('stone_guardian')
       ];
       let x = -items.length * 1.2;
       items.forEach((m) => {
@@ -565,16 +675,19 @@ window.startlittle_adventure = function startlittle_adventure() {
         galleryRoot.add(m);
         x += 2.4;
       });
-      camera.position.set(0, 8, 18);
+      camera.position.set(0, 10, Math.max(18, items.length * 0.78));
       camera.lookAt(0, 1, 0);
     } else {
       // World dressing (Q-08)
+      addExpansionCollision();
       worldDecor = (window.little_adventureWorld && window.little_adventureWorld.buildDecor)
         ? window.little_adventureWorld.buildDecor({ THREE, scene, mats, cfg, terrain, waterUniforms, reducedMotion, seed: 12345 })
         : null;
       const forbidden = worldDecor ? worldDecor.forbidden : [];
       const decoPlacements = worldDecor ? worldDecor.placements : [];
       window.__laDeco = { forbidden: forbidden.map((f) => ({ x: f.x, z: f.z, r: f.r })), forbiddenRects: worldDecor ? worldDecor.forbiddenRects : [], placements: decoPlacements.map((p) => ({ x: p.x, z: p.z })) };
+      buildExpansionScene();
+      syncExpansionVisibility();
 
       // Static structures + actor refs
       (cfg.gates || []).forEach((g) => {
@@ -691,6 +804,103 @@ window.startlittle_adventure = function startlittle_adventure() {
       const soundBtn = document.getElementById('i3d-sound-btn');
       soundOn = true;
       try { soundOn = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) { soundOn = true; }
+      function puzzleSymbolSvg(puzzleId,symbolId) {
+        const start='<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">',end='</svg>';
+        if(puzzleId==='baker_colors'){
+          const colors={blue:'#4D9DE0',red:'#E96B68',yellow:'#F2C94C'},color=colors[symbolId]||'#B9A9D0';
+          return start+'<path d="M18 30h28l-4 27H22z" fill="#E8C99F" stroke="#98704F" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 30c-5-6-1-14 7-13 3-10 17-10 20 0 8-1 12 7 7 13z" fill="'+color+'" stroke="#785D57" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 22c3-4 7-5 11-3" fill="none" stroke="#FFF8ED" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="13" r="3" fill="#FFF8ED"/>'+end;
+        }
+        if(puzzleId==='cave_crystals'){
+          const colors={green:'#66BD83',blue:'#58A8E7',red:'#E87570'},color=colors[symbolId]||'#A99BCB';
+          return start+'<path d="M32 5 49 25 41 57 23 57 15 25z" fill="'+color+'" stroke="#34566C" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 5v52M15 25l17 10 17-10M23 57l9-22 9 22" fill="none" stroke="#EAF8FF" stroke-width="2.5" stroke-linejoin="round" opacity=".9"/><path d="M32 5 32 35 15 25z" fill="#FFF" opacity=".18"/>'+end;
+        }
+        if(symbolId==='sun')return start+'<path d="M32 3v9M32 52v9M3 32h9M52 32h9M11.5 11.5l6.4 6.4M46.1 46.1l6.4 6.4M52.5 11.5l-6.4 6.4M17.9 46.1l-6.4-6.4" stroke="#E7A93A" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="15" fill="#F6C94E" stroke="#D88B31" stroke-width="2.5"/><circle cx="27" cy="29" r="2" fill="#76533B"/><circle cx="37" cy="29" r="2" fill="#76533B"/><path d="M26 37q6 6 12 0" fill="none" stroke="#76533B" stroke-width="2.5" stroke-linecap="round"/>'+end;
+        if(symbolId==='moon')return start+'<path d="M45 8C25 9 17 34 31 49c7 8 19 7 26 1C41 57 21 45 23 27 24 17 33 9 45 8z" fill="#8FA9D7" stroke="#586E9E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="42" cy="22" r="2.5" fill="#F7E9B7"/>'+end;
+        if(symbolId==='star')return start+'<path d="m32 5 7.8 17 18.2 2.2-13.4 12.4 3.5 18L32 45.5 15.9 54.6l3.5-18L6 24.2 24.2 22z" fill="#F4C84D" stroke="#C58B32" stroke-width="2.5" stroke-linejoin="round"/><path d="m32 13 5 12 12 1.5" fill="none" stroke="#FFF8ED" stroke-width="2.5" stroke-linecap="round"/>'+end;
+        return start+'<circle cx="32" cy="32" r="22" fill="#B9A9D0"/>'+end;
+      }
+      function appendPuzzleIcon(target,puzzleId,symbolId,className,delay) {
+        const wrapper=document.createElement('span');wrapper.className=className;
+        if(typeof delay==='number')wrapper.style.animationDelay=delay+'ms';
+        if(typeof window.__visualAdvance==='function'){wrapper.style.animationName='none';wrapper.style.opacity='1';}
+        wrapper.innerHTML=puzzleSymbolSvg(puzzleId,symbolId);target.appendChild(wrapper);return wrapper;
+      }
+      function renderPuzzleProgress(puzzle,progress) {
+        if(!puzzleProgressSlotsEl)return;
+        puzzleProgressSlotsEl.innerHTML='';
+        const total=puzzle.answer.split('-').length;
+        for(let i=0;i<total;i++){
+          const slot=document.createElement('span');slot.className='i3d-puzzle-progress-slot';slot.setAttribute('aria-hidden','true');
+          if(progress[i])appendPuzzleIcon(slot,puzzle.id,progress[i],'i3d-puzzle-progress-icon');
+          puzzleProgressSlotsEl.appendChild(slot);
+        }
+      }
+      function playPuzzleDemo(puzzle) {
+        const captureMode=typeof window.__visualAdvance==='function';
+        const token=++puzzleDemoToken,answer=puzzle.answer.split('-'),stepDelay=captureMode?0:700;
+        puzzleSequenceEl.innerHTML='';
+        puzzleChoicesEl.querySelectorAll('button').forEach((button)=>{button.disabled=true;});
+        answer.forEach((symbolId,index)=>appendPuzzleIcon(puzzleSequenceEl,puzzle.id,symbolId,'i3d-puzzle-sequence-symbol',index*stepDelay));
+        if(captureMode){
+          puzzleChoicesEl.querySelectorAll('button').forEach((button)=>{button.disabled=false;});
+          return;
+        }
+        window.setTimeout(()=>{
+          if(token!==puzzleDemoToken||activePuzzleId!==puzzle.id)return;
+          puzzleSequenceEl.innerHTML='';
+          puzzleChoicesEl.querySelectorAll('button').forEach((button)=>{button.disabled=false;});
+        },(answer.length-1)*stepDelay+900);
+      }
+      function closeExpansionPuzzle() {
+        puzzleDemoToken++;
+        if(puzzlePanelEl){puzzlePanelEl.style.display='none';puzzlePanelEl.classList.remove('i3d-puzzle-solved');}
+        activePuzzleId=null;paused=false;
+      }
+      function openExpansionPuzzle(id) {
+        if(!expansion||!puzzlePanelEl||!puzzleSequenceEl||!puzzleProgressSlotsEl)return false;
+        const puzzle=expansionDefs.puzzles.find((p)=>p.id===id);if(!puzzle)return false;
+        activePuzzleId=id;paused=true;puzzleTitleEl.textContent=puzzle.title;puzzleHintEl.textContent=puzzle.hint;
+        puzzleProgressEl.textContent='Посматрај приказ.';puzzlePanelEl.classList.remove('i3d-puzzle-solved');puzzleReplayEl.disabled=false;puzzleChoicesEl.innerHTML='';
+        renderPuzzleProgress(puzzle,[]);
+        puzzle.symbols.slice().reverse().forEach((symbol)=>{
+          const button=document.createElement('button');button.type='button';button.className='i3d-puzzle-choice';
+          button.dataset.symbolId=symbol.id;button.setAttribute('aria-label',symbol.label);button.innerHTML=puzzleSymbolSvg(puzzle.id,symbol.id);
+          button.addEventListener('click',()=>{
+            const result=expansion.inputPuzzle(id,symbol.id);if(!result)return;
+            const progress=expansion.state().puzzleProgress[id]||[];
+            if(result.status==='solved'){
+              renderPuzzleProgress(puzzle,puzzle.answer.split('-'));
+              puzzleProgressEl.textContent='Браво! Слагалица је решена.';puzzlePanelEl.classList.add('i3d-puzzle-solved');puzzleReplayEl.disabled=true;
+              puzzleChoicesEl.querySelectorAll('button').forEach((b)=>{b.disabled=true;});saveNow();playSfx('pedestalFill');
+            }else if(result.status==='reset'){
+              puzzleProgressEl.textContent='Покушај поново.';button.classList.add('i3d-puzzle-wrong');
+              window.setTimeout(()=>button.classList.remove('i3d-puzzle-wrong'),520);
+              puzzleChoicesEl.querySelectorAll('button').forEach((b)=>b.classList.remove('i3d-puzzle-picked'));
+              renderPuzzleProgress(puzzle,[]);playPuzzleDemo(puzzle);
+            }else{
+              renderPuzzleProgress(puzzle,progress);puzzleProgressEl.textContent='Добро!';button.classList.add('i3d-puzzle-picked');
+            }
+          });
+          puzzleChoicesEl.appendChild(button);
+        });
+        puzzlePanelEl.style.display='grid';puzzleCloseEl.focus();playPuzzleDemo(puzzle);return true;
+      }
+      openExpansionPuzzleRef = openExpansionPuzzle;
+      function tryExpansionInteract() {
+        if (paused || !game || !expansion) return false;
+        const s=game.state(),state=expansion.state(),defs=expansionDefs,loc=state.location;
+        const puzzle=defs.puzzles.find((p)=>p.location===loc&&!state.puzzles[p.id]&&Math.hypot(s.hero.x-p.pos[0],s.hero.z-p.pos[1])<=2.2);
+        if(puzzle)return openExpansionPuzzle(puzzle.id);
+        const chest=defs.chests.find((c)=>c.location===loc&&!state.chests[c.id]&&Math.hypot(s.hero.x-c.pos[0],s.hero.z-c.pos[1])<=2.2);
+        if(chest){const reward=expansion.openChest(chest.id);if(reward){saveNow();playSfx('chestOpen');return true;}}
+        const exit=expansion.nearbyExit(s.hero.x,s.hero.z,2.8);
+        if(!exit)return false;
+        if(exit.requiresLock&&!state.locks[exit.requiresLock]&&!expansion.unlock(exit.requiresLock))return false;
+        const moved=expansion.interact(s.hero.x,s.hero.z,2.8);
+        if(!moved)return false;
+        if(game.debug&&game.debug.teleport)game.debug.teleport(moved.spawn[0],moved.spawn[1]);
+        syncExpansionVisibility();saveNow();playSfx('gateOpen');return true;
+      }
       function applySound(on) {
         soundOn = !!on;
         if (window.audioBuses && window.audioBuses.setBus) {
@@ -790,15 +1000,25 @@ window.startlittle_adventure = function startlittle_adventure() {
       btnNew.addEventListener('click', () => {
         try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
         game = logic.createGame(cfg, 7);
+        if (expansion) expansion.reset();
+        syncExpansionVisibility();
+        if (coinCounterEl) coinCounterEl.style.display = 'block';
         if (startOverlay) startOverlay.style.display = 'none';
         paused = false;
         maybeShowDragHint();
       });
       btnContinue.addEventListener('click', () => {
-        if (saved && game) { game.load(saved); }
+        if (saved && game) { game.load(saved.core); if (expansion) expansion.load(saved.expansion); syncExpansionVisibility(); }
+        if (coinCounterEl) coinCounterEl.style.display = 'block';
         if (startOverlay) startOverlay.style.display = 'none';
         paused = false;
         maybeShowDragHint();
+      });
+      if (interactBtnEl) interactBtnEl.addEventListener('click', tryExpansionInteract);
+      if (puzzleCloseEl) puzzleCloseEl.addEventListener('click', closeExpansionPuzzle);
+      if (puzzleReplayEl) puzzleReplayEl.addEventListener('click',()=>{
+        const puzzle=expansionDefs.puzzles.find((p)=>p.id===activePuzzleId);
+        if(puzzle)playPuzzleDemo(puzzle);
       });
       // if no save, hide continue already
 
@@ -871,6 +1091,8 @@ window.startlittle_adventure = function startlittle_adventure() {
       }
       window.addEventListener('keydown', (e) => {
         if (keyMap[e.key]) { keysDown.add(e.key); updateKeys(); e.preventDefault(); }
+        else if (e.key === 'Escape' && activePuzzleId) { closeExpansionPuzzle(); e.preventDefault(); }
+        else if (e.key === 'e' || e.key === 'E' || e.key === 'Enter') { tryExpansionInteract(); e.preventDefault(); }
       });
       window.addEventListener('keyup', (e) => {
         if (keysDown.has(e.key)) { keysDown.delete(e.key); updateKeys(); }
@@ -882,6 +1104,73 @@ window.startlittle_adventure = function startlittle_adventure() {
       const dt = dtFrame || 0.016;
       const s = game.state();
       const heroMesh = window.__laHeroMesh;
+      if (expansion) {
+        const ex=expansion.state(),loc=ex.location,defs=expansionDefs;
+        if(coinCounterEl){coinCounterEl.style.display=paused?'none':'block';coinCounterEl.textContent='Новчићи: '+ex.coins;}
+        const nearExit=expansion.nearbyExit(s.hero.x,s.hero.z,2.8);
+        const nearChest=defs.chests.find((c)=>c.location===loc&&!ex.chests[c.id]&&Math.hypot(s.hero.x-c.pos[0],s.hero.z-c.pos[1])<=2.2);
+        const nearPuzzle=defs.puzzles.find((p)=>p.location===loc&&!ex.puzzles[p.id]&&Math.hypot(s.hero.x-p.pos[0],s.hero.z-p.pos[1])<=2.2);
+        if(interactBtnEl){
+          const visible=!paused&&(!!nearExit||!!nearChest||!!nearPuzzle);
+          interactBtnEl.style.display=visible?'flex':'none';
+          const label=nearPuzzle?'Слагалица':(nearChest?'Отвори':(nearExit?(nearExit.requiresLock&&!ex.locks[nearExit.requiresLock]?'Откључај':(nearExit.to==='island'?'Изађи':'Уђи')):'Уђи'));
+          const span=interactBtnEl.querySelector('span');if(span)span.textContent=label;
+          interactBtnEl.setAttribute('aria-label',label);
+        }
+        defs.coins.forEach((coin)=>{
+          const entry=expansionCoinMeshes[coin.id];if(!entry)return;
+          const visible=coin.location===loc&&ex.collectedCoins.indexOf(coin.id)<0;entry.mesh.visible=visible;
+          if(visible){
+            entry.phase+=dt*2.2;entry.mesh.rotation.y+=dt*1.5;
+            entry.mesh.position.y=locationGroundY(coin.location,coin.pos[0],coin.pos[1])+0.9+Math.sin(entry.phase)*0.12;
+            if(Math.hypot(s.hero.x-coin.pos[0],s.hero.z-coin.pos[1])<1.15&&expansion.collectCoin(coin.id)){saveNow();playSfx('pickup');}
+          }
+        });
+        defs.chests.forEach((chest)=>{
+          const entry=expansionChestMeshes[chest.id];if(!entry)return;
+          entry.mesh.visible=chest.location===loc;
+          if(entry.lid)entry.lid.rotation.x=ex.chests[chest.id]?-1.05:0;
+        });
+        defs.enemies.forEach((enemy)=>{
+          const entry=expansionEnemyMeshes[enemy.id];if(!entry)return;
+          const visible=enemy.location===loc&&!ex.defeatedEnemies[enemy.id];entry.mesh.visible=visible;
+          if(visible){
+            entry.phase+=dt*1.7;
+            const baseY=locationGroundY(enemy.location,enemy.pos[0],enemy.pos[1]);
+            const bob=enemy.role==='mossling'?Math.max(0,Math.sin(entry.phase*2.4))*0.16:
+              (enemy.role==='bat'?Math.sin(entry.phase*2.2)*0.14:(enemy.role==='wisp'?Math.sin(entry.phase*1.5)*0.18:Math.sin(entry.phase)*0.05));
+            entry.mesh.position.y=baseY+(enemy.role==='wisp'?1.1:0)+bob;
+            const parts=entry.parts||{};
+            if(enemy.role==='bat'){
+              if(parts.wingL)parts.wingL.rotation.z=-1.15-Math.sin(entry.phase*9)*0.62;
+              if(parts.wingR)parts.wingR.rotation.z=1.15+Math.sin(entry.phase*9)*0.62;
+            }else if(enemy.role==='mossling'){
+              if(parts.body)parts.body.scale.y=1+Math.max(0,Math.sin(entry.phase*2.4))*0.08;
+              if(parts.leaf)parts.leaf.rotation.z=Math.sin(entry.phase*1.8)*0.12;
+            }else if(enemy.role==='stone_guardian'){
+              entry.mesh.rotation.z=Math.sin(entry.phase*0.55)*0.035;
+              if(parts.body)parts.body.rotation.y=Math.sin(entry.phase*0.7)*0.12;
+            }else if(enemy.role==='scout'){
+              entry.mesh.rotation.y=Math.sin(entry.phase*0.9)*0.2;
+              if(parts.scarf)parts.scarf.rotation.z=Math.sin(entry.phase*1.6)*0.12;
+            }else if(enemy.role==='armored_guard'){
+              if(parts.shield)parts.shield.rotation.z=Math.sin(entry.phase*1.1)*0.08;
+              if(parts.crest)parts.crest.rotation.z=Math.sin(entry.phase*1.4)*0.06;
+            }else if(enemy.role==='wisp'){
+              if(parts.halo)parts.halo.rotation.z=entry.phase*0.8;
+              if(parts.tail)parts.tail.rotation.x=Math.PI+Math.sin(entry.phase)*0.12;
+              entry.mesh.rotation.y=Math.sin(entry.phase*0.6)*0.16;
+            }
+            const dx=enemy.pos[0]-s.hero.x,dz=enemy.pos[1]-s.hero.z,dist=Math.hypot(dx,dz);
+            const facing=s.hero.facing||0,dot=dx*Math.cos(facing)+dz*Math.sin(facing);
+            if((s.hero.swingT||0)>0&&dist<2.4&&dot>0&&expansion.defeatEnemy(enemy.id)){
+              entry.mesh.visible=false;saveNow();playSfx('befriend');
+              const puffCount=reducedMotion?3:7;let made=0;
+              for(const p of particles){if(made>=puffCount)break;if(!p.alive){p.alive=true;p.x=enemy.pos[0]+(Math.random()-0.5)*0.6;p.y=locationGroundY(enemy.location,enemy.pos[0],enemy.pos[1])+0.55;p.z=enemy.pos[1]+(Math.random()-0.5)*0.6;p.vx=(Math.random()-0.5)*1.1;p.vy=0.7+Math.random()*0.7;p.vz=(Math.random()-0.5)*1.1;p.life=420+Math.random()*250;p.color=0xC8F0D8;p.additive=false;made++;}}
+            }
+          }
+        });
+      }
 
       // Q-17: cooldown ring on sword, held glow on shield. Driven by game
       // state so keyboard and touch both produce the same feedback.
@@ -1209,7 +1498,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       partA.geo.attributes.color.needsUpdate = true;
 
       if (heroMesh) {
-        heroMesh.position.set(s.hero.x, hAt(s.hero.x, s.hero.z), s.hero.z);
+        heroMesh.position.set(s.hero.x, expansionGroundY(s.hero.x, s.hero.z), s.hero.z);
         heroMesh.rotation.y = -s.hero.facing + Math.PI / 2;
         const moving = Math.hypot(s.hero.vx || 0, s.hero.vz || 0) > 0.6;
         if (moving && !reducedMotion) {
@@ -1219,7 +1508,7 @@ window.startlittle_adventure = function startlittle_adventure() {
             let dn = 0;
             for (const p of particles) {
               if (dn >= 2) break;
-              if (!p.alive) { p.alive = true; p.x = s.hero.x + (Math.random()-0.5)*0.3; p.y = hAt(s.hero.x, s.hero.z)+0.05; p.z = s.hero.z + (Math.random()-0.5)*0.3; p.vx = (Math.random()-0.5)*0.4; p.vy = 0.3+Math.random()*0.3; p.vz = (Math.random()-0.5)*0.4; p.life = 450; p.color = 0xD2B48C; p.additive = false; dn++; }
+              if (!p.alive) { p.alive = true; p.x = s.hero.x + (Math.random()-0.5)*0.3; p.y = expansionGroundY(s.hero.x, s.hero.z)+0.05; p.z = s.hero.z + (Math.random()-0.5)*0.3; p.vx = (Math.random()-0.5)*0.4; p.vy = 0.3+Math.random()*0.3; p.vz = (Math.random()-0.5)*0.4; p.life = 450; p.color = 0xD2B48C; p.additive = false; dn++; }
             }
           }
         } else { footstepAcc = 0; }
@@ -1706,18 +1995,20 @@ if (!sheetRoot.visible) {
       state: () => {
         const particlesAlive = particles ? particles.reduce((n, p) => n + (p.alive ? 1 : 0), 0) : 0;
         const base = { frameMs, dpr, tier, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, programs: renderer.info.programs ? renderer.info.programs.length : 0, webgl: true, motionScale: reducedMotion ? 0 : 1, particlesAlive, particleCap: partCount, materialCount: materialCount(), kitCacheSize: kitCacheSize(), celebrating: !!winFX, cameraFollow: cameraRig ? { x: cameraRig.target.x, y: cameraRig.target.y, z: cameraRig.target.z, ready: cameraRig.ready } : null };
+        if (expansion) base.expansion = expansion.state();
         return game ? Object.assign({}, game.state(), base) : base;
       },
       seed: (n) => { if (game) game = logic.createGame(cfg, n); },
       pause: () => { paused = true; },
+      resume: () => { paused = false; },
       step: (ms) => { if (game) stepGame(ms); },
       setStick: (x, y) => { input.sx = x; input.sy = y; },
       swing: () => { input.swing = true; },
       shield: (b) => { input.shield = !!b; },
       teleport: (x, z) => { if (game && game.debug) game.debug.teleport(x, z); },
       give: (id) => { if (game && game.debug) game.debug.give(id); },
-      save: () => (game ? game.save() : null),
-      load: (snap) => { if (game && snap) game.load(snap); },
+      save: () => { const snap=game?game.save():null; if(snap&&expansion)snap.expansion=expansion.save(); return snap; },
+      load: (snap) => { if(game&&snap){game.load(snap);if(expansion)expansion.load(snap.expansion);syncExpansionVisibility();} },
       project: (x, y, z) => { const v = new THREE.Vector3(x, y, z); v.project(camera); return { x: v.x, y: v.y, z: v.z }; },
       shouldSpeak: (key, t) => { const lastSp = window.__laLastSpeech; return !(lastSp && lastSp.key === key && (t - lastSp.time) < 4000); },
       freePlayState: () => ({
@@ -1752,7 +2043,11 @@ if (!sheetRoot.visible) {
         Object.keys(chestMeshes).forEach(id => { const c = chestMeshes[id]; chests[id] = { lidRotX: c && c.lid ? c.lid.rotation.x : null }; });
         const pedestals = {};
         Object.keys(pedestalMeshes).forEach(id => { const p = pedestalMeshes[id]; pedestals[id] = { ringScale: p && p.ring ? p.ring.scale.x : null, lit: p && p.ring ? p.ring.visible : null }; });
-        return { gates, chests, pedestals };
+        const expansionEnemies = {};
+        Object.keys(expansionEnemyMeshes).forEach(id => {
+          const entry=expansionEnemyMeshes[id]; expansionEnemies[id]={visible:!!(entry&&entry.mesh&&entry.mesh.visible)};
+        });
+        return { gates, chests, pedestals, expansionEnemies };
       },
       setHits: (id, n) => { if (game && game.debug) game.debug.setHits(id, n); },
       reset: () => { if (game) game = logic.createGame(cfg, 7); },
@@ -1761,8 +2056,69 @@ if (!sheetRoot.visible) {
         if (!game) return;
         paused = true;
         game = logic.createGame(cfg, 7);
+        if (expansion) expansion.reset();
+        if (puzzlePanelEl) puzzlePanelEl.style.display = 'none';
+        activePuzzleId = null;
+        if (coinCounterEl) coinCounterEl.style.display = 'none';
         const so = document.getElementById('i3d-start');
         if (so) so.style.display = 'none';
+
+        const enter = (id) => {
+          const moved = expansion && expansion.enter(id);
+          if (moved && game.debug) game.debug.teleport(moved.spawn[0], moved.spawn[1]);
+          return !!moved;
+        };
+        const leave = () => {
+          const moved = expansion && expansion.exit();
+          if (moved && game.debug) game.debug.teleport(moved.spawn[0], moved.spawn[1]);
+          return !!moved;
+        };
+        const toCaveDepths = () => {
+          enter('door_baker'); expansion.openChest('chest_baker'); leave();
+          enter('cave_mouth'); expansion.unlock('cave_iron_door'); enter('deep_passage');
+        };
+        const toCastleHall = () => {
+          enter('castle_gate'); expansion.openChest('chest_courtyard');
+          expansion.unlock('castle_inner_gate'); enter('great_hall');
+        };
+        const expansionPhotos = [
+          'house-baker','house-tinker','cave-entrance','cave-depths',
+          'castle-courtyard','castle-hall','castle-tower',
+          'puzzle-baker','puzzle-cave','puzzle-castle','coin-hud',
+          'enemy-cave','enemy-castle','enemy-defeated'
+        ];
+        if (expansionPhotos.indexOf(name) !== -1) {
+          if (name === 'house-baker' || name === 'puzzle-baker') enter('door_baker');
+          else if (name === 'house-tinker') enter('door_tinker');
+          else if (name === 'cave-entrance' || name === 'enemy-cave') enter('cave_mouth');
+          else if (name === 'cave-depths' || name === 'puzzle-cave') toCaveDepths();
+          else if (name === 'castle-courtyard') enter('castle_gate');
+          else if (name === 'castle-hall' || name === 'puzzle-castle' || name === 'enemy-castle') toCastleHall();
+          else if (name === 'castle-tower') { toCastleHall(); enter('tower_stairs'); }
+          else if (name === 'enemy-defeated') enter('cave_mouth');
+          const centre = expansion.state().locationData.center;
+          if (game.debug) game.debug.teleport(centre[0], centre[1] + 1.6);
+          if (name === 'enemy-cave' && game.debug) game.debug.teleport(18, -27);
+          if (name === 'enemy-castle' && game.debug) game.debug.teleport(-7, -51);
+          if (name === 'enemy-defeated') expansion.defeatEnemy('cave_bat');
+          if (name === 'coin-hud') {
+            expansion.collectCoin('coin_village_01');
+            expansion.collectCoin('coin_village_02');
+            if (game.debug) game.debug.teleport(0, -10);
+          }
+          syncExpansionVisibility();
+          if (name === 'puzzle-baker') { game.debug.teleport(14, -4); openExpansionPuzzleRef('baker_colors'); }
+          if (name === 'puzzle-cave') { game.debug.teleport(16, -40); openExpansionPuzzleRef('cave_crystals'); }
+          if (name === 'puzzle-castle') { game.debug.teleport(-5, -52); openExpansionPuzzleRef('castle_stars'); }
+          stepGame(50);
+          if (name === 'coin-hud' && coinCounterEl) {
+            coinCounterEl.style.display = 'block';
+            coinCounterEl.textContent = 'Новчићи: ' + expansion.state().coins;
+          }
+          currentPhoto = name;
+          return;
+        }
+
         const presets = {
           'hero-front': [0, 8], 'hero-side': [0, 8], 'hero-34': [0, 8],
           'meadow-wide': [0, 8], 'meadow-flowers': [0, 8],
@@ -1777,6 +2133,7 @@ if (!sheetRoot.visible) {
         };
         const p = presets[name] || [0, 8];
         if (game.debug) game.debug.teleport(p[0], p[1]);
+        syncExpansionVisibility();
         stepGame(50);
         currentPhoto = name || null;
       },

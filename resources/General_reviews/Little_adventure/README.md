@@ -1,8 +1,8 @@
 # little_adventure — plan package for a 3D adventure game («Мала авантура», working title)
 
-A small 3D, Zelda-*like* adventure for ages ~4–6 on Android tablets: walk with a joystick, swing a wooden sword, raise a shield, carry keys and gems, open gates, befriend grumpy blobs. Everything is low-poly 3D built from three.js primitives in code. **No fail states, no score, no counters.**
+A cozy 3D island adventure for ages ~4–6 on Android tablets: explore the meadow/forest/shrine quest, a village with enterable houses, a cave network and a playable castle; collect coins and keys, open chests, solve sequence puzzles, and meet distinct gentle enemies. Everything is low-poly 3D built from three.js primitives in code. The hero cannot be hurt and there is no game-over. The visible coin total is the only newly approved counter.
 
-Plan written 2026-11-23 by Claude/Sonnet 5.5 against `main` @ `a9360af` (manifest 3.0.19). The user approved the product rules in `05_DECISIONS_AND_RISKS.md` §1 (rows marked APPROVED). The plan author did **not** implement anything and could **not** run Chrome or WebGL.
+Original v1 plan written 2026-11-23 by Claude/Sonnet 5.5. The owner-approved expansion decisions D16–D21 were added 2026-12-03 and supersede only the conflicting v1 rules. Implementation and verification status is recorded in `PROGRESS.md`; do not infer test completion from the presence of code.
 
 ## Reading order (an AI executing a card needs only 1–4 + its card)
 
@@ -28,10 +28,10 @@ Plan written 2026-11-23 by Claude/Sonnet 5.5 against `main` @ `a9360af` (manifes
 
 1. Investigate, then propose, then wait for the user's approval **per phase**. Smallest correct change; touch only the files in your card.
 2. `game/` must never depend on `resources/` or `tools/`. **Never edit `docs/` by hand** — `bash tools/sync-docs.sh` after any `game/` change.
-3. **Do not commit or push** unless the user says so for the task (decision D12). Leave work in the tree and say what changed.
+3. D12 was the original default (leave work uncommitted). The owner explicitly superseded that default for this expansion with D21: commit and push each completed segment to `feature/little-adventure-island-expansion`; create exactly one PR after the whole expansion and its verification are complete. Never push this work to `main`.
 4. Never claim a test passed unless you ran it. If you cannot run a `[CHROME]`/`[WEBGL]` step, write `UNVERIFIED — needs user run` and print the exact command for the user. **Never stub `window.__little_adventure`/WebGL to make a test green.**
 5. Generated artifacts (offline inventory, SW list) are fixed only by the command `node tools/check_fast.js` prints — never by hand.
-6. All child-facing text and speech: Serbian Cyrillic. No visible text in the HUD. No ads/tracking/network/analytics/IAP. No new libraries. No image or audio files (synth + code-built geometry only).
+6. All child-facing text and speech: Serbian Cyrillic. Keep the HUD minimal; the approved coin total and contextual interaction/puzzle feedback are allowed. No ads/tracking/network/analytics/IAP. No new libraries. No image or audio files (synth + code-built geometry only).
 7. Do not use Nintendo names, music, the triforce, or look-alike designs. "Zelda-like" is a genre label for the plan only; nothing in the repo or UI says "Zelda".
 8. Pure logic (config + sim) must stay free of DOM/three so it runs in Node (`TD §3`). Rendering reads logic state; it never decides gameplay.
 9. Weak/free models: **one card per session**, never rewrite a whole large file, keep `little_adventure.mjs` under ~1200 lines (split by moving builders to `little_adventure-models.js`).

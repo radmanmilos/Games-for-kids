@@ -1,23 +1,24 @@
 # 🏝️ Мала авантура (Little Adventure)
 
-A 3D isometric adventure for children: befriend grumpies, collect keys and gems, open gates, light pedestals, build the bridge and reach the lighthouse. Pure logic engine + Three.js renderer. Plan package: `resources/General_reviews/little_adventure/`.
+A cozy 3D isometric island adventure for children: explore the village, enter houses, caves and a castle, collect coins and keys, open chests, solve sequence puzzles, and meet distinct gentle enemies. The original meadow/forest/shrine quest remains part of the same world. Pure logic engines + Three.js renderer. Expansion plan: `resources/General_reviews/Little_adventure/`.
 
 ## Where
 
 - Engine: `game/games/little_adventure-logic.js` (`window.little_adventureLogic`)
 - Models: `game/games/little_adventure-models.js` (`window.little_adventureModels`)
+- Expansion rules: `game/games/little_adventure-expansion.js` (`window.little_adventureExpansion`) — deterministic locations, exits, coin collection, inventory, chests, locks, puzzle sequences, enemy defeat and save migration
 - Renderer: `game/games/little_adventure.mjs` (`window.startlittle_adventure`, sets `window.__little_adventure`)
 - Page: `game/pages/little_adventure.html` · Registry: `game/data/app-registry.js` (`little_adventure`, `screenshot:true`, `offline:true`, `toddler:false`, `hubOrder:13`)
 - Title: `game/data/serbian.js` (`titles.little_adventure`)
-- Smoke: `tools/little_adventure_smoke.js`, `tools/little_adventure_logic_smoke.js`
+- Smoke: `tools/little_adventure_smoke.js`, `tools/little_adventure_logic_smoke.js`, `tools/little_adventure_expansion_logic_smoke.js`
 
 ## Constants and data
 
-Every tunable lives in `window.little_adventure_CONFIG` (`game/games/little_adventure-config.js`). Logic and renderer read config; do not copy numbers into prose. Items, gates, bushes, pedestals, grumpies and obstacles are all data-driven.
+Every original-world tunable lives in `window.little_adventure_CONFIG` (`game/games/little_adventure-config.js`). The expansion module owns fixed location, coin, chest, puzzle, enemy and lock definitions. Keep gameplay rules deterministic and testable outside the renderer.
 
 ## Test hook (`window.__little_adventure`, TD §8)
 
-`state()` (logic snapshot plus `{frameMs,dpr,drawCalls,triangles,textures,geometries,programs,webgl,motionScale,particlesAlive,particleCap,materialCount,kitCacheSize,celebrating,cameraFollow}`) · `seed(n)` · `pause()` / `step(ms)` · `setStick(x,y)` · `swing()` · `shield(bool)` · `teleport(x,z)` · `give(itemId)` · `setHits(id,n)` · `reset()` · `forceSlow(bool)` · `photo(name)` (jump to a named deterministic scene, paused) · `sheet(name,frames)` (filmstrip) · `setPose(actor,id,t)` · `quality(tier)` · `fxTable()` · `materialCount()` · `kitCacheSize()` · `data {cfg}`. Set only when WebGL booted. `materialCount()` counts unique material instances in the live scene; `kitCacheSize()` counts all cached variants (including filmstrip-only ones) and is intentionally larger.
+`state()` (original logic snapshot plus `{frameMs,dpr,drawCalls,triangles,textures,geometries,programs,webgl,motionScale,particlesAlive,particleCap,materialCount,kitCacheSize,celebrating,cameraFollow,expansion}`; `expansion` contains current location, return depth, coin total/IDs, inventory, chest/puzzle/enemy/lock flags and puzzle progress) · `seed(n)` · `pause()` / `resume()` / `step(ms)` · `setStick(x,y)` · `swing()` · `shield(bool)` · `teleport(x,z)` · `give(itemId)` · `setHits(id,n)` · `reset()` · `forceSlow(bool)` · `photo(name)` (jump to a named deterministic scene, paused) · `meshState()` (original props plus expansion-enemy visibility) · `sheet(name,frames)` (filmstrip) · `setPose(actor,id,t)` · `quality(tier)` · `fxTable()` · `materialCount()` · `kitCacheSize()` · `data {cfg}`. Set only when WebGL booted. `materialCount()` counts unique material instances in the live scene; `kitCacheSize()` counts all cached variants (including filmstrip-only ones) and is intentionally larger.
 
 ## Determinism recipe
 
@@ -25,7 +26,7 @@ Every tunable lives in `window.little_adventure_CONFIG` (`game/games/little_adve
 
 ## Save
 
-`localStorage['little_adventureSave']` = `{v:1, gates, chests, bushes, items, befriended, pedestals, bridge, complete}`. Hero spawns at the last opened gate (or `hero.start`) on load. Saved only on milestone events, always in try/catch.
+`localStorage['little_adventureSave']` keeps the original v1 core fields (`gates`, `chests`, `bushes`, `items`, `befriended`, `pedestals`, `bridge`, `complete`) and adds an optional `expansion` object. The expansion object has its own `v:1` schema for location/return stack, collected coins, inventory, chest/puzzle/enemy/lock flags. A legacy core-only save remains valid; missing expansion data starts the new layer at the island defaults. Invalid expansion data is rejected without replacing the active state.
 
 ## Reduced motion
 
@@ -81,3 +82,20 @@ Adaptive step-down only (never up). Per-zone measured proof: `resources/General_
 
 - Zone boundaries are represented by `cfg.walls` and rendered as stone walls; gate openings span the full 10-unit passage. Bushes are dynamic solids: they block hero/enemies only until cut, after which their gem drops can be approached. Closed chests use `cfg.chest.radius` (0.8) and a 1.7-unit interaction range. These changes are under verification; the full Level 1 plan and progress ledger will be kept under `resources/General_reviews/Little_adventure/Level1_Plan/`.
 - Node regression entry point: `node tools/little_adventure_level_smoke.js`; existing logic smoke remains required. The existing completion bot is not yet the plan's strict BFS bot.
+
+
+## Island expansion
+
+- **Locations:** outdoor island, baker and tinker houses, cave entrance and depths, castle courtyard, great hall and tower. Each location has authored exits, spawn points and return points; the renderer swaps the visible room and moves the hero through the same interaction control.
+- **Interior identity:** bakery uses an oven, bread table and blue-red-yellow ribbon clue; tinker house uses gears, a tool board and workshop bench; cave entrance has lanterns and blue crystals; cave depths show green-blue-red crystals with increasing height; courtyard has a fountain, planted corners and pennants; great hall has columns, a throne and sun-moon-star emblems; tower has a spiral stair, telescope and star chart.
+- **Rewards:** 12 placed coins plus chest coin rewards; a visible Serbian coin total; item rewards include brass/royal keys and puzzle tokens/crystals. The brass key opens the deep cave passage; the royal key opens the castle great hall.
+- **Chests:** five one-time chests; each awards a defined item or coin bundle and persists its open state.
+- **Puzzles:** three word-free sequence puzzles (bakery cupcakes, cave crystals, castle sun/moon/stars). Each first demonstrates the answer as a short animated visual pattern, then offers the same large illustrated touch choices in a different order; icon slots show progress, a replay control repeats the pattern, and an incorrect choice gives a gentle cue before the demonstration restarts. Visible puzzle instructions are removed; Serbian Cyrillic labels remain available to screen readers. Puzzle IDs, answers, rewards and save schema are unchanged.
+- **Enemies:** mossling, bat, stone guardian, scout, armoured guard and wisp. Their silhouettes and idle animations differ (hop/leaf sway, wing flap, slow rock, scout turn/scarf sway, shield/crest sway and spinning wisp halo). A successful wooden-sword hit triggers a short soft puff and permanently hides that enemy for the saved playthrough. This is a gentle game interaction, not a health/damage system: no blood, gore, hero damage or game-over.
+- **Interaction:** the context button changes to «Уђи», «Изађи», «Отвори», «Откључај» or «Слагалица» based on the nearby authored target. Keyboard interaction uses E/Enter; Escape closes a puzzle panel.
+- **Pure logic verification:** `node tools/little_adventure_expansion_logic_smoke.js`. Browser/rendering verification remains separate in `node tools/little_adventure_smoke.js`; real-device feel and visual approval are not implied by Node tests.
+
+
+## Portrait tablet orientation
+
+On portrait tablets (viewport width at least 520px), the Serbian rotate-device overlay sits above all game panels, including sequence puzzles. The puzzle remains paused beneath it until the device is rotated to landscape.
