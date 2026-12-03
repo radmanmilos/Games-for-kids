@@ -822,7 +822,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       function appendPuzzleIcon(target,puzzleId,symbolId,className,delay) {
         const wrapper=document.createElement('span');wrapper.className=className;
         if(typeof delay==='number')wrapper.style.animationDelay=delay+'ms';
-        if(typeof window.__visualAdvance==='function'){wrapper.style.animation='none';wrapper.style.opacity='1';}
+        if(typeof window.__visualAdvance==='function'){wrapper.style.animationName='none';wrapper.style.opacity='1';}
         wrapper.innerHTML=puzzleSymbolSvg(puzzleId,symbolId);target.appendChild(wrapper);return wrapper;
       }
       function renderPuzzleProgress(puzzle,progress) {

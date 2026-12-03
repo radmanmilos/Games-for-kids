@@ -207,7 +207,8 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const capturePuzzle = await h.evalv(`(function(){
     const choices=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
     const symbols=Array.from(document.querySelectorAll('#i3d-puzzle-sequence .i3d-puzzle-sequence-symbol'));
-    return {sequence:symbols.length,static:symbols.length===3&&symbols.every(x=>x.style.animation==='none'&&x.style.opacity==='1'),enabled:choices.length===3&&choices.every(b=>!b.disabled)};
+    const styles=symbols.map(x=>({animation:getComputedStyle(x).animationName,opacity:getComputedStyle(x).opacity,inlineAnimation:x.style.animationName,inlineOpacity:x.style.opacity}));
+    return {sequence:symbols.length,static:symbols.length===3&&styles.every(x=>x.animation==='none'&&x.opacity==='1'),styles,enabled:choices.length===3&&choices.every(b=>!b.disabled)};
   })()`);
   check('EX: screenshot capture keeps the complete visual puzzle pattern visible',capturePuzzle.sequence===3&&capturePuzzle.static&&capturePuzzle.enabled,JSON.stringify(capturePuzzle));
   await h.evalv("delete window.__visualAdvance; window.__little_adventure.photo('puzzle-baker');");
