@@ -189,6 +189,10 @@ const requiredLaStates = ["BAKER","TINKER","CAVE_ENTRANCE","CAVE_DEPTHS","CASTLE
 const missingLaStates = requiredLaStates.filter(state => !laVisualJob.includes('--state=' + state));
 check('Little Adventure visual review captures all expansion rooms, puzzles and enemy states', missingLaStates.length === 0,
   missingLaStates.length ? 'missing: ' + missingLaStates.join(', ') : 'all 14 expansion states are captured');
+const captureManifestValidator = fs.readFileSync(path.join(ROOT, 'tools', 'check_little_adventure_capture_manifest.js'), 'utf8');
+const missingCaptureStates = requiredLaStates.filter(state => !captureManifestValidator.includes("'" + state + "'"));
+check('Little Adventure capture-manifest validator requires every expansion state', missingCaptureStates.length === 0,
+  missingCaptureStates.length ? 'missing: ' + missingCaptureStates.join(', ') : 'all expansion states are required');
 check('Little Adventure visual review uploads a durable screenshot artifact', laVisualArtifact,
   laVisualArtifact ? 'artifact upload present' : 'missing screenshot artifact upload');
 const visualStates = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'visual-states.json'), 'utf8'));
