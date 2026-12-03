@@ -216,6 +216,12 @@ check('Little Adventure visual states include a completed free-play review state
 const laVisualStatesMapped = /if \(rel === 'tools\/visual-states\.json'\) return \['little_adventure_smoke'\];/.test(runAllSrc);
 check('visual-state edits trigger the Little Adventure browser smoke', laVisualStatesMapped,
   laVisualStatesMapped ? 'visual-states.json maps to little_adventure_smoke' : 'missing affected-smoke mapping');
+const laCaptureInputsMapped =
+  /'tools\/screenshot\.js'/.test(runAllSrc) &&
+  /f === 'tools\/visual-states\.json'/.test(runAllSrc) &&
+  /f === 'tools\/check_little_adventure_capture_manifest\.js'/.test(runAllSrc);
+check('Little Adventure visual capture harness and manifest edits trigger fresh browser evidence', laCaptureInputsMapped,
+  laCaptureInputsMapped ? 'screenshot harness escalates CI; state and manifest edits select Little Adventure smoke' : 'capture input changes can skip visual review');
 const hubVisualJob = jobs && jobs.visual_hub ? jobs.visual_hub.join('\n') : '';
 const hubVisualGated =
   hubVisualJob.includes("contains(github.event.head_commit.message, 'hub')") &&

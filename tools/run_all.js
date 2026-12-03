@@ -272,6 +272,7 @@ const CI_ESCALATION = new Set([
   'tools/headless.js',        // every smoke boots Chrome through it (task 214)
   'tools/run_all.js',         // owns the battery + boot-crash retry
   'tools/ci_affected_matrix.js', // selects CI's smoke coverage
+  'tools/screenshot.js',     // shared visual-capture harness; its changes need fresh browser evidence
   'tools/registry.js',        // registry is read by nearly every tool
   'tools/offline_smoke.mjs',  // the Release QA gate itself
   'tools/axe_check.js',       // the Release QA a11y step
@@ -309,6 +310,10 @@ function smokesForChangedFiles(base) {
       // The offline inventory feeds hub_smoke's update check; an inventory or
       // service-worker change also needs sw_update_smoke's subpath derivation.
       if (OFFLINE.has(p)) set.add('sw_update_smoke');
+    } else if (f === 'tools/visual-states.json' || f === 'tools/check_little_adventure_capture_manifest.js') {
+      // Visual-state hooks and their manifest contract must run the Little Adventure
+      // browser smoke, which also gates its four-viewport screenshot review.
+      set.add('little_adventure_smoke.js');
     } else if (/^tools\/[\w.-]+_smoke\.js$/.test(f)) {
       // An edit to a smoke script re-runs that smoke. (offline_smoke.mjs is not
       // in the battery; editing it hits CI_ESCALATION instead.)
