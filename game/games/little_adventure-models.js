@@ -286,14 +286,15 @@
         return g;
       }
 
-      function makeInterior(kind, dualExit) {
+      function makeInterior(kind, dualExit, roomWidthArg, roomDepthArg) {
         const g = group();
         const isCave = kind === 'cave', isCastle = kind === 'castle';
         const floorMat = mat(isCave ? 0x646C78 : (isCastle ? 0xA9A7B8 : 0xC9A77B));
         const wallMat = mat(isCave ? 0x515B6B : (isCastle ? 0xB6B8C8 : 0xEBD6B5));
-        const floor = mesh(new THREE.BoxGeometry(isCastle?12:10,0.3,isCastle?10:8),floorMat); floor.position.y=0.15;g.add(floor);
-        const roomWidth = isCastle ? 12 : 10;
-        const backZ = -(isCastle ? 5 : 4);
+        const roomWidth = roomWidthArg || (isCastle ? 12 : 10);
+        const roomDepth = roomDepthArg || (isCastle ? 10 : 8);
+        const floor = mesh(new THREE.BoxGeometry(roomWidth,0.3,roomDepth),floorMat); floor.position.y=0.15;g.add(floor);
+        const backZ = -roomDepth / 2;
         if (dualExit) {
           const backSide = (roomWidth - 2.8) / 2;
           const backL = mesh(new THREE.BoxGeometry(backSide,3.4,0.35),wallMat); backL.position.set(-(backSide/2+1.4),1.85,backZ); g.add(backL);
@@ -302,8 +303,9 @@
         } else {
           const back=mesh(new THREE.BoxGeometry(roomWidth,3.4,0.35),wallMat);back.position.set(0,1.85,backZ);g.add(back);
         }
-        [-1,1].forEach(side=>{const w=mesh(new THREE.BoxGeometry(0.35,3.4,isCastle?10:8),wallMat);w.position.set(side*(isCastle?6:5),1.85,0);g.add(w);});
-        const frontL=mesh(new THREE.BoxGeometry(isCastle?4.5:3.7,3.4,0.35),wallMat);frontL.position.set(-(isCastle?3.75:3.15),1.85,isCastle?5:4);g.add(frontL);
+        [-1,1].forEach(side=>{const w=mesh(new THREE.BoxGeometry(0.35,3.4,roomDepth),wallMat);w.position.set(side*(roomWidth/2),1.85,0);g.add(w);});
+        const frontSide=(roomWidth-2.8)/2;
+        const frontL=mesh(new THREE.BoxGeometry(frontSide,3.4,0.35),wallMat);frontL.position.set(-(frontSide/2+1.4),1.85,roomDepth/2);g.add(frontL);
         const frontR=frontL.clone();frontR.position.x=-frontL.position.x;g.add(frontR);
         if(isCave){
           for(let i=0;i<5;i++){const stal=mesh(new THREE.ConeGeometry(0.5+(i%2)*0.2,1.8+(i%3)*0.4,6),mat(0x7D8795));stal.position.set(-4+i*2,0.9,-1.5+(i%2));g.add(stal);}

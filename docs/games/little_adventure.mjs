@@ -414,7 +414,7 @@ window.startlittle_adventure = function startlittle_adventure() {
     const cameraRig = cameraKit && cameraKit.createCameraRig ? cameraKit.createCameraRig(cfg.camera, cfg.bounds) : null;
 
     let game = null;
-    let expansion = null;
+    let expansion = window.little_adventureExpansion ? window.little_adventureExpansion.create() : null;
     let paused = false;
     let currentPhoto = null;
     let currentSheet = null;
@@ -535,11 +535,94 @@ window.startlittle_adventure = function startlittle_adventure() {
     const swordBtnEl = document.getElementById('i3d-btn-sword');
     const freePlayEl = document.getElementById('i3d-freeplay');
     const shieldBtnEl = document.getElementById('i3d-btn-shield');
+    const interactBtnEl = document.getElementById('i3d-btn-interact');
+    const coinCounterEl = document.getElementById('i3d-coins');
+    const expansionRoomRoots = {};
+    const expansionCoinMeshes = {};
+    const expansionChestMeshes = {};
+    const expansionEnemyMeshes = {};
+    const expansionPuzzleMeshes = {};
+    let expansionStructureRoot = null;
 
     function addBlobShadow(m) {
       const sh = models.makeBlobShadow();
       scene.add(sh);
       blobShadows.push({ mesh: sh, target: m });
+    }
+
+    function addExpansionCollision() {
+      if (!expansion || !Array.isArray(cfg.walls)) return;
+      const defs = expansion.definitions();
+      const t = 0.4, door = 2.8;
+      function wall(id,x,z,w,d) { if (w > 0.2 && d > 0.2) cfg.walls.push({ id:id, x:x, z:z, w:w, d:d }); }
+      function room(id,loc) {
+        const c=loc.center,b=loc.bounds,x0=c[0]+b[0],x1=c[0]+b[1],z0=c[1]+b[2],z1=c[1]+b[3];
+        wall(id+'_left',x0+t/2,c[1],t,z1-z0);
+        wall(id+'_right',x1-t/2,c[1],t,z1-z0);
+        const side=(x1-x0-door)/2;
+        wall(id+'_front_l',x0+side/2,z1-t/2,side,t);
+        wall(id+'_front_r',x1-side/2,z1-t/2,side,t);
+        if(loc.exits.length>1){wall(id+'_back_l',x0+side/2,z0+t/2,side,t);wall(id+'_back_r',x1-side/2,z0+t/2,side,t);}
+        else wall(id+'_back',c[0],z0+t/2,x1-x0,t);
+      }
+      Object.keys(defs.locations).forEach((id)=>{if(id!=='island')room('exp_'+id,defs.locations[id]);});
+      function outerHouse(id,x,z) {
+        const hw=2.25,hd=2.0,side=(hw*2-door)/2;
+        wall(id+'_left',x-hw+t/2,z,t,hd*2);
+        wall(id+'_right',x+hw-t/2,z,t,hd*2);
+        wall(id+'_back',x,z-hd+t/2,hw*2,t);
+        wall(id+'_front_l',x-side/2,z+hd-t/2,side,t);
+        wall(id+'_front_r',x+side/2,z+hd-t/2,side,t);
+      }
+      outerHouse('exp_baker_exterior',13,-5);
+      outerHouse('exp_tinker_exterior',-13,-5);
+    }
+
+    function buildExpansionScene() {
+      if (!expansion) return;
+      const defs = expansion.definitions();
+      expansionStructureRoot = new THREE.Group(); scene.add(expansionStructureRoot);
+      const baker = models.makeHouse('baker'); baker.position.set(13,hAt(13,-5),-5); expansionStructureRoot.add(baker); shadowActors.push(baker); addBlobShadow(baker);
+      const tinker = models.makeHouse('tinker'); tinker.position.set(-13,hAt(-13,-5),-5); expansionStructureRoot.add(tinker); shadowActors.push(tinker); addBlobShadow(tinker);
+      const cave = models.makeCaveEntrance(); cave.position.set(18,hAt(18,-34),-34); expansionStructureRoot.add(cave); shadowActors.push(cave); addBlobShadow(cave);
+      const castle = models.makeCastle(); castle.position.set(-18,hAt(-18,-64),-64); expansionStructureRoot.add(castle); shadowActors.push(castle); addBlobShadow(castle);
+      Object.keys(defs.locations).forEach((id)=>{
+        if(id==='island')return;
+        const loc=defs.locations[id],root=new THREE.Group(),w=loc.bounds[1]-loc.bounds[0],d=loc.bounds[3]-loc.bounds[2];
+        const room=models.makeInterior(loc.kind,loc.exits.length>1,w,d);
+        root.add(room);root.position.set(loc.center[0],hAt(loc.center[0],loc.center[1]),loc.center[1]);root.visible=false;
+        scene.add(root);expansionRoomRoots[id]=root;
+      });
+      defs.coins.forEach((coin)=>{
+        const mesh=models.makeCoin();mesh.position.set(coin.pos[0],hAt(coin.pos[0],coin.pos[1])+0.9,coin.pos[1]);
+        scene.add(mesh);expansionCoinMeshes[coin.id]={mesh:mesh,phase:coin.pos[0]*0.17+coin.pos[1]*0.11};
+      });
+      defs.chests.forEach((chest)=>{
+        const mesh=models.makeChest();mesh.position.set(chest.pos[0],hAt(chest.pos[0],chest.pos[1]),chest.pos[1]);
+        scene.add(mesh);let lid=null;mesh.traverse((o)=>{if(o.name==='lid')lid=o;});
+        expansionChestMeshes[chest.id]={mesh:mesh,lid:lid};shadowActors.push(mesh);
+      });
+      defs.enemies.forEach((enemy)=>{
+        const mesh=models.makeExpansionEnemy(enemy.role);mesh.position.set(enemy.pos[0],hAt(enemy.pos[0],enemy.pos[1]),enemy.pos[1]);
+        scene.add(mesh);expansionEnemyMeshes[enemy.id]={mesh:mesh,phase:enemy.pos[0]*0.21+enemy.pos[1]*0.13};
+        shadowActors.push(mesh);addBlobShadow(mesh);
+      });
+      defs.puzzles.forEach((puzzle)=>{
+        const mesh=models.makePedestal(puzzle.id.indexOf('cave')===0?'green':(puzzle.id.indexOf('castle')===0?'blue':'red'));
+        mesh.position.set(puzzle.pos[0],hAt(puzzle.pos[0],puzzle.pos[1]),puzzle.pos[1]);
+        scene.add(mesh);expansionPuzzleMeshes[puzzle.id]=mesh;shadowActors.push(mesh);
+      });
+    }
+
+    function syncExpansionVisibility() {
+      if (!expansion) return;
+      const state=expansion.state(),loc=state.location,defs=expansion.definitions();
+      if(expansionStructureRoot)expansionStructureRoot.visible=loc==='island';
+      Object.keys(expansionRoomRoots).forEach((id)=>{expansionRoomRoots[id].visible=id===loc;});
+      defs.coins.forEach((coin)=>{const e=expansionCoinMeshes[coin.id];if(e)e.mesh.visible=coin.location===loc&&state.collectedCoins.indexOf(coin.id)<0;});
+      defs.chests.forEach((chest)=>{const e=expansionChestMeshes[chest.id];if(e)e.mesh.visible=chest.location===loc;});
+      defs.enemies.forEach((enemy)=>{const e=expansionEnemyMeshes[enemy.id];if(e)e.mesh.visible=enemy.location===loc&&!state.defeatedEnemies[enemy.id];});
+      defs.puzzles.forEach((puzzle)=>{const e=expansionPuzzleMeshes[puzzle.id];if(e)e.visible=puzzle.location===loc;});
     }
 
     let startOverlay = null;
@@ -573,12 +656,15 @@ window.startlittle_adventure = function startlittle_adventure() {
       camera.lookAt(0, 1, 0);
     } else {
       // World dressing (Q-08)
+      addExpansionCollision();
       worldDecor = (window.little_adventureWorld && window.little_adventureWorld.buildDecor)
         ? window.little_adventureWorld.buildDecor({ THREE, scene, mats, cfg, terrain, waterUniforms, reducedMotion, seed: 12345 })
         : null;
       const forbidden = worldDecor ? worldDecor.forbidden : [];
       const decoPlacements = worldDecor ? worldDecor.placements : [];
       window.__laDeco = { forbidden: forbidden.map((f) => ({ x: f.x, z: f.z, r: f.r })), forbiddenRects: worldDecor ? worldDecor.forbiddenRects : [], placements: decoPlacements.map((p) => ({ x: p.x, z: p.z })) };
+      buildExpansionScene();
+      syncExpansionVisibility();
 
       // Static structures + actor refs
       (cfg.gates || []).forEach((g) => {
@@ -678,7 +764,6 @@ window.startlittle_adventure = function startlittle_adventure() {
 
       // Hero
       game = logic.createGame(cfg, 7);
-      expansion = window.little_adventureExpansion ? window.little_adventureExpansion.create() : null;
       const heroMesh = (chars && chars.makeHero2) ? chars.makeHero2() : models.makeHero();
       heroMesh.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
       scene.add(heroMesh);
@@ -696,6 +781,19 @@ window.startlittle_adventure = function startlittle_adventure() {
       const soundBtn = document.getElementById('i3d-sound-btn');
       soundOn = true;
       try { soundOn = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) { soundOn = true; }
+      function tryExpansionInteract() {
+        if (paused || !game || !expansion) return false;
+        const s=game.state(),state=expansion.state(),defs=expansion.definitions(),loc=state.location;
+        const chest=defs.chests.find((c)=>c.location===loc&&!state.chests[c.id]&&Math.hypot(s.hero.x-c.pos[0],s.hero.z-c.pos[1])<=2.2);
+        if(chest){const reward=expansion.openChest(chest.id);if(reward){saveNow();playSfx('chestOpen');return true;}}
+        const exit=expansion.nearbyExit(s.hero.x,s.hero.z,2.8);
+        if(!exit)return false;
+        if(exit.requiresLock&&!state.locks[exit.requiresLock]&&!expansion.unlock(exit.requiresLock))return false;
+        const moved=expansion.interact(s.hero.x,s.hero.z,2.8);
+        if(!moved)return false;
+        if(game.debug&&game.debug.teleport)game.debug.teleport(moved.spawn[0],moved.spawn[1]);
+        syncExpansionVisibility();saveNow();playSfx('gateOpen');return true;
+      }
       function applySound(on) {
         soundOn = !!on;
         if (window.audioBuses && window.audioBuses.setBus) {
@@ -796,16 +894,20 @@ window.startlittle_adventure = function startlittle_adventure() {
         try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
         game = logic.createGame(cfg, 7);
         if (expansion) expansion.reset();
+        syncExpansionVisibility();
+        if (coinCounterEl) coinCounterEl.style.display = 'block';
         if (startOverlay) startOverlay.style.display = 'none';
         paused = false;
         maybeShowDragHint();
       });
       btnContinue.addEventListener('click', () => {
-        if (saved && game) { game.load(saved.core); if (expansion) expansion.load(saved.expansion); }
+        if (saved && game) { game.load(saved.core); if (expansion) expansion.load(saved.expansion); syncExpansionVisibility(); }
+        if (coinCounterEl) coinCounterEl.style.display = 'block';
         if (startOverlay) startOverlay.style.display = 'none';
         paused = false;
         maybeShowDragHint();
       });
+      if (interactBtnEl) interactBtnEl.addEventListener('click', tryExpansionInteract);
       // if no save, hide continue already
 
       // Input wiring (IS-11)
@@ -877,6 +979,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       }
       window.addEventListener('keydown', (e) => {
         if (keyMap[e.key]) { keysDown.add(e.key); updateKeys(); e.preventDefault(); }
+        else if (e.key === 'e' || e.key === 'E' || e.key === 'Enter') { tryExpansionInteract(); e.preventDefault(); }
       });
       window.addEventListener('keyup', (e) => {
         if (keysDown.has(e.key)) { keysDown.delete(e.key); updateKeys(); }
@@ -888,6 +991,47 @@ window.startlittle_adventure = function startlittle_adventure() {
       const dt = dtFrame || 0.016;
       const s = game.state();
       const heroMesh = window.__laHeroMesh;
+      if (expansion) {
+        const ex=expansion.state(),loc=ex.location,defs=expansion.definitions();
+        if(coinCounterEl){coinCounterEl.style.display=paused?'none':'block';coinCounterEl.textContent='Новчићи: '+ex.coins;}
+        const nearExit=expansion.nearbyExit(s.hero.x,s.hero.z,2.8);
+        const nearChest=defs.chests.find((c)=>c.location===loc&&!ex.chests[c.id]&&Math.hypot(s.hero.x-c.pos[0],s.hero.z-c.pos[1])<=2.2);
+        if(interactBtnEl){
+          const visible=!paused&&(!!nearExit||!!nearChest);
+          interactBtnEl.style.display=visible?'flex':'none';
+          const label=nearChest?'Отвори':(nearExit?(nearExit.requiresLock&&!ex.locks[nearExit.requiresLock]?'Откључај':(nearExit.to==='island'?'Изађи':'Уђи')):'Уђи');
+          const span=interactBtnEl.querySelector('span');if(span)span.textContent=label;
+          interactBtnEl.setAttribute('aria-label',label);
+        }
+        defs.coins.forEach((coin)=>{
+          const entry=expansionCoinMeshes[coin.id];if(!entry)return;
+          const visible=coin.location===loc&&ex.collectedCoins.indexOf(coin.id)<0;entry.mesh.visible=visible;
+          if(visible){
+            entry.phase+=dt*2.2;entry.mesh.rotation.y+=dt*1.5;
+            entry.mesh.position.y=hAt(coin.pos[0],coin.pos[1])+0.9+Math.sin(entry.phase)*0.12;
+            if(Math.hypot(s.hero.x-coin.pos[0],s.hero.z-coin.pos[1])<1.15&&expansion.collectCoin(coin.id)){saveNow();playSfx('pickup');}
+          }
+        });
+        defs.chests.forEach((chest)=>{
+          const entry=expansionChestMeshes[chest.id];if(!entry)return;
+          entry.mesh.visible=chest.location===loc;
+          if(entry.lid)entry.lid.rotation.x=ex.chests[chest.id]?-1.05:0;
+        });
+        defs.enemies.forEach((enemy)=>{
+          const entry=expansionEnemyMeshes[enemy.id];if(!entry)return;
+          const visible=enemy.location===loc&&!ex.defeatedEnemies[enemy.id];entry.mesh.visible=visible;
+          if(visible){
+            entry.phase+=dt*1.7;entry.mesh.position.y=hAt(enemy.pos[0],enemy.pos[1])+(enemy.role==='wisp'?1.1:0)+Math.sin(entry.phase)*0.08;
+            const dx=enemy.pos[0]-s.hero.x,dz=enemy.pos[1]-s.hero.z,dist=Math.hypot(dx,dz);
+            const facing=s.hero.facing||0,dot=dx*Math.cos(facing)+dz*Math.sin(facing);
+            if((s.hero.swingT||0)>0&&dist<2.4&&dot>0&&expansion.defeatEnemy(enemy.id)){
+              entry.mesh.visible=false;saveNow();playSfx('befriend');
+              const puffCount=reducedMotion?3:7;let made=0;
+              for(const p of particles){if(made>=puffCount)break;if(!p.alive){p.alive=true;p.x=enemy.pos[0]+(Math.random()-0.5)*0.6;p.y=hAt(enemy.pos[0],enemy.pos[1])+0.55;p.z=enemy.pos[1]+(Math.random()-0.5)*0.6;p.vx=(Math.random()-0.5)*1.1;p.vy=0.7+Math.random()*0.7;p.vz=(Math.random()-0.5)*1.1;p.life=420+Math.random()*250;p.color=0xC8F0D8;p.additive=false;made++;}}
+            }
+          }
+        });
+      }
 
       // Q-17: cooldown ring on sword, held glow on shield. Driven by game
       // state so keyboard and touch both produce the same feedback.
@@ -1723,8 +1867,8 @@ if (!sheetRoot.visible) {
       shield: (b) => { input.shield = !!b; },
       teleport: (x, z) => { if (game && game.debug) game.debug.teleport(x, z); },
       give: (id) => { if (game && game.debug) game.debug.give(id); },
-      save: () => (game ? game.save() : null),
-      load: (snap) => { if (game && snap) game.load(snap); },
+      save: () => { const snap=game?game.save():null; if(snap&&expansion)snap.expansion=expansion.save(); return snap; },
+      load: (snap) => { if(game&&snap){game.load(snap);if(expansion)expansion.load(snap.expansion);syncExpansionVisibility();} },
       project: (x, y, z) => { const v = new THREE.Vector3(x, y, z); v.project(camera); return { x: v.x, y: v.y, z: v.z }; },
       shouldSpeak: (key, t) => { const lastSp = window.__laLastSpeech; return !(lastSp && lastSp.key === key && (t - lastSp.time) < 4000); },
       freePlayState: () => ({
