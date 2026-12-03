@@ -4,67 +4,67 @@
   'use strict';
 
   var LOCATIONS = {
-    island: { kind: 'overworld', center: [0,-32], bounds: [-24,24,-80,16], exits: [
-      { id:'door_baker', to:'house_baker', trigger:[13,-8], spawn:[17,-5], return:[13,-8] },
-      { id:'door_tinker', to:'house_tinker', trigger:[-13,-8], spawn:[-17,-5], return:[-13,-8] },
-      { id:'cave_mouth', to:'cave_entrance', trigger:[18,-34], spawn:[18,-28], return:[18,-34] },
-      { id:'castle_gate', to:'castle_courtyard', trigger:[-18,-64], spawn:[-18,-58], return:[-18,-64] }
+    island: { kind:'overworld', center:[0,-32], bounds:[-24,24,-80,16], exits:[
+      { id:'door_baker', to:'house_baker', trigger:[13,-2], spawn:[16,-2], return:[13,-2] },
+      { id:'door_tinker', to:'house_tinker', trigger:[-13,-2], spawn:[-16,-2], return:[-13,-2] },
+      { id:'cave_mouth', to:'cave_entrance', trigger:[18,-31], spawn:[17,-22], return:[18,-31] },
+      { id:'castle_gate', to:'castle_courtyard', trigger:[-18,-61], spawn:[-17,-47], return:[-18,-61] }
     ] },
-    house_baker: { kind:'house', center:[17,-5], bounds:[-5,5,-4,4], exits:[
-      { id:'front_door', to:'island', trigger:[17,-9], spawn:[13,-8], return:[17,-5] }
+    house_baker: { kind:'house', center:[16,-5], bounds:[-5,5,-4,4], exits:[
+      { id:'front_door', to:'island', trigger:[16,-1], spawn:[13,-2], return:[16,-2] }
     ] },
-    house_tinker: { kind:'house', center:[-17,-5], bounds:[-5,5,-4,4], exits:[
-      { id:'front_door', to:'island', trigger:[-17,-9], spawn:[-13,-8], return:[-17,-5] }
+    house_tinker: { kind:'house', center:[-16,-5], bounds:[-5,5,-4,4], exits:[
+      { id:'front_door', to:'island', trigger:[-16,-1], spawn:[-13,-2], return:[-16,-2] }
     ] },
-    cave_entrance: { kind:'cave', center:[18,-28], bounds:[-6,6,-5,5], exits:[
-      { id:'cave_exit', to:'island', trigger:[18,-33], spawn:[18,-34], return:[18,-28] },
-      { id:'deep_passage', to:'cave_depths', trigger:[18,-23], spawn:[18,-43], return:[18,-28], requiresLock:'cave_iron_door' }
+    cave_entrance: { kind:'cave', center:[17,-27], bounds:[-6,6,-5,5], exits:[
+      { id:'cave_exit', to:'island', trigger:[17,-22], spawn:[18,-31], return:[17,-22] },
+      { id:'deep_passage', to:'cave_depths', trigger:[17,-32], spawn:[17,-40], return:[17,-32], requiresLock:'cave_iron_door' }
     ] },
-    cave_depths: { kind:'cave', center:[18,-43], bounds:[-6,6,-5,5], exits:[
-      { id:'upper_passage', to:'cave_entrance', trigger:[18,-38], spawn:[18,-28], return:[18,-43] }
+    cave_depths: { kind:'cave', center:[17,-40], bounds:[-6,6,-5,5], exits:[
+      { id:'upper_passage', to:'cave_entrance', trigger:[17,-35], spawn:[17,-22], return:[17,-35] }
     ] },
-    castle_courtyard: { kind:'castle', center:[-18,-58], bounds:[-7,7,-6,6], exits:[
-      { id:'castle_exit', to:'island', trigger:[-18,-64], spawn:[-18,-64], return:[-18,-58] },
-      { id:'great_hall', to:'castle_hall', trigger:[-18,-52], spawn:[-7,-58], return:[-18,-58], requiresLock:'castle_inner_gate' }
+    castle_courtyard: { kind:'castle', center:[-17,-52], bounds:[-6,6,-5,5], exits:[
+      { id:'castle_exit', to:'island', trigger:[-17,-47], spawn:[-18,-61], return:[-17,-47] },
+      { id:'great_hall', to:'castle_hall', trigger:[-17,-57], spawn:[-7,-52], return:[-17,-57], requiresLock:'castle_inner_gate' }
     ] },
-    castle_hall: { kind:'castle', center:[-7,-58], bounds:[-6,6,-5,5], exits:[
-      { id:'hall_exit', to:'castle_courtyard', trigger:[-7,-63], spawn:[-18,-58], return:[-7,-58] },
-      { id:'tower_stairs', to:'castle_tower', trigger:[-7,-53], spawn:[4,-58], return:[-7,-58] }
+    castle_hall: { kind:'castle', center:[-7,-52], bounds:[-5,5,-5,5], exits:[
+      { id:'hall_exit', to:'castle_courtyard', trigger:[-7,-47], spawn:[-17,-52], return:[-7,-47] },
+      { id:'tower_stairs', to:'castle_tower', trigger:[-7,-57], spawn:[3,-52], return:[-7,-57] }
     ] },
-    castle_tower: { kind:'castle', center:[4,-58], bounds:[-5,5,-4,4], exits:[
-      { id:'tower_stairs_down', to:'castle_hall', trigger:[4,-63], spawn:[-7,-58], return:[4,-58] }
+    castle_tower: { kind:'castle', center:[3,-52], bounds:[-5,5,-4,4], exits:[
+      { id:'tower_stairs_down', to:'castle_hall', trigger:[3,-48], spawn:[-7,-52], return:[3,-48] }
     ] }
   };
   var COINS = [
     { id:'coin_village_01', location:'island', pos:[9,-10] }, { id:'coin_village_02', location:'island', pos:[-9,-10] },
-    { id:'coin_village_03', location:'island', pos:[18,-20] }, { id:'coin_baker_01', location:'house_baker', pos:[15,-5] },
-    { id:'coin_baker_02', location:'house_baker', pos:[19,-4] }, { id:'coin_tinker_01', location:'house_tinker', pos:[-17,-5] },
-    { id:'coin_cave_01', location:'cave_entrance', pos:[16,-28] }, { id:'coin_cave_02', location:'cave_depths', pos:[18,-43] },
-    { id:'coin_cave_03', location:'cave_depths', pos:[20,-42] }, { id:'coin_castle_01', location:'castle_courtyard', pos:[-18,-58] },
-    { id:'coin_castle_02', location:'castle_hall', pos:[-7,-58] }, { id:'coin_castle_03', location:'castle_tower', pos:[4,-58] }
+    { id:'coin_village_03', location:'island', pos:[18,-20] }, { id:'coin_baker_01', location:'house_baker', pos:[14,-4] },
+    { id:'coin_baker_02', location:'house_baker', pos:[18,-4] }, { id:'coin_tinker_01', location:'house_tinker', pos:[-17,-4] },
+    { id:'coin_cave_01', location:'cave_entrance', pos:[16,-27] }, { id:'coin_cave_02', location:'cave_depths', pos:[17,-40] },
+    { id:'coin_cave_03', location:'cave_depths', pos:[20,-39] }, { id:'coin_castle_01', location:'castle_courtyard', pos:[-17,-57] },
+    { id:'coin_castle_02', location:'castle_hall', pos:[-7,-52] }, { id:'coin_castle_03', location:'castle_tower', pos:[3,-52] }
   ];
   var CHESTS = [
     { id: 'chest_baker', location: 'house_baker', pos:[19,-4], reward: { kind: 'item', id: 'brass_key' } },
     { id: 'chest_tinker', location: 'house_tinker', pos:[-19,-4], reward: { kind: 'coins', amount: 5 } },
-    { id: 'chest_cave', location: 'cave_depths', pos:[20,-43], reward: { kind: 'item', id: 'moon_crystal' } },
-    { id: 'chest_courtyard', location: 'castle_courtyard', pos:[-20,-58], reward: { kind: 'item', id: 'royal_key' } },
-    { id: 'chest_tower', location: 'castle_tower', pos:[6,-58], reward: { kind: 'coins', amount: 10 } }
+    { id: 'chest_cave', location: 'cave_depths', pos:[20,-40], reward: { kind: 'item', id: 'moon_crystal' } },
+    { id: 'chest_courtyard', location: 'castle_courtyard', pos:[-20,-52], reward: { kind: 'item', id: 'royal_key' } },
+    { id: 'chest_tower', location: 'castle_tower', pos:[5,-52], reward: { kind: 'coins', amount: 10 } }
   ];
   var PUZZLES = [
-    { id: 'baker_colors', location: 'house_baker', pos:[15,-4], answer: 'blue-red-yellow', reward: 'attic_token' },
-    { id: 'cave_crystals', location: 'cave_depths', pos:[16,-43], answer: 'green-blue-red', reward: 'sun_gem' },
-    { id: 'castle_stars', location: 'castle_hall', pos:[-5,-58], answer: 'sun-moon-star', reward: 'crown_shard' }
+    { id: 'baker_colors', location: 'house_baker', pos:[14,-4], answer: 'blue-red-yellow', reward: 'attic_token' },
+    { id: 'cave_crystals', location: 'cave_depths', pos:[16,-40], answer: 'green-blue-red', reward: 'sun_gem' },
+    { id: 'castle_stars', location: 'castle_hall', pos:[-5,-52], answer: 'sun-moon-star', reward: 'crown_shard' }
   ];
   var ENEMIES = [
     { id:'village_mossling', location:'island', role:'mossling', pos:[0,-20] },
-    { id:'cave_bat', location:'cave_entrance', role:'bat', pos:[20,-28] },
-    { id:'cave_guardian', location:'cave_depths', role:'stone_guardian', pos:[16,-43] },
-    { id:'castle_scout', location:'castle_courtyard', role:'scout', pos:[-20,-58] },
-    { id:'castle_knight', location:'castle_hall', role:'armored_guard', pos:[-7,-60] },
-    { id:'tower_wisp', location:'castle_tower', role:'wisp', pos:[4,-58] }
+    { id:'cave_bat', location:'cave_entrance', role:'bat', pos:[20,-27] },
+    { id:'cave_guardian', location:'cave_depths', role:'stone_guardian', pos:[16,-40] },
+    { id:'castle_scout', location:'castle_courtyard', role:'scout', pos:[-20,-52] },
+    { id:'castle_knight', location:'castle_hall', role:'armored_guard', pos:[-7,-54] },
+    { id:'tower_wisp', location:'castle_tower', role:'wisp', pos:[3,-52] }
   ];
   var LOCKS = [
-    { id:'cave_iron_door', location:'cave_entrance', item:'brass_key', pos:[18,-23] },
+    { id:'cave_iron_door', location:'cave_entrance', item:'brass_key', pos:[17,-32] },
     { id:'castle_inner_gate', location:'castle_courtyard', item:'royal_key', pos:[-18,-52] }
   ];
 
