@@ -3,31 +3,29 @@
 Updated: 2026-12-03
 Repository: radmanmilos/Games-for-kids
 Active branch: `feature/little-adventure-island-expansion`
-Code correction commit under verification: `9939c59bcafbc7912fd249b71214a6a3f31e6825`
-Feature-branch manifest version: `4.0.8` (not merged to main or released).
+Feature branch head before documentation sync: `5d2e4ea5f7d36d7e20e072c64d31d00a301f14d5`
+Manifest version: `4.0.8` on the feature branch (not yet merged/released at time of this note).
 
-## Current work
+## Little Adventure island expansion
 
-Little Adventure island expansion remains in progress. The bakery, cave and castle sequence puzzles use the owner-approved word-free illustrated interaction: animated pattern demonstration, shuffled large choices, icon progress, replay, gentle retry, and Serbian Cyrillic screen-reader labels. IDs, answer sequences, rewards and save compatibility are preserved.
+The owner-approved village/island expansion is implemented on the feature branch. It includes enterable themed interiors, caves and castle spaces, coins/keys/chests and rewards, enemy lifecycle changes, and bakery/cave/castle word-free illustrated sequence puzzles. Save compatibility, puzzle IDs, answers and rewards were preserved.
 
-Follow-up visual-review fixes in commit `9939c59`:
-- Portrait-tablet orientation overlay now has a higher stacking layer than the puzzle dialog (70 vs 60), so the rotate-device instruction cannot show faintly through the panel.
-- Screenshot writeback now uses `always()` before checking the visual job result, allowing successful capture to be committed to the feature branch even when unrelated upstream jobs are skipped.
-- The Little Adventure browser smoke checks overlay stacking; the workflow validator checks the writeback condition.
-- The page mirror and offline manifest were updated together.
+Final automated verification on the correction code commit `9939c59bcafbc7912fd249b71214a6a3f31e6825`:
 
-## Verification evidence before this follow-up
+- CI run [47174144589](https://github.com/radmanmilos/Games-for-kids/actions/runs/47174144589): overall success.
+- Fast gate passed.
+- All affected smoke jobs passed; Little Adventure browser smoke **92/92**.
+- Offline Release QA **155/155** across 26 games; accessibility impact totals critical=0, serious=0, moderate=0, minor=0.
+- The extended Chromium/WebKit device matrix was skipped; it is not counted as passed.
+- Four-viewport visual capture completed successfully. Screenshot artifact `little-adventure-qg6-visual-review` was uploaded.
+- Screenshot writeback succeeded: commit `5d2e4ea5f7d36d7e20e072c64d31d00a301f14d5` refreshed the screenshot review index and captures.
+- The bakery, cave and castle puzzle screenshots were inspected across phone/tablet portrait and landscape. The portrait-tablet orientation warning visibly overlays the puzzle dialog; sequence symbols and shuffled choices are visible in the reviewed layouts.
 
-- CI run [47157759930](https://github.com/radmanmilos/Games-for-kids/actions/runs/47157759930), commit `72f2700`: Fast passed; Little Adventure browser smoke **91/91**; Release QA **155/155** across 26 games; accessibility report had zero critical, serious, moderate or minor violations. Extended Chromium/WebKit device matrix was skipped.
-- CI run [47159079518](https://github.com/radmanmilos/Games-for-kids/actions/runs/47159079518): Fast passed and latest-code screenshot capture passed. The visual job captured 96 images across 24 states and four viewports with no browser runtime errors. Smoke and Release QA were skipped because the trigger commit was documentation-only. Screenshot writeback was also skipped, so those captures were not committed by that run.
-- Correction commit `9939c59` triggered CI run [47174144589](https://github.com/radmanmilos/Games-for-kids/actions/runs/47174144589). Its Fast job is still running at this status update; no result is claimed yet.
+Follow-up correction commit `9939c59` raised the portrait orientation overlay above the puzzle dialog (z-index 70 vs 60), added a browser assertion for that stacking order, strengthened the screenshot-writeback workflow condition with `always()`, and updated mirrored page/offline-manifest data.
 
-## Verification still required
+## Remaining owner-run gates
 
-- Complete Fast, Little Adventure browser smoke and Release QA on the correction commit.
-- Confirm opt-in four-viewport screenshot capture passes and its screenshot writeback commit runs successfully.
-- Inspect refreshed portrait-tablet puzzle captures for the corrected overlay.
-- Physical Android-tablet interaction/performance check and real child playtest remain user-run gates.
-- Keep expansion tasks EX-04/EX-05 IN PROGRESS until those manual gates are evidenced.
+- Physical Android-tablet interaction, performance and layout check.
+- Real child playtest and owner feedback/tuning decision.
 
-No main-branch changes, pull request, release, physical-device test or child playtest are claimed.
+These manual checks have **not** been performed or inferred from browser automation. They remain open after merge. The extended Chromium/WebKit matrix was skipped. No release is claimed until the owner completes the manual gates and approves the outcome.
