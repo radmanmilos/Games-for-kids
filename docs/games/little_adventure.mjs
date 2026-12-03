@@ -545,6 +545,7 @@ window.startlittle_adventure = function startlittle_adventure() {
     const puzzleChoicesEl = document.getElementById('i3d-puzzle-choices');
     const puzzleCloseEl = document.getElementById('i3d-puzzle-close');
     let activePuzzleId = null;
+    let openExpansionPuzzleRef = null;
     const expansionRoomRoots = {};
     const expansionCoinMeshes = {};
     const expansionChestMeshes = {};
@@ -837,6 +838,7 @@ window.startlittle_adventure = function startlittle_adventure() {
         puzzlePanelEl.style.display='grid';
         return true;
       }
+      openExpansionPuzzleRef = openExpansionPuzzle;
       function tryExpansionInteract() {
         if (paused || !game || !expansion) return false;
         const s=game.state(),state=expansion.state(),defs=expansionDefs,loc=state.location;
@@ -1947,6 +1949,7 @@ if (!sheetRoot.visible) {
       },
       seed: (n) => { if (game) game = logic.createGame(cfg, n); },
       pause: () => { paused = true; },
+      resume: () => { paused = false; },
       step: (ms) => { if (game) stepGame(ms); },
       setStick: (x, y) => { input.sx = x; input.sy = y; },
       swing: () => { input.swing = true; },
@@ -2053,9 +2056,9 @@ if (!sheetRoot.visible) {
             if (game.debug) game.debug.teleport(0, -10);
           }
           syncExpansionVisibility();
-          if (name === 'puzzle-baker') { game.debug.teleport(14, -4); openExpansionPuzzle('baker_colors'); }
-          if (name === 'puzzle-cave') { game.debug.teleport(16, -40); openExpansionPuzzle('cave_crystals'); }
-          if (name === 'puzzle-castle') { game.debug.teleport(-5, -52); openExpansionPuzzle('castle_stars'); }
+          if (name === 'puzzle-baker') { game.debug.teleport(14, -4); openExpansionPuzzleRef('baker_colors'); }
+          if (name === 'puzzle-cave') { game.debug.teleport(16, -40); openExpansionPuzzleRef('cave_crystals'); }
+          if (name === 'puzzle-castle') { game.debug.teleport(-5, -52); openExpansionPuzzleRef('castle_stars'); }
           stepGame(50);
           if (name === 'coin-hud' && coinCounterEl) {
             coinCounterEl.style.display = 'block';
