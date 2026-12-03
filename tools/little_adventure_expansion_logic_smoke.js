@@ -24,7 +24,7 @@ check('puzzle rewards correct solution once', g.solvePuzzle('baker_colors','blue
 check('enemy defeat is one-shot and location-scoped', g.defeatEnemy('village_mossling') === false);
 g.exit(); g.enter('cave_mouth');
 check('cave enemy puffs once', g.defeatEnemy('cave_bat') && !g.defeatEnemy('cave_bat'));
-check('cave passage opens a separate chamber', g.enter('deep_passage').location === 'cave_depths');
+check('cave passage requires the brass key', !g.enter('deep_passage') && g.unlock('cave_iron_door') && g.enter('deep_passage').location === 'cave_depths');
 const saved = g.save();
 const restored = api.create();
 check('save round-trip preserves location, coins, keys, chests, puzzles and defeated enemies', restored.load(saved) &&

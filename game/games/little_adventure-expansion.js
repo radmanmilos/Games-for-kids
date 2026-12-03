@@ -18,14 +18,14 @@
     ] },
     cave_entrance: { kind: 'cave', bounds: [-10, 10, -10, 10], exits: [
       { id: 'cave_exit', to: 'island', spawn: [15, -35], return: [0, 5] },
-      { id: 'deep_passage', to: 'cave_depths', spawn: [0, 7], return: [0, -7] }
+      { id: 'deep_passage', to: 'cave_depths', spawn: [0, 7], return: [0, -7], requiresLock: 'cave_iron_door' }
     ] },
     cave_depths: { kind: 'cave', bounds: [-10, 10, -10, 10], exits: [
       { id: 'upper_passage', to: 'cave_entrance', spawn: [0, -7], return: [0, 7] }
     ] },
     castle_courtyard: { kind: 'castle', bounds: [-12, 12, -12, 12], exits: [
       { id: 'castle_exit', to: 'island', spawn: [0, -65], return: [0, 6] },
-      { id: 'great_hall', to: 'castle_hall', spawn: [0, 7], return: [0, -7] }
+      { id: 'great_hall', to: 'castle_hall', spawn: [0, 7], return: [0, -7], requiresLock: 'castle_inner_gate' }
     ] },
     castle_hall: { kind: 'castle', bounds: [-10, 10, -10, 10], exits: [
       { id: 'hall_exit', to: 'castle_courtyard', spawn: [0, -7], return: [0, 7] },
@@ -104,7 +104,7 @@
     function enter(exitId) {
       var exits = LOCATIONS[location].exits, target = null;
       for (var i = 0; i < exits.length; i++) if (exits[i].id === exitId) target = exits[i];
-      if (!target) return false;
+      if (!target || (target.requiresLock && !locks[target.requiresLock])) return false;
       stack.push({ location: location, spawn: target.return.slice() });
       location = target.to;
       emit('enterLocation', location, { from: stack[stack.length - 1].location, spawn: target.spawn.slice() });
