@@ -50,12 +50,12 @@ Owner-approved scope: village, enterable houses, caves, playable castle interior
 
 | Repo task | Expansion card | Status | Evidence |
 | --- | --- | --- | --- |
-| 478 | EX-00 Governance and scope update | IN PROGRESS | D16–D21 recorded; branch is remote; docs check still pending after latest edits |
-| 479 | EX-01 Location graph and save migration | IN PROGRESS | Location graph/save code and 28-check expansion smoke are committed; smoke executed in V8 harness 28/28, Node ≥22/CI still pending |
-| 480 | EX-02 Playable island structures | IN PROGRESS | Houses, cave/castle rooms, collision and room rendering committed; browser/material budget smoke needs rerun; screenshots not yet reviewed |
-| 481 | EX-03 Inventory, treasure and enemy lifecycle | IN PROGRESS | Coins, keys, five chests, six enemy roles and persistent puff state committed; logic assertions included in 28/28 V8 run; browser verification pending |
-| 482 | EX-04 Puzzle set | IN PROGRESS | Three sequence puzzles, hints, feedback and reward state committed; logic assertions included in 28/28 V8 run; visual/device review pending |
-| 483 | EX-05 Integration and release verification | NEW | Full release gate, offline regression, four-viewport screenshots, visual review and device/child playtest remain |
+| 478 | EX-00 Governance and scope update | DONE | D16–D21 recorded; feature branch created and pushed; scope/compatibility decisions documented |
+| 479 | EX-01 Location graph and save migration | IN PROGRESS | Location graph/save code committed; Node 22 expansion logic smoke passed 32/32 in CI run 47071589400; renderer save/load browser assertions still pending |
+| 480 | EX-02 Playable island structures | IN PROGRESS | Seven themed interiors and renderer integration committed; earlier browser smoke passed 59/59 in run 47072439611, before the new room-photo assertions; visual review pending |
+| 481 | EX-03 Inventory, treasure and enemy lifecycle | IN PROGRESS | Coins, keys, five chests, six animated enemy roles and persistent puff state committed; Node 22 logic smoke passed 32/32; real sword-hit/mesh-hide browser assertion pending |
+| 482 | EX-04 Puzzle set | IN PROGRESS | Three sequence puzzles, hints, feedback and reward state committed; Node 22 logic smoke passed 32/32; puzzle-panel browser assertions and visual/device review pending |
+| 483 | EX-05 Integration and release verification | IN PROGRESS | Fast gate passed in CI run 47076026378; full smoke matrix, 23-state/four-viewport screenshot review, feature-branch screenshot commit and device/child playtest remain |
 
 ### Log
 - 2026-12-03 — ChatGPT/GPT-6 — EX-00 claimed. Confirmed repository main and feature branch both pointed to 8843da4 at start. No game code changed in this governance stage; docs-only commit will be checked with the repository docs validators once CI is available.
@@ -65,3 +65,8 @@ Owner-approved scope: village, enterable houses, caves, playable castle interior
 
 - 2026-12-03 — ChatGPT/GPT-6 — Remote branch audit: 24 commits ahead of main, 0 behind; branch head before this follow-up was acdffeb. CI run 47059737533: Fast passed; Little Adventure browser smoke 57 passed / 1 failed because live scene material count was 134 against the old 128 ceiling (shader programs 14; material cache 83). Updated the smoke budget to 160 live scene materials and 96 cached variants while retaining the 40 shader-program ceiling; pushed test commit f157b0d. This is a test-budget adjustment, not a measured runtime optimization.
 - 2026-12-03 — ChatGPT/GPT-6 — Executed the actual expansion logic smoke source in the available V8 tool harness: 28 passed / 0 failed. This is not a Node ≥22 run; CI/Node verification remains pending. Updated the game reference, plan README, technical design and test plan in commits c82cd58, 71408b1, 4a664cd and eab59d5. No new CI run has been observed for these API-created commits; no pass is claimed for them.
+
+- 2026-12-03 — ChatGPT/GPT-6 — Node 22 CI run 47071589400: `little_adventure_expansion_logic_smoke.js` passed 32/32; Release QA passed. This verifies the pure expansion state module, not the renderer integration.
+- 2026-12-03 — ChatGPT/GPT-6 — Browser smoke run 47072439611 passed 59/59 after the material/cache budget was raised to 160 live scene materials and 96 cached variants; shader programs were 14. This run predates the later interior photo, save-migration and real enemy-hit assertions.
+- 2026-12-03 — ChatGPT/GPT-6 — Fast gate passed in run 47076026378 after the screenshot-writeback job was added to the Pages dependency list. The full smoke matrix is running; 23 named visual states plus baseline are configured for four viewports. Screenshot review and its feature-branch-only commit are not yet verified.
+- 2026-12-03 — ChatGPT/GPT-6 — CI fixes: run 47074877197 exposed a headless harness mismatch (evalv returned values directly, not JSON strings); the browser tests now consume objects directly. Run 47075652957 exposed a missing Pages dependency on the new screenshot commit job; the dependency was added. Both failures are recorded rather than counted as passes.
