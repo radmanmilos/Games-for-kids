@@ -2039,6 +2039,10 @@
     "sha256": "bcf21827d776e5036f1394286b3a3816efda302e70d0efd0bfc83974ac5210fb",
     "size": 4956
   },
+  "games/little_adventure-expansion.js": {
+    "sha256": "5acec372569550e1519e46021421310ab6ac32e5e8eb010e7e0dcedd327a6c86",
+    "size": 11353
+  },
   "games/little_adventure-fx.js": {
     "sha256": "5c646e53f22838aea25838bd4b32a77ae9c7a331871f37f321235ecfa4c7c1ec",
     "size": 4292
@@ -2064,8 +2068,8 @@
     "size": 19146
   },
   "games/little_adventure.mjs": {
-    "sha256": "308af97decbec2c1a7d3ce1f68ad9b4e23890cea26f356c9d8df15c27f06979a",
-    "size": 93340
+    "sha256": "3747b7594552953100c0217453af57151f558d1caa36e24982f15dd89c82ba32",
+    "size": 93789
   },
   "games/maze.js": {
     "sha256": "78fc91cd8afbc36f55d5a339ccd66431577b104b70219592841b52e3023800c0",
@@ -2180,8 +2184,8 @@
     "size": 14166
   },
   "pages/little_adventure.html": {
-    "sha256": "8d2ed9c2210a9bad1c903befe876943c476f27023e86dd44d0c4345adf8e73a9",
-    "size": 11129
+    "sha256": "0a7dce0c6dab02292ff85591fca0ee4f9df176902402be146e6527cbb5530a99",
+    "size": 11192
   },
   "pages/matching_game.html": {
     "sha256": "7a73924813a6c965f45915665cc74ef9db993d377e3fb28d019b9385d3f4f49a",
@@ -2320,8 +2324,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "be9b7af07a58600b1bff097786e30c87c9ce75f1a2c4e68e7bdce72d54e1e03b",
-    "size": 19325
+    "sha256": "f5ed70771c1ce85a117dba5ce1f24b9ae675e27cd559fbe56523ab7281e1da09",
+    "size": 19367
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",

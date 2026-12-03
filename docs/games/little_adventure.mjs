@@ -414,6 +414,7 @@ window.startlittle_adventure = function startlittle_adventure() {
     const cameraRig = cameraKit && cameraKit.createCameraRig ? cameraKit.createCameraRig(cfg.camera, cfg.bounds) : null;
 
     let game = null;
+    let expansion = null;
     let paused = false;
     let currentPhoto = null;
     let currentSheet = null;
@@ -430,12 +431,13 @@ window.startlittle_adventure = function startlittle_adventure() {
         const raw = localStorage.getItem(SAVE_KEY);
         if (!raw) return null;
         const obj = JSON.parse(raw);
-        return logic.validateSave ? logic.validateSave(obj, cfg) : obj;
+        const core = logic.validateSave ? logic.validateSave(obj, cfg) : obj;
+        return core ? { core: core, expansion: obj.expansion || null } : null;
       } catch (e) { return null; }
     }
     function saveNow() {
       if (!game) return;
-      try { localStorage.setItem(SAVE_KEY, JSON.stringify(game.save())); } catch (e) {}
+      try { const snapshot = game.save(); if (expansion) snapshot.expansion = expansion.save(); localStorage.setItem(SAVE_KEY, JSON.stringify(snapshot)); } catch (e) {}
     }
     function playSfx(name) {
       if (!soundOn || !window.audioBuses) return;
@@ -674,6 +676,7 @@ window.startlittle_adventure = function startlittle_adventure() {
 
       // Hero
       game = logic.createGame(cfg, 7);
+      expansion = window.little_adventureExpansion ? window.little_adventureExpansion.create() : null;
       const heroMesh = (chars && chars.makeHero2) ? chars.makeHero2() : models.makeHero();
       heroMesh.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
       scene.add(heroMesh);
@@ -790,12 +793,13 @@ window.startlittle_adventure = function startlittle_adventure() {
       btnNew.addEventListener('click', () => {
         try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
         game = logic.createGame(cfg, 7);
+        if (expansion) expansion.reset();
         if (startOverlay) startOverlay.style.display = 'none';
         paused = false;
         maybeShowDragHint();
       });
       btnContinue.addEventListener('click', () => {
-        if (saved && game) { game.load(saved); }
+        if (saved && game) { game.load(saved.core); if (expansion) expansion.load(saved.expansion); }
         if (startOverlay) startOverlay.style.display = 'none';
         paused = false;
         maybeShowDragHint();
@@ -1706,6 +1710,7 @@ if (!sheetRoot.visible) {
       state: () => {
         const particlesAlive = particles ? particles.reduce((n, p) => n + (p.alive ? 1 : 0), 0) : 0;
         const base = { frameMs, dpr, tier, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, programs: renderer.info.programs ? renderer.info.programs.length : 0, webgl: true, motionScale: reducedMotion ? 0 : 1, particlesAlive, particleCap: partCount, materialCount: materialCount(), kitCacheSize: kitCacheSize(), celebrating: !!winFX, cameraFollow: cameraRig ? { x: cameraRig.target.x, y: cameraRig.target.y, z: cameraRig.target.z, ready: cameraRig.ready } : null };
+        if (expansion) base.expansion = expansion.state();
         return game ? Object.assign({}, game.state(), base) : base;
       },
       seed: (n) => { if (game) game = logic.createGame(cfg, n); },
