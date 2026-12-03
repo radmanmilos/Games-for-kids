@@ -17,6 +17,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      visual_review:
+        description: 'Run the full Little Adventure screenshot battery (slow; use only after visual changes).'
+        required: false
+        default: false
+        type: boolean
   schedule:
     # Weekly so the expensive layer still runs when nobody is pushing.
     - cron: '23 5 * * 1'
@@ -234,13 +240,13 @@ jobs:
           fi
 
   # ---------------------------------------------------------------------------
-  # Job E — Little Adventure visual review. It captures the release states at
-  # four phone/tablet viewports and uploads the review battery as a CI artifact.
-  # It is a blocking pre-Pages gate, but does not create an extra source commit.
+  # Job E — Little Adventure visual review. Expensive full capture is opt-in:
+  # add [visual-review] to a push commit message, or manually dispatch with
+  # visual_review=true. Routine gameplay CI never starts this screenshot battery.
   # ---------------------------------------------------------------------------
   visual_little_adventure:
     name: Little Adventure visual review (4 viewports, 23 states + baseline, batched)
-    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/feature/')) && contains(needs.setup.outputs.smokes, 'little_adventure_smoke.js') }}
+    if: ${{ always() && !failure() && !cancelled() && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/feature/')) && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[visual-review]')) || (github.event_name == 'workflow_dispatch' && inputs.visual_review == true)) }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
     timeout-minutes: 30

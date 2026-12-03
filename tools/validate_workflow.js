@@ -178,9 +178,16 @@ const catForestAssetsMapped = runAllSrc.includes("if (p.startsWith('assets/scene
 check('Cat Forest scene-art edits enter the visual-review smoke matrix', catForestAssetsMapped,
   catForestAssetsMapped ? 'scene SVGs map to cat_forest_smoke' : 'scene SVGs would skip visual review');
 const laVisualJob = jobs && jobs.visual_little_adventure ? jobs.visual_little_adventure.join('\n') : '';
-const laVisualGated = /contains\(needs\.setup\.outputs\.smokes,\s*'little_adventure_smoke\.js'\)/.test(laVisualJob);
-check('Little Adventure screenshot review is gated by its affected browser smoke', laVisualGated,
-  laVisualGated ? 'uses setup smoke-matrix output' : 'does not use Little Adventure smoke output');
+const laVisualOptIn =
+  laVisualJob.includes("contains(github.event.head_commit.message, '[visual-review]')") &&
+  laVisualJob.includes("github.event_name == 'workflow_dispatch' && inputs.visual_review == true") &&
+  !/contains\(needs\.setup\.outputs\.smokes/.test(laVisualJob);
+check('Little Adventure full screenshot review is opt-in, not an automatic affected-smoke gate', laVisualOptIn,
+  laVisualOptIn ? 'push marker or explicit manual input required' : 'visual capture can run automatically or lacks an opt-in path');
+const manualVisualInput =
+  /workflow_dispatch:\s*\n\s+inputs:\s*\n\s+visual_review:\s*\n[\s\S]*?required: false\s*\n\s+default: false\s*\n\s+type: boolean/.test(y);
+check('manual workflow dispatch exposes a default-off visual_review boolean', manualVisualInput,
+  manualVisualInput ? 'manual input is opt-in and defaults false' : 'missing default-off visual_review input');
 const laVisualFeatureBranch = /startsWith\(github\.ref,\s*'refs\/heads\/feature\/'\)/.test(laVisualJob);
 check('Little Adventure screenshot review is available on feature branches before merge', laVisualFeatureBranch,
   laVisualFeatureBranch ? 'feature branches capture visual evidence pre-PR' : 'feature branch visual review is main-only');
