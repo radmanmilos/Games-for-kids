@@ -126,7 +126,8 @@
     "CASTLE_PUZZLE": "(() => { const h=window.__little_adventure; if(!h)return false; h.photo('puzzle-castle'); return h.state().expansion.location==='castle_hall' && document.getElementById('i3d-puzzle-panel').style.display==='grid'; })()",
     "COIN_HUD": "(() => { const h=window.__little_adventure; if(!h)return false; h.photo('coin-hud'); return h.state().expansion.coins===2 && document.getElementById('i3d-coins').style.display==='block'; })()",
     "CAVE_ENEMY": "(() => { const h=window.__little_adventure; if(!h)return false; h.photo('enemy-cave'); return h.state().expansion.location==='cave_entrance'; })()",
-    "CASTLE_ENEMY": "(() => { const h=window.__little_adventure; if(!h)return false; h.photo('enemy-castle'); return h.state().expansion.location==='castle_hall'; })()"
+    "CASTLE_ENEMY": "(() => { const h=window.__little_adventure; if(!h)return false; h.photo('enemy-castle'); return h.state().expansion.location==='castle_hall'; })()",
+    "CAVE_ENEMY_DEFEATED": "(() => { const h=window.__little_adventure; if(!h)return false; h.photo('enemy-defeated'); const s=h.state().expansion, m=h.meshState().expansionEnemies.cave_bat; return s.location==='cave_entrance' && s.defeatedEnemies.cave_bat && !m.visible; })()"
   },
   "parent": {
     "INIT": "true"

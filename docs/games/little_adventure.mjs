@@ -1947,6 +1947,7 @@ if (!sheetRoot.visible) {
       },
       seed: (n) => { if (game) game = logic.createGame(cfg, n); },
       pause: () => { paused = true; },
+      resume: () => { paused = false; },
       step: (ms) => { if (game) stepGame(ms); },
       setStick: (x, y) => { input.sx = x; input.sy = y; },
       swing: () => { input.swing = true; },
@@ -1989,7 +1990,11 @@ if (!sheetRoot.visible) {
         Object.keys(chestMeshes).forEach(id => { const c = chestMeshes[id]; chests[id] = { lidRotX: c && c.lid ? c.lid.rotation.x : null }; });
         const pedestals = {};
         Object.keys(pedestalMeshes).forEach(id => { const p = pedestalMeshes[id]; pedestals[id] = { ringScale: p && p.ring ? p.ring.scale.x : null, lit: p && p.ring ? p.ring.visible : null }; });
-        return { gates, chests, pedestals };
+        const expansionEnemies = {};
+        Object.keys(expansionEnemyMeshes).forEach(id => {
+          const entry=expansionEnemyMeshes[id]; expansionEnemies[id]={visible:!!(entry&&entry.mesh&&entry.mesh.visible)};
+        });
+        return { gates, chests, pedestals, expansionEnemies };
       },
       setHits: (id, n) => { if (game && game.debug) game.debug.setHits(id, n); },
       reset: () => { if (game) game = logic.createGame(cfg, 7); },
@@ -2027,7 +2032,7 @@ if (!sheetRoot.visible) {
           'house-baker','house-tinker','cave-entrance','cave-depths',
           'castle-courtyard','castle-hall','castle-tower',
           'puzzle-baker','puzzle-cave','puzzle-castle','coin-hud',
-          'enemy-cave','enemy-castle'
+          'enemy-cave','enemy-castle','enemy-defeated'
         ];
         if (expansionPhotos.indexOf(name) !== -1) {
           if (name === 'house-baker' || name === 'puzzle-baker') enter('door_baker');
@@ -2037,10 +2042,12 @@ if (!sheetRoot.visible) {
           else if (name === 'castle-courtyard') enter('castle_gate');
           else if (name === 'castle-hall' || name === 'puzzle-castle' || name === 'enemy-castle') toCastleHall();
           else if (name === 'castle-tower') { toCastleHall(); enter('tower_stairs'); }
+          else if (name === 'enemy-defeated') enter('cave_mouth');
           const centre = expansion.state().locationData.center;
           if (game.debug) game.debug.teleport(centre[0], centre[1] + 1.6);
           if (name === 'enemy-cave' && game.debug) game.debug.teleport(18, -27);
           if (name === 'enemy-castle' && game.debug) game.debug.teleport(-7, -51);
+          if (name === 'enemy-defeated') expansion.defeatEnemy('cave_bat');
           if (name === 'coin-hud') {
             expansion.collectCoin('coin_village_01');
             expansion.collectCoin('coin_village_02');

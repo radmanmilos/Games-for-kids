@@ -186,7 +186,28 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const el=document.getElementById('i3d-coins');
     return {coins:hook.state().expansion.coins,visible:!!el && el.style.display==='block',text:el?el.textContent:''};
   })())`));
+
   check('EX: coin HUD photo shows collected total', coinHud.coins === 2 && coinHud.visible && coinHud.text.indexOf('2') !== -1, JSON.stringify(coinHud));
+
+  await h.evalv("window.__little_adventure.photo('cave-depths');");
+  const expansionSave = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.save())'));
+  check('EX: renderer save contains expansion v1 at the active room', !!expansionSave.expansion && expansionSave.expansion.v === 1 && expansionSave.expansion.location === 'cave_depths' && expansionSave.expansion.inventory.indexOf('brass_key') !== -1, JSON.stringify(expansionSave.expansion));
+  await h.evalv("window.__little_adventure.photo('house-tinker'); window.__little_adventure.load(" + JSON.stringify(expansionSave) + ");");
+  const expansionRestore = JSON.parse(await h.evalv('JSON.stringify(window.__little_adventure.state().expansion)'));
+  check('EX: renderer load restores expansion room and inventory', expansionRestore.location === 'cave_depths' && expansionRestore.inventory.indexOf('brass_key') !== -1, JSON.stringify(expansionRestore));
+  const legacySave = Object.assign({}, expansionSave); delete legacySave.expansion;
+  await h.evalv("window.__little_adventure.load(" + JSON.stringify(legacySave) + ");");
+  const legacyRestore = await h.evalv('window.__little_adventure.state().expansion.location');
+  check('EX: renderer accepts legacy core-only save', legacyRestore === 'island', `location=${legacyRestore}`);
+
+  await h.evalv("window.__little_adventure.photo('enemy-cave'); window.__little_adventure.resume(); window.__little_adventure.setStick(1,0);");
+  await sleep(180);
+  await h.evalv("window.__little_adventure.setStick(0,0); window.__little_adventure.swing();");
+  await sleep(220);
+  const enemyHit = JSON.parse(await h.evalv('JSON.stringify({defeated:window.__little_adventure.state().expansion.defeatedEnemies.cave_bat,mesh:window.__little_adventure.meshState().expansionEnemies.cave_bat.visible})'));
+  check('EX: sword hit hides cave enemy in renderer', enemyHit.defeated === true && enemyHit.mesh === false, JSON.stringify(enemyHit));
+  const enemyDefeatedPhoto = JSON.parse(await h.evalv(`JSON.stringify((function(){ window.__little_adventure.photo('enemy-defeated'); var s=window.__little_adventure.state().expansion; var m=window.__little_adventure.meshState().expansionEnemies.cave_bat; return {location:s.location,defeated:s.defeatedEnemies.cave_bat,visible:m.visible}; })())`));
+  check('EX: defeated enemy remains hidden in a new room render', enemyDefeatedPhoto.location === 'cave_entrance' && enemyDefeatedPhoto.defeated === true && enemyDefeatedPhoto.visible === false, JSON.stringify(enemyDefeatedPhoto));
 
   // W3: closed gate blocks
   await h.evalv('window.__little_adventure.seed(7); window.__little_adventure.pause(); window.__little_adventure.teleport(0,-14);');
