@@ -13,8 +13,10 @@ function check(name, ok, detail) {
 const g = api.create();
 check('starts in overworld', g.state().location === 'island');
 check('cannot enter an unknown door', g.enter('missing') === false);
+check('nearby exit detection requires proximity', !g.nearbyExit(0,0) && g.nearbyExit(13,-8).id === 'door_baker');
 check('enters a house as a distinct location', g.enter('door_baker').location === 'house_baker');
 check('return stack restores the island', g.exit().location === 'island');
+check('position-based interaction enters a house', g.interact(13,-8).location === 'house_baker' && g.interact(17,-9).location === 'island');
 check('coin collection increments exactly once', g.collectCoin('coin_village_01') && !g.collectCoin('coin_village_01') && g.state().coins === 1);
 check('coins cannot be collected from the wrong location', !g.collectCoin('coin_baker_01'));
 g.enter('door_baker');
