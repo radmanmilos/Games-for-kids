@@ -422,7 +422,7 @@ jobs:
   # ---------------------------------------------------------------------------
   pages:
     name: Deploy Pages (docs/ only when every gate is green)
-    needs: [setup, fast, smoke, release, visual, visual_little_adventure, visual_hub, extended]
+    needs: [setup, fast, smoke, release, visual, visual_little_adventure, visual_hub, extended, commit_little_adventure_review]
     if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     # Never let a stuck publisher hold the group; queue order keeps an older
