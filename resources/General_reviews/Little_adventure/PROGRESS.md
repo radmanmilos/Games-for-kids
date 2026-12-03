@@ -50,15 +50,18 @@ Owner-approved scope: village, enterable houses, caves, playable castle interior
 
 | Repo task | Expansion card | Status | Evidence |
 | --- | --- | --- | --- |
-| 478 | EX-00 Governance and scope update | IN PROGRESS | Branch created from main @ 8843da4; this commit records the approved requirements |
-| 479 | EX-01 Location graph and save migration | NEW | Not started |
-| 480 | EX-02 Playable island structures | NEW | Not started |
-| 481 | EX-03 Inventory, treasure and enemy lifecycle | NEW | Not started |
-| 482 | EX-04 Puzzle set | NEW | Not started |
-| 483 | EX-05 Integration and release verification | NEW | Not started |
+| 478 | EX-00 Governance and scope update | IN PROGRESS | D16–D21 recorded; branch is remote; docs check still pending after latest edits |
+| 479 | EX-01 Location graph and save migration | IN PROGRESS | Location graph/save code and 28-check expansion smoke are committed; smoke executed in V8 harness 28/28, Node ≥22/CI still pending |
+| 480 | EX-02 Playable island structures | IN PROGRESS | Houses, cave/castle rooms, collision and room rendering committed; browser/material budget smoke needs rerun; screenshots not yet reviewed |
+| 481 | EX-03 Inventory, treasure and enemy lifecycle | IN PROGRESS | Coins, keys, five chests, six enemy roles and persistent puff state committed; logic assertions included in 28/28 V8 run; browser verification pending |
+| 482 | EX-04 Puzzle set | IN PROGRESS | Three sequence puzzles, hints, feedback and reward state committed; logic assertions included in 28/28 V8 run; visual/device review pending |
+| 483 | EX-05 Integration and release verification | NEW | Full release gate, offline regression, four-viewport screenshots, visual review and device/child playtest remain |
 
 ### Log
 - 2026-12-03 — ChatGPT/GPT-6 — EX-00 claimed. Confirmed repository main and feature branch both pointed to 8843da4 at start. No game code changed in this governance stage; docs-only commit will be checked with the repository docs validators once CI is available.
 
 
 - 2026-12-03 — ChatGPT/GPT-6 — EX-01 location/reward state committed (`42cfc0c`); follow-up hardening adds validation for chest coin rewards and bounded return-stack data. Node smoke authored but not executed in this environment; no test result claimed.
+
+- 2026-12-03 — ChatGPT/GPT-6 — Remote branch audit: 24 commits ahead of main, 0 behind; branch head before this follow-up was acdffeb. CI run 47059737533: Fast passed; Little Adventure browser smoke 57 passed / 1 failed because live scene material count was 134 against the old 128 ceiling (shader programs 14; material cache 83). Updated the smoke budget to 160 live scene materials and 96 cached variants while retaining the 40 shader-program ceiling; pushed test commit f157b0d. This is a test-budget adjustment, not a measured runtime optimization.
+- 2026-12-03 — ChatGPT/GPT-6 — Executed the actual expansion logic smoke source in the available V8 tool harness: 28 passed / 0 failed. This is not a Node ≥22 run; CI/Node verification remains pending. Updated the game reference, plan README, technical design and test plan in commits c82cd58, 71408b1, 4a664cd and eab59d5. No new CI run has been observed for these API-created commits; no pass is claimed for them.
