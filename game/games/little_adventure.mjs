@@ -538,6 +538,13 @@ window.startlittle_adventure = function startlittle_adventure() {
     const shieldBtnEl = document.getElementById('i3d-btn-shield');
     const interactBtnEl = document.getElementById('i3d-btn-interact');
     const coinCounterEl = document.getElementById('i3d-coins');
+    const puzzlePanelEl = document.getElementById('i3d-puzzle-panel');
+    const puzzleTitleEl = document.getElementById('i3d-puzzle-title');
+    const puzzleHintEl = document.getElementById('i3d-puzzle-hint');
+    const puzzleProgressEl = document.getElementById('i3d-puzzle-progress');
+    const puzzleChoicesEl = document.getElementById('i3d-puzzle-choices');
+    const puzzleCloseEl = document.getElementById('i3d-puzzle-close');
+    let activePuzzleId = null;
     const expansionRoomRoots = {};
     const expansionCoinMeshes = {};
     const expansionChestMeshes = {};
@@ -782,9 +789,49 @@ window.startlittle_adventure = function startlittle_adventure() {
       const soundBtn = document.getElementById('i3d-sound-btn');
       soundOn = true;
       try { soundOn = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) { soundOn = true; }
+      function closeExpansionPuzzle() {
+        if(puzzlePanelEl)puzzlePanelEl.style.display='none';
+        activePuzzleId=null;paused=false;
+      }
+      function openExpansionPuzzle(id) {
+        if(!expansion||!puzzlePanelEl)return false;
+        const puzzle=expansionDefs.puzzles.find((p)=>p.id===id);
+        if(!puzzle)return false;
+        activePuzzleId=id;paused=true;
+        puzzleTitleEl.textContent=puzzle.title;
+        puzzleHintEl.textContent=puzzle.hint;
+        puzzleProgressEl.textContent='Изабери редослед';
+        puzzleChoicesEl.innerHTML='';
+        puzzle.symbols.forEach((symbol)=>{
+          const button=document.createElement('button');
+          button.type='button';button.textContent=symbol.label;
+          button.setAttribute('aria-label',symbol.label);
+          button.style.cssText='border:0;border-radius:1rem;padding:0.85rem 1.1rem;min-width:5.5rem;background:#E6DCCB;color:#2D3C2B;font-size:1rem;font-weight:700;cursor:pointer;';
+          button.addEventListener('click',()=>{
+            const result=expansion.inputPuzzle(id,symbol.id);
+            if(!result)return;
+            const progress=expansion.state().puzzleProgress[id]||[];
+            const labels=progress.map((key)=>puzzle.symbols.find((x)=>x.id===key)?.label||key);
+            if(result.status==='solved'){
+              puzzleProgressEl.textContent='Одлично! Слагалица је решена.';
+              puzzleChoicesEl.querySelectorAll('button').forEach((b)=>{b.disabled=true;b.style.opacity='0.55';});
+              saveNow();playSfx('pedestalFill');
+            }else if(result.status==='reset'){
+              puzzleProgressEl.textContent='Пробај поново — почни испочетка.';
+            }else{
+              puzzleProgressEl.textContent='Редослед: '+labels.join(' · ');
+            }
+          });
+          puzzleChoicesEl.appendChild(button);
+        });
+        puzzlePanelEl.style.display='grid';
+        return true;
+      }
       function tryExpansionInteract() {
         if (paused || !game || !expansion) return false;
         const s=game.state(),state=expansion.state(),defs=expansionDefs,loc=state.location;
+        const puzzle=defs.puzzles.find((p)=>p.location===loc&&!state.puzzles[p.id]&&Math.hypot(s.hero.x-p.pos[0],s.hero.z-p.pos[1])<=2.2);
+        if(puzzle)return openExpansionPuzzle(puzzle.id);
         const chest=defs.chests.find((c)=>c.location===loc&&!state.chests[c.id]&&Math.hypot(s.hero.x-c.pos[0],s.hero.z-c.pos[1])<=2.2);
         if(chest){const reward=expansion.openChest(chest.id);if(reward){saveNow();playSfx('chestOpen');return true;}}
         const exit=expansion.nearbyExit(s.hero.x,s.hero.z,2.8);
@@ -909,6 +956,7 @@ window.startlittle_adventure = function startlittle_adventure() {
         maybeShowDragHint();
       });
       if (interactBtnEl) interactBtnEl.addEventListener('click', tryExpansionInteract);
+      if (puzzleCloseEl) puzzleCloseEl.addEventListener('click', closeExpansionPuzzle);
       // if no save, hide continue already
 
       // Input wiring (IS-11)
@@ -980,6 +1028,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       }
       window.addEventListener('keydown', (e) => {
         if (keyMap[e.key]) { keysDown.add(e.key); updateKeys(); e.preventDefault(); }
+        else if (e.key === 'Escape' && activePuzzleId) { closeExpansionPuzzle(); e.preventDefault(); }
         else if (e.key === 'e' || e.key === 'E' || e.key === 'Enter') { tryExpansionInteract(); e.preventDefault(); }
       });
       window.addEventListener('keyup', (e) => {
@@ -997,10 +1046,11 @@ window.startlittle_adventure = function startlittle_adventure() {
         if(coinCounterEl){coinCounterEl.style.display=paused?'none':'block';coinCounterEl.textContent='Новчићи: '+ex.coins;}
         const nearExit=expansion.nearbyExit(s.hero.x,s.hero.z,2.8);
         const nearChest=defs.chests.find((c)=>c.location===loc&&!ex.chests[c.id]&&Math.hypot(s.hero.x-c.pos[0],s.hero.z-c.pos[1])<=2.2);
+        const nearPuzzle=defs.puzzles.find((p)=>p.location===loc&&!ex.puzzles[p.id]&&Math.hypot(s.hero.x-p.pos[0],s.hero.z-p.pos[1])<=2.2);
         if(interactBtnEl){
-          const visible=!paused&&(!!nearExit||!!nearChest);
+          const visible=!paused&&(!!nearExit||!!nearChest||!!nearPuzzle);
           interactBtnEl.style.display=visible?'flex':'none';
-          const label=nearChest?'Отвори':(nearExit?(nearExit.requiresLock&&!ex.locks[nearExit.requiresLock]?'Откључај':(nearExit.to==='island'?'Изађи':'Уђи')):'Уђи');
+          const label=nearPuzzle?'Слагалица':(nearChest?'Отвори':(nearExit?(nearExit.requiresLock&&!ex.locks[nearExit.requiresLock]?'Откључај':(nearExit.to==='island'?'Изађи':'Уђи')):'Уђи'));
           const span=interactBtnEl.querySelector('span');if(span)span.textContent=label;
           interactBtnEl.setAttribute('aria-label',label);
         }
