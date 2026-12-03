@@ -290,6 +290,41 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  # Commit the generated Little Adventure review battery only on the active feature
+  # branch. Main stays read-only; the feature branch carries its screenshots into
+  # the single final PR together with the game changes.
+  commit_little_adventure_review:
+    name: Commit Little Adventure review captures (feature branch only)
+    if: ${{ success() && startsWith(github.ref, 'refs/heads/feature/') }}
+    needs: [visual_little_adventure]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: little-adventure-qg6-visual-review
+          path: artifacts
+      - name: Commit refreshed screenshot review folder
+        run: |
+          set -euo pipefail
+          source_dir=artifacts
+          if [ -d artifacts/Screenshot_Review ]; then source_dir=artifacts/Screenshot_Review; fi
+          cp -a "$source_dir"/. resources/General_reviews/Screenshot_Review/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resources/General_reviews/Screenshot_Review
+          if git diff --cached --quiet; then
+            echo "Screenshot review folder already current"
+            exit 0
+          fi
+          git commit -m "docs(screenshots): refresh Little Adventure review captures (task 478) [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
   # ---------------------------------------------------------------------------
   # Job F — Petrin svet hub visual review. The launcher is a set of three
   # surfaces inside index.html, so refresh all three at the four standard

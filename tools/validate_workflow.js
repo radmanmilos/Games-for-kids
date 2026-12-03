@@ -193,6 +193,11 @@ const captureManifestValidator = fs.readFileSync(path.join(ROOT, 'tools', 'check
 const missingCaptureStates = requiredLaStates.filter(state => !captureManifestValidator.includes("'" + state + "'"));
 check('Little Adventure capture-manifest validator requires every expansion state', missingCaptureStates.length === 0,
   missingCaptureStates.length ? 'missing: ' + missingCaptureStates.join(', ') : 'all expansion states are required');
+const laReviewCommitJob = jobs && jobs.commit_little_adventure_review ? jobs.commit_little_adventure_review.join('\n') : '';
+const laReviewCommitFeatureOnly = /startsWith\(github\.ref,\s*'refs\/heads\/feature\/'\)/.test(laReviewCommitJob);
+const laReviewCommitWrites = /contents:\s*write/.test(laReviewCommitJob) && /git push origin/.test(laReviewCommitJob);
+check('Little Adventure screenshot folder commits only to feature branches', laReviewCommitFeatureOnly && laReviewCommitWrites,
+  laReviewCommitFeatureOnly && laReviewCommitWrites ? 'feature-only writeback is configured' : 'screenshot writeback must be feature-only');
 check('Little Adventure visual review uploads a durable screenshot artifact', laVisualArtifact,
   laVisualArtifact ? 'artifact upload present' : 'missing screenshot artifact upload');
 const visualStates = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools', 'visual-states.json'), 'utf8'));
