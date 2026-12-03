@@ -415,6 +415,7 @@ window.startlittle_adventure = function startlittle_adventure() {
 
     let game = null;
     let expansion = window.little_adventureExpansion ? window.little_adventureExpansion.create() : null;
+    const expansionDefs = expansion ? expansionDefs : null;
     let paused = false;
     let currentPhoto = null;
     let currentSheet = null;
@@ -552,7 +553,7 @@ window.startlittle_adventure = function startlittle_adventure() {
 
     function addExpansionCollision() {
       if (!expansion || !Array.isArray(cfg.walls)) return;
-      const defs = expansion.definitions();
+      const defs = expansionDefs;
       const t = 0.4, door = 2.8;
       function wall(id,x,z,w,d) { if (w > 0.2 && d > 0.2) cfg.walls.push({ id:id, x:x, z:z, w:w, d:d }); }
       function room(id,loc) {
@@ -580,7 +581,7 @@ window.startlittle_adventure = function startlittle_adventure() {
 
     function buildExpansionScene() {
       if (!expansion) return;
-      const defs = expansion.definitions();
+      const defs = expansionDefs;
       expansionStructureRoot = new THREE.Group(); scene.add(expansionStructureRoot);
       const baker = models.makeHouse('baker'); baker.position.set(13,hAt(13,-5),-5); expansionStructureRoot.add(baker); shadowActors.push(baker); addBlobShadow(baker);
       const tinker = models.makeHouse('tinker'); tinker.position.set(-13,hAt(-13,-5),-5); expansionStructureRoot.add(tinker); shadowActors.push(tinker); addBlobShadow(tinker);
@@ -616,7 +617,7 @@ window.startlittle_adventure = function startlittle_adventure() {
 
     function syncExpansionVisibility() {
       if (!expansion) return;
-      const state=expansion.state(),loc=state.location,defs=expansion.definitions();
+      const state=expansion.state(),loc=state.location,defs=expansionDefs;
       if(expansionStructureRoot)expansionStructureRoot.visible=loc==='island';
       Object.keys(expansionRoomRoots).forEach((id)=>{expansionRoomRoots[id].visible=id===loc;});
       defs.coins.forEach((coin)=>{const e=expansionCoinMeshes[coin.id];if(e)e.mesh.visible=coin.location===loc&&state.collectedCoins.indexOf(coin.id)<0;});
@@ -783,7 +784,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       try { soundOn = localStorage.getItem(SOUND_KEY) !== '0'; } catch (e) { soundOn = true; }
       function tryExpansionInteract() {
         if (paused || !game || !expansion) return false;
-        const s=game.state(),state=expansion.state(),defs=expansion.definitions(),loc=state.location;
+        const s=game.state(),state=expansion.state(),defs=expansionDefs,loc=state.location;
         const chest=defs.chests.find((c)=>c.location===loc&&!state.chests[c.id]&&Math.hypot(s.hero.x-c.pos[0],s.hero.z-c.pos[1])<=2.2);
         if(chest){const reward=expansion.openChest(chest.id);if(reward){saveNow();playSfx('chestOpen');return true;}}
         const exit=expansion.nearbyExit(s.hero.x,s.hero.z,2.8);
@@ -992,7 +993,7 @@ window.startlittle_adventure = function startlittle_adventure() {
       const s = game.state();
       const heroMesh = window.__laHeroMesh;
       if (expansion) {
-        const ex=expansion.state(),loc=ex.location,defs=expansion.definitions();
+        const ex=expansion.state(),loc=ex.location,defs=expansionDefs;
         if(coinCounterEl){coinCounterEl.style.display=paused?'none':'block';coinCounterEl.textContent='Новчићи: '+ex.coins;}
         const nearExit=expansion.nearbyExit(s.hero.x,s.hero.z,2.8);
         const nearChest=defs.chests.find((c)=>c.location===loc&&!ex.chests[c.id]&&Math.hypot(s.hero.x-c.pos[0],s.hero.z-c.pos[1])<=2.2);
