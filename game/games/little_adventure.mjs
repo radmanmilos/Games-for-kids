@@ -1947,7 +1947,6 @@ if (!sheetRoot.visible) {
       },
       seed: (n) => { if (game) game = logic.createGame(cfg, n); },
       pause: () => { paused = true; },
-      resume: () => { paused = false; },
       step: (ms) => { if (game) stepGame(ms); },
       setStick: (x, y) => { input.sx = x; input.sy = y; },
       swing: () => { input.swing = true; },
