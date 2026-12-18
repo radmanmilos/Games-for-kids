@@ -25,6 +25,8 @@ const { checkRouteWired } = require('./route_contract.js');
       await h.evalv('(() => { const b=document.querySelector(".ws-tube"); return !!b && b.tagName === "BUTTON" && b.hasAttribute("aria-label") && b.hasAttribute("aria-pressed") && /Боца/.test(b.getAttribute("aria-label")); })()'));
     check('liquid segments expose non-colour patterns',
       await h.evalv('document.querySelectorAll(".ws-liquid[data-pattern]").length > 0'));
+    check('vase tap targets advertise touch-friendly interaction',
+      await h.evalv('getComputedStyle(document.querySelector(".ws-tube")).touchAction === "manipulation"'));
 
     checkRouteWired('water_sort', 'game-water-sort', 'pages/water_sort.html', {
       back: 'water-sort-back', start: 'startWaterSort', check
@@ -35,14 +37,15 @@ const { checkRouteWired } = require('./route_contract.js');
     if (legal) {
       await h.evalv('document.querySelectorAll(".ws-tube")[' + legal.from + '].click()');
       const selected = await state();
-      await h.evalv('document.querySelectorAll(".ws-tube")[' + legal.from + '].click()');
+      check('tapping a source vase selects it', selected.selected === legal.from);
       await h.evalv('document.querySelectorAll(".ws-tube")[' + legal.to + '].click()');
       const moved = await state();
       check('tapping a legal destination performs one pour and records undo',
         moved.historyLength === 1 && moved.selected === -1 && JSON.stringify(moved.tubes) !== JSON.stringify(initial.tubes));
       await h.evalv('document.getElementById("ws-undo").click()');
       const undone = await state();
-      check('undo restores the exact previous board', JSON.stringify(undone.tubes) === JSON.stringify(initial.tubes) && undone.historyLength === 0);
+      check('undo restores the exact previous board',
+        JSON.stringify(undone.tubes) === JSON.stringify(initial.tubes) && undone.historyLength === 0);
     }
 
     await h.evalv('window.__waterSort.restart()');
@@ -56,7 +59,7 @@ const { checkRouteWired } = require('./route_contract.js');
       for (let to = 0; to < initial.tubes.length; to++) {
         const target = initial.tubes[to];
         if (from !== to && target.length > 0 && target.length < 4 && target[target.length - 1] !== source[source.length - 1]) {
-          mismatch = { from, to };
+          mismatch = { from: from, to: to };
           break;
         }
       }
@@ -66,7 +69,7 @@ const { checkRouteWired } = require('./route_contract.js');
       await h.evalv('document.querySelectorAll(".ws-tube")[' + mismatch.to + '].click()');
       const switched = await state();
       check('a mismatched tap never pours liquid and lets the child switch source',
-      await h.evalv('document.querySelectorAll(".ws-tube")[' + mismatch.to + '].click()');
+        JSON.stringify(switched.tubes) === JSON.stringify(initial.tubes) && switched.selected === mismatch.to, JSON.stringify(switched));
     } else {
       check('mismatched-source switching has a testable mixed pair', false, 'no pair found');
     }
