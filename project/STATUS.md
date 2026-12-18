@@ -2,43 +2,49 @@
 
 Updated: 2026-12-18
 Repository: radmanmilos/Games-for-kids
-Main HEAD: `20aa61fff5deca5ca90f8590db2db7715635823f`
-Active branch: `feature/water-sort-garden`
-Feature branch HEAD at handoff: `2998be4e10065ac7decb4ddd76ed2ed65a326ef5`
-Open review: [PR #35 — Polish Башта боја with tactile glass and playful feedback](https://github.com/radmanmilos/Games-for-kids/pull/35)
-Manifest version: `4.0.8`
+Main HEAD at release merge: `a5a76d7f1afe8862e8deb3e9879ec6e92fd8a6f1`
+Current main includes the post-merge task/status documentation commits.
+Merged delivery: [PR #35 — Polish Башта боја with tactile glass and playful feedback](https://github.com/radmanmilos/Games-for-kids/pull/35)
+Manifest version: `4.0.10`
 Task index next number: `488`
 
-## Башта боја polish
+## Башта боја release
 
-The original Башта боја implementation is merged to main in PR #33. Owner playtest feedback led to a second polish pass on `feature/water-sort-garden`, currently in draft PR #35.
-
-Implemented in the polish branch:
-- Curved, layered glass-vase appearance with optical highlights, reflective rims, inner depth and softer shadows.
+PR #35 is merged to `main`. The original game implementation was previously merged via PR #33. This release includes the follow-up visual and interaction polish:
+- Curved, layered glass-vase rendering with reflective rims, optical highlights, inner depth and softer shadows.
 - Occasional flower-shaped and bulb-shaped vase silhouettes.
-- Animated source tilt, coloured pour stream and receiving-vase feedback.
+- Animated source tilt, coloured pour stream and receiving-vase response for legal pours.
 - Gentle bottle wobble and board nudge for invalid moves.
 - Bottle bloom and restrained sparkle celebration on completion.
-- Reduced-motion handling for the new decorative animations.
+- Reduced-motion handling for the new decorative effects.
 - Browser smoke coverage for the visual and interaction effects.
 
-The special bottle is currently a visual silhouette variation only. A colour-locked target-bottle objective has not been implemented; it remains a possible follow-up requiring deterministic solvability coverage.
+The special bottle is currently a visual silhouette variation only. A colour-locked target-bottle objective is not included; it remains a possible follow-up requiring deterministic solvability coverage.
+
+## Release version and offline integrity
+
+Both `game/manifest.json` and `docs/manifest.json` are verified at version `4.0.10`. Both matching offline inventories include the exact SHA-256 and byte count for `manifest.json`:
+- SHA-256: `33c23a258e853095b17ccc0f25b0351fad131ba37526e5560acc117dbed32158`
+- Size: `622` bytes
+
+The first CI run after the version bump caught the stale inventory values; those entries were corrected, and the subsequent CI run passed offline inventory validation.
 
 ## Verification
 
-GitHub Actions run [50384928523](https://github.com/radmanmilos/Games-for-kids/actions/runs/50384928523) completed successfully on the polish source commit:
-- Fast gate passed, including syntax, generated-file parity, offline inventory, documentation budgets, art integrity and hub smoke.
-- `water_sort_smoke.js` and `sw_update_smoke.js` passed.
-- Release QA passed, including offline E2E, accessibility report and repository contract guards.
-- Four-viewport visual review passed for hub tile and Башта боја INIT, PLAY, LEVEL_12 and WIN states.
-- CI committed refreshed screenshot review captures to the feature branch.
+GitHub Actions PR run [50398932676](https://github.com/radmanmilos/Games-for-kids/actions/runs/50398932676) passed:
+- Fast gate, including syntax, generated artifacts, offline inventory, docs budgets, art integrity and hub smoke.
+- `water_sort_smoke.js`.
+- `sw_update_smoke.js`.
+- Release QA: offline E2E, accessibility report and repository contract guards.
+- Four-viewport visual review for hub and Башта боја INIT / PLAY / LEVEL_12 / WIN.
+- Screenshot capture writeback to the feature branch.
 
-The offline manifest was updated for the changed game script and page. SHA-256 was checked against four standard vectors, including multi-block inputs; the source bytes were also verified against their Git blob IDs. The CI offline-inventory validator passed. `docs/` generated-file parity passed.
+Push run [50398928732](https://github.com/radmanmilos/Games-for-kids/actions/runs/50398928732) passed the Fast gate. The merge commit triggered a new main-branch CI run; its status was queued at the last check and must not yet be described as passed.
 
 ## Remaining owner checks
 
-Task 488 remains IN PROGRESS until the owner tests the branch on an Android tablet and gathers real-child playtest feedback. Automated checks do not substitute for either. The user has been asked to test this branch before further polish is planned.
+Task 488 remains IN PROGRESS until the owner tests the game on an Android tablet and gathers real-child playtest feedback. Automated CI does not replace those checks. The feature is merged and available from main for owner testing.
 
 ## Verification limits
 
-No local checkout or shell was available in this session. Therefore local `git status --short`, `node tools/archive_tasks.js`, `node tools/build_offline.js`, `bash tools/sync-docs.sh`, and local test commands were not run. The matching docs copies and offline manifest were updated through verified GitHub content and passed the CI generated-file/offline gates. No task was marked DONE, so the task archive/index was not changed.
+No local checkout or shell was available in this session. Local `git status --short`, `node tools/archive_tasks.js`, `node tools/build_offline.js`, `bash tools/sync-docs.sh`, and local test commands were not run. GitHub Actions verified the committed source, generated-file parity and offline inventory. No task was marked DONE, so the task archive/index was not changed.
