@@ -81,6 +81,8 @@ const { checkRouteWired } = require('./route_contract.js');
         JSON.stringify(switched.tubes) === JSON.stringify(initial.tubes) && switched.selected === mismatch.to, JSON.stringify(switched));
       check('a mismatched colour gives a brief bottle wobble cue',
         await h.evalv('!!document.querySelector(".ws-tube.is-wrong")'));
+      check('a mismatched colour also nudges the play area gently',
+        await h.evalv('document.getElementById("ws-board").classList.contains("ws-board--shake")'));
     } else {
       check('mismatched-source switching has a testable mixed pair', false, 'no pair found');
     }
