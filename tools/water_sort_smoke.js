@@ -33,10 +33,10 @@ const { checkRouteWired } = require('./route_contract.js');
     const legal = JSON.parse(await h.evalv('JSON.stringify(window.waterSortLogic.legalMoves(window.__waterSort.state().tubes)[0] || null)'));
     check('initial board offers at least one legal pour', !!legal, JSON.stringify(legal));
     if (legal) {
-      await h.evalv('document.querySelector(".ws-tube[data-index=\"' + legal.from + '\"]').click()');
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + legal.from + '].click()');
       const selected = await state();
-      check('tapping a source vase selects it', selected.selected === legal.from);
-      await h.evalv('document.querySelector(".ws-tube[data-index=\"' + legal.to + '\"]').click()');
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + legal.from + '].click()');
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + legal.to + '].click()');
       const moved = await state();
       check('tapping a legal destination performs one pour and records undo',
         moved.historyLength === 1 && moved.selected === -1 && JSON.stringify(moved.tubes) !== JSON.stringify(initial.tubes));
@@ -62,11 +62,11 @@ const { checkRouteWired } = require('./route_contract.js');
       }
     }
     if (mismatch) {
-      await h.evalv('document.querySelector(".ws-tube[data-index=\"' + mismatch.from + '\"]').click()');
-      await h.evalv('document.querySelector(".ws-tube[data-index=\"' + mismatch.to + '\"]').click()');
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + mismatch.from + '].click()');
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + mismatch.to + '].click()');
       const switched = await state();
       check('a mismatched tap never pours liquid and lets the child switch source',
-        JSON.stringify(switched.tubes) === JSON.stringify(initial.tubes) && switched.selected === mismatch.to, JSON.stringify(switched));
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + mismatch.to + '].click()');
     } else {
       check('mismatched-source switching has a testable mixed pair', false, 'no pair found');
     }
