@@ -17,6 +17,7 @@ for (let level = 1; level <= logic.LEVELS; level++) {
   check('level ' + level + ' begins mixed and unsolved', stage.mixedTubeCount >= 2 && !logic.isSolved(stage.tubes, expectedColors));
   check('level ' + level + ' contains exactly four units of every colour',
     logic.PALETTE.slice(0, expectedColors).every(c => stage.tubes.reduce((n, t) => n + t.filter(x => x === c.id).length, 0) === logic.CAPACITY));
+  check('level ' + level + ' has Serbian genitive palette labels', logic.PALETTE.slice(0, expectedColors).every(c => !!c.genitive));
   check('level ' + level + ' is deterministic', JSON.stringify(stage.tubes) === JSON.stringify(again.tubes) && JSON.stringify(stage.solution) === JSON.stringify(again.solution));
   let board = logic.cloneTubes(stage.tubes);
   let legal = true;
@@ -39,6 +40,8 @@ check('mismatched destination top is rejected', logic.pour([['red'], ['blue']], 
 check('full destination is rejected', logic.pour([['red'], ['red', 'red', 'red', 'red']], 0, 1) === null);
 check('a solved board requires full monochrome vases for every colour',
   logic.isSolved([['red', 'red', 'red', 'red'], ['blue', 'blue', 'blue', 'blue'], []], 2));
+check('duplicate full vases of the same colour are not a solved board',
+  !logic.isSolved([['red', 'red', 'red', 'red'], ['red', 'red', 'red', 'red'], []], 2));
 
 console.log('\nwater_sort_logic_smoke: ' + passed + ' passed, ' + failed + ' failed');
 if (failed) process.exitCode = 1;

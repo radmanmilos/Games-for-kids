@@ -67,7 +67,7 @@
       var color = paletteEntry(id);
       var amount = counts[id];
       var plural = amount === 1 ? 'слој' : (amount >= 2 && amount <= 4 ? 'слоја' : 'слојева');
-      return amount + ' ' + plural + ' ' + color.name + ' боје';
+      return amount + ' ' + plural + ' ' + color.genitive + ' боје';
     });
     var top = paletteEntry(tube[tube.length - 1]);
     return 'Боца ' + (index + 1) + ', ' + parts.join(', ') + '. На врху је ' + top.name + ' боја.';

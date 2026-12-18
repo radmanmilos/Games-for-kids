@@ -6,12 +6,12 @@
   var LEVELS = 12;
   var BASE_SEED = 0x51A7;
   var PALETTE = [
-    { id: 'coral', name: 'корална', hex: '#E86D67', mark: '●', pattern: 'dots', markColor: '#FFFDF7' },
-    { id: 'amber', name: 'жута', hex: '#E9B44C', mark: '◆', pattern: 'diamonds', markColor: '#493C2A' },
-    { id: 'leaf', name: 'зелена', hex: '#68A879', mark: '✦', pattern: 'stars', markColor: '#FFFDF7' },
-    { id: 'sky', name: 'плава', hex: '#5CA6C9', mark: '≋', pattern: 'waves', markColor: '#FFFDF7' },
-    { id: 'iris', name: 'љубичаста', hex: '#8E7CC3', mark: '◉', pattern: 'rings', markColor: '#FFFDF7' },
-    { id: 'berry', name: 'ружичаста', hex: '#C86E9A', mark: '▲', pattern: 'stripes', markColor: '#FFFDF7' }
+    { id: 'coral', name: 'корална', genitive: 'коралне', hex: '#E86D67', mark: '●', pattern: 'dots', markColor: '#FFFDF7' },
+    { id: 'amber', name: 'жута', genitive: 'жуте', hex: '#E9B44C', mark: '◆', pattern: 'diamonds', markColor: '#493C2A' },
+    { id: 'leaf', name: 'зелена', genitive: 'зелене', hex: '#68A879', mark: '✦', pattern: 'stars', markColor: '#FFFDF7' },
+    { id: 'sky', name: 'плава', genitive: 'плаве', hex: '#5CA6C9', mark: '≋', pattern: 'waves', markColor: '#FFFDF7' },
+    { id: 'iris', name: 'љубичаста', genitive: 'љубичасте', hex: '#8E7CC3', mark: '◉', pattern: 'rings', markColor: '#FFFDF7' },
+    { id: 'berry', name: 'ружичаста', genitive: 'ружичасте', hex: '#C86E9A', mark: '▲', pattern: 'stripes', markColor: '#FFFDF7' }
   ];
 
   function cloneTubes(tubes) {
@@ -68,11 +68,14 @@
 
   function isSolved(tubes, colorCount) {
     var full = 0;
+    var seen = Object.create(null);
     for (var i = 0; i < tubes.length; i++) {
       var tube = tubes[i];
       if (tube.length === 0) continue;
       if (tube.length !== CAPACITY) return false;
       for (var j = 1; j < tube.length; j++) if (tube[j] !== tube[0]) return false;
+      if (seen[tube[0]]) return false;
+      seen[tube[0]] = true;
       full++;
     }
     return full === colorCount;
