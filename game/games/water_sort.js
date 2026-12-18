@@ -26,7 +26,8 @@
       if (!data || data.v !== 1) return null;
       return {
         currentLevel: logic.normalizeLevel(data.currentLevel),
-        furthestCompleted: Math.max(0, Math.min(logic.LEVELS, Math.floor(Number(data.furthestCompleted) || 0))),\n        completed: data.completed === true
+        furthestCompleted: Math.max(0, Math.min(logic.LEVELS, Math.floor(Number(data.furthestCompleted) || 0))),
+        completed: data.completed === true
       };
     } catch (_) {
       return null;
@@ -150,7 +151,7 @@
     won = true;
     furthestCompleted = Math.max(furthestCompleted, currentLevel);
     setFeedback('Све боје су на свом месту!', 'good');
-    writeSave();
+    writeSave(true);
     renderControls();
     if (window.celebrateFeedback) window.celebrateFeedback();
     if (window.speakSr) window.speakSr('praise');
@@ -207,6 +208,7 @@
     board = history.pop();
     selected = -1;
     won = false;
+    writeSave(false);
     setFeedback('Потез је враћен.', '');
     renderBoard();
   }
@@ -255,7 +257,7 @@
     won = true;
     furthestCompleted = Math.max(furthestCompleted, currentLevel);
     setFeedback('Све боје су на свом месту!', 'good');
-    writeSave();
+    writeSave(true);
     renderBoard();
     return true;
   }
@@ -271,7 +273,7 @@
     nextEl = document.getElementById('ws-next');
     var saved = readSave();
     if (saved) {
-      currentLevel = saved.currentLevel;
+      currentLevel = saved.completed ? (saved.currentLevel >= logic.LEVELS ? 1 : saved.currentLevel + 1) : saved.currentLevel;
       furthestCompleted = saved.furthestCompleted;
     }
     undoEl.addEventListener('click', undoMove);

@@ -16,7 +16,8 @@ const { checkRouteWired } = require('./route_contract.js');
 
     await h.evalv('window.celebrate = function() {}; window.speech = { speak: function(){}, cancel: function(){} }; window.audioBuses.play = function() {}; window.audioBuses.speakWithDuck = function(t, cb){ if (cb) cb(); }; true');
     const state = async () => JSON.parse(await h.evalv('JSON.stringify(window.__waterSort.state())'));
-    await h.evalv('localStorage.removeItem("waterSortSave"); window.__waterSort.loadLevel(1, false)');\n    const initial = await state();
+    await h.evalv('localStorage.removeItem("waterSortSave"); window.__waterSort.loadLevel(1, false)');
+    const initial = await state();
     check('level 1 starts with three colours and two empty vases',
       initial.level === 1 && initial.colorCount === 3 && initial.emptyCount === 2, JSON.stringify(initial));
     check('initial board is mixed and contains the expected seven vases',
@@ -75,6 +76,8 @@ const { checkRouteWired } = require('./route_contract.js');
     }
 
     const won = await h.evalv('window.__waterSort.solveForReview()');
+    const savedWin = JSON.parse(await h.evalv('localStorage.getItem("waterSortSave")'));
+    check('completion is saved locally without a profile', savedWin.completed === true && savedWin.furthestCompleted === 1);
     check('the deterministic solution reaches the visible completion state', won === true && (await state()).won === true);
     check('next-level control appears only after completion', await h.evalv('!document.getElementById("ws-next").hidden'));
     await h.evalv('document.getElementById("ws-next").click()');
