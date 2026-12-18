@@ -139,6 +139,6 @@
     "LEVEL_12": "(() => { const h=window.__waterSort; h.loadLevel(12,false); const s=h.state(); return s.level===12 && s.colorCount===6; })()"
   },
   "hub-games": {
-    "WATER_SORT_TILE": "(() => { const tile=document.querySelector('[data-go=\"game-water-sort\"]'); if(!tile)return false; document.documentElement.style.scrollBehavior='auto'; document.body.style.scrollBehavior='auto'; window.scrollTo(0, document.body.scrollHeight); return true; })()"
+    "WATER_SORT_TILE": "(() => { const screen=document.querySelector('.screen.active'); const tile=document.querySelector('[data-go=\"game-water-sort\"]'); if(!screen||!tile)return false; screen.scrollTop=screen.scrollHeight; return screen.scrollTop>0; })()"
   }
 }
