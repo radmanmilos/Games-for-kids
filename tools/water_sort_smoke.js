@@ -77,7 +77,7 @@ const { checkRouteWired } = require('./route_contract.js');
 
     const won = await h.evalv('window.__waterSort.solveForReview()');
     const savedWin = JSON.parse(await h.evalv('localStorage.getItem("waterSortSave")'));
-    check('completion is saved locally without a profile', savedWin.completed === true && savedWin.furthestCompleted === 1);
+    check('completion is saved locally without a profile', savedWin.completed === true && savedWin.currentLevel === 1);
     check('the deterministic solution reaches the visible completion state', won === true && (await state()).won === true);
     check('next-level control appears only after completion', await h.evalv('!document.getElementById("ws-next").hidden'));
     await h.evalv('document.getElementById("ws-next").click()');
