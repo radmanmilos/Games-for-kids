@@ -66,11 +66,11 @@
     #ws-board {
       width: min(100%, 940px); flex: 1 1 auto; min-height: 0;
       display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
-      align-items: center; gap: clamp(8px, .8vw, 10px); padding: 10px 0;
+      align-items: center; gap: clamp(6px, .6vw, 8px); padding: 10px 0; margin-inline: auto;
     }
     .ws-tube {
       position: relative; display: flex; align-items: center; justify-content: center;
-      flex: 0 0 clamp(64px, 8.5vw, 84px); max-width: 84px;
+      flex: 0 0 clamp(64px, 8.2vw, 84px); max-width: 84px;
       min-width: 0; min-height: 0; padding: 8px 0 10px;
       border: 0; border-radius: 20px; background: transparent; cursor: pointer;
       touch-action: manipulation; color: inherit;
@@ -168,6 +168,11 @@
       white-space: nowrap;
     }
     .ws-control:disabled { opacity: .42; }
+    @media (min-width: 700px) and (max-width: 900px) and (orientation: portrait) {
+      #ws-board { max-width: 460px; }
+      .ws-tube { flex-basis: 84px; }
+    }
+
     @media (max-height: 560px) {
       #app { padding: 4px 2.5vw; }
       .ws-top { min-height: 38px; padding: 0 72px; }
