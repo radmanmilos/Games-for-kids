@@ -2132,8 +2132,8 @@
     "size": 7916
   },
   "games/water_sort.js": {
-    "sha256": "b1a672eb66e2526563d54deb6ca15ba50cad4d5f55bb7d350c23161e06c63273",
-    "size": 10015
+    "sha256": "bf110fa30a276c7ff95068eef685b67fd29e8c3d7463fa6f6febeec1462af5f9",
+    "size": 13251
   },
   "index.html": {
     "sha256": "24e24ca76acba8ce9096f541a6d98b3b176e4530aaf1ef02a1454ea6127ebd7b",
@@ -2252,8 +2252,8 @@
     "size": 11040
   },
   "pages/water_sort.html": {
-    "sha256": "2916aa016e3810ddb35a9801d4399d2a825aa1cbeae4c261442d1b2585b2f674",
-    "size": 11202
+    "sha256": "3ab54f8e6185c9dd7a0c997e725d4ce0d06d6a5abd6d74096f4a692349cb763e",
+    "size": 16661
   },
   "shared/accessibility.css": {
     "sha256": "0f4003e8e36802f811ab60049f0c6aef483795a723424f16fef649a5c34183ca",
@@ -2342,13 +2342,5 @@
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
     "size": 9300
-  },
-  "/games/water_sort.js": {
-    "sha256": "bf110fa30a276c7ff95068eef685b67fd29e8c3d7463fa6f6febeec1462af5f9",
-    "size": 13251
-  },
-  "/pages/water_sort.html": {
-    "sha256": "3ab54f8e6185c9dd7a0c997e725d4ce0d06d6a5abd6d74096f4a692349cb763e",
-    "size": 16661
   }
 }
