@@ -94,7 +94,7 @@ const SHARED_MODULE_SMOKE = {
   'racing3d-config': ['racing3d_smoke'],
   // little_adventure-config.js/logic.js/models.js are module files with no app id;
   // their pages' smoke covers them.
-  'little_adventure-config': ['little_adventure_smoke', 'little_adventure_quality_smoke', 'little_adventure_level_smoke'],
+  'little_adventure-config': ['little_adventure_smoke', 'little_adventure_quality_smoke', 'little_adventure_level_smoke'],\n  'water_sort-logic': ['water_sort_logic_smoke'],
   'little_adventure-logic': ['little_adventure_smoke', 'little_adventure_logic_smoke', 'little_adventure_quality_smoke', 'little_adventure_level_smoke'],
   'little_adventure-expansion': ['little_adventure_expansion_logic_smoke', 'little_adventure_smoke'],
   'little_adventure-models': ['little_adventure_smoke'],
