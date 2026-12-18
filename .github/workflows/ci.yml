@@ -316,7 +316,7 @@ jobs:
   # phone/tablet viewports for hub tasks 474 and 476.
   # ---------------------------------------------------------------------------
   visual_water_sort:
-    name: Башта боја visual review (4 viewports, INIT/PLAY/LEVEL_12/WIN)
+    name: Games hub + Башта боја visual review (4 viewports, INIT/PLAY/LEVEL_12/WIN)
     if: ${{ needs.fast.result == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/water-sort-garden' && github.event.pull_request.head.repo.full_name == github.repository }}
     needs: [fast]
     runs-on: ubuntu-24.04
@@ -333,6 +333,7 @@ jobs:
           node-version: '22'
       - name: Capture water-sort visual states
         run: |
+          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488
           node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488
           node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488 --states=INIT,PLAY,LEVEL_12,WIN
       - uses: actions/upload-artifact@v4

@@ -41,7 +41,7 @@ Run:
 - node tools/check_fast.js
 - node tools/check_release.js (before release readiness)
 
-Visual capture states are INIT, PLAY and WIN in tools/visual-states.json. Required screenshot review covers INIT, PLAY, LEVEL_12 and WIN across four viewports: 390×844, 844×390, 820×1180 and 1180×820. Human Android-tablet and real-child playtests remain owner-run acceptance gates; automated checks cannot replace them.
+Visual capture states are INIT, PLAY and WIN in tools/visual-states.json. Required screenshot review covers the Games hub tile plus INIT, PLAY, LEVEL_12 and WIN on the game page across four viewports: 390×844, 844×390, 820×1180 and 1180×820. Human Android-tablet and real-child playtests remain owner-run acceptance gates; automated checks cannot replace them.
 
 ## Known verification limits
 
