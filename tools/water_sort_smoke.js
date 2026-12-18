@@ -100,8 +100,8 @@ const { checkRouteWired } = require('./route_contract.js');
         JSON.stringify(geometry.filter(x => !x.inside || !x.hit)));
     }
 
-    const external = await h.evalv('document.querySelectorAll("script[src],link[rel=stylesheet]").length && [...document.querySelectorAll("script[src],link[rel=stylesheet]")].filter(el => /^https?:/.test(el.src || el.href)).length');
-    check('page runtime uses no external script or stylesheet requests', external === 0, String(external));
+    const external = await h.evalv('document.querySelectorAll("script[src],link[rel=stylesheet]").length && [...document.querySelectorAll("script[src],link[rel=stylesheet]")].filter(el => new URL(el.src || el.href, location.href).origin !== location.origin).length');
+    check('page runtime uses no cross-origin script or stylesheet requests', external === 0, String(external));
     const errors = h.getRuntimeErrors();
     check('page has no captured runtime exceptions', errors.length === 0, errors.slice(0, 4).join(' | '));
   } finally {
