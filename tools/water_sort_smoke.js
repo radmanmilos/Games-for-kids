@@ -83,9 +83,12 @@ const { checkRouteWired } = require('./route_contract.js');
     await h.evalv('document.getElementById("ws-next").click()');
     check('next-level advances from level 1 to level 2', (await state()).level === 2);
     await h.navigate('http://127.0.0.1:' + h.port + '/pages/water_sort.html');
-    await sleep(250);
-    check('the next stage resumes after a page reload', (await state()).level === 2);
-
+    let resumedReady = false;
+    for (let attempt = 0; attempt < 30 && !resumedReady; attempt++) {
+      resumedReady = await h.evalv('!!window.__waterSort && !!document.querySelector(".ws-tube")');
+      if (!resumedReady) await sleep(100);
+    }
+    check('the next stage resumes after a page reload', resumedReady && (await state()).level === 2);
     await h.evalv('window.__waterSort.loadLevel(12, false)');
     const viewports = [[390, 844], [844, 390], [820, 1180], [1180, 820]];
     for (const size of viewports) {
