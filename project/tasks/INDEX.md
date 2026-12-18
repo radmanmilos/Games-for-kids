@@ -1,6 +1,6 @@
 # Task index
 
-One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **484**.
+One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **488**.
 
 1 | DONE | 2026-07-31 | Integrate Paper Kitty into Petrin svet (2026-07-31, Codex) | tasks-001-099.md
 2 | DONE | 2026-07-31 | Share navigation system across mini-games (2026-07-31, Codex) | tasks-001-099.md
@@ -450,3 +450,9 @@ One line per task: `number | status | date | title | archive file`. Every finish
 474 | DONE | 2026-12-02 | Petrin svet hub redesign: landing, learning and games sub-hubs | tasks-400-499.md
 475 | DONE | 2026-12-02 | Play-test bugfix: LA keyboard direction lock + CF drag ghost/fishing art | tasks-400-499.md
 476 | DONE | 2026-12-02 | Game-specific hub illustrations: Explorer, Fast Cat, Cat Forest, Candy Match and Racing 3D | tasks-400-499.md
+477 | DONE | 2026-12-02 | Replace five Games hub illustrations with approved Little Play raster art | tasks-400-499.md
+484 | DONE | 2026-12-03 | Make Little Adventure full screenshot review opt-in and reliable | tasks-400-499.md
+485 | DONE | 2026-12-03 | Fix red CI on main and sync project docs to current state | tasks-400-499.md
+486 | DONE | 2026-12-18 | Reconcile task ledger and project status after Little Adventure merge and CI recovery | tasks-400-499.md
+
+487 | DONE | 2026-12-18 | Original water-sort puzzle product and technical plan for Башта боја | tasks-400-499.md

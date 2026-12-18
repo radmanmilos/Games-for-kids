@@ -1,35 +1,24 @@
 # Project status
 
-Updated: 2026-12-03
+Updated: 2026-12-18
 Repository: radmanmilos/Games-for-kids
-Active branch: `main`
-Latest merge: `137d430` (Merge Little Adventure island expansion)
+Active branch: `chore/task-ledger-reconciliation` (bookkeeping-only branch from main `66737e9`)
+Main HEAD at session start: `66737e9e732dc33613b104534764e284555ca44d`
 Manifest version: `4.0.8`
+Task index next number: `487`
 
-## Little Adventure island expansion
+## Repository reconciliation
 
-The owner-approved village/island expansion is merged to `main`. It includes enterable themed interiors, caves and castle spaces, coins/keys/chests and rewards, enemy lifecycle changes, and bakery/cave/castle word-free illustrated sequence puzzles. Save compatibility, puzzle IDs, answers and rewards were preserved.
+Completed the stale task-ledger reconciliation without changing game code:
+- Archived completed tasks 477, 484 and 485 in `archive/tasks/tasks-400-499.md` and added their index rows.
+- Kept tasks 478–483 IN PROGRESS. The Little Adventure automated integration is merged, but physical Android-tablet checks and real-child playtesting are still owner-run and not complete.
+- Added task 486 as DONE for this reconciliation.
+- Main CI was green at run [47211935912](https://github.com/radmanmilos/Games-for-kids/actions/runs/47211935912).
 
-Final automated verification on the correction code commit `9939c59bcafbc7912fd249b71214a6a3f31e6825` (feature branch):
-- CI run [47174144589](https://github.com/radmanmilos/Games-for-kids/actions/runs/47174144589): overall success.
-- Fast gate passed.
-- All affected smoke jobs passed; Little Adventure browser smoke **92/92**.
-- Offline Release QA **155/155** across 26 games; accessibility impact totals critical=0, serious=0, moderate=0, minor=0.
-- The extended Chromium/WebKit device matrix was skipped; it is not counted as passed.
-- Four-viewport visual capture completed successfully. Screenshot artifact `little-adventure-qg6-visual-review` was uploaded.
-- Screenshot writeback succeeded: commit `5d2e4ea5f7d36d7e20e072c64d31d00a301f14d5` refreshed the screenshot review index and captures.
-- Bakery/cave/castle puzzle screenshots were inspected across phone/tablet portrait and landscape. Portrait-tablet orientation warning visibly overlays the puzzle dialog; sequence symbols and shuffled choices are visible in reviewed layouts.
+## Verification limits
 
-Follow-up correction commit `9939c59` raised the portrait orientation overlay above the puzzle dialog (z-index 70 vs 60), added a browser assertion for that stacking order, strengthened the screenshot-writeback workflow condition with `always()`, and updated mirrored page/offline-manifest data.
+This session used GitHub APIs; no local checkout or shell was available. Therefore `git status --short`, `node tools/archive_tasks.js`, `node tools/check_docs.js`, and local validation were not run. The archive/index changes were applied directly through GitHub tree APIs. No branch workflow run was returned after the documentation-only push, so the docs gate remains unverified. No game code, manifest, or release assets were changed.
 
-## CI status (main)
+## Next proposed work
 
-- Main CI is green: [47210781812](https://github.com/radmanmilos/Games-for-kids/actions/runs/47210781812) (`test: deflake kitty smoke tap-hold release checks`, 2026-12-03) passed Fast, kitty_smoke, Release QA, and Deploy Pages.
-- Fixes applied during recovery: added one 15s-delayed retry around `deploy-pages@v5` for transient artifact-not-found lookups; hardened `tools/kitty_smoke.js` task329/task472 tap-hold release checks to poll up to 500ms (TAP_HOLD_MS 160ms) instead of fixed 200ms sleep.
-
-## Remaining owner-run gates
-
-- Physical Android-tablet interaction, performance and layout check for Little Adventure island expansion.
-- Real child playtest and owner feedback/tuning decision for Little Adventure island expansion.
-
-These manual checks have **not** been performed or inferred from browser automation. They remain open after merge. The extended Chromium/WebKit matrix was skipped. No release is claimed until the owner completes the manual gates and approves the outcome.
+Prepare an owner-reviewable product and technical plan for an original, child-friendly water-sort puzzle inspired by the reference app, then implement it in small verified tasks on a dedicated feature branch. Keep development plans/assets in `resources/` and only deployable runtime files in `game/`.

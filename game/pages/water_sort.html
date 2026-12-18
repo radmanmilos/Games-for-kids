@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4A3F6B">
+  <meta name="description" content="Башта боја — мирна игра слагања боја у стаклене боце.">
+  <title>Башта боја — Петрин свет</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌷</text></svg>">
+  <link rel="stylesheet" href="../styles/viewport.css">
+  <link rel="stylesheet" href="../styles/design-tokens.css">
+  <link rel="stylesheet" href="../styles/learning-stage.css">
+  <link rel="stylesheet" href="../shared/accessibility.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <style>
+    :root {
+      --ws-ink: #40365F;
+      --ws-muted: #756C8E;
+      --ws-paper: #FFFAF1;
+      --ws-glass: rgba(255,255,255,.62);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      overscroll-behavior: none; touch-action: manipulation;
+      background: var(--ws-paper); color: var(--ws-ink);
+      font-family: Fredoka, sans-serif;
+    }
+    body {
+      background:
+        radial-gradient(ellipse at 12% 14%, rgba(255,205,125,.22), transparent 32%),
+        radial-gradient(ellipse at 88% 18%, rgba(126,195,165,.20), transparent 34%),
+        radial-gradient(ellipse at 72% 92%, rgba(164,151,211,.15), transparent 34%),
+        linear-gradient(145deg, #FFFAF1, #F4F8EF 58%, #F0F7FA);
+    }
+    #app {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between;
+      padding: clamp(10px, 2.2vmin, 22px) clamp(12px, 3.5vmin, 38px);
+      overflow: hidden;
+    }
+    .back-btn { position: absolute; top: 12px; left: 12px; z-index: 20; }
+    .ws-top {
+      position: relative; width: min(100%, 980px); min-height: 58px;
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 82px;
+    }
+    #ws-title {
+      margin: 0; color: var(--ws-ink); font-size: clamp(25px, 5.2vmin, 44px);
+      line-height: 1.05; font-weight: 800; letter-spacing: -.035em;
+      text-align: center; text-shadow: 0 2px 0 rgba(255,255,255,.85);
+    }
+    #ws-level {
+      position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+      padding: 8px 13px; border-radius: 999px; background: rgba(255,255,255,.78);
+      border: 1px solid rgba(74,63,107,.12); color: var(--ws-muted);
+      font-size: clamp(13px, 2.1vmin, 18px); font-weight: 700;
+      box-shadow: 0 3px 9px rgba(67,54,91,.08); white-space: nowrap;
+    }
+    #ws-instruction {
+      margin: 0; padding: 0 8px; min-height: 28px; text-align: center;
+      color: var(--ws-muted); font-size: clamp(14px, 2.5vmin, 21px);
+      font-weight: 600; line-height: 1.25;
+    }
+    #ws-board {
+      width: min(100%, 940px); flex: 1 1 auto; min-height: 0;
+      display: flex; flex-wrap: wrap; justify-content: center; align-content: center;
+      align-items: center; gap: clamp(6px, .6vw, 8px); padding: 10px 0; margin-inline: auto;
+    }
+    .ws-tube {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      flex: 0 0 clamp(64px, 8.2vw, 84px); max-width: 84px;
+      min-width: 0; min-height: 0; padding: 8px 0 10px;
+      border: 0; border-radius: 20px; background: transparent; cursor: pointer;
+      touch-action: manipulation; color: inherit;
+      transition: transform .16s ease;
+    }
+    .ws-tube:focus-visible { outline: 4px solid #4A3F6B; outline-offset: 3px; }
+    .ws-tube.is-selected { transform: translateY(-7px); }
+    .ws-vase {
+      position: relative; display: block; width: min(100%, 84px);
+      height: clamp(150px, 25vh, 218px);
+      border: 3px solid rgba(255,255,255,.94); border-top-width: 8px;
+      border-radius: 16px 16px 24px 24px; overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.55), rgba(255,255,255,.08) 24%, rgba(255,255,255,.18) 72%, rgba(255,255,255,.48)),
+        rgba(205,226,225,.20);
+      box-shadow:
+        inset 5px 0 8px rgba(255,255,255,.72),
+        inset -5px 0 8px rgba(74,91,105,.12),
+        0 8px 14px rgba(67,54,91,.13);
+      transition: box-shadow .16s ease, border-color .16s ease;
+    }
+    .ws-vase::before {
+      content: ""; position: absolute; z-index: 3; top: 2px; left: 7px; bottom: 9px;
+      width: 5px; border-radius: 99px; background: rgba(255,255,255,.42);
+      pointer-events: none;
+    }
+    .ws-vase::after {
+      content: ""; position: absolute; z-index: 3; top: 0; left: 0; right: 0;
+      height: 8px; background: rgba(255,255,255,.55); pointer-events: none;
+    }
+    .ws-tube.is-selected .ws-vase {
+      border-color: #fff; box-shadow: var(--ps-glow), 0 10px 18px rgba(67,54,91,.20), inset 5px 0 8px rgba(255,255,255,.72);
+    }
+    .ws-vase-fill {
+      position: absolute; inset: 9px 5px 6px; display: flex;
+      flex-direction: column-reverse; align-items: stretch; overflow: hidden;
+      border-radius: 4px 4px 17px 17px;
+    }
+    .ws-liquid {
+      position: relative; display: flex; flex: 0 0 25%; height: 25%;
+      align-items: center; justify-content: center; overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,.48);
+      background-color: var(--ws-liquid);
+    }
+    .ws-liquid[data-pattern="dots"] {
+      background-image: radial-gradient(rgba(255,255,255,.52) 1.7px, transparent 2px);
+      background-size: 12px 12px;
+    }
+    .ws-liquid[data-pattern="diamonds"] {
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.28) 0 2px, transparent 2px 9px);
+    }
+    .ws-liquid[data-pattern="stars"] {
+      background-image: radial-gradient(circle, rgba(255,255,255,.58) 1.2px, transparent 1.8px);
+      background-size: 16px 13px;
+    }
+    .ws-liquid[data-pattern="waves"] {
+      background-image: repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,.38) 5px 7px, transparent 7px 12px);
+    }
+    .ws-liquid[data-pattern="rings"] {
+      background-image: radial-gradient(circle, transparent 2px, rgba(255,255,255,.42) 2.8px, transparent 3.6px);
+      background-size: 14px 14px;
+    }
+    .ws-liquid[data-pattern="stripes"] {
+      background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.34) 0 3px, transparent 3px 9px);
+    }
+    .ws-mark {
+      position: relative; z-index: 1; color: var(--ws-mark);
+      font-size: clamp(12px, 2.3vmin, 19px); font-weight: 900; line-height: 1;
+      text-shadow: 0 1px 2px rgba(0,0,0,.16); pointer-events: none;
+    }
+    .ws-liquid.is-arriving { animation: ws-settle .22s ease-out; }
+    @keyframes ws-settle {
+      from { transform: translateY(-8px); filter: brightness(1.18); }
+      to { transform: translateY(0); filter: brightness(1); }
+    }
+    .ws-sprout {
+      position: absolute; z-index: 4; top: -2px; left: 50%; transform: translateX(-50%);
+      font-size: 20px; line-height: 1; filter: drop-shadow(0 2px 2px rgba(67,54,91,.16));
+      pointer-events: none;
+    }
+    #ws-feedback {
+      width: min(100%, 900px); min-height: 30px; margin: 0;
+      color: var(--ws-muted); font-size: clamp(14px, 2.5vmin, 20px);
+      font-weight: 700; text-align: center; line-height: 1.25;
+    }
+    #ws-feedback.is-good { color: #3D8B59; }
+    #ws-feedback.is-soft { color: #776A8D; }
+    #ws-controls {
+      width: min(100%, 660px); display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: center; gap: clamp(8px, 2vmin, 16px);
+      padding: 4px 0 2px;
+    }
+    .ws-control {
+      min-height: 48px; padding: 10px 16px; font-size: clamp(14px, 2.4vmin, 19px);
+      white-space: nowrap;
+    }
+    .ws-control:disabled { opacity: .42; }
+    @media (min-width: 700px) and (max-width: 900px) and (orientation: portrait) {
+      #ws-board { max-width: 460px; }
+      .ws-tube { flex-basis: 84px; }
+    }
+
+    @media (max-height: 560px) {
+      #app { padding: 4px 2.5vw; }
+      .ws-top { min-height: 38px; padding: 0 72px; }
+      #ws-title { font-size: clamp(22px, 5vmin, 30px); }
+      #ws-level { padding: 5px 10px; font-size: 13px; }
+      #ws-instruction { min-height: 22px; font-size: 14px; }
+      #ws-board { gap: 4px; padding: 3px 0; }
+      .ws-tube { padding: 3px 0 5px; }
+      .ws-vase { height: clamp(106px, 29vh, 142px); width: min(100%, 76px); }
+      #ws-feedback { min-height: 22px; font-size: 14px; }
+      .ws-control { min-height: 42px; padding: 7px 12px; font-size: 14px; }
+    }
+    @media (min-width: 800px) and (min-height: 600px) {
+      .ws-vase { height: clamp(190px, 25vh, 250px); width: min(100%, 88px); }
+      .ws-mark { font-size: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ws-tube, .ws-vase { transition: none; }
+      .ws-liquid.is-arriving { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <button class="back-btn ps-back" id="water-sort-back" type="button" aria-label="Назад">
+      <svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    </button>
+    <header class="ws-top">
+      <h1 id="ws-title">Башта боја</h1>
+      <div id="ws-level" aria-label="Ниво">Ниво 1 од 12</div>
+    </header>
+    <p id="ws-instruction">Сложи сваку боју у своју боцу.</p>
+    <section id="ws-board" aria-label="Боце са обојеном водом"></section>
+    <p id="ws-feedback" aria-live="polite">Додирни боцу, па изабери где ћеш сипати.</p>
+    <nav id="ws-controls" aria-label="Контроле игре">
+      <button class="ps-btn ps-btn--secondary ws-control" id="ws-undo" type="button" aria-label="Врати потез" disabled>↶ Врати потез</button>
+      <button class="ps-btn ps-btn--secondary ws-control" id="ws-restart" type="button" aria-label="Почни испочетка">↻ Почни испочетка</button>
+      <button class="ps-btn ws-control" id="ws-next" type="button" aria-label="Следећи ниво" hidden>🌱 Следећи ниво</button>
+    </nav>
+  </main>
+  <script src="../data/serbian.js"></script>
+  <script src="../data/art-registry.js"></script>
+  <script src="../shared/art.js"></script>
+  <script src="../shared/navigation.js"></script>
+  <script src="../shared/celebration.js"></script>
+  <script src="../shared/audio.js"></script>
+  <script src="../shared/speech.js"></script>
+  <script src="../shared/utils.js"></script>
+  <script src="../games/water_sort-logic.js"></script>
+  <script src="../games/water_sort.js"></script>
+  <script src="../shared/audio-buses.js"></script>
+  <script src="../shared/viewport.js"></script>
+  <script src="../shared/input.js"></script>
+  <script src="../shared/feedback.js"></script>
+  <script src="../shared/motion.js"></script>
+  <script src="../data/app-registry.js"></script>
+  <script src="../shared/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* Browser smoke for Башта боја: rules, real tap flow, save controls and four viewports. */
+'use strict';
+const { start, check, sleep } = require('./headless.js');
+const { checkRouteWired } = require('./route_contract.js');
+
+(async function () {
+  const h = await start({ page: '/pages/water_sort.html', tag: 'water-sort-smoke', width: 1024, height: 800 });
+  try {
+    let ready = false;
+    for (let i = 0; i < 30 && !ready; i++) {
+      ready = await h.evalv('typeof window.startWaterSort === "function" && !!window.__waterSort && !!document.querySelector(".ws-tube")');
+      if (!ready) await sleep(150);
+    }
+    check('Башта боја boots once with its game hook and vase board', ready);
+    if (!ready) return;
+
+    await h.evalv('window.celebrate = function() {}; window.speech = { speak: function(){}, cancel: function(){} }; window.audioBuses.play = function() {}; window.audioBuses.speakWithDuck = function(t, cb){ if (cb) cb(); }; true');
+    const state = async () => JSON.parse(await h.evalv('JSON.stringify(window.__waterSort.state())'));
+    await h.evalv('localStorage.removeItem("waterSortSave"); window.__waterSort.loadLevel(1, false)');
+    const initial = await state();
+    check('level 1 starts with three colours and two empty vases',
+      initial.level === 1 && initial.colorCount === 3 && initial.emptyCount === 2, JSON.stringify(initial));
+    check('initial board is mixed and contains the expected seven vases',
+      initial.tubes.length === 7 && initial.mixedTubeCount >= 2, JSON.stringify(initial));
+    check('each vase is a native button with a Serbian accessible label and pressed state',
+      await h.evalv('(() => { const b=document.querySelector(".ws-tube"); return !!b && b.tagName === "BUTTON" && b.hasAttribute("aria-label") && b.hasAttribute("aria-pressed") && /Боца/.test(b.getAttribute("aria-label")); })()'));
+    check('liquid segments expose non-colour patterns',
+      await h.evalv('document.querySelectorAll(".ws-liquid[data-pattern]").length > 0'));
+    check('vase tap targets advertise touch-friendly interaction',
+      await h.evalv('getComputedStyle(document.querySelector(".ws-tube")).touchAction === "manipulation"'));
+
+    checkRouteWired('water_sort', 'game-water-sort', 'pages/water_sort.html', {
+      back: 'water-sort-back', start: 'startWaterSort', check
+    });
+
+    const legal = JSON.parse(await h.evalv('JSON.stringify(window.waterSortLogic.legalMoves(window.__waterSort.state().tubes)[0] || null)'));
+    check('initial board offers at least one legal pour', !!legal, JSON.stringify(legal));
+    if (legal) {
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + legal.from + '].click()');
+      const selected = await state();
+      check('tapping a source vase selects it', selected.selected === legal.from);
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + legal.to + '].click()');
+      const moved = await state();
+      check('tapping a legal destination performs one pour and records undo',
+        moved.historyLength === 1 && moved.selected === -1 && JSON.stringify(moved.tubes) !== JSON.stringify(initial.tubes));
+      await h.evalv('document.getElementById("ws-undo").click()');
+      const undone = await state();
+      check('undo restores the exact previous board',
+        JSON.stringify(undone.tubes) === JSON.stringify(initial.tubes) && undone.historyLength === 0);
+    }
+
+    await h.evalv('window.__waterSort.restart()');
+    const reset = await state();
+    check('restart restores the deterministic initial board', JSON.stringify(reset.tubes) === JSON.stringify(initial.tubes));
+
+    let mismatch = null;
+    for (let from = 0; from < initial.tubes.length && !mismatch; from++) {
+      const source = initial.tubes[from];
+      if (!source.length) continue;
+      for (let to = 0; to < initial.tubes.length; to++) {
+        const target = initial.tubes[to];
+        if (from !== to && target.length > 0 && target.length < 4 && target[target.length - 1] !== source[source.length - 1]) {
+          mismatch = { from: from, to: to };
+          break;
+        }
+      }
+    }
+    if (mismatch) {
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + mismatch.from + '].click()');
+      await h.evalv('document.querySelectorAll(".ws-tube")[' + mismatch.to + '].click()');
+      const switched = await state();
+      check('a mismatched tap never pours liquid and lets the child switch source',
+        JSON.stringify(switched.tubes) === JSON.stringify(initial.tubes) && switched.selected === mismatch.to, JSON.stringify(switched));
+    } else {
+      check('mismatched-source switching has a testable mixed pair', false, 'no pair found');
+    }
+
+    const won = await h.evalv('window.__waterSort.solveForReview()');
+    const savedWin = JSON.parse(await h.evalv('localStorage.getItem("waterSortSave")'));
+    check('completion is saved locally without a profile', savedWin.completed === true && savedWin.currentLevel === 1);
+    check('the deterministic solution reaches the visible completion state', won === true && (await state()).won === true);
+    check('next-level control appears only after completion', await h.evalv('!document.getElementById("ws-next").hidden'));
+    await h.evalv('document.getElementById("ws-next").click()');
+    check('next-level advances from level 1 to level 2', (await state()).level === 2);
+    await h.navigate('http://127.0.0.1:' + h.port + '/pages/water_sort.html');
+    let resumedReady = false;
+    for (let attempt = 0; attempt < 30 && !resumedReady; attempt++) {
+      resumedReady = await h.evalv('!!window.__waterSort && !!document.querySelector(".ws-tube")');
+      if (!resumedReady) await sleep(100);
+    }
+    check('the next stage resumes after a page reload', resumedReady && (await state()).level === 2);
+    await h.evalv('window.__waterSort.loadLevel(12, false)');
+    const viewports = [[390, 844], [844, 390], [820, 1180], [1180, 820]];
+    for (const size of viewports) {
+      await h.c.send('Emulation.setDeviceMetricsOverride', { width: size[0], height: size[1], deviceScaleFactor: 1, mobile: false });
+      await sleep(100);
+      const geometry = JSON.parse(await h.evalv('JSON.stringify((() => { const els=[...document.querySelectorAll(".ws-tube"),...document.querySelectorAll("#ws-controls button:not([hidden])")]; return els.map(el=>{ const r=el.getBoundingClientRect(); const x=Math.max(1,Math.min(innerWidth-1,r.left+r.width/2)); const y=Math.max(1,Math.min(innerHeight-1,r.top+r.height/2)); const hit=document.elementFromPoint(x,y); return {inside:r.left>=-1&&r.top>=-1&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,hit:!!hit&&(hit===el||el.contains(hit)),width:r.width,height:r.height}; }); })())'));
+      check('all vases and visible controls fit and are hit-testable at ' + size[0] + 'x' + size[1],
+        geometry.length > 0 && geometry.every(x => x.inside && x.hit && x.width >= 44 && x.height >= 40),
+        JSON.stringify(geometry.filter(x => !x.inside || !x.hit)));
+    }
+
+    const external = await h.evalv('document.querySelectorAll("script[src],link[rel=stylesheet]").length && [...document.querySelectorAll("script[src],link[rel=stylesheet]")].filter(el => new URL(el.src || el.href, location.href).origin !== location.origin).length');
+    check('page runtime uses no cross-origin script or stylesheet requests', external === 0, String(external));
+    const errors = h.getRuntimeErrors();
+    check('page has no captured runtime exceptions', errors.length === 0, errors.slice(0, 4).join(' | '));
+  } finally {
+    await h.close();
+  }
+}());

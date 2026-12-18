@@ -220,6 +220,7 @@
       explorer: 'Мала истраживачица',
       fastcat: 'Брзи мачак',
       little_adventure: 'Мала авантура',
+      water_sort: 'Башта боја',
       cat_forest: 'Мачја шума',
       parent: 'За родитеље',
     },

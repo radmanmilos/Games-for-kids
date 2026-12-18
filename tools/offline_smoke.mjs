@@ -573,6 +573,27 @@ const APPS = [
         { timeout: 15000, label: 'a cat to walk in to the placed treat while offline' });
     },
   },
+  {
+    id: 'water_sort', back: '#water-sort-back',
+    ready: `!!window.__waterSort && document.querySelectorAll('.ws-tube').length >= 7`,
+    act: async h => {
+      const moveJson = await h.evalv(`(() => {
+        const s = window.__waterSort.state();
+        const move = window.waterSortLogic.legalMoves(s.tubes)[0];
+        return move ? JSON.stringify(move) : null;
+      })()`);
+      if (!moveJson) return { ok: false, why: 'no legal pour found on the generated stage' };
+      const move = JSON.parse(moveJson);
+      const before = await h.evalv(`JSON.stringify(window.__waterSort.state().tubes)`);
+      const source = await h.tap(`.ws-tube[data-index="${move.from}"]`);
+      if (!source.ok) return { ok: false, why: 'source vase tap: ' + source.why };
+      const target = await h.tap(`.ws-tube[data-index="${move.to}"]`);
+      if (!target.ok) return { ok: false, why: 'target vase tap: ' + target.why };
+      return h.waitFor(`JSON.stringify(window.__waterSort.state().tubes) !== ${JSON.stringify(before)}`,
+        { label: 'a legal water pour to change the board while offline' });
+    },
+  },
+
 ];
 
 /* Every registry child must be covered - a new offline game cannot skip this test.
