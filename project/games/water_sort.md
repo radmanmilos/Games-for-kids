@@ -41,8 +41,8 @@ Run:
 - node tools/check_fast.js
 - node tools/check_release.js (before release readiness)
 
-Visual capture states are INIT, PLAY and WIN in tools/visual-states.json. Required screenshot review is four viewports: 390×844, 844×390, 820×1180 and 1180×820. Human Android-tablet and real-child playtests remain owner-run acceptance gates; automated checks cannot replace them.
+Visual capture states are INIT, PLAY and WIN in tools/visual-states.json. Required screenshot review covers INIT, PLAY, LEVEL_12 and WIN across four viewports: 390×844, 844×390, 820×1180 and 1180×820. Human Android-tablet and real-child playtests remain owner-run acceptance gates; automated checks cannot replace them.
 
 ## Known verification limits
 
-The pure logic smoke has been run in an isolated Node environment against the committed logic source (79 passed, 0 failed). Syntax checks were run on the game script and pure logic module. The full browser smoke, repository fast/release gates, screenshot capture/visual review and human playtests have not yet been independently verified.
+The pure logic smoke has been run in an isolated Node environment against the committed logic source (92 passed, 0 failed). A separate stub-DOM state/persistence harness passed 7 checks; Node syntax checks passed for the game logic, game UI and browser smoke source. The repository Fast gate passed on an earlier PR head; a later browser-smoke correction is awaiting a fresh full CI run. The first browser run passed 26 of 27 checks; the sole failure was a false-positive same-origin URL assertion, now corrected. Release QA, screenshot capture/visual review and human playtests remain pending.

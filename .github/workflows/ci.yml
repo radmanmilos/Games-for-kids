@@ -315,6 +315,62 @@ jobs:
   # surfaces inside index.html, so refresh all three at the four standard
   # phone/tablet viewports for hub tasks 474 and 476.
   # ---------------------------------------------------------------------------
+  visual_water_sort:
+    name: Башта боја visual review (4 viewports, INIT/PLAY/LEVEL_12/WIN)
+    if: ${{ needs.fast.result == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/water-sort-garden' && github.event.pull_request.head.repo.full_name == github.repository }}
+    needs: [fast]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    concurrency:
+      group: water-sort-visual-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Capture water-sort visual states
+        run: |
+          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488
+          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488 --states=INIT,PLAY,LEVEL_12,WIN
+      - uses: actions/upload-artifact@v4
+        with:
+          name: water-sort-visual-review
+          path: resources/General_reviews/Screenshot_Review/
+          if-no-files-found: error
+          retention-days: 14
+
+  commit_water_sort_review:
+    name: Commit Башта боја screenshot captures (PR branch only)
+    if: ${{ needs.visual_water_sort.result == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    needs: [visual_water_sort]
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: water-sort-visual-review
+          path: artifacts
+      - name: Commit refreshed screenshot review folder
+        run: |
+          set -euo pipefail
+          source_dir=artifacts
+          if [ -d artifacts/Screenshot_Review ]; then source_dir=artifacts/Screenshot_Review; fi
+          cp -a "$source_dir"/. resources/General_reviews/Screenshot_Review/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add resources/General_reviews/Screenshot_Review
+          if git diff --cached --quiet; then echo "No screenshot changes"; exit 0; fi
+          git commit -m "docs(screenshots): add Башта боја review captures (task 488) [skip ci]"
+          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+
   visual_hub:
     name: Petrin svet hub visual review (4 viewports, 3 surfaces)
     if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, 'hub') && (contains(github.event.head_commit.message, '474') || contains(github.event.head_commit.message, '476')) }}
