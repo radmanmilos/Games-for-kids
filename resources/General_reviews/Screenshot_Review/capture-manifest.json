@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "21b11b21d2b1ca077cfdc6b19c6cb418b8c44d7d",
+  "commitSha": "7b11662fcd17c9478e0c40e3f4a60b2872f78fa7",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-18T15:10:14.953Z",
+  "generatedAt": "2026-12-18T15:17:36.288Z",
   "pageSet": [
     "hub-games",
     "water_sort"
@@ -40,6 +40,42 @@
     }
   },
   "screenshots": [
+    {
+      "file": "hub-games__phone-landscape__WATER_SORT_TILE.png",
+      "page": "hub-games",
+      "size": "phone-landscape",
+      "state": "WATER_SORT_TILE",
+      "width": 844,
+      "height": 390,
+      "bytes": 211047
+    },
+    {
+      "file": "hub-games__phone-portrait__WATER_SORT_TILE.png",
+      "page": "hub-games",
+      "size": "phone-portrait",
+      "state": "WATER_SORT_TILE",
+      "width": 390,
+      "height": 844,
+      "bytes": 257227
+    },
+    {
+      "file": "hub-games__tablet-landscape__WATER_SORT_TILE.png",
+      "page": "hub-games",
+      "size": "tablet-landscape",
+      "state": "WATER_SORT_TILE",
+      "width": 1180,
+      "height": 820,
+      "bytes": 513474
+    },
+    {
+      "file": "hub-games__tablet-portrait__WATER_SORT_TILE.png",
+      "page": "hub-games",
+      "size": "tablet-portrait",
+      "state": "WATER_SORT_TILE",
+      "width": 820,
+      "height": 1180,
+      "bytes": 534969
+    },
     {
       "file": "hub-games_phone-landscape.png",
       "page": "hub-games",
@@ -83,7 +119,7 @@
       "state": "INIT",
       "width": 844,
       "height": 390,
-      "bytes": 211998
+      "bytes": 207733
     },
     {
       "file": "water_sort__phone-landscape__LEVEL_12.png",
@@ -101,7 +137,7 @@
       "state": "PLAY",
       "width": 844,
       "height": 390,
-      "bytes": 214956
+      "bytes": 210793
     },
     {
       "file": "water_sort__phone-landscape__WIN.png",
@@ -110,7 +146,7 @@
       "state": "WIN",
       "width": 844,
       "height": 390,
-      "bytes": 215190
+      "bytes": 211426
     },
     {
       "file": "water_sort__phone-portrait__INIT.png",
@@ -119,7 +155,7 @@
       "state": "INIT",
       "width": 390,
       "height": 844,
-      "bytes": 216875
+      "bytes": 217252
     },
     {
       "file": "water_sort__phone-portrait__LEVEL_12.png",
@@ -137,7 +173,7 @@
       "state": "PLAY",
       "width": 390,
       "height": 844,
-      "bytes": 219302
+      "bytes": 219704
     },
     {
       "file": "water_sort__phone-portrait__WIN.png",
@@ -146,7 +182,7 @@
       "state": "WIN",
       "width": 390,
       "height": 844,
-      "bytes": 220568
+      "bytes": 221409
     },
     {
       "file": "water_sort__tablet-landscape__INIT.png",
@@ -155,7 +191,7 @@
       "state": "INIT",
       "width": 1180,
       "height": 820,
-      "bytes": 491434
+      "bytes": 488274
     },
     {
       "file": "water_sort__tablet-landscape__LEVEL_12.png",
@@ -164,7 +200,7 @@
       "state": "LEVEL_12",
       "width": 1180,
       "height": 820,
-      "bytes": 496012
+      "bytes": 495551
     },
     {
       "file": "water_sort__tablet-landscape__PLAY.png",
@@ -173,7 +209,7 @@
       "state": "PLAY",
       "width": 1180,
       "height": 820,
-      "bytes": 495744
+      "bytes": 491284
     },
     {
       "file": "water_sort__tablet-landscape__WIN.png",
@@ -182,7 +218,7 @@
       "state": "WIN",
       "width": 1180,
       "height": 820,
-      "bytes": 496600
+      "bytes": 493974
     },
     {
       "file": "water_sort__tablet-portrait__INIT.png",
@@ -191,7 +227,7 @@
       "state": "INIT",
       "width": 820,
       "height": 1180,
-      "bytes": 509250
+      "bytes": 503469
     },
     {
       "file": "water_sort__tablet-portrait__LEVEL_12.png",
@@ -200,7 +236,7 @@
       "state": "LEVEL_12",
       "width": 820,
       "height": 1180,
-      "bytes": 512373
+      "bytes": 505347
     },
     {
       "file": "water_sort__tablet-portrait__PLAY.png",
@@ -209,7 +245,7 @@
       "state": "PLAY",
       "width": 820,
       "height": 1180,
-      "bytes": 510827
+      "bytes": 505492
     },
     {
       "file": "water_sort__tablet-portrait__WIN.png",
@@ -218,7 +254,7 @@
       "state": "WIN",
       "width": 820,
       "height": 1180,
-      "bytes": 510020
+      "bytes": 506210
     },
     {
       "file": "water_sort_phone-landscape.png",
@@ -227,7 +263,7 @@
       "state": null,
       "width": 844,
       "height": 390,
-      "bytes": 211954
+      "bytes": 207721
     },
     {
       "file": "water_sort_phone-portrait.png",
@@ -236,7 +272,7 @@
       "state": null,
       "width": 390,
       "height": 844,
-      "bytes": 216875
+      "bytes": 217252
     },
     {
       "file": "water_sort_tablet-landscape.png",
@@ -245,7 +281,7 @@
       "state": null,
       "width": 1180,
       "height": 820,
-      "bytes": 491306
+      "bytes": 488023
     },
     {
       "file": "water_sort_tablet-portrait.png",
@@ -254,7 +290,7 @@
       "state": null,
       "width": 820,
       "height": 1180,
-      "bytes": 507251
+      "bytes": 502136
     }
   ]
 }
