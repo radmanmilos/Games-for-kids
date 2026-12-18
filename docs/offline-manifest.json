@@ -2342,5 +2342,13 @@
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
     "size": 9300
+  },
+  "/games/water_sort.js": {
+    "sha256": "bf110fa30a276c7ff95068eef685b67fd29e8c3d7463fa6f6febeec1462af5f9",
+    "size": 13251
+  },
+  "/pages/water_sort.html": {
+    "sha256": "3ab54f8e6185c9dd7a0c997e725d4ce0d06d6a5abd6d74096f4a692349cb763e",
+    "size": 16661
   }
 }
