@@ -90,6 +90,8 @@ window.APP_REGISTRY = [
     route: 'game-cat-forest', hubOrder: 12, hubGroup: 'games', back: 'cat-forest-back', start: 'startCatForest' },
   { id: 'little_adventure', path: 'pages/little_adventure.html', category: 'games', title: window.SERBIAN.titles.little_adventure, smoke: 'little_adventure_smoke', screenshot: true, offline: true, toddler: false,
     route: 'game-little_adventure', hubOrder: 13, hubGroup: 'games', back: 'i3d-back', start: 'startlittle_adventure' },
-  { id: 'water_sort', path: 'pages/water_sort.html', category: 'games', title: window.SERBIAN.titles.water_sort, smoke: 'water_sort_smoke', screenshot: true, offline: true, toddler: false,\n    route: 'game-water-sort', hubOrder: 14, hubGroup: 'games', back: 'water-sort-back', start: 'startWaterSort' },\n  { id: 'parent', path: 'pages/parent.html', category: 'parent', title: window.SERBIAN.titles.parent, smoke: null, screenshot: false, offline: true, toddler: false,
+  { id: 'water_sort', path: 'pages/water_sort.html', category: 'games', title: window.SERBIAN.titles.water_sort, smoke: 'water_sort_smoke', screenshot: true, offline: true, toddler: false,
+    route: 'game-water-sort', hubOrder: 14, hubGroup: 'games', back: 'water-sort-back', start: 'startWaterSort' },
+  { id: 'parent', path: 'pages/parent.html', category: 'parent', title: window.SERBIAN.titles.parent, smoke: null, screenshot: false, offline: true, toddler: false,
     route: 'game-parent', hubOrder: null, hubGroup: null, back: 'back-btn', start: null }
 ];

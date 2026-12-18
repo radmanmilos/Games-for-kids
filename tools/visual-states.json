@@ -137,4 +137,4 @@
     "PLAY": "(() => { const h=window.__waterSort; h.loadLevel(1,false); const s=h.state(); const i=s.tubes.findIndex(t=>t.length); if(i<0)return false; h.tap(i); return h.state().selected===i; })()",
     "WIN": "(() => { const h=window.__waterSort; h.loadLevel(1,false); return h.solveForReview()===true && h.state().won===true; })()"
   }
-}\n
+}

@@ -63,7 +63,9 @@
     tube.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
     var parts = Object.keys(counts).map(function (id) {
       var color = paletteEntry(id);
-      return counts[id] + ' слоја ' + color.name + ' боје';
+      var amount = counts[id];
+      var plural = amount === 1 ? 'слој' : (amount >= 2 && amount <= 4 ? 'слоја' : 'слојева');
+      return amount + ' ' + plural + ' ' + color.name + ' боје';
     });
     var top = paletteEntry(tube[tube.length - 1]);
     return 'Боца ' + (index + 1) + ', ' + parts.join(', ') + '. На врху је ' + top.name + ' боја.';
