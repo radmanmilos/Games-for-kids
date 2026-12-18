@@ -334,6 +334,7 @@ jobs:
       - name: Capture water-sort visual states
         run: |
           node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488
+          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488 --states=WATER_SORT_TILE
           node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488
           node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488 --states=INIT,PLAY,LEVEL_12,WIN
       - uses: actions/upload-artifact@v4
