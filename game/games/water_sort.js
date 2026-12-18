@@ -94,18 +94,83 @@
     return layer;
   }
 
+
+  function animatePour(from, to, color) {
+    if (!boardEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var source = boardEl.querySelector('.ws-tube[data-index="' + from + '"]');
+    var target = boardEl.querySelector('.ws-tube[data-index="' + to + '"]');
+    if (!source || !target) return;
+    source.classList.add('is-pouring');
+    target.classList.add('is-receiving');
+    var a = source.getBoundingClientRect();
+    var b = target.getBoundingClientRect();
+    var root = boardEl.getBoundingClientRect();
+    var x = a.left + a.width / 2 - root.left;
+    var y = a.top + a.height * .22 - root.top;
+    var dx = b.left + b.width / 2 - a.left - a.width / 2;
+    var dy = b.top + b.height * .26 - a.top - a.height * .22;
+    var stream = document.createElement('span');
+    stream.className = 'ws-pour-stream';
+    stream.style.left = x + 'px';
+    stream.style.top = y + 'px';
+    stream.style.width = Math.sqrt(dx * dx + dy * dy) + 'px';
+    stream.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
+    stream.style.setProperty('--ws-pour-color', paletteEntry(color).hex);
+    boardEl.appendChild(stream);
+    window.setTimeout(function () {
+      source.classList.remove('is-pouring');
+      target.classList.remove('is-receiving');
+      if (stream.parentNode) stream.parentNode.removeChild(stream);
+    }, 560);
+  }
+
+  function animateWrong(index) {
+    if (!boardEl) return;
+    var target = boardEl.querySelector('.ws-tube[data-index="' + index + '"]');
+    if (!target) return;
+    target.classList.remove('is-wrong');
+    void target.offsetWidth;
+    target.classList.add('is-wrong');
+    boardEl.classList.remove('ws-board--shake');
+    void boardEl.offsetWidth;
+    boardEl.classList.add('ws-board--shake');
+    window.setTimeout(function () {
+      target.classList.remove('is-wrong');
+      boardEl.classList.remove('ws-board--shake');
+    }, 430);
+  }
+
+  function animateWin() {
+    if (!boardEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var symbols = ['✦', '✧', '❀', '✿', '•', '✦', '✧', '❋'];
+    for (var i = 0; i < 18; i++) {
+      var spark = document.createElement('span');
+      spark.className = 'ws-win-spark';
+      spark.setAttribute('aria-hidden', 'true');
+      spark.textContent = symbols[i % symbols.length];
+      spark.style.left = (12 + (i * 37) % 76) + '%';
+      spark.style.top = (28 + (i * 19) % 42) + '%';
+      spark.style.animationDelay = (i % 6) * 35 + 'ms';
+      spark.style.color = i % 2 ? '#D89B43' : '#6DAD83';
+      boardEl.appendChild(spark);
+      window.setTimeout(function (node) {
+        return function () { if (node.parentNode) node.parentNode.removeChild(node); };
+      }(spark), 1150);
+    }
+  }
+
   function renderBoard(arrivingIndex) {
     boardEl.innerHTML = '';
     board.forEach(function (tube, index) {
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'ws-tube' + (selected === index ? ' is-selected' : '');
+      button.className = 'ws-tube' + (selected === index ? ' is-selected' : '') + (isCompleteTube(tube) ? ' is-complete' : '');
       button.dataset.index = String(index);
       button.setAttribute('aria-pressed', selected === index ? 'true' : 'false');
       button.setAttribute('aria-label', tubeLabel(index, tube));
       button.setAttribute('aria-describedby', 'ws-instruction');
       var vase = document.createElement('span');
-      vase.className = 'ws-vase';
+      vase.className = 'ws-vase' + (stage && stage.level % 4 === 0 && index === stage.colorCount + 1 ? ' ws-vase--flower' : (stage && stage.level % 3 === 0 && index % 4 === 1 ? ' ws-vase--bulb' : ''));
       vase.setAttribute('aria-hidden', 'true');
       var fill = document.createElement('span');
       fill.className = 'ws-vase-fill';
@@ -178,16 +243,20 @@
     }
 
     if (logic.canPour(board, selected, index)) {
+      var sourceIndex = selected;
       var result = logic.pour(board, selected, index);
       history.push(cloneBoard(board));
       board = result.tubes;
       selected = -1;
-      if (logic.isSolved(board, stage.colorCount)) finishStage();
+      var completed = logic.isSolved(board, stage.colorCount);
+      if (completed) finishStage();
       else {
         setFeedback('Лепо сипање!', 'good');
         if (window.popSound) window.popSound();
       }
       renderBoard(index);
+      animatePour(sourceIndex, index, result.color);
+      if (completed) animateWin();
       return;
     }
 
@@ -197,11 +266,13 @@
       selected = index;
       setFeedback('Изабрана је друга боца.', '');
       renderBoard();
+      animateWrong(index);
       return;
     }
     if (window.gentleMiss) window.gentleMiss();
     setFeedback('Овде нема довољно места. Пробај другу боцу.', 'soft');
     renderBoard();
+    animateWrong(index);
   }
 
   function undoMove() {
@@ -260,6 +331,7 @@
     setFeedback('Све боје су на свом месту!', 'good');
     writeSave(true);
     renderBoard();
+    animateWin();
     return true;
   }
 

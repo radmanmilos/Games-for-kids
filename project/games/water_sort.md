@@ -18,6 +18,12 @@ A calm Serbian-Cyrillic liquid-sorting puzzle set in a little glasshouse. The ch
 
 ## Accessibility and visual contract
 
+- Glass vases use curved silhouettes, layered optical highlights, rim reflections and soft depth; occasional levels introduce a flower-shaped vase silhouette.
+- Legal pours animate the source tilt, a coloured stream and a soft receiving-vase response; completed boards bloom with a restrained sparkle celebration.
+- Invalid destinations use a brief, gentle wobble/shake cue without removing progress.
+- Reduced-motion preferences disable decorative motion while preserving the same rules and feedback.
+
+
 - Each colour has both a distinct fill and a stable pattern/mark; colour is not the only cue.
 - Vases are native buttons with Serbian accessible labels and pressed state.
 - Tap interaction is the primary input; no drag is required.
@@ -32,6 +38,10 @@ A calm Serbian-Cyrillic liquid-sorting puzzle set in a little glasshouse. The ch
 - game/games/water_sort.js owns DOM rendering, tap selection, undo/restart/next, feedback and defensive local persistence.
 - game/pages/water_sort.html is standalone and loads only local shared/runtime scripts.
 - game/data/app-registry.js and game/index.html register the route and Games hub tile.
+
+## Verification
+
+The visual effects are presentation-only: they do not delay or alter the synchronous puzzle state, legal-move rules, deterministic stage generation or local save format.
 
 ## Verification
 
