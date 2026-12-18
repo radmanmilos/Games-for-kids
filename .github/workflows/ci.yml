@@ -13,7 +13,7 @@ name: CI
 #              push with no gate at all).
 on:
   push:
-    branches: [main, 'feature/little-adventure-island-expansion']
+    branches: [main, 'feature/little-adventure-island-expansion', 'feature/water-sort-garden']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -317,7 +317,7 @@ jobs:
   # ---------------------------------------------------------------------------
   visual_water_sort:
     name: Games hub + Башта боја visual review (4 viewports, INIT/PLAY/LEVEL_12/WIN)
-    if: ${{ needs.fast.result == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/water-sort-garden' && github.event.pull_request.head.repo.full_name == github.repository }}
+    if: ${{ needs.fast.result == 'success' && ((github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/water-sort-garden' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && github.ref_name == 'feature/water-sort-garden')) }}
     needs: [fast]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -345,8 +345,8 @@ jobs:
           retention-days: 14
 
   commit_water_sort_review:
-    name: Commit Башта боја screenshot captures (PR branch only)
-    if: ${{ needs.visual_water_sort.result == 'success' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+    name: Commit Башта боја screenshot captures (feature branch only)
+    if: ${{ needs.visual_water_sort.result == 'success' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && github.ref_name == 'feature/water-sort-garden')) }}
     needs: [visual_water_sort]
     runs-on: ubuntu-24.04
     permissions:
@@ -355,7 +355,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}
       - uses: actions/download-artifact@v4
         with:
           name: water-sort-visual-review
@@ -371,7 +371,7 @@ jobs:
           git add resources/General_reviews/Screenshot_Review
           if git diff --cached --quiet; then echo "No screenshot changes"; exit 0; fi
           git commit -m "docs(screenshots): add Башта боја review captures (task 488) [skip ci]"
-          git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
+          git push origin "HEAD:${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}"
 
   visual_hub:
     name: Petrin svet hub visual review (4 viewports, 3 surfaces)
