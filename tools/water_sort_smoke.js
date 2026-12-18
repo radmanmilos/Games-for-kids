@@ -26,6 +26,12 @@ const { checkRouteWired } = require('./route_contract.js');
       await h.evalv('(() => { const b=document.querySelector(".ws-tube"); return !!b && b.tagName === "BUTTON" && b.hasAttribute("aria-label") && b.hasAttribute("aria-pressed") && /Боца/.test(b.getAttribute("aria-label")); })()'));
     check('liquid segments expose non-colour patterns',
       await h.evalv('document.querySelectorAll(".ws-liquid[data-pattern]").length > 0'));
+    check('glass vases have layered depth and curved silhouettes',
+      await h.evalv('(() => { const v=document.querySelector(".ws-vase"); const c=getComputedStyle(v); return !!v && c.boxShadow !== "none" && c.borderRadius !== "0px"; })()'));
+    await h.evalv('window.__waterSort.loadLevel(12, false)');
+    check('late stages introduce the occasional flower-shaped glass vase',
+      await h.evalv('!!document.querySelector(".ws-vase--flower")'));
+    await h.evalv('window.__waterSort.loadLevel(1, false)');
     check('vase tap targets advertise touch-friendly interaction',
       await h.evalv('getComputedStyle(document.querySelector(".ws-tube")).touchAction === "manipulation"'));
 
@@ -43,6 +49,8 @@ const { checkRouteWired } = require('./route_contract.js');
       const moved = await state();
       check('tapping a legal destination performs one pour and records undo',
         moved.historyLength === 1 && moved.selected === -1 && JSON.stringify(moved.tubes) !== JSON.stringify(initial.tubes));
+      check('a legal pour plays its glass-stream and bottle feedback animation',
+        await h.evalv('!!document.querySelector(".ws-pour-stream") || !!document.querySelector(".ws-tube.is-pouring, .ws-tube.is-receiving")'));
       await h.evalv('document.getElementById("ws-undo").click()');
       const undone = await state();
       check('undo restores the exact previous board',
@@ -71,6 +79,8 @@ const { checkRouteWired } = require('./route_contract.js');
       const switched = await state();
       check('a mismatched tap never pours liquid and lets the child switch source',
         JSON.stringify(switched.tubes) === JSON.stringify(initial.tubes) && switched.selected === mismatch.to, JSON.stringify(switched));
+      check('a mismatched colour gives a brief bottle wobble cue',
+        await h.evalv('!!document.querySelector(".ws-tube.is-wrong")'));
     } else {
       check('mismatched-source switching has a testable mixed pair', false, 'no pair found');
     }
@@ -79,6 +89,8 @@ const { checkRouteWired } = require('./route_contract.js');
     const savedWin = JSON.parse(await h.evalv('localStorage.getItem("waterSortSave")'));
     check('completion is saved locally without a profile', savedWin.completed === true && savedWin.currentLevel === 1);
     check('the deterministic solution reaches the visible completion state', won === true && (await state()).won === true);
+    check('completion adds a small decorative sparkle celebration',
+      await h.evalv('document.querySelectorAll(".ws-win-spark").length > 0'));
     check('next-level control appears only after completion', await h.evalv('!document.getElementById("ws-next").hidden'));
     await h.evalv('document.getElementById("ws-next").click()');
     check('next-level advances from level 1 to level 2', (await state()).level === 2);
