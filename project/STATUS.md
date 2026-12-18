@@ -17,7 +17,7 @@ Completed the stale task-ledger reconciliation without changing game code:
 
 ## Verification limits
 
-This session used GitHub APIs; no local checkout or shell was available. Therefore `git status --short`, `node tools/archive_tasks.js`, `node tools/check_docs.js`, and local validation were not run. The archive/index changes were applied directly and will be checked by CI after push. No game code, manifest, or release assets were changed.
+This session used GitHub APIs; no local checkout or shell was available. Therefore `git status --short`, `node tools/archive_tasks.js`, `node tools/check_docs.js`, and local validation were not run. The archive/index changes were applied directly through GitHub tree APIs. No branch workflow run was returned after the documentation-only push, so the docs gate remains unverified. No game code, manifest, or release assets were changed.
 
 ## Next proposed work
 
