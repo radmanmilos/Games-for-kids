@@ -29,10 +29,10 @@ for (let level = 1; level <= logic.LEVELS; level++) {
     legal && logic.isSolved(board, expectedColors), 'solution moves=' + stage.solution.length);
 }
 
-const sample = [['red', 'blue', 'blue'], ['blue'], [], []];
+const sample = [['red', 'blue', 'blue'], ['blue', 'blue', 'blue'], [], []];
 const moved = logic.pour(sample, 0, 1);
-check('pour transfers only the contiguous top group into a matching top', !!moved && moved.moved === 1 && moved.tubes[0].join(',') === 'red,blue' && moved.tubes[1].join(',') === 'blue,blue');
-check('pour does not mutate the original board', sample[0].join(',') === 'red,blue,blue' && sample[1].join(',') === 'blue');
+check('pour transfers only the contiguous top group into a matching top', !!moved && moved.moved === 1 && moved.tubes[0].join(',') === 'red,blue' && moved.tubes[1].join(',') === 'blue,blue,blue,blue');
+check('pour does not mutate the original board', sample[0].join(',') === 'red,blue,blue' && sample[1].join(',') === 'blue,blue,blue');
 check('empty source is rejected', logic.pour([[], [], []], 0, 1) === null);
 check('same source and destination are rejected', logic.pour([['red'], []], 0, 0) === null);
 check('mismatched destination top is rejected', logic.pour([['red'], ['blue']], 0, 1) === null);
