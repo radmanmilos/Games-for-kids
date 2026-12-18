@@ -13,7 +13,7 @@ A calm Serbian-Cyrillic liquid-sorting puzzle set in a little glasshouse. The ch
 - Four units per colour and two empty vases in every starting board.
 - Undo, restart and sequential next-stage controls.
 - Invalid moves are gentle and never remove progress.
-- Local-only stage progress under the waterSortSave key; storage failures fall back to in-memory play.
+- Local-only stage progress under the waterSortSave key; a completed stage resumes at the next stage after reload. Storage failures fall back to in-memory play.
 - No timer, lives, score, ads, purchases, tracking, analytics, account or network service.
 
 ## Accessibility and visual contract

@@ -16,7 +16,7 @@ const { checkRouteWired } = require('./route_contract.js');
 
     await h.evalv('window.celebrate = function() {}; window.speech = { speak: function(){}, cancel: function(){} }; window.audioBuses.play = function() {}; window.audioBuses.speakWithDuck = function(t, cb){ if (cb) cb(); }; true');
     const state = async () => JSON.parse(await h.evalv('JSON.stringify(window.__waterSort.state())'));
-    const initial = await state();
+    await h.evalv('localStorage.removeItem("waterSortSave"); window.__waterSort.loadLevel(1, false)');\n    const initial = await state();
     check('level 1 starts with three colours and two empty vases',
       initial.level === 1 && initial.colorCount === 3 && initial.emptyCount === 2, JSON.stringify(initial));
     check('initial board is mixed and contains the expected seven vases',
@@ -78,7 +78,7 @@ const { checkRouteWired } = require('./route_contract.js');
     check('the deterministic solution reaches the visible completion state', won === true && (await state()).won === true);
     check('next-level control appears only after completion', await h.evalv('!document.getElementById("ws-next").hidden'));
     await h.evalv('document.getElementById("ws-next").click()');
-    check('next-level advances from level 1 to level 2', (await state()).level === 2);
+    check('next-level advances from level 1 to level 2', (await state()).level === 2);\n    await h.navigate('http://127.0.0.1:' + h.port + '/pages/water_sort.html');\n    await sleep(250);\n    check('the next stage resumes after a page reload', (await state()).level === 2);
 
     await h.evalv('window.__waterSort.loadLevel(12, false)');
     const viewports = [[390, 844], [844, 390], [820, 1180], [1180, 820]];

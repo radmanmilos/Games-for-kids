@@ -26,14 +26,14 @@
       if (!data || data.v !== 1) return null;
       return {
         currentLevel: logic.normalizeLevel(data.currentLevel),
-        furthestCompleted: Math.max(0, Math.min(logic.LEVELS, Math.floor(Number(data.furthestCompleted) || 0)))
+        furthestCompleted: Math.max(0, Math.min(logic.LEVELS, Math.floor(Number(data.furthestCompleted) || 0))),\n        completed: data.completed === true
       };
     } catch (_) {
       return null;
     }
   }
 
-  function writeSave() {
+  function writeSave(completed) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         v: 1,
@@ -277,7 +277,7 @@
     undoEl.addEventListener('click', undoMove);
     restartEl.addEventListener('click', restartLevel);
     nextEl.addEventListener('click', nextLevel);
-    loadLevel(currentLevel, false);
+    loadLevel(currentLevel, true);
     window.__waterSort = {
       state: snapshot,
       tap: tapTube,
