@@ -39,7 +39,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         v: 1,
         currentLevel: currentLevel,
-        furthestCompleted: furthestCompleted
+        furthestCompleted: furthestCompleted,
+        completed: completed === true
       }));
     } catch (_) { /* In-memory play remains complete when storage is unavailable. */ }
   }

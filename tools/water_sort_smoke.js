@@ -81,7 +81,10 @@ const { checkRouteWired } = require('./route_contract.js');
     check('the deterministic solution reaches the visible completion state', won === true && (await state()).won === true);
     check('next-level control appears only after completion', await h.evalv('!document.getElementById("ws-next").hidden'));
     await h.evalv('document.getElementById("ws-next").click()');
-    check('next-level advances from level 1 to level 2', (await state()).level === 2);\n    await h.navigate('http://127.0.0.1:' + h.port + '/pages/water_sort.html');\n    await sleep(250);\n    check('the next stage resumes after a page reload', (await state()).level === 2);
+    check('next-level advances from level 1 to level 2', (await state()).level === 2);
+    await h.navigate('http://127.0.0.1:' + h.port + '/pages/water_sort.html');
+    await sleep(250);
+    check('the next stage resumes after a page reload', (await state()).level === 2);
 
     await h.evalv('window.__waterSort.loadLevel(12, false)');
     const viewports = [[390, 844], [844, 390], [820, 1180], [1180, 820]];
