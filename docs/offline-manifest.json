@@ -1944,16 +1944,16 @@
     "size": 64676
   },
   "data/app-registry.js": {
-    "sha256": "f7f5d3fdd004a8a6396ca2457fcffc736d090f41c5100174b3d8a284df9a3316",
-    "size": 10251
+    "sha256": "695261abf4b2db5a88680056f8fcabdc591ab0838bd518c24e8b8672febcbb6f",
+    "size": 10555
   },
   "data/art-registry.js": {
     "sha256": "b746be54ac05a725e6efe8087afbc7b0e23ab33e81e6df874cb6adad7e5ce494",
     "size": 4544
   },
   "data/serbian.js": {
-    "sha256": "622dc894109955d9815ed28c1e4ee38b3568bad753150e203dda0c409ecb1fdd",
-    "size": 8877
+    "sha256": "14e65d2a24c88031899ba9d1b9b56175e4ce4a75fdb0b25881e72ebc031adf46",
+    "size": 8918
   },
   "games/adventure-modes.js": {
     "sha256": "611e50478c9581a00e58578697973a54e5abc2205ae88eee33ff2f6989e6ce70",
@@ -2127,12 +2127,20 @@
     "sha256": "78eccc1bff448a031673fd9c7a69b9fab116286123770533c344fc0340ce2e22",
     "size": 17659
   },
+  "games/water_sort-logic.js": {
+    "sha256": "ce7a426ddf220f752d6e805d4d4282f8a7d4cb7aa5f5636cfff46514b02175f0",
+    "size": 7649
+  },
+  "games/water_sort.js": {
+    "sha256": "f28907756b1e9badf71a4795987beae2c234bb011670feaeb8f06d3bfbf91853",
+    "size": 9804
+  },
   "index.html": {
-    "sha256": "395738fc0154d6220d679ea2601ed9ecf193e69a77319111008c7495f67ca77a",
-    "size": 31914
+    "sha256": "6efa7bcb0b80023e41ae977da18df09f778dd006e57b32c6f9741ae7490edc8c",
+    "size": 32021
   },
   "manifest.json": {
-    "sha256": "74b07ef3fd44085fc587d3afd2266629c9b1cc20c35ed693bd36421c58b608f3",
+    "sha256": "126fc923527d5b1e0e70a6844c9a825ba43fc0eb92776f75c275614005766204",
     "size": 621
   },
   "pages/animal_counting.html": {
@@ -2243,6 +2251,10 @@
     "sha256": "a5050803fa1943569855da74b1192d8086356433196d31dba300af988666e362",
     "size": 11040
   },
+  "pages/water_sort.html": {
+    "sha256": "99fb05e0308197fcf85d94463289e761bab07e538dc3ddc35a041531bae84e28",
+    "size": 10843
+  },
   "shared/accessibility.css": {
     "sha256": "0f4003e8e36802f811ab60049f0c6aef483795a723424f16fef649a5c34183ca",
     "size": 3580
@@ -2324,8 +2336,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "acc43c68ba5269e14c72702d8b82d42aee7a5aa3486be1e5bd156677e5e58acf",
-    "size": 19366
+    "sha256": "d770fa3646140bae327d8d85ececcdbc99a3434236d2e58c4e32ad5d35f73914",
+    "size": 19450
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
