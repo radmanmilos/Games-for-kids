@@ -2136,8 +2136,8 @@
     "size": 10011
   },
   "index.html": {
-    "sha256": "6efa7bcb0b80023e41ae977da18df09f778dd006e57b32c6f9741ae7490edc8c",
-    "size": 32021
+    "sha256": "24e24ca76acba8ce9096f541a6d98b3b176e4530aaf1ef02a1454ea6127ebd7b",
+    "size": 32078
   },
   "manifest.json": {
     "sha256": "126fc923527d5b1e0e70a6844c9a825ba43fc0eb92776f75c275614005766204",
@@ -2336,8 +2336,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "d770fa3646140bae327d8d85ececcdbc99a3434236d2e58c4e32ad5d35f73914",
-    "size": 19450
+    "sha256": "6e844cee52e4fb05752b3c093d81f4ab85f31fbfdefb2d14128e044929605a61",
+    "size": 19449
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
