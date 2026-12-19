@@ -12,9 +12,11 @@ for (let level = 1; level <= logic.LEVELS; level++) {
   const stage = logic.createStage(level);
   const again = logic.createStage(level);
   const expectedColors = logic.colorCountForLevel(level);
+  const goal = stage.goalBottle;
   check('level ' + level + ' uses the planned colour band', stage.colorCount === expectedColors);
   check('level ' + level + ' has two empty vases', stage.emptyCount === 2 && stage.tubes.filter(t => t.length === 0).length === 2);
-  check('level ' + level + ' begins mixed and unsolved', stage.mixedTubeCount >= 2 && !logic.isSolved(stage.tubes, expectedColors));
+  check('level ' + level + ' begins mixed and unsolved', stage.mixedTubeCount >= 2 && !logic.isSolved(stage.tubes, expectedColors, goal));
+  check('level ' + level + ' belongs to the correct illustrated garden chapter', stage.chapter && stage.chapter.id === logic.CHAPTERS[Math.floor((level - 1) / 4)].id);
   check('level ' + level + ' contains exactly four units of every colour',
     logic.PALETTE.slice(0, expectedColors).every(c => stage.tubes.reduce((n, t) => n + t.filter(x => x === c.id).length, 0) === logic.CAPACITY));
   check('level ' + level + ' has Serbian genitive palette labels', logic.PALETTE.slice(0, expectedColors).every(c => !!c.genitive));
@@ -22,12 +24,25 @@ for (let level = 1; level <= logic.LEVELS; level++) {
   let board = logic.cloneTubes(stage.tubes);
   let legal = true;
   for (const move of stage.solution) {
-    const result = logic.pour(board, move.from, move.to);
+    const result = logic.pour(board, move.from, move.to, goal);
     if (!result) { legal = false; break; }
     board = result.tubes;
   }
   check('level ' + level + ' recorded solution is legal and reaches the solved state',
-    legal && logic.isSolved(board, expectedColors), 'solution moves=' + stage.solution.length);
+    legal && logic.isSolved(board, expectedColors, goal), 'solution moves=' + stage.solution.length);
+}
+
+check('the expanded garden contains sixteen stages in four chapters', logic.LEVELS === 16 && logic.CHAPTERS.length === 4 && logic.CHAPTERS.every(c => c.end - c.start === 3));
+for (const level of [4, 8, 12, 16]) {
+  const stage = logic.createStage(level);
+  const goal = stage.goalBottle;
+  check('chapter finale ' + level + ' has a colour-locked flower bottle', !!goal && goal.tubeIndex === stage.colorCount && goal.color === logic.PALETTE[stage.colorCount - 1].id);
+  const wrong = stage.tubes.findIndex((tube, index) => index !== goal.tubeIndex && tube.length && tube[tube.length - 1] !== goal.color);
+  const matching = stage.tubes.findIndex((tube, index) => index !== goal.tubeIndex && tube.length && tube[tube.length - 1] === goal.color);
+  check('chapter finale ' + level + ' rejects a different colour from its flower bottle',
+    wrong >= 0 && !logic.canPour(stage.tubes, wrong, goal.tubeIndex, goal));
+  check('chapter finale ' + level + ' accepts the flower bottle colour',
+    matching >= 0 && logic.canPour(stage.tubes, matching, goal.tubeIndex, goal));
 }
 
 const sample = [['red', 'blue', 'blue'], ['blue', 'blue', 'blue'], [], []];
