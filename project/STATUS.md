@@ -33,7 +33,7 @@ PR workflow run [50488810821](https://github.com/radmanmilos/Games-for-kids/acti
 
 The final screenshot-artifact commit is `8a54beabf817d854aea73c894b55ce35c257d95b`; CodeQL JavaScript/TypeScript, Actions and Python analyses passed on that commit.
 
-Main-branch CI run [50495615387](https://github.com/radmanmilos/Games-for-kids/actions/runs/50495615387) was queued at the time of this status update; its result must be checked before claiming main-branch CI has passed.
+Main-branch CI run [50495615387](https://github.com/radmanmilos/Games-for-kids/actions/runs/50495615387) completed successfully on merge commit `e55dd599a3acdb3186db77d5f38fd41cbf0f83fb`. Follow-up documentation CI runs [50495646117](https://github.com/radmanmilos/Games-for-kids/actions/runs/50495646117) and [50495646967](https://github.com/radmanmilos/Games-for-kids/actions/runs/50495646967) also passed. Latest main-branch CodeQL/dynamic analysis [50496551395](https://github.com/radmanmilos/Games-for-kids/actions/runs/50496551395) passed on commit `391e59c73c3d9aee04794c6955436d76453905b6`.
 
 ## Remaining owner checks
 
