@@ -43,6 +43,15 @@ const { checkRouteWired } = require('./route_contract.js');
     await h.evalv('window.__waterSort.tap(' + wrongGoalSource + '); window.__waterSort.tap(' + goalState.goalBottle.tubeIndex + ')');
     check('offering the flower bottle another colour keeps the source selected and explains the rule',
       await h.evalv('window.__waterSort.state().selected === ' + wrongGoalSource + ' && /Цветни бокал прима само/.test(document.getElementById("ws-feedback").textContent)'));
+    await h.evalv('window.__waterSort.loadLevel(5, false)');
+    check('the butterfly greenhouse has a butterfly scene motif and amphora vase',
+      await h.evalv('getComputedStyle(document.querySelector(".ws-garden-motif--butterfly")).display === "block" && !!document.querySelector(".ws-vase--amphora")'));
+    await h.evalv('window.__waterSort.loadLevel(9, false)');
+    check('the moon pond has its moon scene motif and bulb vase',
+      await h.evalv('getComputedStyle(document.querySelector(".ws-garden-motif--moon")).display === "block" && !!document.querySelector(".ws-vase--bulb")'));
+    await h.evalv('window.__waterSort.loadLevel(13, false)');
+    check('the starflower garden has a star cluster and crystal vase',
+      await h.evalv('getComputedStyle(document.querySelector(".ws-garden-motif--stars")).display === "block" && !!document.querySelector(".ws-vase--crystal")'));
     await h.evalv('window.__waterSort.loadLevel(1, false)');
     await h.evalv('window.__waterSort.hint()');
     check('the free hint highlights a legal source and destination',
