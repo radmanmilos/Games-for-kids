@@ -6,12 +6,12 @@
   var LEVELS = 16;
   var BASE_SEED = 0x51A7;
   var PALETTE = [
-    { id: 'coral', name: 'корална', genitive: 'коралне', hex: '#E86D67', mark: '●', pattern: 'dots', markColor: '#FFFDF7' },
-    { id: 'amber', name: 'жута', genitive: 'жуте', hex: '#E9B44C', mark: '◆', pattern: 'diamonds', markColor: '#493C2A' },
-    { id: 'leaf', name: 'зелена', genitive: 'зелене', hex: '#68A879', mark: '✦', pattern: 'stars', markColor: '#FFFDF7' },
-    { id: 'sky', name: 'плава', genitive: 'плаве', hex: '#5CA6C9', mark: '≋', pattern: 'waves', markColor: '#FFFDF7' },
-    { id: 'iris', name: 'љубичаста', genitive: 'љубичасте', hex: '#8E7CC3', mark: '◉', pattern: 'rings', markColor: '#FFFDF7' },
-    { id: 'berry', name: 'ружичаста', genitive: 'ружичасте', hex: '#C86E9A', mark: '▲', pattern: 'stripes', markColor: '#FFFDF7' }
+    { id: 'coral', name: 'корална', genitive: 'коралне', accusative: 'коралну', hex: '#E86D67', mark: '●', pattern: 'dots', markColor: '#FFFDF7' },
+    { id: 'amber', name: 'жута', genitive: 'жуте', accusative: 'жуту', hex: '#E9B44C', mark: '◆', pattern: 'diamonds', markColor: '#493C2A' },
+    { id: 'leaf', name: 'зелена', genitive: 'зелене', accusative: 'зелену', hex: '#68A879', mark: '✦', pattern: 'stars', markColor: '#FFFDF7' },
+    { id: 'sky', name: 'плава', genitive: 'плаве', accusative: 'плаву', hex: '#5CA6C9', mark: '≋', pattern: 'waves', markColor: '#FFFDF7' },
+    { id: 'iris', name: 'љубичаста', genitive: 'љубичасте', accusative: 'љубичасту', hex: '#8E7CC3', mark: '◉', pattern: 'rings', markColor: '#FFFDF7' },
+    { id: 'berry', name: 'ружичаста', genitive: 'ружичасте', accusative: 'ружичасту', hex: '#C86E9A', mark: '▲', pattern: 'stripes', markColor: '#FFFDF7' }
   ];
   var CHAPTERS = [
     { id: 'meadow', name: 'Јутарња ливада', subtitle: 'Капи росе буде боје.', start: 1, end: 4 },
