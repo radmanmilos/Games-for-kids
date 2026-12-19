@@ -2128,19 +2128,19 @@
     "size": 17659
   },
   "games/water_sort-logic.js": {
-    "sha256": "2fb01955ec3cd24b4c4f750ae9972337dce4dfca4fff6971bd68dabe1f96512a",
-    "size": 7916
+    "sha256": "b810eb7e6f34734d09634d9f190da1537886573af455b06e4280253cbfd55a3b",
+    "size": 11243
   },
   "games/water_sort.js": {
-    "sha256": "bf110fa30a276c7ff95068eef685b67fd29e8c3d7463fa6f6febeec1462af5f9",
-    "size": 13251
+    "sha256": "f7017187b246bc4e70aab1eb500bbe6b61395e609f7676c31d5314ec643317db",
+    "size": 18701
   },
   "index.html": {
     "sha256": "24e24ca76acba8ce9096f541a6d98b3b176e4530aaf1ef02a1454ea6127ebd7b",
     "size": 32078
   },
   "manifest.json": {
-    "sha256": "33c23a258e853095b17ccc0f25b0351fad131ba37526e5560acc117dbed32158",
+    "sha256": "7f059f8b8912df237b0b04649f2101856cae0e96456f3ee7f735f202e7614ee7",
     "size": 622
   },
   "pages/animal_counting.html": {
@@ -2252,8 +2252,8 @@
     "size": 11040
   },
   "pages/water_sort.html": {
-    "sha256": "3ab54f8e6185c9dd7a0c997e725d4ce0d06d6a5abd6d74096f4a692349cb763e",
-    "size": 16661
+    "sha256": "7d587b00bfd6ffa1bb3ce5248912ec2f52c749389e65c54754d68d726fd90ff8",
+    "size": 29186
   },
   "shared/accessibility.css": {
     "sha256": "0f4003e8e36802f811ab60049f0c6aef483795a723424f16fef649a5c34183ca",

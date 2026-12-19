@@ -135,8 +135,14 @@
   "water_sort": {
     "INIT": "true",
     "PLAY": "(() => { const h=window.__waterSort; h.loadLevel(1,false); const s=h.state(); const i=s.tubes.findIndex(t=>t.length); if(i<0)return false; h.tap(i); return h.state().selected===i; })()",
+    "MEADOW": "(() => { const h=window.__waterSort; h.loadLevel(1,false); return document.body.dataset.wsTheme==='meadow'; })()",
+    "BUTTERFLY": "(() => { const h=window.__waterSort; h.loadLevel(5,false); return document.body.dataset.wsTheme==='butterfly'; })()",
+    "MOONPOND": "(() => { const h=window.__waterSort; h.loadLevel(9,false); return document.body.dataset.wsTheme==='moonpond'; })()",
+    "STARFLOWER": "(() => { const h=window.__waterSort; h.loadLevel(13,false); return document.body.dataset.wsTheme==='starflower'; })()",
     "WIN": "(() => { const h=window.__waterSort; h.loadLevel(1,false); return h.solveForReview()===true && h.state().won===true; })()",
-    "LEVEL_12": "(() => { const h=window.__waterSort; h.loadLevel(12,false); const s=h.state(); return s.level===12 && s.colorCount===6; })()"
+    "LEVEL_12": "(() => { const h=window.__waterSort; h.loadLevel(12,false); const s=h.state(); return s.level===12 && s.colorCount===5; })()",
+    "LEVEL_16": "(() => { const h=window.__waterSort; h.loadLevel(16,false); const s=h.state(); return s.level===16 && s.colorCount===6 && !!s.goalBottle; })()",
+    "GOAL_WIN": "(() => { const h=window.__waterSort; h.loadLevel(16,false); return h.solveForReview()===true && h.state().won===true && !!document.querySelector('.ws-tube.is-goal.is-complete .ws-vase--goal'); })()"
   },
   "hub-games": {
     "WATER_SORT_TILE": "(() => { const screen=document.querySelector('.screen.active'); const tile=document.querySelector('[data-go=\"game-water-sort\"]'); if(!screen||!tile)return false; screen.scrollTop=screen.scrollHeight; return !!tile; })()"

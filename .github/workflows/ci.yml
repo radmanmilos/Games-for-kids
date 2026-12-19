@@ -13,7 +13,7 @@ name: CI
 #              push with no gate at all).
 on:
   push:
-    branches: [main, 'feature/little-adventure-island-expansion', 'feature/water-sort-garden']
+    branches: [main, 'feature/little-adventure-island-expansion', 'feature/water-sort-garden', 'feature/water-sort-enchanted-gardens']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -316,8 +316,8 @@ jobs:
   # phone/tablet viewports for hub tasks 474 and 476.
   # ---------------------------------------------------------------------------
   visual_water_sort:
-    name: Games hub + Башта боја visual review (4 viewports, INIT/PLAY/LEVEL_12/WIN)
-    if: ${{ needs.fast.result == 'success' && ((github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/water-sort-garden' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && github.ref_name == 'feature/water-sort-garden')) }}
+    name: Games hub + Башта боја visual review (4 viewports, four garden chapters + goal + WIN)
+    if: ${{ needs.fast.result == 'success' && ((github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref, 'feature/water-sort-') && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && startsWith(github.ref_name, 'feature/water-sort-'))) }}
     needs: [fast]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -336,7 +336,7 @@ jobs:
           node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488
           node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488 --states=WATER_SORT_TILE
           node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488
-          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488 --states=INIT,PLAY,LEVEL_12,WIN
+          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488 --states=INIT,PLAY,MEADOW,BUTTERFLY,MOONPOND,STARFLOWER,LEVEL_16,WIN,GOAL_WIN
       - uses: actions/upload-artifact@v4
         with:
           name: water-sort-visual-review
@@ -346,7 +346,7 @@ jobs:
 
   commit_water_sort_review:
     name: Commit Башта боја screenshot captures (feature branch only)
-    if: ${{ needs.visual_water_sort.result == 'success' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && github.ref_name == 'feature/water-sort-garden')) }}
+    if: ${{ needs.visual_water_sort.result == 'success' && ((github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref, 'feature/water-sort-') && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && startsWith(github.ref_name, 'feature/water-sort-'))) }}
     needs: [visual_water_sort]
     runs-on: ubuntu-24.04
     permissions:

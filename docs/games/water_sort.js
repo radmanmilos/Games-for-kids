@@ -12,7 +12,7 @@
   var selected = -1;
   var won = false;
   var started = false;
-  var boardEl, levelEl, feedbackEl, undoEl, restartEl, nextEl;
+  var boardEl, levelEl, feedbackEl, undoEl, restartEl, nextEl, chapterEl, chapterSubtitleEl, progressEl, hintEl, winEl, hintTimer = 0;
 
   function cloneBoard(value) {
     return logic.cloneTubes(value);
@@ -105,23 +105,28 @@
     var a = source.getBoundingClientRect();
     var b = target.getBoundingClientRect();
     var root = boardEl.getBoundingClientRect();
-    var x = a.left + a.width / 2 - root.left;
-    var y = a.top + a.height * .22 - root.top;
-    var dx = b.left + b.width / 2 - a.left - a.width / 2;
-    var dy = b.top + b.height * .26 - a.top - a.height * .22;
-    var stream = document.createElement('span');
-    stream.className = 'ws-pour-stream';
-    stream.style.left = x + 'px';
-    stream.style.top = y + 'px';
-    stream.style.width = Math.sqrt(dx * dx + dy * dy) + 'px';
-    stream.style.transform = 'rotate(' + Math.atan2(dy, dx) + 'rad)';
-    stream.style.setProperty('--ws-pour-color', paletteEntry(color).hex);
-    boardEl.appendChild(stream);
+    var x1 = a.left + a.width * .56 - root.left;
+    var y1 = a.top + a.height * .20 - root.top;
+    var x2 = b.left + b.width * .50 - root.left;
+    var y2 = b.top + b.height * .28 - root.top;
+    var lift = Math.max(34, Math.min(92, Math.abs(x2 - x1) * .16));
+    var path = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    path.setAttribute('viewBox', '0 0 ' + Math.max(1, root.width) + ' ' + Math.max(1, root.height));
+    path.setAttribute('preserveAspectRatio', 'none');
+    path.classList.add('ws-pour-svg');
+    path.setAttribute('aria-hidden', 'true');
+    var curve = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    curve.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' Q ' + ((x1 + x2) / 2) + ' ' + (Math.min(y1, y2) - lift) + ' ' + x2 + ' ' + y2);
+    curve.setAttribute('pathLength', '100');
+    curve.setAttribute('stroke', paletteEntry(color).hex);
+    curve.setAttribute('class', 'ws-pour-curve');
+    path.appendChild(curve);
+    boardEl.appendChild(path);
     window.setTimeout(function () {
       source.classList.remove('is-pouring');
       target.classList.remove('is-receiving');
-      if (stream.parentNode) stream.parentNode.removeChild(stream);
-    }, 560);
+      if (path.parentNode) path.parentNode.removeChild(path);
+    }, 720);
   }
 
   function animateWrong(index) {
@@ -159,18 +164,63 @@
     }
   }
 
+  function showHint() {
+    var moves = logic.legalMoves(board, stage && stage.goalBottle);
+    if (!moves.length) {
+      setFeedback('Пробај да вратиш последњи потез или почни поново.', 'soft');
+      return;
+    }
+    moves.sort(function (a, b) {
+      var score = function (move) {
+        var target = board[move.to];
+        var source = board[move.from];
+        var top = source[source.length - 1];
+        var value = 0;
+        if (stage.goalBottle && move.to === stage.goalBottle.tubeIndex) value += 8;
+        if (target.length === 3 && target.every(function (id) { return id === top; })) value += 6;
+        if (target.length > 0) value += 2;
+        if (target.length === 0) value += 1;
+        return value;
+      };
+      return score(b) - score(a);
+    });
+    var move = moves[0];
+    var source = boardEl.querySelector('.ws-tube[data-index="' + move.from + '"]');
+    var target = boardEl.querySelector('.ws-tube[data-index="' + move.to + '"]');
+    if (hintTimer) window.clearTimeout(hintTimer);
+    boardEl.querySelectorAll('.is-hint-source,.is-hint-target').forEach(function (node) {
+      node.classList.remove('is-hint-source', 'is-hint-target');
+    });
+    if (source) source.classList.add('is-hint-source');
+    if (target) target.classList.add('is-hint-target');
+    setFeedback('Пробај да сипаш из боце ' + (move.from + 1) + ' у боцу ' + (move.to + 1) + '.', 'good');
+    hintTimer = window.setTimeout(function () {
+      if (source) source.classList.remove('is-hint-source');
+      if (target) target.classList.remove('is-hint-target');
+      hintTimer = 0;
+    }, 1900);
+  }
+
   function renderBoard(arrivingIndex) {
     boardEl.innerHTML = '';
     board.forEach(function (tube, index) {
+      var isGoal = !!(stage && stage.goalBottle && stage.goalBottle.tubeIndex === index);
       var button = document.createElement('button');
       button.type = 'button';
-      button.className = 'ws-tube' + (selected === index ? ' is-selected' : '') + (isCompleteTube(tube) ? ' is-complete' : '');
+      button.className = 'ws-tube' + (selected === index ? ' is-selected' : '') + (isCompleteTube(tube) ? ' is-complete' : '') + (isGoal ? ' is-goal' : '');
       button.dataset.index = String(index);
       button.setAttribute('aria-pressed', selected === index ? 'true' : 'false');
-      button.setAttribute('aria-label', tubeLabel(index, tube));
+      button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
       button.setAttribute('aria-describedby', 'ws-instruction');
       var vase = document.createElement('span');
-      vase.className = 'ws-vase' + (stage && stage.level % 4 === 0 && index === stage.colorCount + 1 ? ' ws-vase--flower' : (stage && stage.level % 3 === 0 && index % 4 === 1 ? ' ws-vase--bulb' : ''));
+      var silhouette = '';
+      if (isGoal) silhouette = ' ws-vase--goal ws-vase--flower';
+      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'butterfly') silhouette = ' ws-vase--amphora';
+      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'moonpond') silhouette = ' ws-vase--bulb';
+      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'starflower') silhouette = ' ws-vase--crystal';
+      else if (stage && stage.level % 3 === 0 && index % 4 === 1) silhouette = ' ws-vase--bulb';
+      vase.className = 'ws-vase' + silhouette;
+      if (isGoal) vase.style.setProperty('--ws-goal-color', paletteEntry(stage.goalBottle.color).hex);
       vase.setAttribute('aria-hidden', 'true');
       var fill = document.createElement('span');
       fill.className = 'ws-vase-fill';
@@ -179,6 +229,13 @@
       });
       vase.appendChild(fill);
       button.appendChild(vase);
+      if (isGoal) {
+        var goalBadge = document.createElement('span');
+        goalBadge.className = 'ws-goal-badge';
+        goalBadge.setAttribute('aria-hidden', 'true');
+        goalBadge.textContent = '✿';
+        button.appendChild(goalBadge);
+      }
       if (isCompleteTube(tube)) {
         var sprout = document.createElement('span');
         sprout.className = 'ws-sprout';
@@ -195,9 +252,27 @@
   function renderControls() {
     undoEl.disabled = history.length === 0;
     nextEl.hidden = !won;
-    nextEl.textContent = currentLevel >= logic.LEVELS ? '🌷 Поново од почетка' : '🌱 Следећи ниво';
-    nextEl.setAttribute('aria-label', currentLevel >= logic.LEVELS ? 'Поново од почетка' : 'Следећи ниво');
+    nextEl.textContent = currentLevel >= logic.LEVELS ? '🌷 Поново у башту' : '🌱 Следећи ниво';
+    nextEl.setAttribute('aria-label', currentLevel >= logic.LEVELS ? 'Поново у башту' : 'Следећи ниво');
     levelEl.textContent = 'Ниво ' + currentLevel + ' од ' + logic.LEVELS;
+    chapterEl.textContent = stage.chapter.name;
+    chapterSubtitleEl.textContent = stage.chapter.subtitle;
+    chapterEl.dataset.theme = stage.chapter.id;
+    progressEl.setAttribute('aria-label', 'Ниво ' + currentLevel + ' од ' + logic.LEVELS + ', завршено ' + furthestCompleted + ' нивоа.');
+    progressEl.innerHTML = '';
+    for (var i = 1; i <= logic.LEVELS; i++) {
+      var dot = document.createElement('span');
+      dot.className = 'ws-progress-dot' + (i < currentLevel || i <= furthestCompleted ? ' is-done' : '') + (i === currentLevel ? ' is-current' : '');
+      dot.setAttribute('aria-hidden', 'true');
+      progressEl.appendChild(dot);
+    }
+    hintEl.disabled = won;
+    winEl.hidden = !won;
+    if (won) {
+      winEl.textContent = currentLevel % 4 === 0
+        ? 'Цветни бокал је процветао! Башта је пуна светлости.'
+        : 'Све боје су пронашле свој дом!';
+    }
   }
 
   function loadLevel(level, persist) {
@@ -208,7 +283,11 @@
     history = [];
     selected = -1;
     won = false;
-    setFeedback('Додирни боцу, па изабери где ћеш сипати.', '');
+    document.body.dataset.wsTheme = stage.chapter.id;
+    chapterEl.textContent = stage.chapter.name;
+    chapterEl.dataset.theme = stage.chapter.id;
+    if (hintTimer) window.clearTimeout(hintTimer);
+    setFeedback(stage.goalBottle ? 'Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : 'Додирни боцу, па изабери где ћеш сипати.', '');
     renderBoard();
     if (persist !== false) writeSave();
   }
@@ -242,13 +321,13 @@
       return;
     }
 
-    if (logic.canPour(board, selected, index)) {
+    if (logic.canPour(board, selected, index, stage.goalBottle)) {
       var sourceIndex = selected;
-      var result = logic.pour(board, selected, index);
+      var result = logic.pour(board, selected, index, stage.goalBottle);
       history.push(cloneBoard(board));
       board = result.tubes;
       selected = -1;
-      var completed = logic.isSolved(board, stage.colorCount);
+      var completed = logic.isSolved(board, stage.colorCount, stage.goalBottle);
       if (completed) finishStage();
       else {
         setFeedback('Лепо сипање!', 'good');
@@ -262,6 +341,12 @@
 
     var source = board[selected];
     var target = board[index];
+    if (stage.goalBottle && index === stage.goalBottle.tubeIndex && source.length && source[source.length - 1] !== stage.goalBottle.color) {
+      if (window.gentleMiss) window.gentleMiss();
+      setFeedback('Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.', 'soft');
+      animateWrong(index);
+      return;
+    }
     if (target.length && source.length && target[target.length - 1] !== source[source.length - 1]) {
       selected = index;
       setFeedback('Изабрана је друга боца.', '');
@@ -304,6 +389,8 @@
     return {
       level: currentLevel,
       colorCount: stage ? stage.colorCount : 0,
+      chapter: stage ? stage.chapter.id : null,
+      goalBottle: stage && stage.goalBottle ? { tubeIndex: stage.goalBottle.tubeIndex, color: stage.goalBottle.color } : null,
       tubes: cloneBoard(board),
       selected: selected,
       won: won,
@@ -318,11 +405,11 @@
     if (!stage) return false;
     var solved = cloneBoard(stage.tubes);
     for (var i = 0; i < stage.solution.length; i++) {
-      var result = logic.pour(solved, stage.solution[i].from, stage.solution[i].to);
+      var result = logic.pour(solved, stage.solution[i].from, stage.solution[i].to, stage.goalBottle);
       if (!result) return false;
       solved = result.tubes;
     }
-    if (!logic.isSolved(solved, stage.colorCount)) return false;
+    if (!logic.isSolved(solved, stage.colorCount, stage.goalBottle)) return false;
     board = solved;
     selected = -1;
     history = [];
@@ -344,6 +431,11 @@
     undoEl = document.getElementById('ws-undo');
     restartEl = document.getElementById('ws-restart');
     nextEl = document.getElementById('ws-next');
+    chapterEl = document.getElementById('ws-chapter');
+    chapterSubtitleEl = document.getElementById('ws-chapter-subtitle');
+    progressEl = document.getElementById('ws-progress');
+    hintEl = document.getElementById('ws-hint');
+    winEl = document.getElementById('ws-win');
     var saved = readSave();
     if (saved) {
       currentLevel = saved.completed ? (saved.currentLevel >= logic.LEVELS ? 1 : saved.currentLevel + 1) : saved.currentLevel;
@@ -352,6 +444,7 @@
     undoEl.addEventListener('click', undoMove);
     restartEl.addEventListener('click', restartLevel);
     nextEl.addEventListener('click', nextLevel);
+    hintEl.addEventListener('click', showHint);
     loadLevel(currentLevel, true);
     window.__waterSort = {
       state: snapshot,
@@ -361,7 +454,8 @@
       next: nextLevel,
       loadLevel: loadLevel,
       solveForReview: solveForReview,
-      solution: function () { return stage ? stage.solution.map(function (m) { return { from: m.from, to: m.to }; }) : []; }
+      solution: function () { return stage ? stage.solution.map(function (m) { return { from: m.from, to: m.to }; }) : []; },
+      hint: showHint
     };
   }
 
