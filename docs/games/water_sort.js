@@ -222,14 +222,14 @@
         fill.appendChild(makeLiquid(id, arrivingIndex === index && layerIndex === tube.length - 1));
       });
       vase.appendChild(fill);
+      button.appendChild(vase);
       if (isGoal) {
         var goalBadge = document.createElement('span');
         goalBadge.className = 'ws-goal-badge';
         goalBadge.setAttribute('aria-hidden', 'true');
         goalBadge.textContent = '✿';
-        vase.appendChild(goalBadge);
+        button.appendChild(goalBadge);
       }
-      button.appendChild(vase);
       if (isCompleteTube(tube)) {
         var sprout = document.createElement('span');
         sprout.className = 'ws-sprout';
