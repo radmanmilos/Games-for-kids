@@ -210,7 +210,7 @@
       button.className = 'ws-tube' + (selected === index ? ' is-selected' : '') + (isCompleteTube(tube) ? ' is-complete' : '') + (isGoal ? ' is-goal' : '');
       button.dataset.index = String(index);
       button.setAttribute('aria-pressed', selected === index ? 'true' : 'false');
-      button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Цветни цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).genitive + ' боју.' : ''));
+      button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
       button.setAttribute('aria-describedby', 'ws-instruction');
       var vase = document.createElement('span');
       vase.className = 'ws-vase' + (isGoal ? ' ws-vase--goal ws-vase--flower' : (stage && stage.level % 3 === 0 && index % 4 === 1 ? ' ws-vase--bulb' : ''));
@@ -252,6 +252,7 @@
     chapterEl.textContent = stage.chapter.name;
     chapterSubtitleEl.textContent = stage.chapter.subtitle;
     chapterEl.dataset.theme = stage.chapter.id;
+    progressEl.setAttribute('aria-label', 'Ниво ' + currentLevel + ' од ' + logic.LEVELS + ', завршено ' + furthestCompleted + ' нивоа.');
     progressEl.innerHTML = '';
     for (var i = 1; i <= logic.LEVELS; i++) {
       var dot = document.createElement('span');
@@ -280,7 +281,7 @@
     chapterEl.textContent = stage.chapter.name;
     chapterEl.dataset.theme = stage.chapter.id;
     if (hintTimer) window.clearTimeout(hintTimer);
-    setFeedback(stage.goalBottle ? 'Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).genitive + ' боју.' : 'Додирни боцу, па изабери где ћеш сипати.', '');
+    setFeedback(stage.goalBottle ? 'Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : 'Додирни боцу, па изабери где ћеш сипати.', '');
     renderBoard();
     if (persist !== false) writeSave();
   }
