@@ -28,9 +28,24 @@ const { checkRouteWired } = require('./route_contract.js');
       await h.evalv('document.querySelectorAll(".ws-liquid[data-pattern]").length > 0'));
     check('glass vases have layered depth and curved silhouettes',
       await h.evalv('(() => { const v=document.querySelector(".ws-vase"); const c=getComputedStyle(v); return !!v && c.boxShadow !== "none" && c.borderRadius !== "0px"; })()'));
-    await h.evalv('window.__waterSort.loadLevel(12, false)');
-    check('late stages introduce the occasional flower-shaped glass vase',
-      await h.evalv('!!document.querySelector(".ws-vase--flower")'));
+    await h.evalv('window.__waterSort.loadLevel(16, false)');
+    check('the final garden chapter has six colours and a flower-shaped goal vase',
+      await h.evalv('window.__waterSort.state().level === 16 && window.__waterSort.state().colorCount === 6 && !!document.querySelector(".ws-vase--goal.ws-vase--flower") && !!document.querySelector(".ws-goal-badge")'));
+    check('four garden themes are represented by the chapter metadata',
+      await h.evalv('window.waterSortLogic.CHAPTERS.map(c=>c.id).join(",") === "meadow,butterfly,moonpond,starflower"'));
+    check('chapter scenery follows the current level theme',
+      await h.evalv('document.body.dataset.wsTheme === "starflower" && document.getElementById("ws-chapter").textContent === "Врт звезданог цвећа"'));
+    const goalState = await state();
+    const wrongGoalSource = goalState.tubes.findIndex((tube,index)=>index !== goalState.goalBottle.tubeIndex && tube.length && tube[tube.length-1] !== goalState.goalBottle.color);
+    const matchingGoalSource = goalState.tubes.findIndex((tube,index)=>index !== goalState.goalBottle.tubeIndex && tube.length && tube[tube.length-1] === goalState.goalBottle.color);
+    check('the flower goal bottle rejects a different colour', wrongGoalSource >= 0 && await h.evalv('window.waterSortLogic.canPour(window.__waterSort.state().tubes,' + wrongGoalSource + ',' + goalState.goalBottle.tubeIndex + ',window.__waterSort.state().goalBottle) === false'));
+    check('the flower goal bottle accepts its marked colour', matchingGoalSource >= 0 && await h.evalv('window.waterSortLogic.canPour(window.__waterSort.state().tubes,' + matchingGoalSource + ',' + goalState.goalBottle.tubeIndex + ',window.__waterSort.state().goalBottle) === true'));
+    await h.evalv('window.__waterSort.loadLevel(1, false)');
+    await h.evalv('window.__waterSort.hint()');
+    check('the free hint highlights a legal source and destination',
+      await h.evalv('!!document.querySelector(".ws-tube.is-hint-source") && !!document.querySelector(".ws-tube.is-hint-target") && /Пробај да сипаш/.test(document.getElementById("ws-feedback").textContent)'));
+    check('the garden progress trail contains all sixteen stages',
+      await h.evalv('document.querySelectorAll(".ws-progress-dot").length === 16'));
     await h.evalv('window.__waterSort.loadLevel(1, false)');
     check('vase tap targets advertise touch-friendly interaction',
       await h.evalv('getComputedStyle(document.querySelector(".ws-tube")).touchAction === "manipulation"'));
@@ -103,7 +118,7 @@ const { checkRouteWired } = require('./route_contract.js');
       if (!resumedReady) await sleep(100);
     }
     check('the next stage resumes after a page reload', resumedReady && (await state()).level === 2);
-    await h.evalv('window.__waterSort.loadLevel(12, false)');
+    await h.evalv('window.__waterSort.loadLevel(16, false)');
     const viewports = [[390, 844], [844, 390], [820, 1180], [1180, 820]];
     for (const size of viewports) {
       await h.c.send('Emulation.setDeviceMetricsOverride', { width: size[0], height: size[1], deviceScaleFactor: 1, mobile: false });
