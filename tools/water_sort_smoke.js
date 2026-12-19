@@ -40,6 +40,9 @@ const { checkRouteWired } = require('./route_contract.js');
     const matchingGoalSource = goalState.tubes.findIndex((tube,index)=>index !== goalState.goalBottle.tubeIndex && tube.length && tube[tube.length-1] === goalState.goalBottle.color);
     check('the flower goal bottle rejects a different colour', wrongGoalSource >= 0 && await h.evalv('window.waterSortLogic.canPour(window.__waterSort.state().tubes,' + wrongGoalSource + ',' + goalState.goalBottle.tubeIndex + ',window.__waterSort.state().goalBottle) === false'));
     check('the flower goal bottle accepts its marked colour', matchingGoalSource >= 0 && await h.evalv('window.waterSortLogic.canPour(window.__waterSort.state().tubes,' + matchingGoalSource + ',' + goalState.goalBottle.tubeIndex + ',window.__waterSort.state().goalBottle) === true'));
+    await h.evalv('window.__waterSort.tap(' + wrongGoalSource + '); window.__waterSort.tap(' + goalState.goalBottle.tubeIndex + ')');
+    check('offering the flower bottle another colour keeps the source selected and explains the rule',
+      await h.evalv('window.__waterSort.state().selected === ' + wrongGoalSource + ' && /Цветни бокал прима само/.test(document.getElementById("ws-feedback").textContent)'));
     await h.evalv('window.__waterSort.loadLevel(1, false)');
     await h.evalv('window.__waterSort.hint()');
     check('the free hint highlights a legal source and destination',
