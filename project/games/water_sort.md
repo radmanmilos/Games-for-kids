@@ -47,4 +47,4 @@ Run:
 - node tools/check_fast.js
 - node tools/check_release.js (before release readiness)
 
-The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN states at 390×844, 844×390, 820×1180 and 1180×820. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
+The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
