@@ -142,25 +142,50 @@
       seed = seed >>> 0;
       var random = makeRandom(seed);
       var tubes = [];
-      for (var c = 0; c < colors; c++) tubes.push([PALETTE[c].id, PALETTE[c].id, PALETTE[c].id, PALETTE[c].id]);
-      for (var empty = 0; empty < 4; empty++) tubes.push([]);
       var reverseMoves = [];
       var donors = [];
-      for (var d = 0; d < colors; d++) donors.push(d);
 
-      /* The finale's flower bottle starts with its own colour and rejects every other one. */
-      for (var first = 0; first < 2; first++) {
-        var donorPick = first === 0 && goalBottle
-          ? donors.indexOf(colors - 1)
-          : Math.floor(random() * donors.length);
-        if (donorPick < 0) throw new Error('Missing goal-colour donor for stage ' + level);
-        var donor = donors.splice(donorPick, 1)[0];
+      if (goalBottle) {
+        /* In the solved board the flower bottle owns all four units of its colour.
+           Scrambling first pours some of those units into a neighbouring empty vase. */
+        for (var c = 0; c < colors - 1; c++) {
+          tubes.push([PALETTE[c].id, PALETTE[c].id, PALETTE[c].id, PALETTE[c].id]);
+          donors.push(c);
+        }
+        tubes.push([]);
+        tubes.push([goalBottle.color, goalBottle.color, goalBottle.color, goalBottle.color]);
+        for (var reserve = 0; reserve < 3; reserve++) tubes.push([]);
+
+        var goalAmount = 1 + Math.floor(random() * 3);
+        for (var goalPop = 0; goalPop < goalAmount; goalPop++) tubes[goalBottle.tubeIndex].pop();
+        for (var goalPush = 0; goalPush < goalAmount; goalPush++) tubes[goalBottle.tubeIndex - 1].push(goalBottle.color);
+        reverseMoves.push({ from: goalBottle.tubeIndex - 1, to: goalBottle.tubeIndex });
+
+        var donor = donors.splice(Math.floor(random() * donors.length), 1)[0];
         var amount = 1 + Math.floor(random() * 3);
         var color = tubes[donor][tubes[donor].length - 1];
         for (var unit = 0; unit < amount; unit++) tubes[donor].pop();
-        var target = colors + first;
-        for (var add = 0; add < amount; add++) tubes[target].push(color);
-        reverseMoves.push({ from: target, to: donor });
+        for (var add = 0; add < amount; add++) tubes[colors + 1].push(color);
+        reverseMoves.push({ from: colors + 1, to: donor });
+      } else {
+        for (var c = 0; c < colors; c++) {
+          tubes.push([PALETTE[c].id, PALETTE[c].id, PALETTE[c].id, PALETTE[c].id]);
+          donors.push(c);
+        }
+        for (var empty = 0; empty < 4; empty++) tubes.push([]);
+
+        /* Consume two working empties with partial, reversible transfers.
+           Two additional empty vases remain available throughout play. */
+        for (var first = 0; first < 2; first++) {
+          var donorPick = Math.floor(random() * donors.length);
+          var donor = donors.splice(donorPick, 1)[0];
+          var amount = 1 + Math.floor(random() * 3);
+          var color = tubes[donor][tubes[donor].length - 1];
+          for (var unit = 0; unit < amount; unit++) tubes[donor].pop();
+          var target = colors + first;
+          for (var add = 0; add < amount; add++) tubes[target].push(color);
+          reverseMoves.push({ from: target, to: donor });
+        }
       }
 
       for (var step = 0; step < desiredMoves; step++) {
