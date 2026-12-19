@@ -3,7 +3,7 @@
 **Registry id:** water_sort  
 **Route:** game-water-sort  
 **Page:** game/pages/water_sort.html  
-**Status:** Playful glasshouse visual redesign in progress on `feature/water-sort-playful-visuals`; automated validation and owner visual review pending.
+**Status:** Playful glasshouse visual redesign merged to `main` in PR #37 (release 4.0.12); automated validation and four-viewport visual review passed. Physical Android-tablet and real-child playtesting remain owner checks.
 
 ## Player contract
 
@@ -11,7 +11,7 @@ A child-friendly liquid-sorting puzzle set inside a changing magical glasshouse.
 
 - 16 deterministic stages in four themed chapters: Јутарња ливада, Стакленик лептира, Месечев рибњак and Врт звезданог цвећа.
 - Four units per colour; 3, 4, 5 and 6 colours across the four chapter bands.
-- The final stage of each chapter introduces a flower-goal vase that accepts only its marked colour.
+- The final stage of each chapter introduces a cat-shaped goal vase that accepts only its marked colour.
 - A free hint highlights a legal source and destination; it does not consume currency or progress.
 - Undo, restart and sequential next-stage controls.
 - Invalid moves are gentle and never remove progress.
@@ -34,7 +34,7 @@ A child-friendly liquid-sorting puzzle set inside a changing magical glasshouse.
 
 ## Runtime architecture
 
-- game/games/water_sort-logic.js owns capacity, legal pours, flower-goal rules, solved-state detection and seeded stage generation.
+- game/games/water_sort-logic.js owns capacity, legal pours, cat-goal rules, solved-state detection and seeded stage generation.
 - Every generated stage carries a deterministic legal solution sequence. The logic smoke replays it under the stage's goal-vase rule to prove solvability.
 - game/games/water_sort.js owns DOM rendering, tap selection, hints, undo/restart/next, feedback and defensive local persistence.
 - game/pages/water_sort.html contains the local illustrated chapter presentation and loads only local shared/runtime scripts.
@@ -48,4 +48,4 @@ Run:
 - node tools/check_fast.js
 - node tools/check_release.js (before release readiness)
 
-The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. The playful composition, glass contrast, cat goal vessel and pour motion require fresh four-viewport screenshot review. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
+The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. The playful composition, glass contrast, cat goal vessel and pour motion were reviewed in the four-viewport screenshot run for PR #37. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
