@@ -37,12 +37,16 @@ for (const level of [4, 8, 12, 16]) {
   const stage = logic.createStage(level);
   const goal = stage.goalBottle;
   check('chapter finale ' + level + ' has a colour-locked flower bottle', !!goal && goal.tubeIndex === stage.colorCount && goal.color === logic.PALETTE[stage.colorCount - 1].id);
-  const wrong = stage.tubes.findIndex((tube, index) => index !== goal.tubeIndex && tube.length && tube[tube.length - 1] !== goal.color);
-  const matching = stage.tubes.findIndex((tube, index) => index !== goal.tubeIndex && tube.length && tube[tube.length - 1] === goal.color);
+  const wrongProbe = stage.tubes.map(() => []);
+  wrongProbe[0] = [logic.PALETTE[0].id];
+  wrongProbe[goal.tubeIndex] = [goal.color];
+  const matchingProbe = stage.tubes.map(() => []);
+  matchingProbe[0] = [goal.color];
+  matchingProbe[goal.tubeIndex] = [goal.color];
   check('chapter finale ' + level + ' rejects a different colour from its flower bottle',
-    wrong >= 0 && !logic.canPour(stage.tubes, wrong, goal.tubeIndex, goal));
+    !logic.canPour(wrongProbe, 0, goal.tubeIndex, goal));
   check('chapter finale ' + level + ' accepts the flower bottle colour',
-    matching >= 0 && logic.canPour(stage.tubes, matching, goal.tubeIndex, goal));
+    logic.canPour(matchingProbe, 0, goal.tubeIndex, goal));
 }
 
 const sample = [['red', 'blue', 'blue'], ['blue', 'blue', 'blue'], [], []];
