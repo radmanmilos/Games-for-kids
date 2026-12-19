@@ -451,6 +451,95 @@
     @keyframes ws-motif-float { from { translate: 0 8px; rotate: -3deg; } to { translate: 0 -5px; rotate: 3deg; } }
     @media (prefers-reduced-motion: reduce) { .ws-garden-motif { animation: none !important; } }
 
+
+    /* Task 489 — one bold garden canvas, smaller glass vessels and a playful scattered rhythm. */
+    body[data-ws-theme="meadow"] { --ws-sky:#b8d8d2; --ws-haze:#9fc8bd; --ws-ground:#7da995; --ws-hill-light:#9bc5a4; --ws-hill:#5c9277; }
+    body[data-ws-theme="butterfly"] { --ws-sky:#b9d6e8; --ws-haze:#b5c9df; --ws-ground:#8eabc4; --ws-hill-light:#a6c3d4; --ws-hill:#668aa8; }
+    body[data-ws-theme="moonpond"] { --ws-sky:#243653; --ws-haze:#344d6c; --ws-ground:#526b83; --ws-hill-light:#68839a; --ws-hill:#405e75; }
+    body[data-ws-theme="starflower"] { --ws-sky:#382c55; --ws-haze:#51436f; --ws-ground:#78678f; --ws-hill-light:#9783ad; --ws-hill:#645477; }
+    #ws-board {
+      width: min(100%, 900px);
+      gap: clamp(9px, 1.45vw, 19px) clamp(7px, 1.05vw, 15px);
+      padding: clamp(8px, 1.4vh, 16px) 3px;
+      align-content: center;
+    }
+    .ws-tube {
+      flex: 0 0 clamp(54px, 6.5vw, 70px);
+      max-width: 70px;
+      padding: 9px 0 11px;
+      transform: translateY(var(--ws-drift, 0px)) rotate(var(--ws-lean, 0deg));
+      transition: transform .22s cubic-bezier(.2,.8,.2,1), filter .22s ease;
+    }
+    .ws-tube:nth-child(4n+1) { --ws-drift: 5px; --ws-lean: -3deg; }
+    .ws-tube:nth-child(4n+2) { --ws-drift: -5px; --ws-lean: 2deg; }
+    .ws-tube:nth-child(4n+3) { --ws-drift: 2px; --ws-lean: 3deg; }
+    .ws-tube:nth-child(4n) { --ws-drift: -2px; --ws-lean: -2deg; }
+    .ws-tube.is-selected {
+      transform: translateY(-10px) rotate(0deg) scale(1.045);
+      filter: drop-shadow(0 8px 10px rgba(24,43,55,.2));
+    }
+    .ws-vase {
+      width: min(100%, 70px);
+      height: clamp(118px, 19.2vh, 174px);
+      border: 2px solid rgba(255,255,255,.98);
+      border-top-width: 7px;
+      outline: 1px solid rgba(31,48,62,.42);
+      outline-offset: -1px;
+      background:
+        linear-gradient(100deg, rgba(255,255,255,.88), rgba(255,255,255,.13) 17%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.24) 72%, rgba(255,255,255,.82)),
+        linear-gradient(180deg, rgba(255,255,255,.32), rgba(222,242,247,.12));
+      box-shadow:
+        inset 6px 0 9px rgba(255,255,255,.92),
+        inset -6px 0 10px rgba(28,49,65,.2),
+        inset 0 -8px 12px rgba(28,49,65,.12),
+        0 9px 15px rgba(24,43,55,.24),
+        0 1px 0 rgba(255,255,255,.9);
+    }
+    .ws-vase::before { background: linear-gradient(180deg, #fff, rgba(255,255,255,.12)); opacity: .95; }
+    .ws-vase::after { background: linear-gradient(180deg, #fff, rgba(207,232,239,.7)); }
+    .ws-vase-fill { inset: 10px 4px 6px; }
+    .ws-liquid { filter: saturate(1.12); }
+    .ws-vase--goal-animal {
+      clip-path: polygon(7% 16%, 24% 16%, 35% 0, 50% 13%, 65% 0, 76% 16%, 93% 16%, 100% 100%, 0 100%);
+      border-radius: 16px 16px 28px 28px;
+    }
+    .ws-vase--goal-animal .ws-vase-fill { inset: 22px 5px 6px; border-radius: 8px 8px 20px 20px; }
+    .ws-goal-badge {
+      top: -21px; width: 31px; height: 31px; font-size: 19px;
+      background: #f0bd69; color: #4a3b55;
+      box-shadow: 0 2px 0 rgba(76,53,42,.24), 0 4px 9px rgba(20,35,48,.2);
+    }
+    .ws-tube.is-pouring {
+      z-index: 9;
+      animation: ws-source-lift .78s cubic-bezier(.2,.78,.2,1);
+      transform-origin: 50% 82%;
+    }
+    .ws-tube.is-pouring .ws-vase { animation: ws-source-tilt .78s cubic-bezier(.2,.78,.2,1); transform-origin: 50% 88%; }
+    .ws-tube.is-receiving .ws-vase { animation: ws-catch-pour .55s ease-out; }
+    .ws-pour-curve { stroke-width: 10; filter: drop-shadow(0 0 6px rgba(255,255,255,.96)); }
+    @keyframes ws-source-lift {
+      0%,100% { translate: 0 0; }
+      18%,70% { translate: 0 -17px; }
+    }
+    @keyframes ws-source-tilt {
+      0%,100% { rotate: 0deg; }
+      22%,66% { rotate: 24deg; }
+    }
+    @media (min-width: 700px) and (max-width: 900px) and (orientation: portrait) {
+      #ws-board { max-width: 430px; }
+      .ws-tube { flex-basis: 62px; }
+      .ws-vase { width: 62px; height: clamp(118px, 17vh, 166px); }
+    }
+    @media (max-height: 560px) {
+      #ws-board { gap: 5px 9px; }
+      .ws-tube { flex-basis: clamp(46px, 5.8vw, 58px); padding: 4px 0 6px; }
+      .ws-vase { width: min(100%, 58px); height: clamp(96px, 24vh, 126px); }
+      .ws-vase--goal-animal .ws-vase-fill { inset: 19px 4px 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ws-tube.is-pouring, .ws-tube.is-pouring .ws-vase { animation: none !important; }
+    }
+
   </style>
 </head>
 <body>
