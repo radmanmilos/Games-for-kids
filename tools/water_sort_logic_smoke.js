@@ -19,7 +19,7 @@ for (let level = 1; level <= logic.LEVELS; level++) {
   check('level ' + level + ' belongs to the correct illustrated garden chapter', stage.chapter && stage.chapter.id === logic.CHAPTERS[Math.floor((level - 1) / 4)].id);
   check('level ' + level + ' contains exactly four units of every colour',
     logic.PALETTE.slice(0, expectedColors).every(c => stage.tubes.reduce((n, t) => n + t.filter(x => x === c.id).length, 0) === logic.CAPACITY));
-  check('level ' + level + ' has Serbian genitive palette labels', logic.PALETTE.slice(0, expectedColors).every(c => !!c.genitive));
+  check('level ' + level + ' has Serbian genitive palette labels', logic.PALETTE.slice(0, expectedColors).every(c => !!c.genitive && !!c.accusative));
   check('level ' + level + ' is deterministic', JSON.stringify(stage.tubes) === JSON.stringify(again.tubes) && JSON.stringify(stage.solution) === JSON.stringify(again.solution));
   let board = logic.cloneTubes(stage.tubes);
   let legal = true;
