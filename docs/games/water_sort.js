@@ -213,7 +213,13 @@
       button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
       button.setAttribute('aria-describedby', 'ws-instruction');
       var vase = document.createElement('span');
-      vase.className = 'ws-vase' + (isGoal ? ' ws-vase--goal ws-vase--flower' : (stage && stage.level % 3 === 0 && index % 4 === 1 ? ' ws-vase--bulb' : ''));
+      var silhouette = '';
+      if (isGoal) silhouette = ' ws-vase--goal ws-vase--flower';
+      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'butterfly') silhouette = ' ws-vase--amphora';
+      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'moonpond') silhouette = ' ws-vase--bulb';
+      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'starflower') silhouette = ' ws-vase--crystal';
+      else if (stage && stage.level % 3 === 0 && index % 4 === 1) silhouette = ' ws-vase--bulb';
+      vase.className = 'ws-vase' + silhouette;
       if (isGoal) vase.style.setProperty('--ws-goal-color', paletteEntry(stage.goalBottle.color).hex);
       vase.setAttribute('aria-hidden', 'true');
       var fill = document.createElement('span');
