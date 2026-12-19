@@ -45,7 +45,7 @@ const { checkRouteWired } = require('./route_contract.js');
       await h.evalv('window.__waterSort.state().selected === ' + wrongGoalSource + ' && /Цветни бокал прима само/.test(document.getElementById("ws-feedback").textContent)'));
     await h.evalv('window.__waterSort.solveForReview()');
     check('solving the final flower-goal stage blooms the locked vase and celebrates',
-      await h.evalv('window.__waterSort.state().won === true && !!document.querySelector(".ws-vase--goal.is-complete") && /Цветни бокал је процветао/.test(document.getElementById("ws-win").textContent)'));
+      await h.evalv('window.__waterSort.state().won === true && !!document.querySelector(".ws-tube.is-goal.is-complete .ws-vase--goal") && /Цветни бокал је процветао/.test(document.getElementById("ws-win").textContent)'));
     await h.evalv('window.__waterSort.loadLevel(5, false)');
     check('the butterfly greenhouse has a butterfly scene motif and amphora vase',
       await h.evalv('getComputedStyle(document.querySelector(".ws-garden-motif--butterfly")).display === "block" && !!document.querySelector(".ws-vase--amphora")'));
