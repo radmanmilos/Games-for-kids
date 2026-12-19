@@ -2128,12 +2128,12 @@
     "size": 17659
   },
   "games/water_sort-logic.js": {
-    "sha256": "51e479581d0c8f95bf7c7980afce23fc97bb6cd6298e291af9e1d69fffe570b6",
-    "size": 11067
+    "sha256": "b810eb7e6f34734d09634d9f190da1537886573af455b06e4280253cbfd55a3b",
+    "size": 11243
   },
   "games/water_sort.js": {
-    "sha256": "65789a435ff63388b51a31afba9ae638e0939be7074200f655f0c29854e9fdc8",
-    "size": 18097
+    "sha256": "691f61b306f0cdd11e16b93a02c93807d4e7db62ad8ae7071b51fa92dc11070c",
+    "size": 18246
   },
   "index.html": {
     "sha256": "24e24ca76acba8ce9096f541a6d98b3b176e4530aaf1ef02a1454ea6127ebd7b",
