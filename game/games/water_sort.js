@@ -334,6 +334,12 @@
 
     var source = board[selected];
     var target = board[index];
+    if (stage.goalBottle && index === stage.goalBottle.tubeIndex && source.length && source[source.length - 1] !== stage.goalBottle.color) {
+      if (window.gentleMiss) window.gentleMiss();
+      setFeedback('Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).genitive + ' боју.', 'soft');
+      animateWrong(index);
+      return;
+    }
     if (target.length && source.length && target[target.length - 1] !== source[source.length - 1]) {
       selected = index;
       setFeedback('Изабрана је друга боца.', '');
@@ -392,7 +398,7 @@
     if (!stage) return false;
     var solved = cloneBoard(stage.tubes);
     for (var i = 0; i < stage.solution.length; i++) {
-      var result = logic.pour(solved, stage.solution[i].from, stage.solution[i].to);
+      var result = logic.pour(solved, stage.solution[i].from, stage.solution[i].to, stage.goalBottle);
       if (!result) return false;
       solved = result.tubes;
     }
