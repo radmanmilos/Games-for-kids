@@ -3,7 +3,7 @@
 **Registry id:** water_sort  
 **Route:** game-water-sort  
 **Page:** game/pages/water_sort.html  
-**Status:** Enchanted-garden expansion in progress on feature/water-sort-enchanted-gardens; automated validation and screenshot review pending.
+**Status:** Playful glasshouse visual redesign in progress on `feature/water-sort-playful-visuals`; automated validation and owner visual review pending.
 
 ## Player contract
 
@@ -20,9 +20,10 @@ A child-friendly liquid-sorting puzzle set inside a changing magical glasshouse.
 
 ## Accessibility and visual contract
 
-- Four distinct atmospheric garden palettes with layered hills, glasshouse arches, flowers and soft firefly lights.
-- Curved glass vases use optical highlights, rim reflections, liquid menisci and soft depth; flower and bulb silhouettes add variety.
-- Legal pours animate a tilted source, a curved coloured stream and a responsive receiving vase.
+- Four distinct atmospheric garden palettes with one continuous illustrated garden backdrop per level; no individual panel/background behind each bottle.
+- Smaller glass vessels use brighter double-edge contrast, optical highlights, rim reflections, liquid menisci and soft depth. Gentle per-vessel offsets and rotations create a playful, non-grid rhythm while preserving a clear tap layout.
+- Legal pours lift and tilt the source vessel, animate a curved coloured stream and make the receiving vessel react.
+- The colour-locked finale vessel uses a cat-shaped silhouette and cat badge so its special role reads as a playful character object.
 - Flower-goal vases display a colour-coded blossom badge and explain their colour rule in Serbian accessible labels and feedback.
 - Completed vases bloom; chapter finales receive a more prominent but restrained garden celebration.
 - Each liquid colour has a distinct repeating pattern/mark; colour is never the only cue.
@@ -47,4 +48,4 @@ Run:
 - node tools/check_fast.js
 - node tools/check_release.js (before release readiness)
 
-The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
+The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. The playful composition, glass contrast, cat goal vessel and pour motion require fresh four-viewport screenshot review. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
