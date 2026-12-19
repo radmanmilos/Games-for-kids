@@ -349,7 +349,9 @@
     body[data-ws-theme="starflower"] #ws-instruction,
     body[data-ws-theme="moonpond"] #ws-chapter-subtitle,
     body[data-ws-theme="starflower"] #ws-chapter-subtitle { color: #fff5e6; text-shadow: 0 1px 4px rgba(20,22,53,.35); }
-    #app > :not(.ws-garden-backdrop) { position: relative; z-index: 1; }
+    #app > :not(.ws-garden-backdrop):not(.back-btn) { position: relative; z-index: 1; }
+    body[data-ws-theme="moonpond"] #ws-feedback,
+    body[data-ws-theme="starflower"] #ws-feedback { color: #fff8eb; text-shadow: 0 1px 4px rgba(20,22,53,.35); }
     .ws-top { min-height: 78px; flex-direction: column; gap: 3px; padding: 0 88px; }
     #ws-chapter {
       padding: 4px 12px; border: 1px solid rgba(255,255,255,.72); border-radius: 999px;
