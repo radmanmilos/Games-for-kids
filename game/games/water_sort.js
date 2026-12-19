@@ -12,7 +12,7 @@
   var selected = -1;
   var won = false;
   var started = false;
-  var boardEl, levelEl, feedbackEl, undoEl, restartEl, nextEl, chapterEl, progressEl, hintEl, winEl, hintTimer = 0;
+  var boardEl, levelEl, feedbackEl, undoEl, restartEl, nextEl, chapterEl, chapterSubtitleEl, progressEl, hintEl, winEl, hintTimer = 0;
 
   function cloneBoard(value) {
     return logic.cloneTubes(value);
@@ -250,6 +250,7 @@
     nextEl.setAttribute('aria-label', currentLevel >= logic.LEVELS ? 'Поново у башту' : 'Следећи ниво');
     levelEl.textContent = 'Ниво ' + currentLevel + ' од ' + logic.LEVELS;
     chapterEl.textContent = stage.chapter.name;
+    chapterSubtitleEl.textContent = stage.chapter.subtitle;
     chapterEl.dataset.theme = stage.chapter.id;
     progressEl.innerHTML = '';
     for (var i = 1; i <= logic.LEVELS; i++) {
@@ -416,6 +417,7 @@
     restartEl = document.getElementById('ws-restart');
     nextEl = document.getElementById('ws-next');
     chapterEl = document.getElementById('ws-chapter');
+    chapterSubtitleEl = document.getElementById('ws-chapter-subtitle');
     progressEl = document.getElementById('ws-progress');
     hintEl = document.getElementById('ws-hint');
     winEl = document.getElementById('ws-win');
