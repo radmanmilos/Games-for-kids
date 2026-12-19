@@ -1,50 +1,44 @@
 # Project status
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 Repository: radmanmilos/Games-for-kids
-Main HEAD at release merge: `a5a76d7f1afe8862e8deb3e9879ec6e92fd8a6f1`
-Current main includes the post-merge task/status documentation commits.
-Merged delivery: [PR #35 — Polish Башта боја with tactile glass and playful feedback](https://github.com/radmanmilos/Games-for-kids/pull/35)
-Manifest version: `4.0.10`
+Main HEAD: `e55dd599a3acdb3186db77d5f38fd41cbf0f83fb`
+Merged delivery: [PR #36 — Expand Башта боја into four enchanted garden chapters](https://github.com/radmanmilos/Games-for-kids/pull/36)
+Manifest version: `4.0.11`
 Task index next number: `488`
 
-## Башта боја release
+## Башта боја — enchanted garden expansion
 
-PR #35 is merged to `main`. The original game implementation was previously merged via PR #33. This release includes the follow-up visual and interaction polish:
-- Curved, layered glass-vase rendering with reflective rims, optical highlights, inner depth and softer shadows.
-- Occasional flower-shaped and bulb-shaped vase silhouettes.
-- Animated source tilt, coloured pour stream and receiving-vase response for legal pours.
-- Gentle bottle wobble and board nudge for invalid moves.
-- Bottle bloom and restrained sparkle celebration on completion.
-- Reduced-motion handling for the new decorative effects.
-- Browser smoke coverage for the visual and interaction effects.
+PR #36 is merged to `main` using squash. The release expands the original 12-stage game to 16 deterministic stages across four garden chapters:
 
-The special bottle is currently a visual silhouette variation only. A colour-locked target-bottle objective is not included; it remains a possible follow-up requiring deterministic solvability coverage.
+- Јутарња ливада
+- Стакленик лептира
+- Месечев рибњак
+- Врт звезданог цвећа
 
-## Release version and offline integrity
+The release adds a colour-locked flower-goal vase in chapter finales, deterministic reverse-scramble generation with replay verification, free non-punishing move hints, a sixteen-step progress trail, chapter-specific palettes and atmospheric details, animated glass/liquid/pouring feedback, goal-vase blossom and chapter-completion celebration.
 
-Both `game/manifest.json` and `docs/manifest.json` are verified at version `4.0.10`. Both matching offline inventories include the exact SHA-256 and byte count for `manifest.json`:
-- SHA-256: `33c23a258e853095b17ccc0f25b0351fad131ba37526e5560acc117dbed32158`
-- Size: `622` bytes
+The runtime remains offline-first and local-only, with Serbian Cyrillic child-facing text, colour-pattern cues, reduced-motion support and no ads, tracking, accounts, purchases or network dependencies.
 
-The first CI run after the version bump caught the stale inventory values; those entries were corrected, and the subsequent CI run passed offline inventory validation.
+Both `game/manifest.json` and `docs/manifest.json` on main are verified at version `4.0.11`.
 
 ## Verification
 
-GitHub Actions PR run [50398932676](https://github.com/radmanmilos/Games-for-kids/actions/runs/50398932676) passed:
-- Fast gate, including syntax, generated artifacts, offline inventory, docs budgets, art integrity and hub smoke.
+PR workflow run [50488810821](https://github.com/radmanmilos/Games-for-kids/actions/runs/50488810821) passed:
+- Fast gate, including syntax, generated artifacts and offline inventory.
+- `water_sort_logic_smoke.js`.
 - `water_sort_smoke.js`.
-- `sw_update_smoke.js`.
-- Release QA: offline E2E, accessibility report and repository contract guards.
-- Four-viewport visual review for hub and Башта боја INIT / PLAY / LEVEL_12 / WIN.
-- Screenshot capture writeback to the feature branch.
+- Release QA (offline E2E, accessibility report and repository contract guards).
+- Four-viewport hub + Башта боја visual review covering the four garden chapters, goal-vase and WIN states.
 
-Push run [50398928732](https://github.com/radmanmilos/Games-for-kids/actions/runs/50398928732) passed the Fast gate. The merge commit triggered a new main-branch CI run; its status was queued at the last check and must not yet be described as passed.
+The final screenshot-artifact commit is `8a54beabf817d854aea73c894b55ce35c257d95b`; CodeQL JavaScript/TypeScript, Actions and Python analyses passed on that commit.
+
+Main-branch CI run [50495615387](https://github.com/radmanmilos/Games-for-kids/actions/runs/50495615387) was queued at the time of this status update; its result must be checked before claiming main-branch CI has passed.
 
 ## Remaining owner checks
 
-Task 488 remains IN PROGRESS until the owner tests the game on an Android tablet and gathers real-child playtest feedback. Automated CI does not replace those checks. The feature is merged and available from main for owner testing.
+Task 488 remains IN PROGRESS until the owner tests the release on a physical Android tablet and gathers real-child playtest feedback. Those checks cannot be performed by GitHub automation or this session. The merged release is available from main for owner testing.
 
 ## Verification limits
 
-No local checkout or shell was available in this session. Local `git status --short`, `node tools/archive_tasks.js`, `node tools/build_offline.js`, `bash tools/sync-docs.sh`, and local test commands were not run. GitHub Actions verified the committed source, generated-file parity and offline inventory. No task was marked DONE, so the task archive/index was not changed.
+No local checkout or shell was available in this session. Local `git status --short`, `node tools/archive_tasks.js`, `node tools/build_offline.js`, `bash tools/sync-docs.sh`, and local test commands were not run. GitHub Actions verified the committed source, generated-file parity, offline inventory and screenshot capture. No task was marked DONE, so the task archive/index was not changed.
