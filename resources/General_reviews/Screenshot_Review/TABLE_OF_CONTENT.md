@@ -1,6 +1,6 @@
 # Преглед екрана (UI review)
 
-- Генерисано / Generated: 2026-12-19T09:45:29.924Z
+- Генерисано / Generated: 2026-12-19T09:47:22.203Z
 - Поново направи / Regenerate: `node tools/screenshot.js --review=Screenshot_Review`
 - Освежи само промењену страну / Refresh only a changed page: `node tools/screenshot.js --review=Screenshot_Review --pages=<id> --task=<id>`
 
@@ -148,14 +148,14 @@
 | `fastcat_phone-portrait.png` | Брзи мачак | `/pages/fastcat.html` | 390×844 | портрет | — | 17.11.2026. 13:20:06 | 461 |
 | `fastcat_tablet-landscape.png` | Брзи мачак | `/pages/fastcat.html` | 1180×820 | пејзаж | — | 17.11.2026. 13:20:06 | 461 |
 | `fastcat_tablet-portrait.png` | Брзи мачак | `/pages/fastcat.html` | 820×1180 | портрет | — | 17.11.2026. 13:20:06 | 461 |
-| `hub-games__phone-landscape__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 844×390 | пејзаж | WATER_SORT_TILE | 19.12.2026. 09:44:57 | 488 |
-| `hub-games__phone-portrait__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 390×844 | портрет | WATER_SORT_TILE | 19.12.2026. 09:44:57 | 488 |
-| `hub-games__tablet-landscape__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 1180×820 | пејзаж | WATER_SORT_TILE | 19.12.2026. 09:44:57 | 488 |
-| `hub-games__tablet-portrait__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 820×1180 | портрет | WATER_SORT_TILE | 19.12.2026. 09:44:57 | 488 |
-| `hub-games_phone-landscape.png` | Игре — под-хаб | `/index.html` | 844×390 | пејзаж | — | 19.12.2026. 09:44:52 | 488 |
-| `hub-games_phone-portrait.png` | Игре — под-хаб | `/index.html` | 390×844 | портрет | — | 19.12.2026. 09:44:52 | 488 |
-| `hub-games_tablet-landscape.png` | Игре — под-хаб | `/index.html` | 1180×820 | пејзаж | — | 19.12.2026. 09:44:52 | 488 |
-| `hub-games_tablet-portrait.png` | Игре — под-хаб | `/index.html` | 820×1180 | портрет | — | 19.12.2026. 09:44:52 | 488 |
+| `hub-games__phone-landscape__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 844×390 | пејзаж | WATER_SORT_TILE | 19.12.2026. 09:46:49 | 488 |
+| `hub-games__phone-portrait__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 390×844 | портрет | WATER_SORT_TILE | 19.12.2026. 09:46:49 | 488 |
+| `hub-games__tablet-landscape__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 1180×820 | пејзаж | WATER_SORT_TILE | 19.12.2026. 09:46:49 | 488 |
+| `hub-games__tablet-portrait__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 820×1180 | портрет | WATER_SORT_TILE | 19.12.2026. 09:46:49 | 488 |
+| `hub-games_phone-landscape.png` | Игре — под-хаб | `/index.html` | 844×390 | пејзаж | — | 19.12.2026. 09:46:43 | 488 |
+| `hub-games_phone-portrait.png` | Игре — под-хаб | `/index.html` | 390×844 | портрет | — | 19.12.2026. 09:46:43 | 488 |
+| `hub-games_tablet-landscape.png` | Игре — под-хаб | `/index.html` | 1180×820 | пејзаж | — | 19.12.2026. 09:46:43 | 488 |
+| `hub-games_tablet-portrait.png` | Игре — под-хаб | `/index.html` | 820×1180 | портрет | — | 19.12.2026. 09:46:43 | 488 |
 | `hub-learning_phone-landscape.png` | Учење — под-хаб | `/index.html` | 844×390 | пејзаж | — | 02.12.2026. 15:29:30 | 476 |
 | `hub-learning_phone-portrait.png` | Учење — под-хаб | `/index.html` | 390×844 | портрет | — | 02.12.2026. 15:29:30 | 476 |
 | `hub-learning_tablet-landscape.png` | Учење — под-хаб | `/index.html` | 1180×820 | пејзаж | — | 02.12.2026. 15:29:30 | 476 |
@@ -340,44 +340,44 @@
 | `tracing_phone-portrait.png` | Писање | `/pages/tracing.html` | 390×844 | портрет | — | 05.11.2026. 17:53:41 | 379 |
 | `tracing_tablet-landscape.png` | Писање | `/pages/tracing.html` | 1180×820 | пејзаж | — | 05.11.2026. 17:53:41 | 379 |
 | `tracing_tablet-portrait.png` | Писање | `/pages/tracing.html` | 820×1180 | портрет | — | 05.11.2026. 17:53:41 | 379 |
-| `water_sort__phone-landscape__BUTTERFLY.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | BUTTERFLY | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-landscape__INIT.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | INIT | 19.12.2026. 09:45:29 | 488 |
+| `water_sort__phone-landscape__BUTTERFLY.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | BUTTERFLY | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-landscape__INIT.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | INIT | 19.12.2026. 09:47:22 | 488 |
 | `water_sort__phone-landscape__LEVEL_12.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | LEVEL_12 | 18.12.2026. 22:13:02 | 488 |
-| `water_sort__phone-landscape__LEVEL_16.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | LEVEL_16 | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-landscape__MEADOW.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | MEADOW | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-landscape__MOONPOND.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | MOONPOND | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-landscape__PLAY.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | PLAY | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-landscape__STARFLOWER.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | STARFLOWER | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-landscape__WIN.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | WIN | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-portrait__BUTTERFLY.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | BUTTERFLY | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-portrait__INIT.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | INIT | 19.12.2026. 09:45:29 | 488 |
+| `water_sort__phone-landscape__LEVEL_16.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | LEVEL_16 | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-landscape__MEADOW.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | MEADOW | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-landscape__MOONPOND.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | MOONPOND | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-landscape__PLAY.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | PLAY | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-landscape__STARFLOWER.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | STARFLOWER | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-landscape__WIN.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | WIN | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-portrait__BUTTERFLY.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | BUTTERFLY | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-portrait__INIT.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | INIT | 19.12.2026. 09:47:22 | 488 |
 | `water_sort__phone-portrait__LEVEL_12.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | LEVEL_12 | 18.12.2026. 22:13:02 | 488 |
-| `water_sort__phone-portrait__LEVEL_16.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | LEVEL_16 | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-portrait__MEADOW.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | MEADOW | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-portrait__MOONPOND.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | MOONPOND | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-portrait__PLAY.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | PLAY | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-portrait__STARFLOWER.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | STARFLOWER | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__phone-portrait__WIN.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | WIN | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-landscape__BUTTERFLY.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | BUTTERFLY | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-landscape__INIT.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | INIT | 19.12.2026. 09:45:29 | 488 |
+| `water_sort__phone-portrait__LEVEL_16.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | LEVEL_16 | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-portrait__MEADOW.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | MEADOW | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-portrait__MOONPOND.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | MOONPOND | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-portrait__PLAY.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | PLAY | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-portrait__STARFLOWER.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | STARFLOWER | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__phone-portrait__WIN.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | WIN | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-landscape__BUTTERFLY.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | BUTTERFLY | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-landscape__INIT.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | INIT | 19.12.2026. 09:47:22 | 488 |
 | `water_sort__tablet-landscape__LEVEL_12.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | LEVEL_12 | 18.12.2026. 22:13:02 | 488 |
-| `water_sort__tablet-landscape__LEVEL_16.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | LEVEL_16 | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-landscape__MEADOW.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | MEADOW | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-landscape__MOONPOND.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | MOONPOND | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-landscape__PLAY.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | PLAY | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-landscape__STARFLOWER.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | STARFLOWER | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-landscape__WIN.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | WIN | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-portrait__BUTTERFLY.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | BUTTERFLY | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-portrait__INIT.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | INIT | 19.12.2026. 09:45:29 | 488 |
+| `water_sort__tablet-landscape__LEVEL_16.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | LEVEL_16 | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-landscape__MEADOW.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | MEADOW | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-landscape__MOONPOND.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | MOONPOND | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-landscape__PLAY.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | PLAY | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-landscape__STARFLOWER.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | STARFLOWER | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-landscape__WIN.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | WIN | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-portrait__BUTTERFLY.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | BUTTERFLY | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-portrait__INIT.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | INIT | 19.12.2026. 09:47:22 | 488 |
 | `water_sort__tablet-portrait__LEVEL_12.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | LEVEL_12 | 18.12.2026. 22:13:02 | 488 |
-| `water_sort__tablet-portrait__LEVEL_16.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | LEVEL_16 | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-portrait__MEADOW.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | MEADOW | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-portrait__MOONPOND.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | MOONPOND | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-portrait__PLAY.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | PLAY | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-portrait__STARFLOWER.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | STARFLOWER | 19.12.2026. 09:45:29 | 488 |
-| `water_sort__tablet-portrait__WIN.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | WIN | 19.12.2026. 09:45:29 | 488 |
-| `water_sort_phone-landscape.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | — | 19.12.2026. 09:45:02 | 488 |
-| `water_sort_phone-portrait.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | — | 19.12.2026. 09:45:02 | 488 |
-| `water_sort_tablet-landscape.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | — | 19.12.2026. 09:45:02 | 488 |
-| `water_sort_tablet-portrait.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | — | 19.12.2026. 09:45:02 | 488 |
+| `water_sort__tablet-portrait__LEVEL_16.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | LEVEL_16 | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-portrait__MEADOW.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | MEADOW | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-portrait__MOONPOND.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | MOONPOND | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-portrait__PLAY.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | PLAY | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-portrait__STARFLOWER.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | STARFLOWER | 19.12.2026. 09:47:22 | 488 |
+| `water_sort__tablet-portrait__WIN.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | WIN | 19.12.2026. 09:47:22 | 488 |
+| `water_sort_phone-landscape.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | — | 19.12.2026. 09:46:54 | 488 |
+| `water_sort_phone-portrait.png` | Башта боја | `/pages/water_sort.html` | 390×844 | портрет | — | 19.12.2026. 09:46:54 | 488 |
+| `water_sort_tablet-landscape.png` | Башта боја | `/pages/water_sort.html` | 1180×820 | пејзаж | — | 19.12.2026. 09:46:54 | 488 |
+| `water_sort_tablet-portrait.png` | Башта боја | `/pages/water_sort.html` | 820×1180 | портрет | — | 19.12.2026. 09:46:54 | 488 |
 
