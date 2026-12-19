@@ -29,23 +29,23 @@ const { checkRouteWired } = require('./route_contract.js');
     check('glass vases have layered depth and curved silhouettes',
       await h.evalv('(() => { const v=document.querySelector(".ws-vase"); const c=getComputedStyle(v); return !!v && c.boxShadow !== "none" && c.borderRadius !== "0px"; })()'));
     await h.evalv('window.__waterSort.loadLevel(16, false)');
-    check('the final garden chapter has six colours and a flower-shaped goal vase',
-      await h.evalv('window.__waterSort.state().level === 16 && window.__waterSort.state().colorCount === 6 && !!document.querySelector(".ws-vase--goal.ws-vase--flower") && !!document.querySelector(".ws-goal-badge")'));
+    check('the final garden chapter has six colours and a cat-shaped goal vase',
+      await h.evalv('window.__waterSort.state().level === 16 && window.__waterSort.state().colorCount === 6 && !!document.querySelector(".ws-vase--goal.ws-vase--goal-animal") && !!document.querySelector(".ws-goal-badge")'));
     check('four garden themes are represented by the chapter metadata',
       await h.evalv('window.waterSortLogic.CHAPTERS.map(c=>c.id).join(",") === "meadow,butterfly,moonpond,starflower"'));
     check('chapter scenery follows the current level theme',
       await h.evalv('document.body.dataset.wsTheme === "starflower" && document.getElementById("ws-chapter").textContent === "Врт звезданог цвећа"'));
     const goalState = await state();
     const wrongGoalSource = goalState.tubes.findIndex((tube,index)=>index !== goalState.goalBottle.tubeIndex && tube.length && tube[tube.length-1] !== goalState.goalBottle.color);
-    check('the flower goal bottle rejects a different colour', wrongGoalSource >= 0 && await h.evalv('window.waterSortLogic.canPour(window.__waterSort.state().tubes,' + wrongGoalSource + ',' + goalState.goalBottle.tubeIndex + ',window.__waterSort.state().goalBottle) === false'));
-    check('the flower goal bottle accepts its marked colour',
+    check('the cat goal bottle rejects a different colour', wrongGoalSource >= 0 && await h.evalv('window.waterSortLogic.canPour(window.__waterSort.state().tubes,' + wrongGoalSource + ',' + goalState.goalBottle.tubeIndex + ',window.__waterSort.state().goalBottle) === false'));
+    check('the cat goal bottle accepts its marked colour',
       await h.evalv('(()=>{const s=window.__waterSort.state();const b=s.tubes.map(()=>[]);b[0]=[s.goalBottle.color];b[s.goalBottle.tubeIndex]=[s.goalBottle.color];return window.waterSortLogic.canPour(b,0,s.goalBottle.tubeIndex,s.goalBottle);})()'));
     await h.evalv('window.__waterSort.tap(' + wrongGoalSource + '); window.__waterSort.tap(' + goalState.goalBottle.tubeIndex + ')');
-    check('offering the flower bottle another colour keeps the source selected and explains the rule',
-      await h.evalv('window.__waterSort.state().selected === ' + wrongGoalSource + ' && /Цветни бокал прима само/.test(document.getElementById("ws-feedback").textContent)'));
+    check('offering the cat bottle another colour keeps the source selected and explains the rule',
+      await h.evalv('window.__waterSort.state().selected === ' + wrongGoalSource + ' && /Мачка-бокал прима само/.test(document.getElementById("ws-feedback").textContent)'));
     await h.evalv('window.__waterSort.solveForReview()');
-    check('solving the final flower-goal stage blooms the locked vase and celebrates',
-      await h.evalv('window.__waterSort.state().won === true && !!document.querySelector(".ws-tube.is-goal.is-complete .ws-vase--goal") && /Цветни бокал је процветао/.test(document.getElementById("ws-win").textContent)'));
+    check('solving the final cat-goal stage fills the locked vase and celebrates',
+      await h.evalv('window.__waterSort.state().won === true && !!document.querySelector(".ws-tube.is-goal.is-complete .ws-vase--goal") && /Мачка-бокал је напуњена/.test(document.getElementById("ws-win").textContent)'));
     await h.evalv('window.__waterSort.loadLevel(5, false)');
     check('the butterfly greenhouse has a butterfly scene motif and amphora vase',
       await h.evalv('getComputedStyle(document.querySelector(".ws-garden-motif--butterfly")).display === "block" && !!document.querySelector(".ws-vase--amphora")'));

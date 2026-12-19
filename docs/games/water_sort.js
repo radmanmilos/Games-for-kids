@@ -210,11 +210,11 @@
       button.className = 'ws-tube' + (selected === index ? ' is-selected' : '') + (isCompleteTube(tube) ? ' is-complete' : '') + (isGoal ? ' is-goal' : '');
       button.dataset.index = String(index);
       button.setAttribute('aria-pressed', selected === index ? 'true' : 'false');
-      button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
+      button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Бокал-мачка прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
       button.setAttribute('aria-describedby', 'ws-instruction');
       var vase = document.createElement('span');
       var silhouette = '';
-      if (isGoal) silhouette = ' ws-vase--goal ws-vase--flower';
+      if (isGoal) silhouette = ' ws-vase--goal ws-vase--goal-animal';
       else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'butterfly') silhouette = ' ws-vase--amphora';
       else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'moonpond') silhouette = ' ws-vase--bulb';
       else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'starflower') silhouette = ' ws-vase--crystal';
@@ -233,7 +233,7 @@
         var goalBadge = document.createElement('span');
         goalBadge.className = 'ws-goal-badge';
         goalBadge.setAttribute('aria-hidden', 'true');
-        goalBadge.textContent = '✿';
+        goalBadge.textContent = '🐱';
         button.appendChild(goalBadge);
       }
       if (isCompleteTube(tube)) {
@@ -270,7 +270,7 @@
     winEl.hidden = !won;
     if (won) {
       winEl.textContent = currentLevel % 4 === 0
-        ? 'Цветни бокал је процветао! Башта је пуна светлости.'
+        ? 'Мачка-бокал је напуњена! Башта је пуна светлости.'
         : 'Све боје су пронашле свој дом!';
     }
   }
@@ -287,7 +287,7 @@
     chapterEl.textContent = stage.chapter.name;
     chapterEl.dataset.theme = stage.chapter.id;
     if (hintTimer) window.clearTimeout(hintTimer);
-    setFeedback(stage.goalBottle ? 'Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : 'Додирни боцу, па изабери где ћеш сипати.', '');
+    setFeedback(stage.goalBottle ? 'Мачка-бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : 'Додирни боцу, па изабери где ћеш сипати.', '');
     renderBoard();
     if (persist !== false) writeSave();
   }
@@ -343,7 +343,7 @@
     var target = board[index];
     if (stage.goalBottle && index === stage.goalBottle.tubeIndex && source.length && source[source.length - 1] !== stage.goalBottle.color) {
       if (window.gentleMiss) window.gentleMiss();
-      setFeedback('Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.', 'soft');
+      setFeedback('Мачка-бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.', 'soft');
       animateWrong(index);
       return;
     }
