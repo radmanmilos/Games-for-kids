@@ -105,3 +105,14 @@ Not in the first release: extra vases, coins/rewards, stars/score, timers, lives
 5. Sync docs/, rebuild offline artifacts only as required, run fast/affected/release gates, update game docs/task ledger/status, and push verified work to this feature branch.
 
 Project constraints remain authoritative: AGENTS.md, project/PROCESS.md, project/DECISIONS.md and the existing offline/runtime conventions.
+
+## Owner-approved expansion — 2026-12-19
+
+The owner requested a substantially richer, more playful second evolution of Башта боја. The expanded direction is:
+- 16 deterministic stages grouped into four visually distinct garden chapters.
+- Atmospheric chapter scenery and more expressive liquid/glass animation, with lightweight local CSS decoration and no runtime asset/network dependency.
+- A flower-goal vase on each chapter finale. It accepts only the designated colour; the generator must create and replay a legal solution under that exact rule.
+- A free, non-punishing move hint with no currency, score or lives system.
+- A progress trail and chapter-specific completion feedback.
+
+The existing offline-first, child-safe, Serbian-Cyrillic, accessibility and local-only save principles remain unchanged. This is a scope expansion explicitly requested by the owner on 2026-12-19; implementation and validation status must be recorded separately from visual or human-playtest approval.
