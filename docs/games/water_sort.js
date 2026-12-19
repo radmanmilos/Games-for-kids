@@ -210,11 +210,11 @@
       button.className = 'ws-tube' + (selected === index ? ' is-selected' : '') + (isCompleteTube(tube) ? ' is-complete' : '') + (isGoal ? ' is-goal' : '');
       button.dataset.index = String(index);
       button.setAttribute('aria-pressed', selected === index ? 'true' : 'false');
-      button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
+      button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Бокал-мачка прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
       button.setAttribute('aria-describedby', 'ws-instruction');
       var vase = document.createElement('span');
       var silhouette = '';
-      if (isGoal) silhouette = ' ws-vase--goal ws-vase--flower';
+      if (isGoal) silhouette = ' ws-vase--goal ws-vase--goal-animal';
       else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'butterfly') silhouette = ' ws-vase--amphora';
       else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'moonpond') silhouette = ' ws-vase--bulb';
       else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'starflower') silhouette = ' ws-vase--crystal';
@@ -233,7 +233,7 @@
         var goalBadge = document.createElement('span');
         goalBadge.className = 'ws-goal-badge';
         goalBadge.setAttribute('aria-hidden', 'true');
-        goalBadge.textContent = '✿';
+        goalBadge.textContent = '🐱';
         button.appendChild(goalBadge);
       }
       if (isCompleteTube(tube)) {
