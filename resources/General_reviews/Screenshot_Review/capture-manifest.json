@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "80cb3df7b07ccb6c41a1497e60b69e8cfedd4028",
+  "commitSha": "d744f90aac09d47cb7bcd7275620516bc5c88814",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-19T09:50:25.774Z",
+  "generatedAt": "2026-12-19T09:56:30.188Z",
   "pageSet": [
     "hub-games",
     "water_sort"
@@ -119,7 +119,16 @@
       "state": "BUTTERFLY",
       "width": 844,
       "height": 390,
-      "bytes": 189223
+      "bytes": 189213
+    },
+    {
+      "file": "water_sort__phone-landscape__GOAL_WIN.png",
+      "page": "water_sort",
+      "size": "phone-landscape",
+      "state": "GOAL_WIN",
+      "width": 844,
+      "height": 390,
+      "bytes": 250474
     },
     {
       "file": "water_sort__phone-landscape__INIT.png",
@@ -128,7 +137,7 @@
       "state": "INIT",
       "width": 844,
       "height": 390,
-      "bytes": 177625
+      "bytes": 177784
     },
     {
       "file": "water_sort__phone-landscape__LEVEL_16.png",
@@ -137,7 +146,7 @@
       "state": "LEVEL_16",
       "width": 844,
       "height": 390,
-      "bytes": 237718
+      "bytes": 238101
     },
     {
       "file": "water_sort__phone-landscape__MEADOW.png",
@@ -146,7 +155,7 @@
       "state": "MEADOW",
       "width": 844,
       "height": 390,
-      "bytes": 177762
+      "bytes": 177784
     },
     {
       "file": "water_sort__phone-landscape__MOONPOND.png",
@@ -155,7 +164,7 @@
       "state": "MOONPOND",
       "width": 844,
       "height": 390,
-      "bytes": 242569
+      "bytes": 242094
     },
     {
       "file": "water_sort__phone-landscape__PLAY.png",
@@ -164,7 +173,7 @@
       "state": "PLAY",
       "width": 844,
       "height": 390,
-      "bytes": 183407
+      "bytes": 183425
     },
     {
       "file": "water_sort__phone-landscape__STARFLOWER.png",
@@ -173,7 +182,7 @@
       "state": "STARFLOWER",
       "width": 844,
       "height": 390,
-      "bytes": 237789
+      "bytes": 238116
     },
     {
       "file": "water_sort__phone-landscape__WIN.png",
@@ -182,7 +191,7 @@
       "state": "WIN",
       "width": 844,
       "height": 390,
-      "bytes": 191138
+      "bytes": 191153
     },
     {
       "file": "water_sort__phone-portrait__BUTTERFLY.png",
@@ -192,6 +201,15 @@
       "width": 390,
       "height": 844,
       "bytes": 217021
+    },
+    {
+      "file": "water_sort__phone-portrait__GOAL_WIN.png",
+      "page": "water_sort",
+      "size": "phone-portrait",
+      "state": "GOAL_WIN",
+      "width": 390,
+      "height": 844,
+      "bytes": 275895
     },
     {
       "file": "water_sort__phone-portrait__INIT.png",
@@ -209,7 +227,7 @@
       "state": "LEVEL_16",
       "width": 390,
       "height": 844,
-      "bytes": 264317
+      "bytes": 266596
     },
     {
       "file": "water_sort__phone-portrait__MEADOW.png",
@@ -227,7 +245,7 @@
       "state": "MOONPOND",
       "width": 390,
       "height": 844,
-      "bytes": 266862
+      "bytes": 267346
     },
     {
       "file": "water_sort__phone-portrait__PLAY.png",
@@ -245,7 +263,7 @@
       "state": "STARFLOWER",
       "width": 390,
       "height": 844,
-      "bytes": 265098
+      "bytes": 267157
     },
     {
       "file": "water_sort__phone-portrait__WIN.png",
@@ -263,7 +281,16 @@
       "state": "BUTTERFLY",
       "width": 1180,
       "height": 820,
-      "bytes": 364172
+      "bytes": 364016
+    },
+    {
+      "file": "water_sort__tablet-landscape__GOAL_WIN.png",
+      "page": "water_sort",
+      "size": "tablet-landscape",
+      "state": "GOAL_WIN",
+      "width": 1180,
+      "height": 820,
+      "bytes": 484393
     },
     {
       "file": "water_sort__tablet-landscape__INIT.png",
@@ -272,7 +299,7 @@
       "state": "INIT",
       "width": 1180,
       "height": 820,
-      "bytes": 354467
+      "bytes": 354271
     },
     {
       "file": "water_sort__tablet-landscape__LEVEL_16.png",
@@ -281,7 +308,7 @@
       "state": "LEVEL_16",
       "width": 1180,
       "height": 820,
-      "bytes": 476978
+      "bytes": 476894
     },
     {
       "file": "water_sort__tablet-landscape__MEADOW.png",
@@ -290,7 +317,7 @@
       "state": "MEADOW",
       "width": 1180,
       "height": 820,
-      "bytes": 354242
+      "bytes": 354271
     },
     {
       "file": "water_sort__tablet-landscape__MOONPOND.png",
@@ -299,7 +326,7 @@
       "state": "MOONPOND",
       "width": 1180,
       "height": 820,
-      "bytes": 491236
+      "bytes": 490590
     },
     {
       "file": "water_sort__tablet-landscape__PLAY.png",
@@ -308,7 +335,7 @@
       "state": "PLAY",
       "width": 1180,
       "height": 820,
-      "bytes": 361802
+      "bytes": 361820
     },
     {
       "file": "water_sort__tablet-landscape__STARFLOWER.png",
@@ -317,7 +344,7 @@
       "state": "STARFLOWER",
       "width": 1180,
       "height": 820,
-      "bytes": 478227
+      "bytes": 477997
     },
     {
       "file": "water_sort__tablet-landscape__WIN.png",
@@ -326,7 +353,7 @@
       "state": "WIN",
       "width": 1180,
       "height": 820,
-      "bytes": 371534
+      "bytes": 371550
     },
     {
       "file": "water_sort__tablet-portrait__BUTTERFLY.png",
@@ -335,7 +362,16 @@
       "state": "BUTTERFLY",
       "width": 820,
       "height": 1180,
-      "bytes": 385883
+      "bytes": 385779
+    },
+    {
+      "file": "water_sort__tablet-portrait__GOAL_WIN.png",
+      "page": "water_sort",
+      "size": "tablet-portrait",
+      "state": "GOAL_WIN",
+      "width": 820,
+      "height": 1180,
+      "bytes": 492222
     },
     {
       "file": "water_sort__tablet-portrait__INIT.png",
@@ -344,7 +380,7 @@
       "state": "INIT",
       "width": 820,
       "height": 1180,
-      "bytes": 373941
+      "bytes": 375534
     },
     {
       "file": "water_sort__tablet-portrait__LEVEL_16.png",
@@ -353,7 +389,7 @@
       "state": "LEVEL_16",
       "width": 820,
       "height": 1180,
-      "bytes": 487341
+      "bytes": 488258
     },
     {
       "file": "water_sort__tablet-portrait__MEADOW.png",
@@ -362,7 +398,7 @@
       "state": "MEADOW",
       "width": 820,
       "height": 1180,
-      "bytes": 375592
+      "bytes": 375534
     },
     {
       "file": "water_sort__tablet-portrait__MOONPOND.png",
@@ -371,7 +407,7 @@
       "state": "MOONPOND",
       "width": 820,
       "height": 1180,
-      "bytes": 497319
+      "bytes": 497340
     },
     {
       "file": "water_sort__tablet-portrait__PLAY.png",
@@ -380,7 +416,7 @@
       "state": "PLAY",
       "width": 820,
       "height": 1180,
-      "bytes": 383483
+      "bytes": 383429
     },
     {
       "file": "water_sort__tablet-portrait__STARFLOWER.png",
@@ -389,7 +425,7 @@
       "state": "STARFLOWER",
       "width": 820,
       "height": 1180,
-      "bytes": 484398
+      "bytes": 485218
     },
     {
       "file": "water_sort__tablet-portrait__WIN.png",
@@ -398,7 +434,7 @@
       "state": "WIN",
       "width": 820,
       "height": 1180,
-      "bytes": 399579
+      "bytes": 399501
     },
     {
       "file": "water_sort_phone-landscape.png",
