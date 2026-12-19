@@ -376,6 +376,8 @@
     return {
       level: currentLevel,
       colorCount: stage ? stage.colorCount : 0,
+      chapter: stage ? stage.chapter.id : null,
+      goalBottle: stage && stage.goalBottle ? { tubeIndex: stage.goalBottle.tubeIndex, color: stage.goalBottle.color } : null,
       tubes: cloneBoard(board),
       selected: selected,
       won: won,
