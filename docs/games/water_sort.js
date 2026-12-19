@@ -270,7 +270,7 @@
     winEl.hidden = !won;
     if (won) {
       winEl.textContent = currentLevel % 4 === 0
-        ? 'Цветни бокал је процветао! Башта је пуна светлости.'
+        ? 'Мачка-бокал је напуњена! Башта је пуна светлости.'
         : 'Све боје су пронашле свој дом!';
     }
   }
@@ -287,7 +287,7 @@
     chapterEl.textContent = stage.chapter.name;
     chapterEl.dataset.theme = stage.chapter.id;
     if (hintTimer) window.clearTimeout(hintTimer);
-    setFeedback(stage.goalBottle ? 'Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : 'Додирни боцу, па изабери где ћеш сипати.', '');
+    setFeedback(stage.goalBottle ? 'Мачка-бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : 'Додирни боцу, па изабери где ћеш сипати.', '');
     renderBoard();
     if (persist !== false) writeSave();
   }
@@ -343,7 +343,7 @@
     var target = board[index];
     if (stage.goalBottle && index === stage.goalBottle.tubeIndex && source.length && source[source.length - 1] !== stage.goalBottle.color) {
       if (window.gentleMiss) window.gentleMiss();
-      setFeedback('Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.', 'soft');
+      setFeedback('Мачка-бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.', 'soft');
       animateWrong(index);
       return;
     }
