@@ -337,7 +337,7 @@
     var target = board[index];
     if (stage.goalBottle && index === stage.goalBottle.tubeIndex && source.length && source[source.length - 1] !== stage.goalBottle.color) {
       if (window.gentleMiss) window.gentleMiss();
-      setFeedback('Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).genitive + ' боју.', 'soft');
+      setFeedback('Цветни бокал прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.', 'soft');
       animateWrong(index);
       return;
     }
