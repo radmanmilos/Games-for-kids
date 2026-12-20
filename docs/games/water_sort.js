@@ -110,7 +110,7 @@
     var y1 = a.top + a.height * .13 - root.top;
     var y2 = b.top + b.height * .24 - root.top;
     source.style.setProperty('--ws-pour-tilt', x2 >= x1 ? '28deg' : '-28deg');
-    var lift = Math.max(34, Math.min(92, Math.abs(x2 - x1) * .16));
+    var lift = Math.max(72, Math.min(140, Math.abs(x2 - x1) * .24));
     var path = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     path.setAttribute('viewBox', '0 0 ' + Math.max(1, root.width) + ' ' + Math.max(1, root.height));
     path.setAttribute('preserveAspectRatio', 'none');
