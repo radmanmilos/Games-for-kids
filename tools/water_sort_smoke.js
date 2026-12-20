@@ -86,6 +86,9 @@ const { checkRouteWired } = require('./route_contract.js');
         await h.evalv('(()=>{const s=document.querySelector(".ws-tube.is-pouring");const t=document.querySelector(".ws-tube.is-receiving");return !!s&&!!t&&getComputedStyle(s).animationName.includes("ws-source-lift")&&getComputedStyle(s.querySelector(".ws-vase")).animationName.includes("ws-source-tilt")&&getComputedStyle(t.querySelector(".ws-vase")).animationName.includes("ws-catch-pour");})()'));
       check('the liquid stream is an animated curved path with a moving highlight',
         await h.evalv('(()=>{const p=document.querySelector(".ws-pour-curve");const r=document.querySelector(".ws-pour-ripple");return !!p&&!!r&&p.getAttribute("d").includes("Q")&&getComputedStyle(p).animationName.includes("ws-curve-pour")&&getComputedStyle(r).animationName.includes("ws-ripple-flow");})()'));
+      await sleep(820);
+      check('the source lift and coloured stream remain present through the main pour beat',
+        await h.evalv('(()=>{const s=document.querySelector(".ws-tube.is-pouring");const p=document.querySelector(".ws-pour-curve");return !!s&&!!p&&getComputedStyle(s).animationName.includes("ws-source-lift")&&getComputedStyle(p).animationName.includes("ws-curve-pour");})()'));
       await h.evalv('document.getElementById("ws-undo").click()');
       const undone = await state();
       check('undo restores the exact previous board',

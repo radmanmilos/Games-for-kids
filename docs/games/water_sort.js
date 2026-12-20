@@ -131,7 +131,7 @@
       source.classList.remove('is-pouring');
       target.classList.remove('is-receiving');
       if (path.parentNode) path.parentNode.removeChild(path);
-    }, 720);
+    }, 1400);
   }
 
   function animateWrong(index) {
