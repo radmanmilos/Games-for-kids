@@ -118,12 +118,13 @@
     path.setAttribute('aria-hidden', 'true');
     var curve = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     curve.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' Q ' + ((x1 + x2) / 2) + ' ' + (Math.min(y1, y2) - lift) + ' ' + x2 + ' ' + y2);
-    curve.setAttribute('pathLength', '100');
+    curve.setAttribute('pathLength', '1');
     curve.setAttribute('stroke', paletteEntry(color).hex);
     curve.setAttribute('class', 'ws-pour-curve');
     path.appendChild(curve);
     var highlight = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     highlight.setAttribute('d', curve.getAttribute('d'));
+    highlight.setAttribute('pathLength', '1');
     highlight.setAttribute('class', 'ws-pour-highlight');
     path.appendChild(highlight);
     for (var dropIndex = 0; dropIndex < 3; dropIndex++) {
