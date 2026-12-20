@@ -48,7 +48,7 @@ Run:
 - node tools/check_fast.js
 - node tools/check_release.js (before release readiness)
 
-The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. The playful composition, glass contrast, cat goal vessel and pour motion were reviewed in the four-viewport screenshot run for PR #37. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
+The screenshot battery covers the hub tile and INIT / PLAY / POUR / BLOOM / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. POUR preserves the source lift and curved stream; BLOOM preserves the completed-vase flower crown and firefly pollinator flight. The playful composition, glass contrast, cat goal vessel and pour motion were reviewed in the four-viewport screenshot run for PR #37. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
 
 
 ## Follow-up visual quality pass — in progress
