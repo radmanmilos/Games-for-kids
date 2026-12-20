@@ -396,7 +396,7 @@
       renderBoard(index);
       animatePour(sourceIndex, index, result.color);
       if (newlyBloomed) {
-        setFeedback('Процветало је! Свитац тражи следећу кап.', 'good');
+        setFeedback('Ваза је процветала! Свитац показује пут.', 'good');
         animateBloom(index, result.color);
       }
       if (completed) animateWin();
