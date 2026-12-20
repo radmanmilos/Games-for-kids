@@ -155,6 +155,30 @@
     }, 1400);
   }
 
+  function animateBloom(index, color) {
+    if (!boardEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var source = boardEl.querySelector('.ws-tube[data-index="' + index + '"]');
+    if (!source) return;
+    var moves = logic.legalMoves(board, stage && stage.goalBottle);
+    if (!moves.length) return;
+    var target = boardEl.querySelector('.ws-tube[data-index="' + moves[0].to + '"]');
+    if (!target) return;
+    var root = boardEl.getBoundingClientRect();
+    var a = source.getBoundingClientRect();
+    var b = target.getBoundingClientRect();
+    var firefly = document.createElement('span');
+    firefly.className = 'ws-pollinator';
+    firefly.setAttribute('aria-hidden', 'true');
+    firefly.textContent = '✦';
+    firefly.style.left = (a.left + a.width / 2 - root.left) + 'px';
+    firefly.style.top = (a.top + a.height * .18 - root.top) + 'px';
+    firefly.style.setProperty('--ws-flight-x', (b.left + b.width / 2 - a.left - a.width / 2) + 'px');
+    firefly.style.setProperty('--ws-flight-y', (b.top + b.height * .2 - a.top - a.height * .18) + 'px');
+    firefly.style.setProperty('--ws-pollinator-color', paletteEntry(color).hex);
+    boardEl.appendChild(firefly);
+    window.setTimeout(function () { if (firefly.parentNode) firefly.parentNode.removeChild(firefly); }, 1250);
+  }
+
   function animateWrong(index) {
     if (!boardEl) return;
     var target = boardEl.querySelector('.ws-tube[data-index="' + index + '"]');
@@ -266,6 +290,11 @@
         button.appendChild(goalBadge);
       }
       if (isCompleteTube(tube)) {
+        var bloom = document.createElement('span');
+        bloom.className = 'ws-bloom-crown';
+        bloom.setAttribute('aria-hidden', 'true');
+        bloom.textContent = '✿';
+        button.appendChild(bloom);
         var sprout = document.createElement('span');
         sprout.className = 'ws-sprout';
         sprout.setAttribute('aria-hidden', 'true');
@@ -352,10 +381,12 @@
 
     if (logic.canPour(board, selected, index, stage.goalBottle)) {
       var sourceIndex = selected;
+      var wasComplete = isCompleteTube(board[index]);
       var result = logic.pour(board, selected, index, stage.goalBottle);
       history.push(cloneBoard(board));
       board = result.tubes;
       selected = -1;
+      var newlyBloomed = !wasComplete && isCompleteTube(board[index]);
       var completed = logic.isSolved(board, stage.colorCount, stage.goalBottle);
       if (completed) finishStage();
       else {
@@ -364,6 +395,10 @@
       }
       renderBoard(index);
       animatePour(sourceIndex, index, result.color);
+      if (newlyBloomed) {
+        setFeedback('Процветало је! Свитац тражи следећу кап.', 'good');
+        animateBloom(index, result.color);
+      }
       if (completed) animateWin();
       return;
     }
