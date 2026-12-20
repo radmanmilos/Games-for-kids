@@ -456,3 +456,5 @@ One line per task: `number | status | date | title | archive file`. Every finish
 486 | DONE | 2026-12-18 | Reconcile task ledger and project status after Little Adventure merge and CI recovery | tasks-400-499.md
 
 487 | DONE | 2026-12-18 | Original water-sort puzzle product and technical plan for Башта боја | tasks-400-499.md
+
+490 | IN PROGRESS | 2026-12-20 | Make Башта боја vessels unmistakably distinctive and pouring choreography visibly complete | tasks-500-599.md

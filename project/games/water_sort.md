@@ -3,7 +3,7 @@
 **Registry id:** water_sort  
 **Route:** game-water-sort  
 **Page:** game/pages/water_sort.html  
-**Status:** Playful glasshouse visual redesign merged to `main` in PR #37 (release 4.0.12); automated validation and four-viewport visual review passed. Physical Android-tablet and real-child playtesting remain owner checks.
+**Status:** Follow-up vessel and pouring redesign in progress on `feature/water-sort-delight`; implementation and CI evidence pending. Previous visual redesign is merged in PR #37 (release 4.0.12).
 
 ## Player contract
 
@@ -49,3 +49,8 @@ Run:
 - node tools/check_release.js (before release readiness)
 
 The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. The playful composition, glass contrast, cat goal vessel and pour motion were reviewed in the four-viewport screenshot run for PR #37. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
+
+
+## Follow-up visual quality pass — in progress
+
+The owner reported that the earlier visual pass did not make the shaped vessels or pour choreography sufficiently visible in play. This pass gives every stage a varied set of distinct flower, amphora, bulb, crystal and lantern silhouettes, preserves the cat-shaped colour-locked finale vessel, and strengthens the source lift/tilt, curved liquid stream, moving highlight and receiver response. These are implementation targets until browser and four-viewport screenshot evidence confirms them.
