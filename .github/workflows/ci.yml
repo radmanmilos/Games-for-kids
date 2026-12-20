@@ -333,10 +333,10 @@ jobs:
           node-version: '22'
       - name: Capture water-sort visual states
         run: |
-          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488
-          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488 --states=WATER_SORT_TILE
-          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488
-          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488 --states=INIT,PLAY,POUR,BLOOM,MEADOW,BUTTERFLY,MOONPOND,STARFLOWER,LEVEL_16,WIN,GOAL_WIN
+          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=490
+          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=490 --states=WATER_SORT_TILE
+          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=490
+          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=490 --states=INIT,PLAY,POUR,BLOOM,MEADOW,BUTTERFLY,MOONPOND,STARFLOWER,LEVEL_16,WIN,GOAL_WIN
       - uses: actions/upload-artifact@v4
         with:
           name: water-sort-visual-review
