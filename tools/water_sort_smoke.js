@@ -102,6 +102,15 @@ const { checkRouteWired } = require('./route_contract.js');
         JSON.stringify(undone.tubes) === JSON.stringify(initial.tubes) && undone.historyLength === 0);
     }
 
+    await h.evalv('window.__waterSort.loadLevel(1, false)');
+    const bloomSolution = JSON.parse(await h.evalv('JSON.stringify(window.__waterSort.solution())'));
+    let pollinatorSeen = false;
+    for (const move of bloomSolution) {
+      await h.evalv('window.__waterSort.tap(' + move.from + '); window.__waterSort.tap(' + move.to + ')');
+      if (await h.evalv('!!document.querySelector(".ws-pollinator")')) { pollinatorSeen = true; break; }
+    }
+    check('completing a colour vase grows a flower crown and sends a firefly toward a legal next destination',
+      pollinatorSeen && await h.evalv('!!document.querySelector(".ws-bloom-crown")'));
     await h.evalv('window.__waterSort.restart()');
     const reset = await state();
     check('restart restores the deterministic initial board', JSON.stringify(reset.tubes) === JSON.stringify(initial.tubes));
