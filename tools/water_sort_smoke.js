@@ -22,6 +22,8 @@ const { checkRouteWired } = require('./route_contract.js');
       initial.level === 1 && initial.colorCount === 3 && initial.emptyCount === 2, JSON.stringify(initial));
     check('initial board is mixed and contains the expected seven vases',
       initial.tubes.length === 7 && initial.mixedTubeCount >= 2, JSON.stringify(initial));
+    check('distinct vessel ornaments are visible on the opening level',
+      await h.evalv('document.querySelectorAll(".ws-vessel-ornament").length === 6 && document.querySelector(".ws-vessel-ornament--flower") && document.querySelector(".ws-vessel-ornament--amphora") && document.querySelector(".ws-vessel-ornament--lantern")'));
     check('the first level immediately presents a playful variety of vessel silhouettes',
       await h.evalv('new Set([...document.querySelectorAll(".ws-vase")].map(v=>[...v.classList].find(c=>c.indexOf("ws-vase--")===0))).size >= 4'));
     check('each vase is a native button with a Serbian accessible label and pressed state',
@@ -85,8 +87,13 @@ const { checkRouteWired } = require('./route_contract.js');
       check('a legal pour visibly lifts and tilts the source while the receiver reacts',
         await h.evalv('(()=>{const s=document.querySelector(".ws-tube.is-pouring");const t=document.querySelector(".ws-tube.is-receiving");return !!s&&!!t&&getComputedStyle(s).animationName.includes("ws-source-lift")&&getComputedStyle(s.querySelector(".ws-vase")).animationName.includes("ws-source-tilt")&&getComputedStyle(t.querySelector(".ws-vase")).animationName.includes("ws-catch-pour");})()'));
       check('the liquid stream is an animated curved path with a moving highlight',
-        await h.evalv('(()=>{const p=document.querySelector(".ws-pour-curve");const h=document.querySelector(".ws-pour-highlight");const r=document.querySelector(".ws-pour-ripple");const drops=document.querySelectorAll(".ws-pour-drop animateMotion");return !!p&&!!h&&!!r&&drops.length===3&&p.getAttribute("d").includes("Q")&&getComputedStyle(p).animationName.includes("ws-curve-pour")&&getComputedStyle(h).animationName.includes("ws-curve-pour")&&getComputedStyle(r).animationName.includes("ws-ripple-flow")&&getComputedStyle(p.parentElement).zIndex==="20"&&getComputedStyle(p).strokeDasharray==="none";})()'));
-      await sleep(820);
+        await h.evalv('(()=>{const p=document.querySelector(".ws-pour-curve");const h=document.querySelector(".ws-pour-highlight");const r=document.querySelector(".ws-pour-ripple");const drops=document.querySelectorAll(".ws-pour-drop animateMotion");return !!p&&!!h&&!!r&&drops.length===3&&p.getAttribute("d").includes("Q")&&getComputedStyle(p).animationName.includes("ws-curve-pour")&&getComputedStyle(h).animationName.includes("ws-curve-pour")&&getComputedStyle(r).animationName.includes("ws-ripple-flow")&&getComputedStyle(p.parentElement).zIndex==="20"&&getComputedStyle(p).strokeDasharray!=="none"&&p.getAttribute("pathLength")==="1"&&Number(getComputedStyle(p).strokeDashoffset)>0;})()'));
+      const dashAtStart = Number(await h.evalv('getComputedStyle(document.querySelector(".ws-pour-curve")).strokeDashoffset'));
+      await sleep(260);
+      const dashDuringPour = Number(await h.evalv('getComputedStyle(document.querySelector(".ws-pour-curve")).strokeDashoffset'));
+      check('the liquid stream visibly draws from source toward receiver during the pour',
+        dashDuringPour < dashAtStart && dashDuringPour > 0);
+      await sleep(560);
       check('the source lift and coloured stream remain present through the main pour beat',
         await h.evalv('(()=>{const s=document.querySelector(".ws-tube.is-pouring");const p=document.querySelector(".ws-pour-curve");return !!s&&!!p&&getComputedStyle(s).animationName.includes("ws-source-lift")&&getComputedStyle(p).animationName.includes("ws-curve-pour");})()'));
       await h.evalv('document.getElementById("ws-undo").click()');
