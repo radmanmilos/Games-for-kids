@@ -142,7 +142,8 @@
     "WIN": "(() => { const h=window.__waterSort; h.loadLevel(1,false); return h.solveForReview()===true && h.state().won===true; })()",
     "LEVEL_12": "(() => { const h=window.__waterSort; h.loadLevel(12,false); const s=h.state(); return s.level===12 && s.colorCount===5; })()",
     "LEVEL_16": "(() => { const h=window.__waterSort; h.loadLevel(16,false); const s=h.state(); return s.level===16 && s.colorCount===6 && !!s.goalBottle; })()",
-    "GOAL_WIN": "(() => { const h=window.__waterSort; h.loadLevel(16,false); return h.solveForReview()===true && h.state().won===true && !!document.querySelector('.ws-tube.is-goal.is-complete .ws-vase--goal'); })()"
+    "GOAL_WIN": "(() => { const h=window.__waterSort; h.loadLevel(16,false); return h.solveForReview()===true && h.state().won===true && !!document.querySelector('.ws-tube.is-goal.is-complete .ws-vase--goal'); })()",
+    "POUR": "(() => { const h=window.__waterSort; h.loadLevel(1,false); const move=window.waterSortLogic.legalMoves(h.state().tubes)[0]; if(!move)return false; h.tap(move.from); h.tap(move.to); return !!document.querySelector('.ws-pour-curve') && !!document.querySelector('.ws-tube.is-pouring') && !!document.querySelector('.ws-tube.is-receiving'); })()"
   },
   "hub-games": {
     "WATER_SORT_TILE": "(() => { const screen=document.querySelector('.screen.active'); const tile=document.querySelector('[data-go=\"game-water-sort\"]'); if(!screen||!tile)return false; screen.scrollTop=screen.scrollHeight; return !!tile; })()"
