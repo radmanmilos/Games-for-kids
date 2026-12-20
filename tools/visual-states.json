@@ -143,6 +143,7 @@
     "LEVEL_12": "(() => { const h=window.__waterSort; h.loadLevel(12,false); const s=h.state(); return s.level===12 && s.colorCount===5; })()",
     "LEVEL_16": "(() => { const h=window.__waterSort; h.loadLevel(16,false); const s=h.state(); return s.level===16 && s.colorCount===6 && !!s.goalBottle; })()",
     "GOAL_WIN": "(() => { const h=window.__waterSort; h.loadLevel(16,false); return h.solveForReview()===true && h.state().won===true && !!document.querySelector('.ws-tube.is-goal.is-complete .ws-vase--goal'); })()",
+    "BLOOM": "(() => { const h=window.__waterSort; h.loadLevel(1,false); for (const m of h.solution()) { h.tap(m.from); h.tap(m.to); if (document.querySelector('.ws-pollinator')) return true; } return false; })()",
     "POUR": "(() => { const h=window.__waterSort; h.loadLevel(1,false); const s=h.state(); const from=s.tubes.findIndex(t=>t.length); const to=s.tubes.length-1; if(from<0||s.tubes[to].length)return false; h.tap(from); h.tap(to); return !!document.querySelector('.ws-pour-curve') && !!document.querySelector('.ws-pour-highlight') && !!document.querySelector('.ws-tube.is-pouring') && !!document.querySelector('.ws-tube.is-receiving'); })()"
   },
   "hub-games": {
