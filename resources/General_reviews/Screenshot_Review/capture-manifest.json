@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "980b86a5dff86ef1f457c9630e56af224f3a14ec",
+  "commitSha": "5967eb88ce597ed49f5a2eff42116e2c84432de0",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-20T18:52:09.537Z",
+  "generatedAt": "2026-12-20T19:31:28.195Z",
   "pageSet": [
     "hub-games",
     "water_sort"
@@ -113,6 +113,15 @@
       "bytes": 534969
     },
     {
+      "file": "water_sort__phone-landscape__BLOOM.png",
+      "page": "water_sort",
+      "size": "phone-landscape",
+      "state": "BLOOM",
+      "width": 844,
+      "height": 390,
+      "bytes": 191467
+    },
+    {
       "file": "water_sort__phone-landscape__BUTTERFLY.png",
       "page": "water_sort",
       "size": "phone-landscape",
@@ -182,7 +191,7 @@
       "state": "POUR",
       "width": 844,
       "height": 390,
-      "bytes": 190667
+      "bytes": 191457
     },
     {
       "file": "water_sort__phone-landscape__STARFLOWER.png",
@@ -201,6 +210,15 @@
       "width": 844,
       "height": 390,
       "bytes": 194789
+    },
+    {
+      "file": "water_sort__phone-portrait__BLOOM.png",
+      "page": "water_sort",
+      "size": "phone-portrait",
+      "state": "BLOOM",
+      "width": 390,
+      "height": 844,
+      "bytes": 220820
     },
     {
       "file": "water_sort__phone-portrait__BUTTERFLY.png",
@@ -272,7 +290,7 @@
       "state": "POUR",
       "width": 390,
       "height": 844,
-      "bytes": 218701
+      "bytes": 218587
     },
     {
       "file": "water_sort__phone-portrait__STARFLOWER.png",
@@ -291,6 +309,15 @@
       "width": 390,
       "height": 844,
       "bytes": 230373
+    },
+    {
+      "file": "water_sort__tablet-landscape__BLOOM.png",
+      "page": "water_sort",
+      "size": "tablet-landscape",
+      "state": "BLOOM",
+      "width": 1180,
+      "height": 820,
+      "bytes": 396987
     },
     {
       "file": "water_sort__tablet-landscape__BUTTERFLY.png",
@@ -362,7 +389,7 @@
       "state": "POUR",
       "width": 1180,
       "height": 820,
-      "bytes": 399728
+      "bytes": 399818
     },
     {
       "file": "water_sort__tablet-landscape__STARFLOWER.png",
@@ -381,6 +408,15 @@
       "width": 1180,
       "height": 820,
       "bytes": 396450
+    },
+    {
+      "file": "water_sort__tablet-portrait__BLOOM.png",
+      "page": "water_sort",
+      "size": "tablet-portrait",
+      "state": "BLOOM",
+      "width": 820,
+      "height": 1180,
+      "bytes": 407710
     },
     {
       "file": "water_sort__tablet-portrait__BUTTERFLY.png",
@@ -452,7 +488,7 @@
       "state": "POUR",
       "width": 820,
       "height": 1180,
-      "bytes": 405967
+      "bytes": 405914
     },
     {
       "file": "water_sort__tablet-portrait__STARFLOWER.png",
