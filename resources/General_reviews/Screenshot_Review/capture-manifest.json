@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "19df95c508b096fe9a92aa6bf8dd5ad2bf49cb47",
+  "commitSha": "4368b3b7a93cd16118ac44a0d5d8462d9724fab6",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-20T18:38:39.490Z",
+  "generatedAt": "2026-12-20T18:38:56.217Z",
   "pageSet": [
     "hub-games",
     "water_sort"
@@ -182,7 +182,7 @@
       "state": "POUR",
       "width": 844,
       "height": 390,
-      "bytes": 191505
+      "bytes": 191509
     },
     {
       "file": "water_sort__phone-landscape__STARFLOWER.png",
@@ -272,7 +272,7 @@
       "state": "POUR",
       "width": 390,
       "height": 844,
-      "bytes": 218873
+      "bytes": 218761
     },
     {
       "file": "water_sort__phone-portrait__STARFLOWER.png",
@@ -362,7 +362,7 @@
       "state": "POUR",
       "width": 1180,
       "height": 820,
-      "bytes": 398567
+      "bytes": 398574
     },
     {
       "file": "water_sort__tablet-landscape__STARFLOWER.png",
@@ -452,7 +452,7 @@
       "state": "POUR",
       "width": 820,
       "height": 1180,
-      "bytes": 406504
+      "bytes": 406494
     },
     {
       "file": "water_sort__tablet-portrait__STARFLOWER.png",
