@@ -560,17 +560,35 @@
 .ws-tube.is-receiving{z-index:11}
 .ws-tube.is-receiving .ws-vase{animation:ws-catch-pour .95s cubic-bezier(.2,.8,.2,1)}
 .ws-pour-svg{z-index:20;overflow:visible}
-.ws-pour-curve{stroke-width:13;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.98)) drop-shadow(0 0 8px rgba(255,255,255,.8));animation:ws-curve-pour 1.12s cubic-bezier(.18,.72,.18,1) forwards}
-.ws-pour-highlight{fill:none;stroke:rgba(255,255,255,.98);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:none;stroke-dashoffset:0;filter:drop-shadow(0 0 5px rgba(255,255,255,.95));animation:ws-curve-pour 1.12s cubic-bezier(.18,.72,.18,1) forwards}
+.ws-pour-curve{stroke-width:15;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;stroke-opacity:1;filter:drop-shadow(0 0 10px rgba(255,255,255,.98)) drop-shadow(0 0 8px rgba(255,255,255,.8));animation:ws-curve-pour 1.12s cubic-bezier(.18,.72,.18,1) forwards}
+.ws-pour-highlight{fill:none;stroke:rgba(255,255,255,.98);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 5px rgba(255,255,255,.95));animation:ws-curve-pour 1.12s cubic-bezier(.18,.72,.18,1) forwards}
 .ws-pour-drop{filter:drop-shadow(0 0 5px rgba(255,255,255,.98));opacity:.96}
 .ws-pour-ripple{fill:none;stroke:rgba(255,255,255,.88);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:4 13;animation:ws-ripple-flow .38s linear 2}
 @keyframes ws-source-lift{0%,100%{translate:0 0}18%,78%{translate:0 -52px}}
 @keyframes ws-source-tilt{0%,100%{rotate:0deg}20%,74%{rotate:var(--ws-pour-tilt,32deg)}}
 @keyframes ws-catch-pour{0%,100%{translate:0 0;filter:brightness(1)}32%,58%{translate:0 5px;filter:brightness(1.24) drop-shadow(0 0 8px rgba(255,255,255,.72))}}
-@keyframes ws-curve-pour{0%{stroke-dashoffset:100;opacity:0}12%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ws-curve-pour{0%{stroke-dashoffset:1;opacity:0}12%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes ws-ripple-flow{to{stroke-dashoffset:-34}}
 @media(max-height:560px){.ws-vase--goal-animal .ws-vase-fill{inset:21px 4px 5px}.ws-vase--flower .ws-vase-fill,.ws-vase--amphora .ws-vase-fill,.ws-vase--lantern .ws-vase-fill{inset:15px 4px 5px}}
 @media(prefers-reduced-motion:reduce){.ws-tube.is-pouring,.ws-tube.is-pouring .ws-vase,.ws-tube.is-receiving .ws-vase,.ws-pour-ripple{animation:none!important}.ws-pour-curve{animation:none!important;stroke-dashoffset:0;opacity:1}}
+
+
+/* Silhouette ornaments make each garden vessel recognizable at a glance. */
+.ws-vessel-ornament{position:absolute;inset:0;z-index:5;pointer-events:none}
+.ws-vessel-ornament--flower::before{content:"✿";position:absolute;top:0;left:50%;transform:translate(-50%,-2px);font-size:22px;line-height:1;color:#e6ad5b;text-shadow:0 1px 0 #fff,0 2px 4px rgba(45,57,68,.22)}
+.ws-vessel-ornament--amphora::before,.ws-vessel-ornament--amphora::after{content:"";position:absolute;top:38%;width:13px;height:39px;border:3px solid rgba(225,174,103,.94);border-radius:50%;filter:drop-shadow(0 1px 1px rgba(34,48,58,.2))}
+.ws-vessel-ornament--amphora::before{left:0;transform:translateX(-3px)}
+.ws-vessel-ornament--amphora::after{right:0;transform:translateX(3px)}
+.ws-vessel-ornament--bulb::before{content:"♧";position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:22px;line-height:1;color:#6d9e70;text-shadow:0 1px 0 #fff}
+.ws-vessel-ornament--crystal::before{content:"✧";position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-size:25px;line-height:1;color:#b6a3e7;text-shadow:0 0 7px rgba(255,255,255,.95)}
+.ws-vessel-ornament--lantern::before{content:"";position:absolute;top:-4px;left:50%;transform:translate(-50%,-55%);width:22px;height:18px;border:3px solid #e6bb70;border-bottom:0;border-radius:18px 18px 0 0;filter:drop-shadow(0 1px 1px rgba(34,48,58,.24))}
+.ws-vessel-ornament--lantern::after{content:"✦";position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);font-size:22px;color:#f6d88d;text-shadow:0 0 8px rgba(255,244,185,.95)}
+.ws-vase--goal-animal{filter:drop-shadow(0 0 5px rgba(255,223,148,.55))}
+.ws-goal-badge{width:38px;height:38px;font-size:24px;top:-27px;border:2px solid rgba(255,255,255,.95)}
+.ws-pour-curve{stroke-width:17;filter:drop-shadow(0 0 11px rgba(255,255,255,.98)) drop-shadow(0 0 10px rgba(255,255,255,.82))}
+.ws-pour-highlight{stroke-width:4.5}
+.ws-pour-drop{stroke-width:2.5;filter:drop-shadow(0 0 7px rgba(255,255,255,.98))}
+@media(max-height:560px){.ws-vessel-ornament--flower::before,.ws-vessel-ornament--crystal::before{font-size:18px}.ws-vessel-ornament--amphora::before,.ws-vessel-ornament--amphora::after{height:27px}}
 
   </style>
 </head>
