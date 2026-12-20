@@ -2132,7 +2132,7 @@
     "size": 11243
   },
   "games/water_sort.js": {
-    "sha256": "158bd8d3b9e516fac451a6ec00bea273103a94ee964f6dce41d3494439caf566",
+    "sha256": "b3de88ddddb4ee96fc03d831793e3fa0ab17d8c29c5594c6f592292069b8a301",
     "size": 22242
   },
   "index.html": {
@@ -2252,7 +2252,7 @@
     "size": 11040
   },
   "pages/water_sort.html": {
-    "sha256": "320df7b4148b049c9f89a79de8d4fd99591f5869917d3bfa761fac9fed75cc68",
+    "sha256": "4c99b8246bdfc655979501d7bd9548c1eb4323c9e395678c88aebe6675f9dfe1",
     "size": 41094
   },
   "shared/accessibility.css": {
