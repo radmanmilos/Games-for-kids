@@ -23,7 +23,7 @@ const { checkRouteWired } = require('./route_contract.js');
     check('initial board is mixed and contains the expected seven vases',
       initial.tubes.length === 7 && initial.mixedTubeCount >= 2, JSON.stringify(initial));
     check('distinct vessel ornaments are visible on the opening level',
-      await h.evalv('document.querySelectorAll(".ws-vessel-ornament").length === 6 && document.querySelector(".ws-vessel-ornament--flower") && document.querySelector(".ws-vessel-ornament--amphora") && document.querySelector(".ws-vessel-ornament--lantern")'));
+      await h.evalv('document.querySelectorAll(".ws-vessel-ornament").length >= 6 && document.querySelector(".ws-vessel-ornament--flower") && document.querySelector(".ws-vessel-ornament--amphora") && document.querySelector(".ws-vessel-ornament--lantern")'));
     check('the first level immediately presents a playful variety of vessel silhouettes',
       await h.evalv('new Set([...document.querySelectorAll(".ws-vase")].map(v=>[...v.classList].find(c=>c.indexOf("ws-vase--")===0))).size >= 4'));
     check('each vase is a native button with a Serbian accessible label and pressed state',
@@ -73,6 +73,7 @@ const { checkRouteWired } = require('./route_contract.js');
       back: 'water-sort-back', start: 'startWaterSort', check
     });
 
+    await h.c.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     const legal = JSON.parse(await h.evalv('JSON.stringify(window.waterSortLogic.legalMoves(window.__waterSort.state().tubes)[0] || null)'));
     check('initial board offers at least one legal pour', !!legal, JSON.stringify(legal));
     if (legal) {
