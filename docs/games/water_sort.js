@@ -251,6 +251,12 @@
       });
       vase.appendChild(fill);
       button.appendChild(vase);
+      if (!isGoal) {
+        var ornament = document.createElement('span');
+        ornament.className = 'ws-vessel-ornament ws-vessel-ornament--' + vesselStyles[(index + currentLevel - 1) % vesselStyles.length];
+        ornament.setAttribute('aria-hidden', 'true');
+        button.appendChild(ornament);
+      }
       if (isGoal) {
         var goalBadge = document.createElement('span');
         goalBadge.className = 'ws-goal-badge';
