@@ -341,7 +341,7 @@ function writeReviewToc({ review, generatedAt }) {
           if (!pickerClosed.ok) throw new Error(`${page}: hero picker is still visible after choosing a hero (the screenshot would show the picker, not the game)`);
         }
 
-        const preservePourMotion = page === 'water_sort' && stateArg === 'POUR';
+        const preservePourMotion = page === 'water_sort' && (stateArg === 'POUR' || stateArg === 'BLOOM');
         await h.evalv(`(() => {
           if (!${preservePourMotion} && !document.getElementById('__visual-regression-stability')) {
             const style = document.createElement('style');
