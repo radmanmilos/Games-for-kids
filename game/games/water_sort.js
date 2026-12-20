@@ -105,10 +105,11 @@
     var a = source.getBoundingClientRect();
     var b = target.getBoundingClientRect();
     var root = boardEl.getBoundingClientRect();
-    var x1 = a.left + a.width * .56 - root.left;
-    var y1 = a.top + a.height * .20 - root.top;
     var x2 = b.left + b.width * .50 - root.left;
-    var y2 = b.top + b.height * .28 - root.top;
+    var x1 = a.left + a.width * (x2 >= a.left + a.width / 2 - root.left ? .82 : .18) - root.left;
+    var y1 = a.top + a.height * .13 - root.top;
+    var y2 = b.top + b.height * .24 - root.top;
+    source.style.setProperty('--ws-pour-tilt', x2 >= x1 ? '28deg' : '-28deg');
     var lift = Math.max(34, Math.min(92, Math.abs(x2 - x1) * .16));
     var path = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     path.setAttribute('viewBox', '0 0 ' + Math.max(1, root.width) + ' ' + Math.max(1, root.height));
@@ -121,6 +122,10 @@
     curve.setAttribute('stroke', paletteEntry(color).hex);
     curve.setAttribute('class', 'ws-pour-curve');
     path.appendChild(curve);
+    var ripple = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    ripple.setAttribute('d', curve.getAttribute('d'));
+    ripple.setAttribute('class', 'ws-pour-ripple');
+    path.appendChild(ripple);
     boardEl.appendChild(path);
     window.setTimeout(function () {
       source.classList.remove('is-pouring');
@@ -210,15 +215,12 @@
       button.className = 'ws-tube' + (selected === index ? ' is-selected' : '') + (isCompleteTube(tube) ? ' is-complete' : '') + (isGoal ? ' is-goal' : '');
       button.dataset.index = String(index);
       button.setAttribute('aria-pressed', selected === index ? 'true' : 'false');
-      button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Бокал-мачка прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
+      var vesselLabel = isGoal ? ' Бокал у облику мачке.' : ' Ваза у облику ' + ['цвета', 'амфоре', 'луковице', 'кристала', 'фењера'][(index + currentLevel - 1) % 5] + '.';
+      button.setAttribute('aria-label', tubeLabel(index, tube) + vesselLabel + (isGoal ? ' Прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
       button.setAttribute('aria-describedby', 'ws-instruction');
       var vase = document.createElement('span');
-      var silhouette = '';
-      if (isGoal) silhouette = ' ws-vase--goal ws-vase--goal-animal';
-      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'butterfly') silhouette = ' ws-vase--amphora';
-      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'moonpond') silhouette = ' ws-vase--bulb';
-      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'starflower') silhouette = ' ws-vase--crystal';
-      else if (stage && stage.level % 3 === 0 && index % 4 === 1) silhouette = ' ws-vase--bulb';
+      var vesselStyles = ['flower', 'amphora', 'bulb', 'crystal', 'lantern'];
+      var silhouette = isGoal ? ' ws-vase--goal ws-vase--goal-animal' : ' ws-vase--' + vesselStyles[(index + currentLevel - 1) % vesselStyles.length];
       vase.className = 'ws-vase' + silhouette;
       if (isGoal) vase.style.setProperty('--ws-goal-color', paletteEntry(stage.goalBottle.color).hex);
       vase.setAttribute('aria-hidden', 'true');

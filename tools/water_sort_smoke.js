@@ -22,6 +22,8 @@ const { checkRouteWired } = require('./route_contract.js');
       initial.level === 1 && initial.colorCount === 3 && initial.emptyCount === 2, JSON.stringify(initial));
     check('initial board is mixed and contains the expected seven vases',
       initial.tubes.length === 7 && initial.mixedTubeCount >= 2, JSON.stringify(initial));
+    check('the first level immediately presents a playful variety of vessel silhouettes',
+      await h.evalv('new Set([...document.querySelectorAll(".ws-vase")].map(v=>[...v.classList].find(c=>c.indexOf("ws-vase--")===0))).size >= 4'));
     check('each vase is a native button with a Serbian accessible label and pressed state',
       await h.evalv('(() => { const b=document.querySelector(".ws-tube"); return !!b && b.tagName === "BUTTON" && b.hasAttribute("aria-label") && b.hasAttribute("aria-pressed") && /Боца/.test(b.getAttribute("aria-label")); })()'));
     check('liquid segments expose non-colour patterns',
@@ -79,8 +81,11 @@ const { checkRouteWired } = require('./route_contract.js');
       const moved = await state();
       check('tapping a legal destination performs one pour and records undo',
         moved.historyLength === 1 && moved.selected === -1 && JSON.stringify(moved.tubes) !== JSON.stringify(initial.tubes));
-      check('a legal pour plays its glass-stream and bottle feedback animation',
-        await h.evalv('!!document.querySelector(".ws-pour-stream") || !!document.querySelector(".ws-tube.is-pouring, .ws-tube.is-receiving")'));
+      await sleep(70);
+      check('a legal pour visibly lifts and tilts the source while the receiver reacts',
+        await h.evalv('(()=>{const s=document.querySelector(".ws-tube.is-pouring");const t=document.querySelector(".ws-tube.is-receiving");return !!s&&!!t&&getComputedStyle(s).animationName.includes("ws-source-lift")&&getComputedStyle(s.querySelector(".ws-vase")).animationName.includes("ws-source-tilt")&&getComputedStyle(t.querySelector(".ws-vase")).animationName.includes("ws-catch-pour");})()'));
+      check('the liquid stream is an animated curved path with a moving highlight',
+        await h.evalv('(()=>{const p=document.querySelector(".ws-pour-curve");const r=document.querySelector(".ws-pour-ripple");return !!p&&!!r&&p.getAttribute("d").includes("Q")&&getComputedStyle(p).animationName.includes("ws-curve-pour")&&getComputedStyle(r).animationName.includes("ws-ripple-flow");})()'));
       await h.evalv('document.getElementById("ws-undo").click()');
       const undone = await state();
       check('undo restores the exact previous board',
