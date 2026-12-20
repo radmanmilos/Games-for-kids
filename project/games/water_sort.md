@@ -25,7 +25,7 @@ A child-friendly liquid-sorting puzzle set inside a changing magical glasshouse.
 - Legal pours lift and tilt the source vessel, animate a curved coloured stream and make the receiving vessel react.
 - The colour-locked finale vessel uses a cat-shaped silhouette and cat badge so its special role reads as a playful character object.
 - Flower-goal vases display a colour-coded blossom badge and explain their colour rule in Serbian accessible labels and feedback.
-- Completed vases bloom; chapter finales receive a more prominent but restrained garden celebration.
+- Completed vases bloom into flower crowns. A firefly pollinator glides from the newly completed vase toward a legal next destination, giving a gentle visual nudge without auto-playing or changing puzzle rules; the flourish respects reduced-motion settings. Chapter finales receive a more prominent but restrained garden celebration.
 - Each liquid colour has a distinct repeating pattern/mark; colour is never the only cue.
 - Vases remain native buttons with Serbian accessible labels and pressed state. Tap is primary; no drag is required.
 - Free hints are available without penalty. Feedback, prompts and labels are Serbian Cyrillic.
@@ -53,4 +53,4 @@ The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY 
 
 ## Follow-up visual quality pass — in progress
 
-The owner reported that the earlier visual pass did not make the shaped vessels or pour choreography sufficiently visible in play. This pass gives every stage a varied set of distinct flower, amphora, bulb, crystal and lantern silhouettes, preserves the cat-shaped colour-locked finale vessel, and strengthens the source lift/tilt, curved liquid stream, moving highlight and receiver response. These are implementation targets until browser and four-viewport screenshot evidence confirms them.
+The owner reported that the earlier visual pass did not make the shaped vessels or pour choreography sufficiently visible in play. This pass gives every stage a varied set of distinct flower, amphora, bulb, crystal and lantern silhouettes, preserves the cat-shaped colour-locked finale vessel, and strengthens the source lift/tilt, curved liquid stream, moving highlight and receiver response. A new firefly pollinator blooms completed colour vases and glides toward a legal next destination as a non-blocking visual nudge. Browser smoke and four-viewport screenshot evidence are required before this pass is considered verified.
