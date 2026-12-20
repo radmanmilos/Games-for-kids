@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "e0afc68f7150e6ca288cde165bdfefbf25d6bda5",
+  "commitSha": "174d932db0a4a5f39b6ab344799a130b87ad8b1f",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-20T14:50:10.196Z",
+  "generatedAt": "2026-12-20T14:54:57.135Z",
   "pageSet": [
     "hub-games",
     "water_sort"
