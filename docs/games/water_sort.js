@@ -122,6 +122,10 @@
     curve.setAttribute('stroke', paletteEntry(color).hex);
     curve.setAttribute('class', 'ws-pour-curve');
     path.appendChild(curve);
+    var highlight = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    highlight.setAttribute('d', curve.getAttribute('d'));
+    highlight.setAttribute('class', 'ws-pour-highlight');
+    path.appendChild(highlight);
     var ripple = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     ripple.setAttribute('d', curve.getAttribute('d'));
     ripple.setAttribute('class', 'ws-pour-ripple');
