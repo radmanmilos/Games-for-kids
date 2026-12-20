@@ -371,7 +371,9 @@ jobs:
           git add resources/General_reviews/Screenshot_Review
           if git diff --cached --quiet; then echo "No screenshot changes"; exit 0; fi
           git commit -m "docs(screenshots): add Башта боја review captures (task 488) [skip ci]"
-          git push origin "HEAD:${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}"
+          target_branch="${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}"
+          git pull --rebase origin "$target_branch"
+          git push origin "HEAD:$target_branch"
 
   visual_hub:
     name: Petrin svet hub visual review (4 viewports, 3 surfaces)
