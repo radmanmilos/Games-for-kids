@@ -126,6 +126,22 @@
     highlight.setAttribute('d', curve.getAttribute('d'));
     highlight.setAttribute('class', 'ws-pour-highlight');
     path.appendChild(highlight);
+    for (var dropIndex = 0; dropIndex < 3; dropIndex++) {
+      var drop = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      drop.setAttribute('class', 'ws-pour-drop');
+      drop.setAttribute('r', dropIndex === 1 ? '5.5' : '4.5');
+      drop.setAttribute('fill', paletteEntry(color).hex);
+      drop.setAttribute('stroke', 'rgba(255,255,255,.96)');
+      drop.setAttribute('stroke-width', '2');
+      var motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+      motion.setAttribute('dur', '1.05s');
+      motion.setAttribute('begin', (dropIndex * .18) + 's');
+      motion.setAttribute('repeatCount', 'indefinite');
+      motion.setAttribute('rotate', 'auto');
+      motion.setAttribute('path', curve.getAttribute('d'));
+      drop.appendChild(motion);
+      path.appendChild(drop);
+    }
     var ripple = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     ripple.setAttribute('d', curve.getAttribute('d'));
     ripple.setAttribute('class', 'ws-pour-ripple');
