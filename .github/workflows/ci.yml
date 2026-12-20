@@ -336,7 +336,7 @@ jobs:
           node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488
           node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488 --states=WATER_SORT_TILE
           node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488
-          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488 --states=INIT,PLAY,MEADOW,BUTTERFLY,MOONPOND,STARFLOWER,LEVEL_16,WIN,GOAL_WIN
+          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488 --states=INIT,PLAY,POUR,MEADOW,BUTTERFLY,MOONPOND,STARFLOWER,LEVEL_16,WIN,GOAL_WIN
       - uses: actions/upload-artifact@v4
         with:
           name: water-sort-visual-review
