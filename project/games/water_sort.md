@@ -3,7 +3,7 @@
 **Registry id:** water_sort  
 **Route:** game-water-sort  
 **Page:** game/pages/water_sort.html  
-**Status:** Follow-up vessel and pouring redesign in progress on `feature/water-sort-delight`; implementation and CI evidence pending. Previous visual redesign is merged in PR #37 (release 4.0.12).
+**Status:** Follow-up vessel, pouring and living-garden pass merged to `main` in PR #38 (release 4.0.13). Automated Fast, Water Sort smoke, four-viewport visual review, screenshot writeback and Release QA passed in CI run 50755628761. Physical Android-tablet and real-child playtests remain owner-run checks.
 
 ## Player contract
 
@@ -48,9 +48,9 @@ Run:
 - node tools/check_fast.js
 - node tools/check_release.js (before release readiness)
 
-The screenshot battery covers the hub tile and INIT / PLAY / POUR / BLOOM / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. POUR preserves the source lift and curved stream; BLOOM preserves the completed-vase flower crown and firefly pollinator flight. The playful composition, glass contrast, cat goal vessel and pour motion were reviewed in the four-viewport screenshot run for PR #37. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
+The screenshot battery covers the hub tile and INIT / PLAY / POUR / BLOOM / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. POUR preserves the source lift and curved stream; BLOOM preserves the completed-vase flower crown and firefly pollinator flight. The playful composition, glass contrast, cat goal vessel and initial pour motion were reviewed in PR #37; the distinct silhouettes, strengthened pour choreography and firefly/BLOOM mechanic were captured in the four-viewport screenshot run for PR #38 (CI run 50755628761). Automated screenshots are evidence, not owner visual approval. Owner-run Android-tablet and real-child playtests remain required.
 
 
-## Follow-up visual quality pass — in progress
+## Follow-up visual quality pass — merged in PR #38
 
-The owner reported that the earlier visual pass did not make the shaped vessels or pour choreography sufficiently visible in play. This pass gives every stage a varied set of distinct flower, amphora, bulb, crystal and lantern silhouettes, preserves the cat-shaped colour-locked finale vessel, and strengthens the source lift/tilt, curved liquid stream, moving highlight and receiver response. A new firefly pollinator blooms completed colour vases and glides toward a legal next destination as a non-blocking visual nudge. Browser smoke and four-viewport screenshot evidence are required before this pass is considered verified.
+The owner reported that the earlier visual pass did not make the shaped vessels or pour choreography sufficiently visible in play. This pass gives every stage a varied set of distinct flower, amphora, bulb, crystal and lantern silhouettes, preserves the cat-shaped colour-locked finale vessel, and strengthens the source lift/tilt, curved liquid stream, moving highlight and receiver response. A new firefly pollinator blooms completed colour vases and glides toward a legal next destination as a non-blocking visual nudge. Browser smoke and four-viewport screenshot evidence passed in CI run 50755628761; screenshot writeback also passed. The extended Chromium/WebKit matrix was skipped by workflow configuration. Physical Android-tablet testing and real-child playtesting remain outstanding.
