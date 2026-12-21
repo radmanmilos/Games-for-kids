@@ -81,7 +81,18 @@
     "INIT": "true"
   },
   "explorer": {
-    "INIT": "true"
+    "INIT": "true",
+    "SPRING": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'spring'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'spring' && player.grounded; })()",
+    "SUMMER": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'summer'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'summer' && player.grounded; })()",
+    "AUTUMN": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'autumn'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'autumn' && player.grounded; })()",
+    "WINTER": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'winter-explorer'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'winter-explorer' && player.grounded; })()",
+    "UNDERGROUND": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'underground'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'underground' && player.grounded; })()",
+    "CAVE": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'cave'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'cave' && player.grounded; })()",
+    "WATER": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'water'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'water' && player.grounded; })()",
+    "SAVANNA": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'savanna'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'savanna' && player.grounded; })()",
+    "JAPAN": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'japan'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'japan' && player.grounded; })()",
+    "NORTHPOLE": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'northpole'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'northpole' && player.grounded; })()",
+    "EGYPT": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'egypt'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'egypt' && player.grounded; })()"
   },
   "matching_game": {
     "INIT": "true"

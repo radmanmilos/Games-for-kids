@@ -17,6 +17,7 @@ Main commit: `1ba2ff91fab89ee03a36e7eaa39dcfcea1c5a9ce`
 - `node tools/short_landscape_audit.js`: 0 FAIL across 29 surfaces, 15 WARN (report regenerated).
 - `node tools/axe_check.js`: 0 violations across the hub, all 28 registry pages and the parent page.
 - `node tools/archive_tasks.js`: moved #489 and #491; next task number is 492. `node tools/check_docs.js`: OK (5 budgets, 54 docs).
+- Task 492 (Little Explorer review screenshots): 44 in-game captures (11 worlds × 4 viewports) in `resources/General_reviews/Screenshot_Review/explorer__<viewport>__<WORLD>.png`; review done for all 11 worlds in phone-landscape plus portrait/tablet samples; no browser runtime errors. Task 415 closed; task 437 partly advanced (goals/enemies, desktop viewports and contact sheets still open).
 - Task 490 (Башта боја): merged in PR #38 as app version 4.0.13. CI run 50755628761 passed Fast, Water Sort smokes, four-viewport visual review, screenshot writeback and Release QA. Extended Chromium/WebKit matrix skipped by workflow configuration.
 - Task 491: short-landscape audit now ignores non-interactive decorative fixed layers, so the `water_sort` garden backdrop no longer counts as chrome overlap. No `game/` change.
 

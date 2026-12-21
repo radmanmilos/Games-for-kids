@@ -1,6 +1,6 @@
 # Task index
 
-One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **492**.
+One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **493**.
 
 1 | DONE | 2026-07-31 | Integrate Paper Kitty into Petrin svet (2026-07-31, Codex) | tasks-001-099.md
 2 | DONE | 2026-07-31 | Share navigation system across mini-games (2026-07-31, Codex) | tasks-001-099.md
@@ -459,3 +459,5 @@ One line per task: `number | status | date | title | archive file`. Every finish
 
 489 | DONE | 2026-12-19 | Башта боја playful bottle composition and tactile pouring redesign (2026-12-19, GitHub tools/ChatGPT/GPT-6) —… | tasks-400-499.md
 491 | DONE | 2026-12-21 | Short-landscape audit false positive on decorative water_sort backdrop (2026-12-21, Freebuff/Buffy) —… | tasks-400-499.md
+415 | DONE | 2026-12-21 | Spring pilot gameplay screenshot review (2026-12-21, Freebuff/Buffy) — Captured and reviewed Explorer SPRING… | tasks-400-499.md
+492 | DONE | 2026-12-21 | Little Explorer in-game PLAY screenshot states for all 11 worlds (2026-12-21, Freebuff/Buffy) — Added… | tasks-400-499.md
