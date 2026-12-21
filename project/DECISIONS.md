@@ -222,3 +222,10 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 
 - The 2026-12-03 island expansion decisions D16–D21 explicitly supersede the 2026-11-23 v1 limits on coins/counters, linear one-island scope and friendly-creature-only outcomes. The hero still cannot be hurt; defeated creatures use gentle puff/disappear feedback, and existing v1 saves must remain loadable.
 - 2026-12-03 — Little Adventure expansion puzzles are word-free for young children: show a short visual sequence, then matching large illustrated choices; use icons for progress/replay and non-punitive retry. Keep Serbian Cyrillic accessible labels for assistive technology; preserve puzzle IDs, answers, rewards and save compatibility. (Owner approval in project chat.)
+
+
+## Башта боја follow-up — 2026-12-21 (PR #38, task 490)
+
+- Owner-approved follow-up keeps the 16-stage, four-chapter sorting contract and adds five visibly distinct vessel silhouettes (flower, amphora, bulb, crystal and lantern), stronger lift/tilt/curved-pour choreography, and a receiving-vessel reaction.
+- Signature flourish: completing a colour vase grows a flower crown and sends a glowing firefly toward a legal next destination as a non-automatic visual nudge. It never performs a move or changes puzzle rules; reduced-motion preferences are respected.
+- The feature is merged in PR #38 as app version 4.0.13. Automated CI run 50755628761 passed Fast, Water Sort logic/browser smoke, four-viewport visual review, screenshot writeback and Release QA. The extended Chromium/WebKit matrix was skipped. Physical Android-tablet and real-child playtesting remain owner-run checks.
