@@ -13,7 +13,7 @@ name: CI
 #              push with no gate at all).
 on:
   push:
-    branches: [main, 'feature/little-adventure-island-expansion', 'feature/water-sort-garden', 'feature/water-sort-enchanted-gardens']
+    branches: [main, 'feature/little-adventure-island-expansion', 'feature/water-sort-garden', 'feature/water-sort-enchanted-gardens', 'feature/water-sort-delight']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -316,7 +316,7 @@ jobs:
   # phone/tablet viewports for hub tasks 474 and 476.
   # ---------------------------------------------------------------------------
   visual_water_sort:
-    name: Games hub + Башта боја visual review (4 viewports, four garden chapters + goal + WIN)
+    name: Games hub + Башта боја visual review (4 viewports, garden chapters + pour + pollinator + goal)
     if: ${{ needs.fast.result == 'success' && ((github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref, 'feature/water-sort-') && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && startsWith(github.ref_name, 'feature/water-sort-'))) }}
     needs: [fast]
     runs-on: ubuntu-24.04
@@ -333,10 +333,10 @@ jobs:
           node-version: '22'
       - name: Capture water-sort visual states
         run: |
-          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488
-          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=488 --states=WATER_SORT_TILE
-          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488
-          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=488 --states=INIT,PLAY,MEADOW,BUTTERFLY,MOONPOND,STARFLOWER,LEVEL_16,WIN,GOAL_WIN
+          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=490
+          node tools/screenshot.js --review=Screenshot_Review --pages=hub-games --task=490 --states=WATER_SORT_TILE
+          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=490
+          node tools/screenshot.js --review=Screenshot_Review --pages=water_sort --task=490 --states=INIT,PLAY,POUR,BLOOM,MEADOW,BUTTERFLY,MOONPOND,STARFLOWER,LEVEL_16,WIN,GOAL_WIN
       - uses: actions/upload-artifact@v4
         with:
           name: water-sort-visual-review
@@ -371,7 +371,9 @@ jobs:
           git add resources/General_reviews/Screenshot_Review
           if git diff --cached --quiet; then echo "No screenshot changes"; exit 0; fi
           git commit -m "docs(screenshots): add Башта боја review captures (task 488) [skip ci]"
-          git push origin "HEAD:${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}"
+          target_branch="${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}"
+          git pull --rebase -X theirs origin "$target_branch"
+          git push origin "HEAD:$target_branch"
 
   visual_hub:
     name: Petrin svet hub visual review (4 viewports, 3 surfaces)

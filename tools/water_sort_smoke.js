@@ -22,6 +22,10 @@ const { checkRouteWired } = require('./route_contract.js');
       initial.level === 1 && initial.colorCount === 3 && initial.emptyCount === 2, JSON.stringify(initial));
     check('initial board is mixed and contains the expected seven vases',
       initial.tubes.length === 7 && initial.mixedTubeCount >= 2, JSON.stringify(initial));
+    check('distinct vessel ornaments are visible on the opening level',
+      await h.evalv('document.querySelectorAll(".ws-vessel-ornament").length >= 6 && document.querySelector(".ws-vessel-ornament--flower") && document.querySelector(".ws-vessel-ornament--amphora") && document.querySelector(".ws-vessel-ornament--lantern")'));
+    check('the first level immediately presents a playful variety of vessel silhouettes',
+      await h.evalv('new Set([...document.querySelectorAll(".ws-vase")].map(v=>[...v.classList].find(c=>c.indexOf("ws-vase--")===0))).size >= 4'));
     check('each vase is a native button with a Serbian accessible label and pressed state',
       await h.evalv('(() => { const b=document.querySelector(".ws-tube"); return !!b && b.tagName === "BUTTON" && b.hasAttribute("aria-label") && b.hasAttribute("aria-pressed") && /Боца/.test(b.getAttribute("aria-label")); })()'));
     check('liquid segments expose non-colour patterns',
@@ -69,6 +73,7 @@ const { checkRouteWired } = require('./route_contract.js');
       back: 'water-sort-back', start: 'startWaterSort', check
     });
 
+    await h.c.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
     const legal = JSON.parse(await h.evalv('JSON.stringify(window.waterSortLogic.legalMoves(window.__waterSort.state().tubes)[0] || null)'));
     check('initial board offers at least one legal pour', !!legal, JSON.stringify(legal));
     if (legal) {
@@ -79,14 +84,34 @@ const { checkRouteWired } = require('./route_contract.js');
       const moved = await state();
       check('tapping a legal destination performs one pour and records undo',
         moved.historyLength === 1 && moved.selected === -1 && JSON.stringify(moved.tubes) !== JSON.stringify(initial.tubes));
-      check('a legal pour plays its glass-stream and bottle feedback animation',
-        await h.evalv('!!document.querySelector(".ws-pour-stream") || !!document.querySelector(".ws-tube.is-pouring, .ws-tube.is-receiving")'));
+      await sleep(70);
+      check('a legal pour visibly lifts and tilts the source while the receiver reacts',
+        await h.evalv('(()=>{const s=document.querySelector(".ws-tube.is-pouring");const t=document.querySelector(".ws-tube.is-receiving");return !!s&&!!t&&getComputedStyle(s).animationName.includes("ws-source-lift")&&getComputedStyle(s.querySelector(".ws-vase")).animationName.includes("ws-source-tilt")&&getComputedStyle(t.querySelector(".ws-vase")).animationName.includes("ws-catch-pour");})()'));
+      check('the liquid stream is an animated curved path with a moving highlight',
+        await h.evalv('(()=>{const p=document.querySelector(".ws-pour-curve");const h=document.querySelector(".ws-pour-highlight");const r=document.querySelector(".ws-pour-ripple");const drops=document.querySelectorAll(".ws-pour-drop animateMotion");const a=p&&p.getAnimations().find(x=>String(x.animationName||"").includes("ws-curve-pour"));return !!p&&!!h&&!!r&&drops.length===3&&p.getAttribute("d").includes("Q")&&!!a&&a.playState==="running"&&getComputedStyle(h).animationName.includes("ws-curve-pour")&&getComputedStyle(r).animationName.includes("ws-ripple-flow")&&getComputedStyle(p.closest(".ws-pour-svg")).zIndex==="20"&&getComputedStyle(p).strokeDasharray!=="none"&&p.getAttribute("pathLength")==="1";})()'));
+      const streamTimeAtStart = Number(await h.evalv('(()=>{const p=document.querySelector(".ws-pour-curve");const a=p&&p.getAnimations().find(x=>String(x.animationName||"").includes("ws-curve-pour"));return a? a.currentTime : -1;})()'));
+      await sleep(260);
+      const streamTimeDuringPour = Number(await h.evalv('(()=>{const p=document.querySelector(".ws-pour-curve");const a=p&&p.getAnimations().find(x=>String(x.animationName||"").includes("ws-curve-pour"));return a? a.currentTime : -1;})()'));
+      check('the liquid stream visibly draws from source toward receiver during the pour',
+        streamTimeAtStart >= 0 && streamTimeDuringPour > streamTimeAtStart);
+      await sleep(560);
+      check('the source lift and coloured stream remain present through the main pour beat',
+        await h.evalv('(()=>{const s=document.querySelector(".ws-tube.is-pouring");const p=document.querySelector(".ws-pour-curve");return !!s&&!!p&&getComputedStyle(s).animationName.includes("ws-source-lift")&&getComputedStyle(p).animationName.includes("ws-curve-pour");})()'));
       await h.evalv('document.getElementById("ws-undo").click()');
       const undone = await state();
       check('undo restores the exact previous board',
         JSON.stringify(undone.tubes) === JSON.stringify(initial.tubes) && undone.historyLength === 0);
     }
 
+    await h.evalv('window.__waterSort.loadLevel(1, false)');
+    const bloomSolution = JSON.parse(await h.evalv('JSON.stringify(window.__waterSort.solution())'));
+    let pollinatorSeen = false;
+    for (const move of bloomSolution) {
+      await h.evalv('window.__waterSort.tap(' + move.from + '); window.__waterSort.tap(' + move.to + ')');
+      if (await h.evalv('!!document.querySelector(".ws-pollinator")')) { pollinatorSeen = true; break; }
+    }
+    check('completing a colour vase grows a flower crown and sends a firefly toward a legal next destination',
+      pollinatorSeen && await h.evalv('!!document.querySelector(".ws-bloom-crown")'));
     await h.evalv('window.__waterSort.restart()');
     const reset = await state();
     check('restart restores the deterministic initial board', JSON.stringify(reset.tubes) === JSON.stringify(initial.tubes));

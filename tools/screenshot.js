@@ -341,14 +341,17 @@ function writeReviewToc({ review, generatedAt }) {
           if (!pickerClosed.ok) throw new Error(`${page}: hero picker is still visible after choosing a hero (the screenshot would show the picker, not the game)`);
         }
 
+        const preservePourMotion = page === 'water_sort' && (stateArg === 'POUR' || stateArg === 'BLOOM');
         await h.evalv(`(() => {
-          if (!document.getElementById('__visual-regression-stability')) {
+          if (!${preservePourMotion} && !document.getElementById('__visual-regression-stability')) {
             const style = document.createElement('style');
             style.id = '__visual-regression-stability';
             style.textContent = '*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}';
             document.head.appendChild(style);
           }
-          for (const animation of document.getAnimations()) animation.pause();
+          if (!${preservePourMotion}) {
+            for (const animation of document.getAnimations()) animation.pause();
+          }
           window.scrollTo(0, 0);
           return true;
         })()`);

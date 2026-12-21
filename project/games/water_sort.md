@@ -3,7 +3,7 @@
 **Registry id:** water_sort  
 **Route:** game-water-sort  
 **Page:** game/pages/water_sort.html  
-**Status:** Playful glasshouse visual redesign merged to `main` in PR #37 (release 4.0.12); automated validation and four-viewport visual review passed. Physical Android-tablet and real-child playtesting remain owner checks.
+**Status:** Follow-up vessel and pouring redesign in progress on `feature/water-sort-delight`; implementation and CI evidence pending. Previous visual redesign is merged in PR #37 (release 4.0.12).
 
 ## Player contract
 
@@ -25,7 +25,7 @@ A child-friendly liquid-sorting puzzle set inside a changing magical glasshouse.
 - Legal pours lift and tilt the source vessel, animate a curved coloured stream and make the receiving vessel react.
 - The colour-locked finale vessel uses a cat-shaped silhouette and cat badge so its special role reads as a playful character object.
 - Flower-goal vases display a colour-coded blossom badge and explain their colour rule in Serbian accessible labels and feedback.
-- Completed vases bloom; chapter finales receive a more prominent but restrained garden celebration.
+- Completed vases bloom into flower crowns. A firefly pollinator glides from the newly completed vase toward a legal next destination, giving a gentle visual nudge without auto-playing or changing puzzle rules; the flourish respects reduced-motion settings. Chapter finales receive a more prominent but restrained garden celebration.
 - Each liquid colour has a distinct repeating pattern/mark; colour is never the only cue.
 - Vases remain native buttons with Serbian accessible labels and pressed state. Tap is primary; no drag is required.
 - Free hints are available without penalty. Feedback, prompts and labels are Serbian Cyrillic.
@@ -48,4 +48,9 @@ Run:
 - node tools/check_fast.js
 - node tools/check_release.js (before release readiness)
 
-The screenshot battery covers the hub tile and INIT / PLAY / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. The playful composition, glass contrast, cat goal vessel and pour motion were reviewed in the four-viewport screenshot run for PR #37. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
+The screenshot battery covers the hub tile and INIT / PLAY / POUR / BLOOM / MEADOW / BUTTERFLY / MOONPOND / STARFLOWER / LEVEL_16 / WIN / GOAL_WIN states at 390×844, 844×390, 820×1180 and 1180×820. POUR preserves the source lift and curved stream; BLOOM preserves the completed-vase flower crown and firefly pollinator flight. The playful composition, glass contrast, cat goal vessel and pour motion were reviewed in the four-viewport screenshot run for PR #37. Automated screenshots are evidence, not visual approval. Owner-run Android-tablet and real-child playtests remain required after merge.
+
+
+## Follow-up visual quality pass — in progress
+
+The owner reported that the earlier visual pass did not make the shaped vessels or pour choreography sufficiently visible in play. This pass gives every stage a varied set of distinct flower, amphora, bulb, crystal and lantern silhouettes, preserves the cat-shaped colour-locked finale vessel, and strengthens the source lift/tilt, curved liquid stream, moving highlight and receiver response. A new firefly pollinator blooms completed colour vases and glides toward a legal next destination as a non-blocking visual nudge. Browser smoke and four-viewport screenshot evidence are required before this pass is considered verified.

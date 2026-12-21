@@ -105,11 +105,12 @@
     var a = source.getBoundingClientRect();
     var b = target.getBoundingClientRect();
     var root = boardEl.getBoundingClientRect();
-    var x1 = a.left + a.width * .56 - root.left;
-    var y1 = a.top + a.height * .20 - root.top;
     var x2 = b.left + b.width * .50 - root.left;
-    var y2 = b.top + b.height * .28 - root.top;
-    var lift = Math.max(34, Math.min(92, Math.abs(x2 - x1) * .16));
+    var x1 = a.left + a.width * (x2 >= a.left + a.width / 2 - root.left ? .82 : .18) - root.left;
+    var y1 = a.top + a.height * .13 - root.top;
+    var y2 = b.top + b.height * .24 - root.top;
+    source.style.setProperty('--ws-pour-tilt', x2 >= x1 ? '28deg' : '-28deg');
+    var lift = Math.max(72, Math.min(140, Math.abs(x2 - x1) * .24));
     var path = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     path.setAttribute('viewBox', '0 0 ' + Math.max(1, root.width) + ' ' + Math.max(1, root.height));
     path.setAttribute('preserveAspectRatio', 'none');
@@ -117,16 +118,65 @@
     path.setAttribute('aria-hidden', 'true');
     var curve = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     curve.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' Q ' + ((x1 + x2) / 2) + ' ' + (Math.min(y1, y2) - lift) + ' ' + x2 + ' ' + y2);
-    curve.setAttribute('pathLength', '100');
+    curve.setAttribute('pathLength', '1');
     curve.setAttribute('stroke', paletteEntry(color).hex);
     curve.setAttribute('class', 'ws-pour-curve');
     path.appendChild(curve);
+    var highlight = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    highlight.setAttribute('d', curve.getAttribute('d'));
+    highlight.setAttribute('pathLength', '1');
+    highlight.setAttribute('class', 'ws-pour-highlight');
+    path.appendChild(highlight);
+    for (var dropIndex = 0; dropIndex < 3; dropIndex++) {
+      var drop = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      drop.setAttribute('class', 'ws-pour-drop');
+      drop.setAttribute('r', dropIndex === 1 ? '5.5' : '4.5');
+      drop.setAttribute('fill', paletteEntry(color).hex);
+      drop.setAttribute('stroke', 'rgba(255,255,255,.96)');
+      drop.setAttribute('stroke-width', '2');
+      var motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+      motion.setAttribute('dur', '1.05s');
+      motion.setAttribute('begin', (dropIndex * .18) + 's');
+      motion.setAttribute('repeatCount', 'indefinite');
+      motion.setAttribute('rotate', 'auto');
+      motion.setAttribute('path', curve.getAttribute('d'));
+      drop.appendChild(motion);
+      path.appendChild(drop);
+    }
+    var ripple = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    ripple.setAttribute('d', curve.getAttribute('d'));
+    ripple.setAttribute('class', 'ws-pour-ripple');
+    path.appendChild(ripple);
     boardEl.appendChild(path);
     window.setTimeout(function () {
       source.classList.remove('is-pouring');
       target.classList.remove('is-receiving');
       if (path.parentNode) path.parentNode.removeChild(path);
-    }, 720);
+    }, 1400);
+  }
+
+  function animateBloom(index, color) {
+    if (!boardEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var source = boardEl.querySelector('.ws-tube[data-index="' + index + '"]');
+    if (!source) return;
+    var moves = logic.legalMoves(board, stage && stage.goalBottle);
+    if (!moves.length) return;
+    var target = boardEl.querySelector('.ws-tube[data-index="' + moves[0].to + '"]');
+    if (!target) return;
+    var root = boardEl.getBoundingClientRect();
+    var a = source.getBoundingClientRect();
+    var b = target.getBoundingClientRect();
+    var firefly = document.createElement('span');
+    firefly.className = 'ws-pollinator';
+    firefly.setAttribute('aria-hidden', 'true');
+    firefly.textContent = '✦';
+    firefly.style.left = (a.left + a.width / 2 - root.left) + 'px';
+    firefly.style.top = (a.top + a.height * .18 - root.top) + 'px';
+    firefly.style.setProperty('--ws-flight-x', (b.left + b.width / 2 - a.left - a.width / 2) + 'px');
+    firefly.style.setProperty('--ws-flight-y', (b.top + b.height * .2 - a.top - a.height * .18) + 'px');
+    firefly.style.setProperty('--ws-pollinator-color', paletteEntry(color).hex);
+    boardEl.appendChild(firefly);
+    window.setTimeout(function () { if (firefly.parentNode) firefly.parentNode.removeChild(firefly); }, 1250);
   }
 
   function animateWrong(index) {
@@ -210,15 +260,12 @@
       button.className = 'ws-tube' + (selected === index ? ' is-selected' : '') + (isCompleteTube(tube) ? ' is-complete' : '') + (isGoal ? ' is-goal' : '');
       button.dataset.index = String(index);
       button.setAttribute('aria-pressed', selected === index ? 'true' : 'false');
-      button.setAttribute('aria-label', tubeLabel(index, tube) + (isGoal ? ' Бокал-мачка прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
+      var vesselLabel = isGoal ? ' Бокал у облику мачке.' : ' Ваза у облику ' + ['цвета', 'амфоре', 'луковице', 'кристала', 'фењера'][(index + currentLevel - 1) % 5] + '.';
+      button.setAttribute('aria-label', tubeLabel(index, tube) + vesselLabel + (isGoal ? ' Прима само ' + paletteEntry(stage.goalBottle.color).accusative + ' боју.' : ''));
       button.setAttribute('aria-describedby', 'ws-instruction');
       var vase = document.createElement('span');
-      var silhouette = '';
-      if (isGoal) silhouette = ' ws-vase--goal ws-vase--goal-animal';
-      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'butterfly') silhouette = ' ws-vase--amphora';
-      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'moonpond') silhouette = ' ws-vase--bulb';
-      else if (stage && index === stage.colorCount + 1 && stage.chapter.id === 'starflower') silhouette = ' ws-vase--crystal';
-      else if (stage && stage.level % 3 === 0 && index % 4 === 1) silhouette = ' ws-vase--bulb';
+      var vesselStyles = ['flower', 'amphora', 'bulb', 'crystal', 'lantern'];
+      var silhouette = isGoal ? ' ws-vase--goal ws-vase--goal-animal' : ' ws-vase--' + vesselStyles[(index + currentLevel - 1) % vesselStyles.length];
       vase.className = 'ws-vase' + silhouette;
       if (isGoal) vase.style.setProperty('--ws-goal-color', paletteEntry(stage.goalBottle.color).hex);
       vase.setAttribute('aria-hidden', 'true');
@@ -229,6 +276,12 @@
       });
       vase.appendChild(fill);
       button.appendChild(vase);
+      if (!isGoal) {
+        var ornament = document.createElement('span');
+        ornament.className = 'ws-vessel-ornament ws-vessel-ornament--' + vesselStyles[(index + currentLevel - 1) % vesselStyles.length];
+        ornament.setAttribute('aria-hidden', 'true');
+        button.appendChild(ornament);
+      }
       if (isGoal) {
         var goalBadge = document.createElement('span');
         goalBadge.className = 'ws-goal-badge';
@@ -237,6 +290,11 @@
         button.appendChild(goalBadge);
       }
       if (isCompleteTube(tube)) {
+        var bloom = document.createElement('span');
+        bloom.className = 'ws-bloom-crown';
+        bloom.setAttribute('aria-hidden', 'true');
+        bloom.textContent = '✿';
+        button.appendChild(bloom);
         var sprout = document.createElement('span');
         sprout.className = 'ws-sprout';
         sprout.setAttribute('aria-hidden', 'true');
@@ -323,10 +381,12 @@
 
     if (logic.canPour(board, selected, index, stage.goalBottle)) {
       var sourceIndex = selected;
+      var wasComplete = isCompleteTube(board[index]);
       var result = logic.pour(board, selected, index, stage.goalBottle);
       history.push(cloneBoard(board));
       board = result.tubes;
       selected = -1;
+      var newlyBloomed = !wasComplete && isCompleteTube(board[index]);
       var completed = logic.isSolved(board, stage.colorCount, stage.goalBottle);
       if (completed) finishStage();
       else {
@@ -335,6 +395,10 @@
       }
       renderBoard(index);
       animatePour(sourceIndex, index, result.color);
+      if (newlyBloomed) {
+        setFeedback('Ваза је процветала! Свитац показује пут.', 'good');
+        animateBloom(index, result.color);
+      }
       if (completed) animateWin();
       return;
     }
