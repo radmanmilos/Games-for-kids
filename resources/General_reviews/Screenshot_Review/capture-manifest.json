@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "97539af4edc6cbfe15b1ca846ec97f9cff663237",
+  "commitSha": "695246d2ea05074acaa4d1d08a484e796f9ae772",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-21T08:00:28.827Z",
+  "generatedAt": "2026-12-21T08:00:46.133Z",
   "pageSet": [
     "hub-games",
     "water_sort"
@@ -119,7 +119,7 @@
       "state": "BLOOM",
       "width": 844,
       "height": 390,
-      "bytes": 191471
+      "bytes": 190376
     },
     {
       "file": "water_sort__phone-landscape__BUTTERFLY.png",
@@ -191,7 +191,7 @@
       "state": "POUR",
       "width": 844,
       "height": 390,
-      "bytes": 191519
+      "bytes": 191392
     },
     {
       "file": "water_sort__phone-landscape__STARFLOWER.png",
@@ -218,7 +218,7 @@
       "state": "BLOOM",
       "width": 390,
       "height": 844,
-      "bytes": 220790
+      "bytes": 220758
     },
     {
       "file": "water_sort__phone-portrait__BUTTERFLY.png",
@@ -290,7 +290,7 @@
       "state": "POUR",
       "width": 390,
       "height": 844,
-      "bytes": 218695
+      "bytes": 218767
     },
     {
       "file": "water_sort__phone-portrait__STARFLOWER.png",
@@ -317,7 +317,7 @@
       "state": "BLOOM",
       "width": 1180,
       "height": 820,
-      "bytes": 398006
+      "bytes": 396911
     },
     {
       "file": "water_sort__tablet-landscape__BUTTERFLY.png",
@@ -389,7 +389,7 @@
       "state": "POUR",
       "width": 1180,
       "height": 820,
-      "bytes": 399717
+      "bytes": 399926
     },
     {
       "file": "water_sort__tablet-landscape__STARFLOWER.png",
@@ -416,7 +416,7 @@
       "state": "BLOOM",
       "width": 820,
       "height": 1180,
-      "bytes": 407690
+      "bytes": 407680
     },
     {
       "file": "water_sort__tablet-portrait__BUTTERFLY.png",
@@ -488,7 +488,7 @@
       "state": "POUR",
       "width": 820,
       "height": 1180,
-      "bytes": 406936
+      "bytes": 406450
     },
     {
       "file": "water_sort__tablet-portrait__STARFLOWER.png",
