@@ -1,6 +1,6 @@
 # Башта боја — product and technical plan
 
-**Status:** Owner-approved for implementation on 2026-12-18. This is a design brief, not evidence that the game is implemented or tested.
+**Status:** Implemented and merged to `main` in PR #38 as app version 4.0.13. Automated evidence: CI run 50755628761 passed Fast, Water Sort logic/browser smoke, four-viewport visual review, screenshot writeback and Release QA. The extended Chromium/WebKit matrix was skipped. Physical Android-tablet and real-child playtests remain owner-run acceptance gates.
 
 ## 1. Product intent
 
@@ -102,7 +102,7 @@ Not in the first release: extra vases, coins/rewards, stars/score, timers, lives
 2. Standalone page + vase rendering + tap-to-pour + undo/restart/next + save.
 3. Registry/hub integration, browser smoke and route coverage.
 4. Responsive/a11y polish, deterministic visual states and four-viewport screenshot review.
-5. Sync docs/, rebuild offline artifacts only as required, run fast/affected/release gates, update game docs/task ledger/status, and push verified work to this feature branch.
+5. Sync docs/, rebuild offline artifacts only as required, run fast/affected/release gates, update game docs/task ledger/status, and merge the verified work to `main`.
 
 Project constraints remain authoritative: AGENTS.md, project/PROCESS.md, project/DECISIONS.md and the existing offline/runtime conventions.
 
@@ -116,3 +116,16 @@ The owner requested a substantially richer, more playful second evolution of Б�
 - A progress trail and chapter-specific completion feedback.
 
 The existing offline-first, child-safe, Serbian-Cyrillic, accessibility and local-only save principles remain unchanged. This is a scope expansion explicitly requested by the owner on 2026-12-19; implementation and validation status must be recorded separately from visual or human-playtest approval.
+
+
+## Implemented follow-up — merged 2026-12-21 (PR #38)
+
+The owner-approved visual quality follow-up is now implemented and merged:
+
+- Five distinct vessel silhouettes: flower, amphora, bulb, crystal and lantern.
+- More pronounced source lift/tilt and progressive curved stream drawing, with moving highlights/drops and a receiving-vessel reaction.
+- Cat-shaped colour-locked goal vessel retained.
+- Completing a colour vase grows a flower crown; a glowing firefly pollinator glides toward a legal next destination as a non-automatic hint. Puzzle rules are unchanged and reduced-motion preferences are respected.
+- Deterministic BLOOM visual state added to the four-viewport screenshot battery; review captures and table of contents were refreshed.
+
+**Evidence:** [CI run 50755628761](https://github.com/radmanmilos/Games-for-kids/actions/runs/50755628761) completed successfully. Fast, Water Sort logic/browser smoke, four-viewport visual review, screenshot writeback and Release QA passed. Extended Chromium/WebKit matrix was skipped. The PR workflow skipped deployment by design; post-merge publication is tracked separately. Owner-run Android-tablet and real-child playtests remain outstanding.
