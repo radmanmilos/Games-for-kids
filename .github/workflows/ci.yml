@@ -372,7 +372,7 @@ jobs:
           if git diff --cached --quiet; then echo "No screenshot changes"; exit 0; fi
           git commit -m "docs(screenshots): add Башта боја review captures (task 488) [skip ci]"
           target_branch="${{ github.event_name == 'pull_request' && github.event.pull_request.head.ref || github.ref_name }}"
-          git pull --rebase origin "$target_branch"
+          git pull --rebase -X theirs origin "$target_branch"
           git push origin "HEAD:$target_branch"
 
   visual_hub:
