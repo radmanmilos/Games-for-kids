@@ -2,33 +2,29 @@
 
 Updated: 2026-12-21
 Repository: radmanmilos/Games-for-kids
-Main commit: `f3add3dac1aaf5ae5f8cd0054a6a8d31a134adf2`
+Main commit: `1ba2ff91fab89ee03a36e7eaa39dcfcea1c5a9ce`
 
-## Башта боја — vessel, pouring and living-garden quality pass
+## CI state
 
-- [PR #38](https://github.com/radmanmilos/Games-for-kids/pull/38) is **merged and closed**. Squash merge: `f3add3dac1aaf5ae5f8cd0054a6a8d31a134adf2`.
-- The merged app manifest version is **4.0.13**.
-- The follow-up adds five visibly distinct vessel silhouettes (flower, amphora, bulb, crystal and lantern), keeps the cat-shaped colour-locked goal vessel, strengthens source lift/tilt and progressive curved pouring, and adds moving highlights/drops and a receiver reaction.
-- Signature mechanic: when a colour vase is completed, it grows a flower crown and a glowing firefly pollinator glides toward a legal next destination as a gentle, non-automatic nudge. It does not change puzzle rules and respects reduced-motion preferences.
-- The deterministic BLOOM state is included in the four-viewport screenshot review battery. Runtime/docs copies and offline manifests were synchronized in the feature work.
-- Screenshot review artifacts were regenerated and committed by the CI screenshot-writeback job. The screenshot table of contents records the new task 490 captures.
+- Working tree clean on `main`, equal to `origin/main` (`1ba2ff9`).
+- Latest CI run on `main`: 50758497019 — **success** (Fast gate and Deploy Pages; smokes skipped for a docs-only push). No run is running or queued.
+- Task 467 follow-up is resolved: `0591e04` failed only `cat_forest_smoke.js` (short-landscape 844x390 hit-test, run 46404976421); `179eaac` fixed it and passed CI run 46416561641. Later `788505f` passed run 46877413776.
 
 ## Verification evidence
 
-- [CI run 50755628761](https://github.com/radmanmilos/Games-for-kids/actions/runs/50755628761) completed **success** on feature commit `97539af4edc6cbfe15b1ca846ec97f9cff663237`.
-- Fast gate: passed.
-- Башта боја visual review: passed, four viewports, including garden chapters, POUR and pollinator/BLOOM states.
-- Water Sort logic smoke and browser smoke: passed.
-- Release QA (offline E2E and accessibility report): passed.
-- All selected smoke jobs in that run passed.
-- Screenshot capture writeback: passed.
-- Extended Chromium/WebKit device matrix: **skipped by workflow configuration**, not passed.
-- Deployment was skipped in the pull-request workflow by design. The post-merge main workflow is tracked separately; publication is not claimed until that workflow confirms it.
+- `node tools/check_fast.js`: 10/10 stages green.
+- `node tools/run_all.js runtime_error_smoke.js`: 35 pass / 0 fail (29 pages scanned).
+- `node tools/short_landscape_audit.js`: 0 FAIL across 29 surfaces, 15 WARN (report regenerated).
+- `node tools/axe_check.js`: 0 violations across the hub, all 28 registry pages and the parent page.
+- `node tools/archive_tasks.js`: moved #489 and #491; next task number is 492. `node tools/check_docs.js`: OK (5 budgets, 54 docs).
+- Task 490 (Башта боја): merged in PR #38 as app version 4.0.13. CI run 50755628761 passed Fast, Water Sort smokes, four-viewport visual review, screenshot writeback and Release QA. Extended Chromium/WebKit matrix skipped by workflow configuration.
+- Task 491: short-landscape audit now ignores non-interactive decorative fixed layers, so the `water_sort` garden backdrop no longer counts as chrome overlap. No `game/` change.
 
 ## Remaining owner checks
 
-Physical Android-tablet testing and real-child playtesting remain owner-run checks. Automated browser tests and screenshots do not replace hands-on validation or owner visual approval.
+- Physical Android-tablet testing and real-child playtesting remain owner-run checks for tasks 490, 489, 488, 467 and 478–483. Automated browser tests and screenshots do not replace them.
+- Open warnings from the short-landscape audit need human decisions (hub header 84px, v-scroll or missing header text on several stage-led pages). They are WARN, not FAIL.
 
-## Verification limits
+## Open tasks
 
-Repository state and GitHub Actions evidence were inspected through GitHub. Local shell commands, including `node tools/archive_tasks.js`, were not run in this session.
+See `project/tasks/ACTIVE.md`. Highest-value next work: Little Adventure quality cards from task 453 (Q-07 to Q-24), art regeneration tasks 444–452, Little Explorer review tasks 435–437.

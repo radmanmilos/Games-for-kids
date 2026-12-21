@@ -54,6 +54,10 @@ function auditInPage(stageSelectors) {
     return el.getClientRects().length > 0 && r.width > 0 && r.height > 0 &&
       getComputedStyle(el).visibility !== 'hidden';
   };
+  /* Decorative layers (aria-hidden or non-hit-testable full-screen backdrops)
+     sit behind the UI by design; their rectangle overlaps chrome but they are
+     not chrome and cannot take a tap (water_sort task 491). */
+  const decorative = el => el.getAttribute('aria-hidden') === 'true' || getComputedStyle(el).pointerEvents === 'none';
   const desc = el => {
     if (!el) return '(none)';
     let s = el.tagName.toLowerCase();
@@ -148,7 +152,7 @@ function auditInPage(stageSelectors) {
     if (intersects && !inside(r)) {
       push(fails, pos + ' chrome clipped: ' + desc(el) + ' ' + JSON.stringify({ l: Math.round(r.left), t: Math.round(r.top), r: Math.round(r.right), b: Math.round(r.bottom) }));
     }
-    if (pos === 'fixed') fixedVisible.push(el);
+    if (pos === 'fixed' && !decorative(el)) fixedVisible.push(el);
   }
 
   /* Chrome-vs-chrome overlap (§11.3 "score/status overlapping content").

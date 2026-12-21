@@ -1,6 +1,6 @@
 # Short-landscape audit — 844×390 (spec §11)
 
-Generated: 2026-11-24 18:07 UTC · `node tools/short_landscape_audit.js`
+Generated: 2026-12-21 09:47 UTC · `node tools/short_landscape_audit.js`
 
 Every surface (hub + every registry app) measured at **844×390** against the
 Master Visual/UX plan §11 checklist: header budget 56–72 px, board-first,
@@ -15,7 +15,7 @@ adjudication. The tool exits 1 while any FAIL remains.**
 
 | Surface | Title | Header px | Verdict | Fails | Warns |
 |---|---|---:|---|---:|---:|
-| `hub` | 🌈 Петрин свет | 65 | OK | 0 | 0 |
+| `hub` | 🌈 Петрин свет | 84 | WARN | 0 | 1 |
 | `animals` | (none) | 72 | WARN | 0 | 1 |
 | `animal_counting` | Изброј животиње | 72 | WARN | 0 | 1 |
 | `animal_memory` | Памтилица животиња | 62 | OK | 0 | 0 |
@@ -41,12 +41,17 @@ adjudication. The tool exits 1 while any FAIL remains.**
 | `explorer` | Свет | 64 | OK | 0 | 0 |
 | `fastcat` | (none) | 64 | WARN | 0 | 1 |
 | `cat_forest` | (none) | 66 | WARN | 0 | 1 |
-| `little_adventure` | Мала авантура | 0 | OK | 0 | 0 |
+| `little_adventure` | Мала авантура | 72 | OK | 0 | 0 |
+| `water_sort` | Башта боја | 68 | OK | 0 | 0 |
 | `parent` | 🔒 За родитеље | 72 | OK | 0 | 0 |
 
-**Summary:** 28 surfaces · 14 OK · 14 WARN · 0 FAIL · 0 error · 0 individual failures.
+**Summary:** 29 surfaces · 14 OK · 15 WARN · 0 FAIL · 0 error · 0 individual failures.
 
 ## Warnings — adjudicate
+
+### `hub`
+
+- WARN: header budget: top chrome reaches 84px (spec §11.1: 56–72px)
 
 ### `animals`
 
@@ -131,4 +136,5 @@ adjudication. The tool exits 1 while any FAIL remains.**
 - `racing3d`: modal: none open in the default state
 - `cat_forest`: modal: none open in the default state
 - `little_adventure`: modal: none open in the default state
+- `water_sort`: modal: none open in the default state
 - `parent`: modal: none open in the default state
