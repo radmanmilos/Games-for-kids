@@ -168,3 +168,15 @@ Keep the hook small; do not add methods that let tests bypass behaviour they sho
 ## 11. Conventions and footguns (from `project/lessons/*`)
 
 IIFE + `'use strict'`; no top-level function that a shared file also exports (`showHint`, `softPop`, `speakSr`, `gentleMiss`, `successChime`, `celebrateFeedback`) — inside an IIFE this is safe, but never assign to `window.*` except `startCatForest` and `__catForest`. `window.tone(freq, dur, delay, type, vol)` — `type` is the 4th arg. Guard every shared call (`window.tone &&`). Never read `window.__catForest` from game logic. Cyrillic only in anything a child sees or hears; ASCII ids stay in code. No `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket`, `http(s)://` (except the SVG xmlns).
+
+
+## 12. Task 493 additive life layer
+
+The approved expansion is implemented as game/games/cat_forest_life.js, loaded after shared/audio-buses.js and before shared/main.js. It wraps window.startCatForest; the original engine and catForestSave v3 schema remain the source of truth for cats, fish, wood, keepsakes and garden crafting.
+
+- Fishing/chopping use the existing game clock from window.__catForest.state().clock, not wall-clock progression. Fishing has ready → waiting → bite → caught/reset phases; the bite window is generous and a miss never decrements resources. Wood chopping is a three-swing interaction.
+- Home furniture and sound preference are stored in a small catForestLife v1 key. The extension validates furniture IDs and anchor indexes before use. Existing v3 saves are unaffected. Cat Forest reset clears the extension key as well.
+- The home overlay uses two local scene SVGs and five fixed interior anchors. Only met cats are rendered. Placed furniture drives the cat's response and movement.
+- Sound effects and music use the existing shared AudioContext/audio buses. The soundtrack is a short, gentle pentatonic phrase scheduled from the game clock after a real gesture; there is no autoplay before unlock, remote media, new library or new shared runtime dependency.
+- New deterministic test hook: window.__catForestLife exposes state and controlled fishing, chopping, home, craft and placement helpers. It is test-only; gameplay uses the same underlying event paths.
+- New scene assets and the module are part of the offline cache list and SHA-256 manifest; docs/ must remain a generated mirror.
