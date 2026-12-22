@@ -47,6 +47,10 @@
       life.houseCrafted = Array.isArray(saved.houseCrafted) ? saved.houseCrafted.filter(validItem) : [];
       life.houseItems = Array.isArray(saved.houseItems) ? saved.houseItems.filter(validPlaced) : [];
       life.sound = saved.sound !== false;
+      life.houseCrafted.concat(life.houseItems).forEach(function (item) {
+        var match = /^home-(\\d+)$/.exec(item.uid || '');
+        if (match) itemSeq = Math.max(itemSeq, Number(match[1]));
+      });
     } catch (e) { /* malformed/private storage: keep a fresh room */ }
   }
 
@@ -638,6 +642,17 @@
     addStyle();
     addUI();
     updateAudioButton();
+    var originalReset = hk.reset;
+    hk.reset = function () {
+      originalReset();
+      life.houseCrafted = []; life.houseItems = []; life.selectedHomeItem = null;
+      life.home = false; itemSeq = 0; fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
+      wood = { chops: 0, lastAt: 0, swingUntil: 0 }; catMoods = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      if (ui.home) ui.home.hidden = true;
+      app.classList.remove('cf-home-open'); app.setAttribute('data-home-crafting', 'false');
+      renderHomeCrafted(); updateAudioButton();
+    };
 
     ui.door.addEventListener('click', openHome);
     ui.homeExit.addEventListener('click', closeHome);
@@ -710,7 +725,8 @@
         app.setAttribute('data-home-crafting', 'true'); renderHomeRecipes(); renderHomeCrafted(); return true;
       },
       reset: function () {
-        life = { houseCrafted: [], houseItems: [], selectedHomeItem: null, sound: true };
+        life = { houseCrafted: [], houseItems: [], selectedHomeItem: null, sound: true, home: false };
+        itemSeq = 0;
         fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
         wood = { chops: 0, lastAt: 0, swingUntil: 0 };
         catMoods = {};
