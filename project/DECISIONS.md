@@ -229,3 +229,7 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 - Owner-approved follow-up keeps the 16-stage, four-chapter sorting contract and adds five visibly distinct vessel silhouettes (flower, amphora, bulb, crystal and lantern), stronger lift/tilt/curved-pour choreography, and a receiving-vessel reaction.
 - Signature flourish: completing a colour vase grows a flower crown and sends a glowing firefly toward a legal next destination as a non-automatic visual nudge. It never performs a move or changes puzzle rules; reduced-motion preferences are respected.
 - The feature is merged in PR #38 as app version 4.0.13. Automated CI run 50755628761 passed Fast, Water Sort logic/browser smoke, four-viewport visual review, screenshot writeback and Release QA. The extended Chromium/WebKit matrix was skipped. Physical Android-tablet and real-child playtesting remain owner-run checks.
+
+## Little Adventure completion and owner acceptance (2026-12-22)
+
+- The owner explicitly confirmed that Little Adventure has been tested and is done. Close the remaining owner acceptance gates for the quality plan (task 453 / QG2–QG7 / Q-24) and island expansion (tasks 478–483). Record this as owner-confirmed testing and acceptance; do not infer the exact device, participant, session details or performance measurements. Existing automated CI and screenshot evidence remains as originally recorded, and the extended Chromium/WebKit matrix remains a workflow skip, not a pass. (Source: owner confirmation in project conversation, 2026-12-22.)
