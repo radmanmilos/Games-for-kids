@@ -288,10 +288,11 @@
   }
 
   function closeHome() {
+    var wasOpen = !!life.home;
     life.home = false;
     app.classList.remove('cf-home-open');
     ui.home.hidden = true;
-    sfx('door');
+    if (wasOpen) sfx('door');
   }
 
   function renderHome() {
