@@ -329,6 +329,8 @@
         var symbol = placed.id.replace('home-', '');
         var artUrl = '../assets/scenes/cat-forest-home-furniture.svg#' + symbol;
         use.setAttribute('href', artUrl);
+        use.setAttribute('width', '160');
+        use.setAttribute('height', '120');
         use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', artUrl);
         art.appendChild(use);
         visual.appendChild(art);
