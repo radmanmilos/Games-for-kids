@@ -2,12 +2,12 @@
 
 Updated: 2026-12-22
 Repository: radmanmilos/Games-for-kids
-Main commit: `4486a616803cfd32a1b857ed85867bf7dce372dc`
+Main commit at this status refresh: `c2821603f110eea6ba6480549d95269414948234`
 
 ## CI state
 
 - Latest verified `main` tip: `4486a616803cfd32a1b857ed85867bf7dce372dc` (docs-only acceptance closeout).
-- Latest CI run on `main`: 50758497019 — **success** (Fast gate and Deploy Pages; smokes skipped for a docs-only push). No run is running or queued.
+- Latest prior completed CI run: 50758497019 — **success** (Fast gate and Deploy Pages; smokes skipped for a docs-only push). New docs-only CI run 51058293166 on the current `main` commit is **queued**; its result is not yet known.
 - Task 467 follow-up is resolved: `0591e04` failed only `cat_forest_smoke.js` (short-landscape 844x390 hit-test, run 46404976421); `179eaac` fixed it and passed CI run 46416561641. Later `788505f` passed run 46877413776.
 
 ## Verification evidence
