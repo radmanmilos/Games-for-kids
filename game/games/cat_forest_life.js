@@ -22,6 +22,7 @@
   var wood = { chops: 0, lastAt: 0, swingUntil: 0 };
   var music = { unlocked: false, nextAt: 0, step: 0 };
   var catMoods = {};
+  var itemSeq = 0;
   var rafId = 0;
 
   var HOME_RECIPES = [
@@ -415,7 +416,7 @@
     var gifts = s.keepsakes.slice();
     gifts.splice(gifts.indexOf(recipe.gift), 1);
     hk.setResources(s.fishCount, s.woodCount - recipe.wood, gifts);
-    var item = { uid: 'home-' + Date.now().toString(36) + '-' + life.houseCrafted.length, id: recipe.id, emoji: recipe.emoji, name: recipe.name };
+    var item = { uid: 'home-' + (++itemSeq), id: recipe.id, emoji: recipe.emoji, name: recipe.name };
     life.houseCrafted.push(item);
     life.selectedHomeItem = item.uid;
     saveLife();
@@ -513,8 +514,7 @@
   }
 
   function onFishingClick(event) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
+    if (event) { event.preventDefault(); event.stopImmediatePropagation(); }
     unlockAudio();
     var clock = now();
     if (fish.phase === 'ready') {
@@ -527,8 +527,7 @@
   }
 
   function onWoodClick(event) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
+    if (event) { event.preventDefault(); event.stopImmediatePropagation(); }
     unlockAudio();
     var s = hk.state();
     if (s.woodCount >= 50) return;
