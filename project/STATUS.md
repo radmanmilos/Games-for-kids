@@ -29,7 +29,7 @@ Main commit at this status refresh: `09239a0be7efbcccb5a6bde579730463f7331528`
 
 ## Open tasks
 
-- Task 493: Cat Forest cozy-life expansion is in progress on `feature/cat-forest-cozy-life`, branched from main tip `09239a0be7efbcccb5a6bde579730463f7331528`. Scope and implementation candidate are recorded in the Cat Forest progress ledger; PR CI and screenshot review have not yet been run.
+- Task 493: Cat Forest cozy-life expansion is in progress on `feature/cat-forest-cozy-life`, branched from main tip `09239a0be7efbcccb5a6bde579730463f7331528`. Scope and implementation candidate are recorded in the Cat Forest progress ledger; target app version is 4.0.14 (PWA manifest/README updated); PR CI and screenshot review have not yet been run.
 - Other open work: art regeneration tasks 444–452, Little Explorer review tasks 435–437, and remaining game-specific owner checks recorded in ACTIVE.md.
 
 See `project/tasks/ACTIVE.md`.
