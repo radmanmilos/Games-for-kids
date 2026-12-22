@@ -722,6 +722,7 @@
       enterHome: openHome,
       exitHome: closeHome,
       stepHomeCats: updateHomeCats,
+      stepMechanics: updateMechanics,
       startFishing: startFishing,
       tapFishing: onFishingClick,
       tapWood: onWoodClick,
