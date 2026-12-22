@@ -2,12 +2,12 @@
 
 Updated: 2026-12-22
 Repository: radmanmilos/Games-for-kids
-Main commit at this status refresh: `c2821603f110eea6ba6480549d95269414948234`
+Main commit at this status refresh: `09239a0be7efbcccb5a6bde579730463f7331528`
 
 ## CI state
 
-- Latest verified `main` tip: `4486a616803cfd32a1b857ed85867bf7dce372dc` (docs-only acceptance closeout).
-- Latest prior completed CI run: 50758497019 — **success** (Fast gate and Deploy Pages; smokes skipped for a docs-only push). New docs-only CI run 51058293166 on the current `main` commit is **queued**; its result is not yet known.
+- Latest verified `main` tip: `09239a0be7efbcccb5a6bde579730463f7331528`.
+- CI run 51058344275 on that tip — **success**; Push on main / CodeQL run 51058344984 — **success**.
 - Task 467 follow-up is resolved: `0591e04` failed only `cat_forest_smoke.js` (short-landscape 844x390 hit-test, run 46404976421); `179eaac` fixed it and passed CI run 46416561641. Later `788505f` passed run 46877413776.
 
 ## Verification evidence
@@ -29,4 +29,7 @@ Main commit at this status refresh: `c2821603f110eea6ba6480549d95269414948234`
 
 ## Open tasks
 
-See `project/tasks/ACTIVE.md`. Highest-value next work: art regeneration tasks 444–452, Little Explorer review tasks 435–437, and remaining game-specific owner checks recorded in ACTIVE.md.
+- Task 493: Cat Forest cozy-life expansion is in progress on `feature/cat-forest-cozy-life`, branched from main tip `09239a0be7efbcccb5a6bde579730463f7331528`. Scope and implementation candidate are recorded in the Cat Forest progress ledger; PR CI and screenshot review have not yet been run.
+- Other open work: art regeneration tasks 444–452, Little Explorer review tasks 435–437, and remaining game-specific owner checks recorded in ACTIVE.md.
+
+See `project/tasks/ACTIVE.md`.
