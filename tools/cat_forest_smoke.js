@@ -159,6 +159,16 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('task 493: three axe swings create one stored log without a fail state',
     woodResult.wood === 1 && woodResult.chops === 0, JSON.stringify(woodResult));
 
+  const woodRhythm = await h.evalv(`(() => {
+    const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-gather-spot');
+    hk.setResources(0, 0, []); life.prepareWood(1); spot.click(); const afterGood = life.state().woodChops;
+    spot.click(); const afterTooFast = life.state().woodChops; hk.step(360); spot.click();
+    const wood = hk.state().woodCount; life.prepareWood(2); hk.step(1800); life.stepMechanics();
+    return { afterGood, afterTooFast, wood, reset: life.state().woodChops };
+  })()`);
+  check('task 494: chopping rewards a paced rhythm, ignores frantic repeats and gently resets after a pause',
+    woodRhythm.afterGood === 2 && woodRhythm.afterTooFast === 2 && woodRhythm.wood === 1 && woodRhythm.reset === 0, JSON.stringify(woodRhythm));
+
   const homeResult = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
     hk.setMet(['maca', 'mica']);
