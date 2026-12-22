@@ -116,11 +116,62 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     return prev;
   };
 
+  /* Task 493 — the new cozy-life systems are exercised through their public
+     deterministic hook, not by mutating source or relying on wall-clock timing. */
+  const lifeHookReady = await h.evalv(`!!(window.__catForestLife
+    && typeof window.__catForestLife.state === 'function'
+    && typeof window.__catForestLife.startFishing === 'function'
+    && typeof window.__catForestLife.tapWood === 'function')`);
+  check('task 493: Cat Forest life extension boots with its deterministic hook', lifeHookReady === true);
+
+  await h.evalv(`(() => {
+    const hk = window.__catForest, life = window.__catForestLife;
+    hk.reset(); life.reset(); hk.setResources(0, 0, []); hk.setScene('pond');
+    life.startFishing(); hk.step(3000); return true;
+  })()`);
+  const fishPhase = await settle(h, 'window.__catForestLife.state().fishing.phase', { until: v => v === 'bite' });
+  check('task 493: the fishing rod reaches a visible bite window after casting', fishPhase === 'bite', String(fishPhase));
+  const fishCatch = await h.evalv(`(() => {
+    const hk = window.__catForest, life = window.__catForestLife;
+    life.tapFishing();
+    return { phase: life.state().fishing.phase, fish: hk.state().fishCount };
+  })()`);
+  check('task 493: reeling during the bite window catches and stores exactly one fish',
+    fishCatch.phase === 'caught' && fishCatch.fish === 1, JSON.stringify(fishCatch));
+
+  const woodResult = await h.evalv(`(() => {
+    const hk = window.__catForest, life = window.__catForestLife;
+    hk.setResources(0, 0, []); hk.setScene('woodland');
+    life.tapWood(); life.tapWood(); life.tapWood();
+    return { wood: hk.state().woodCount, chops: life.state().woodChops };
+  })()`);
+  check('task 493: three axe swings create one stored log without a fail state',
+    woodResult.wood === 1 && woodResult.chops === 0, JSON.stringify(woodResult));
+
+  const homeResult = await h.evalv(`(() => {
+    const hk = window.__catForest, life = window.__catForestLife;
+    hk.setMet(['maca', 'mica']);
+    life.enterHome();
+    const cats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat').length;
+    hk.setResources(0, 5, ['🌷']);
+    const crafted = life.craft('home-bed');
+    const placed = life.place(0);
+    const state = life.state();
+    life.exitHome();
+    return { open: state.homeOpen, cats: cats, crafted: crafted, placed: placed,
+      stored: state.houseCrafted.length, items: state.houseItems };
+  })()`);
+  check('task 493: the enterable home shows met cats and crafted furniture can be placed',
+    homeResult.open === true && homeResult.cats === 2 && homeResult.crafted === true
+      && homeResult.placed === true && homeResult.stored === 0
+      && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0),
+    JSON.stringify(homeResult));
+
   const root = path.join(__dirname, '..');
   const indexHtml = fs.readFileSync(path.join(root, 'game', 'index.html'), 'utf8');
   check('hub button wired (data-go="game-cat-forest")', indexHtml.includes('data-go="game-cat-forest"'));
 
-  for (const [label, file] of [['page', 'game/pages/cat_forest.html'], ['script', 'game/games/cat_forest.js']]) {
+  for (const [label, file] of [['page', 'game/pages/cat_forest.html'], ['script', 'game/games/cat_forest.js'], ['life extension', 'game/games/cat_forest_life.js']]) {
     const src = fs.readFileSync(path.join(root, file), 'utf8').replace(ALLOWED_SVG_XMLNS, '');
     const hits = BANNED.filter(b => src.includes(b));
     check(`the ${label} makes no network calls (TD §8)`, hits.length === 0, hits.join(', ') || 'none');
