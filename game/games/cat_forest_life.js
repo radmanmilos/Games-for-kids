@@ -177,7 +177,7 @@
       '.cf-life-chop-pip.done{background:#e7c58d;box-shadow:0 0 8px rgba(255,231,173,.6)}',
       '#cf-fish-basket:before{content:"🪣";font-size:clamp(36px,6vmin,50px)}',
       '#cf-wood-basket:before{content:"🪵";font-size:clamp(36px,6vmin,50px)}',
-      '#app.cf-home-open #cf-life-house-door,#app.cf-home-open #cf-life-audio{display:none}',
+      '#app.cf-home-open #cf-life-house-door{display:none}',
       '#app.cf-home-open #cf-life-home{display:block}',
       '#app.cf-home-open #cf-world-nav,#app.cf-home-open #cf-plates,#app.cf-home-open #cf-cats,#app.cf-home-open #cf-gifts,#app.cf-home-open #cf-tray,#app.cf-home-open .cf-toggles,#app.cf-home-open #cf-placement-anchors,#app.cf-home-open #cf-fx,#app.cf-home-open #cf-rain{display:none!important}',
       '#app.cf-home-open #cf-scene-bg{opacity:0}',
