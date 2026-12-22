@@ -161,3 +161,13 @@ Serbian Cyrillic child-facing text/speech; offline/local assets only; no ads, tr
 - 2026-12-22 — Task 493 merged: PR #39 squash merge `3aacdf6eec497b388fd86caf8c675ca63c6c7d29` (app 4.0.14). Final feature-branch CI run 51072065806 passed; post-merge main CI run 51097215755 passed Fast, all 42 smoke jobs (including Cat Forest), Offline E2E, accessibility, registry/route/game-map negative guards, Cat Forest visual capture and GitHub Pages deployment. CodeQL / Push on main run 51099751900 passed on screenshot refresh commit `dd083d94dc79570882b1b7e6aa282d0f8e182720`.
 - 2026-12-22 — Screenshot capture completed: 13 named states × 4 viewports = 52 state captures, plus four baseline captures. TOC, capture manifest and provenance refreshed in `resources/General_reviews/Screenshot_Review/`. Capture is automated evidence, not human visual approval.
 - 2026-12-22 — Remaining owner gates: manually inspect/approve the screenshots; test performance/touch on the physical Android tablet; conduct real-child playtesting and record feedback. Extended Chromium/WebKit matrix was skipped. No local test command or physical/child test is claimed.
+
+
+### Task 494 — quality rebuild (2026-12-22)
+
+The owner reported that the initial task-493 release was a major disappointment after trying it. Investigation of the live code found that the original wood interaction was an unconditional three-click counter; furniture recipes were gated by randomly appearing keepsakes; cats did not move autonomously and teleported to a furniture anchor when tapped; fishing's bite window was short and the player-facing action was mostly an emoji hotspot. This quality correction is treated as a product-level issue, not as a cosmetic follow-up.
+
+- Implemented candidate: paced wood rhythm (220 ms minimum separation, 1.65 s forgiving reset), longer fishing anticipation and bite window, autonomous deterministic cat roaming/furniture approach, portrait-specific room anchors, simplified wood-only furniture recipes, stronger motion/feedback styling and layered local music.
+- Updated Cat Forest smoke to click the actual fishing and chopping hotspots, advance the deterministic clock between chops, verify no-keepsake crafting and exercise home-cat movement state.
+- Runtime/docs extension mirror and offline-manifest entries updated; app manifest candidate bumped to 4.0.15.
+- Status: **IN PROGRESS** pending CI. This log does not claim a passing browser test, human visual approval, physical tablet testing or child playtesting.
