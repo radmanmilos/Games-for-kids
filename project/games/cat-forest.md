@@ -116,3 +116,27 @@ The cat-visit timing guard remains important: a cat is in the `sitting` phase on
 - Release gate: `node tools/run_all.js offline_smoke.mjs --concurrency 1` plus the configured Cat Forest smoke matrix.
 - Screenshot capture: `node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=469`, plus the named visual states (`--state=INIT|PLAY|POND|WOODLAND|WORKSHOP|DECOR|DIARY`).
 - The screenshot review is required at phone portrait, phone landscape, tablet and desktop. Automated screenshot capture does not replace real-device performance or child playtesting.
+
+
+## Cozy-life expansion — task 493 (2026-12-22)
+
+The owner approved a substantial quality pass that expands the existing four-space village into a lived-in home experience.
+
+- **Fishing:** a rod-and-reel loop replaces one-tap collection. Cast, watch the bobber, and tap during a generous visible bite window. A missed window simply resets the attempt; no fish/resource is lost and there is no countdown or failure state.
+- **Wood:** the woodland uses a friendly axe interaction. Three satisfying swings chop and add one log to the visible woodpile. No dangerous or realistic injury depiction.
+- **Storage:** the pond basket is visually a fish bucket; the woodland basket reads as stacked chopped logs. Counts remain hidden.
+- **Home:** the village cottage door opens a separate illustrated interior. Cats already met outdoors can visit inside. The home has five furniture placement anchors and a reversible crafted-item tray.
+- **Purposeful furniture:** the workshop adds a home-furnishing collection: a soft bed, cat tree, toy basket, window seat, keepsake shelf and warm lamp. Cats move to placed furniture and show a matching rest/play/climb/watch response when tapped. Replacing/removing furniture returns it to storage.
+- **Soundscape:** synthesized, local Web Audio effects cover casting, bite, catch, chopping, gathering, crafting, placement, navigation and cat interactions. A gentle looping pentatonic melody starts after the first real gesture. A visible sound/music toggle mutes all game audio; no remote media or new audio dependency is used.
+
+### Runtime additions
+- game/games/cat_forest_life.js — additive extension for the fishing/wood loops, home furniture, interior cats and audio.
+- game/assets/scenes/cat-forest-home.svg and cat-forest-home-portrait.svg — original landscape and portrait home-interior illustrations.
+- game/pages/cat_forest.html loads the extension after the shared audio buses and before main.js.
+- The extension uses the existing __catForest hook for resources/cat data and stores only its new furniture/audio preferences under catForestLife v1. Existing catForestSave v3 data remains intact. The parent reset path is wired through the Cat Forest reset hook.
+
+### Validation additions
+- Deterministic visual states: FISH_CAST, FISH_BITE, WOOD_CHOP, WORKSHOP_HOME, HOME, HOME_FURNISHED.
+- Cat Forest smoke now checks the bite window/catch, three-swing wood gathering, met cats inside the home, and craft/place flow.
+- Offline inventory and docs mirror include the new module and both home illustrations.
+- Automated CI and visual capture are still required before release/merge; physical tablet and child playtest remain separate owner checks.
