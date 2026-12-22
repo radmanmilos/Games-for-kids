@@ -139,6 +139,16 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('task 493: reeling during the bite window catches and stores exactly one fish',
     fishCatch.phase === 'caught' && fishCatch.fish === 1, JSON.stringify(fishCatch));
 
+  await h.evalv(`(() => {
+    const hk = window.__catForest, life = window.__catForestLife;
+    hk.reset(); hk.setResources(2, 0, []); hk.setScene('pond');
+    life.startFishing(); hk.step(5000); return true;
+  })()`);
+  const missedPhase = await settle(h, 'window.__catForestLife.state().fishing.phase', { until: v => v === 'ready' });
+  const missedFish = await h.evalv('window.__catForest.state().fishCount');
+  check('task 493: missing the bite is harmless and a fresh cast remains available',
+    missedPhase === 'ready' && missedFish === 2, JSON.stringify({ phase: missedPhase, fish: missedFish }));
+
   const woodResult = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
     hk.setResources(0, 0, []); hk.setScene('woodland');
@@ -157,14 +167,28 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const crafted = life.craft('home-bed');
     const placed = life.place(0);
     const state = life.state();
+    const afterCraft = hk.state();
+    const saved = !!JSON.parse(localStorage.getItem('catForestLife') || 'null');
+    const removed = life.remove(0);
+    const returned = life.state().houseCrafted.length;
+    const soundBefore = life.state().sound;
+    document.getElementById('cf-life-audio').click();
+    const muted = life.state().sound;
+    document.getElementById('cf-life-audio').click();
+    const soundAfter = life.state().sound;
     life.exitHome();
     return { open: state.homeOpen, cats: cats, crafted: crafted, placed: placed,
-      stored: state.houseCrafted.length, items: state.houseItems };
+      stored: state.houseCrafted.length, items: state.houseItems,
+      wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved: saved,
+      removed: removed, returned: returned, soundBefore: soundBefore, muted: muted, soundAfter: soundAfter };
   })()`);
   check('task 493: the enterable home shows met cats and crafted furniture can be placed',
     homeResult.open === true && homeResult.cats === 2 && homeResult.crafted === true
       && homeResult.placed === true && homeResult.stored === 0
-      && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0),
+      && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
+      && homeResult.wood === 3 && homeResult.keepsakes === 0 && homeResult.saved
+      && homeResult.removed && homeResult.returned === 1
+      && homeResult.soundBefore === true && homeResult.muted === false && homeResult.soundAfter === true,
     JSON.stringify(homeResult));
 
   const root = path.join(__dirname, '..');
