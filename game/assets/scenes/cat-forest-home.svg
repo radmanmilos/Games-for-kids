@@ -18,7 +18,7 @@
 <rect x="635" y="170" width="330" height="280" rx="18" fill="url(#window)"/>
 <path d="M635 360Q710 260 790 350Q875 245 965 345V450H635Z" fill="#8ba88b"/>
 <path d="M635 395Q735 320 815 400Q900 320 965 390V450H635Z" fill="#6f9279"/>
-<g fill="#e6c58b" opacity=".65"><circle cx="720" cy="245" r="26"/><circle cx="850" cy="215" r="18/><circle cx="910" cy="280" r="14"/></g>
+<g fill="#e6c58b" opacity=".65"><circle cx="720" cy="245" r="26"/><circle cx="850" cy="215" r="18"/><circle cx="910" cy="280" r="14"/></g>
 <path d="M800 170V450M635 310H965" stroke="#a67b58" stroke-width="20" stroke-linecap="round"/>
 <path d="M595 135Q560 310 600 485Q660 450 665 145M1000 145Q1050 300 1005 485Q950 450 950 145" fill="#d9a28a" opacity=".78"/>
 <!-- fireplace -->
