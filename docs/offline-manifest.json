@@ -1611,6 +1611,14 @@
     "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee",
     "size": 687458
   },
+  "assets/scenes/cat-forest-home-portrait.svg": {
+    "sha256": "30b3ae80cbe2383315a8088e2006f78b4b56fe003c77da3982489f1e29cb81c9",
+    "size": 3873
+  },
+  "assets/scenes/cat-forest-home.svg": {
+    "sha256": "f57b9d39201e6f6fd2b05d54e1f0b64728516d636fd9d9e5220eebfaf858c1d6",
+    "size": 5288
+  },
   "assets/scenes/cat-forest-pond-portrait.svg": {
     "sha256": "b7ba7c2e23c2486fc1379bc6c7039b3d3074a3f1f8aca6b126fcd9a9a7ebc62e",
     "size": 4668
@@ -1991,6 +1999,10 @@
     "sha256": "e4d3e31c9650691b9004e64ec6a727b18c5e2c9c0f5a441ef59d06d1db877ca5",
     "size": 88558
   },
+  "games/cat_forest_life.js": {
+    "sha256": "5f3d1c94431287b2f46b87349e41b55bb4318022806361d54aeb33e16aabd122",
+    "size": 34192
+  },
   "games/classroom.js": {
     "sha256": "12d741c329ab9e7f85439dc1fd9136b740910f36e7ea6f363657deb7093f6713",
     "size": 15286
@@ -2160,8 +2172,8 @@
     "size": 14607
   },
   "pages/cat_forest.html": {
-    "sha256": "aa11e59f57f0d86cf1cca3da444d74f79244e51109e3665c04164abe72177725",
-    "size": 34554
+    "sha256": "132465d154046312edabd4e6c083eb9e29c14caf5082fad62998f392159bde72",
+    "size": 34612
   },
   "pages/classroom.html": {
     "sha256": "7a9245cc1193d5c9a3ff7662399632a9cbb144269138954d2ee044cd913d2b16",
@@ -2336,8 +2348,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "6e844cee52e4fb05752b3c093d81f4ab85f31fbfdefb2d14128e044929605a61",
-    "size": 19449
+    "sha256": "51030302ba27b3d8c9072707de999e447f0e5ad9475faa5b0b48055bc8cdbc09",
+    "size": 19567
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
