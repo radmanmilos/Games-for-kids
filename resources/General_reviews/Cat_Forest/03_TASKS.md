@@ -433,3 +433,12 @@ Each card is self-contained: an AI that reads `README.md`, this card and the fil
 - **AC**
   1. AC1 Each round has a dated log and a list of decisions with evidence.
   2. AC2 Tuning edits touch only constants/data/CSS, keep every smoke green, and keep the philosophy checklist true.
+
+
+## CF-23 — Cozy life expansion (repository task 493)
+
+- **Size:** L, split by workstream inside the repository task; **Owner:** user-approved implementation; **Depends:** CF-21 / task 467.
+- **Goal:** turn the existing village, pond, woodland and workshop into a warm, lived-in cat home with a playful fishing loop, axe-and-log gathering, purposeful furniture, interior cats and a complete soundscape.
+- **Approved changes:** timing-based rod fishing; three-swing cartoon axe chopping; fish bucket and woodpile visuals; six useful home-furniture recipes; enterable house with encountered cats; local synthesized activity sounds and a gentle gesture-unlocked melody.
+- **Constraints:** Serbian Cyrillic, offline-only, no currency/counters/timers/failure/pressure, large forgiving controls, reduced-motion support, existing v3 save compatibility, reversible placement, no new shared runtime dependencies.
+- **Acceptance:** targeted smoke covers timing/catch/miss, chopping/resource increment, recipes/costs, placement/replacement/removal, home entry and met-cat presence, audio controls and persistence. Capture/review all changed visual states at the standard viewports. Run Fast, affected smokes, offline/release/accessibility and CI. Merge only after the complete evidence is green.
