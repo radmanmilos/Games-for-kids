@@ -174,6 +174,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     hk.setMet(['maca', 'mica']);
     life.enterHome();
     const cats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat').length;
+    const paintedCats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat img.art').length;
     hk.step(2400); life.stepHomeCats(); const roaming = life.state().homeCats;
     hk.setResources(0, 5, []);
     const crafted = life.craft('home-bed');
@@ -189,13 +190,13 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-life-audio').click();
     const soundAfter = life.state().sound;
     life.exitHome();
-    return { open: state.homeOpen, cats: cats, roaming: roaming, crafted: crafted, placed: placed,
+    return { open: state.homeOpen, cats: cats, paintedCats: paintedCats, roaming: roaming, crafted: crafted, placed: placed,
       stored: state.houseCrafted.length, items: state.houseItems,
       wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved: saved,
       removed: removed, returned: returned, soundBefore: soundBefore, muted: muted, soundAfter: soundAfter };
   })()`);
   check('task 493: the enterable home shows met cats and crafted furniture can be placed',
-    homeResult.open === true && homeResult.cats === 2 && homeResult.roaming.length === 2 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY)) && homeResult.crafted === true
+    homeResult.open === true && homeResult.cats === 2 && homeResult.paintedCats === 2 && homeResult.roaming.length === 2 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY)) && homeResult.crafted === true
       && homeResult.placed === true && homeResult.stored === 0
       && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
       && homeResult.wood === 3 && homeResult.keepsakes === 0 && homeResult.saved
