@@ -321,7 +321,17 @@
         visual.className = 'cf-life-home-item';
         visual.style.left = anchor.x + '%';
         visual.style.top = anchor.y + '%';
-        visual.textContent = placed.emoji;
+        visual.setAttribute('aria-label', placed.name || 'Намештај');
+        var art = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        art.setAttribute('viewBox', '0 0 160 120');
+        art.setAttribute('aria-hidden', 'true');
+        var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        var symbol = placed.id.replace('home-', '');
+        var artUrl = '../assets/scenes/cat-forest-home-furniture.svg#' + symbol;
+        use.setAttribute('href', artUrl);
+        use.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', artUrl);
+        art.appendChild(use);
+        visual.appendChild(art);
         ui.homeItems.appendChild(visual);
       }
     }
