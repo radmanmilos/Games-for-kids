@@ -587,7 +587,7 @@
     var spot = document.getElementById('cf-fishing-spot');
     if (fish.phase === 'waiting' && clock >= fish.biteAt) {
       fish.phase = 'bite';
-      fish.biteUntil = clock + 1550;
+      fish.biteUntil = fish.biteAt + 1550;
       ui.bobber.className = 'cf-life-fishing-bobber bite';
       ui.bobber.textContent = '🐟';
       spot.classList.add('cf-life-bite');
