@@ -196,7 +196,7 @@
       '#app.cf-home-open #cf-scene-bg{opacity:0}',
       '@media(max-width:640px){#cf-life-home-recipes{width:94vw;grid-template-columns:repeat(2,minmax(0,1fr));max-height:45%}#cf-life-workshop-tray{max-width:70vw}}',
       '@media(max-height:500px){#cf-life-home-recipes{top:46%;max-height:38%;width:82vw}#cf-life-workshop-tray{bottom:66px}}',
-      '@media(prefers-reduced-motion:reduce){.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,#cf-gather-spot.cf-life-chopping{animation:none!important;transition:none!important}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite{opacity:1}}'
+      '@media(prefers-reduced-motion:reduce){.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite{opacity:1}}'
     ].join('\n');
     document.head.appendChild(style);
   }
