@@ -132,6 +132,7 @@ The owner approved a substantial quality pass that expands the existing four-spa
 ### Runtime additions
 - game/games/cat_forest_life.js — additive extension for the fishing/wood loops, home furniture, interior cats and audio.
 - game/assets/scenes/cat-forest-home.svg and cat-forest-home-portrait.svg — original landscape and portrait home-interior illustrations.
+- game/assets/scenes/cat-forest-home-furniture.svg — six cohesive illustrated furniture symbols used by the interior placement layer.
 - game/pages/cat_forest.html loads the extension after the shared audio buses and before main.js.
 - The extension uses the existing __catForest hook for resources/cat data and stores only its new furniture/audio preferences under catForestLife v1. Existing catForestSave v3 data remains intact. The parent reset path is wired through the Cat Forest reset hook.
 
