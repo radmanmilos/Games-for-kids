@@ -127,7 +127,8 @@
     var style = document.createElement('style');
     style.id = 'cf-life-style';
     style.textContent = [
-      '#cf-life-house-door{position:absolute;left:50%;top:61%;transform:translate(-50%,-50%);z-index:14;width:clamp(58px,8vmin,82px);height:clamp(58px,8vmin,82px);border:3px solid #f8e8c9;border-radius:50%;background:rgba(255,246,222,.94);box-shadow:0 5px 0 rgba(86,62,43,.22),0 0 0 6px rgba(255,255,255,.22);font-size:clamp(32px,5vmin,46px);cursor:pointer}',
+      '#cf-life-house-door{position:absolute;left:75%;top:62%;transform:translate(-50%,-50%);z-index:14;width:clamp(58px,8vmin,82px);height:clamp(58px,8vmin,82px);border:3px solid #f8e8c9;border-radius:50%;background:rgba(255,246,222,.94);box-shadow:0 5px 0 rgba(86,62,43,.22),0 0 0 6px rgba(255,255,255,.22);font-size:clamp(32px,5vmin,46px);cursor:pointer}',
+      '@media(orientation:portrait){#cf-life-house-door{left:90%;top:56%}}',
       '#cf-life-house-door:before{content:"🚪"}',
       '#app[data-scene="village"] #cf-life-house-door{display:block}',
       '#app:not([data-scene="village"]) #cf-life-house-door{display:none}',
