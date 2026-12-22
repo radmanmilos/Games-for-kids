@@ -140,3 +140,12 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 12. Verify existing catForestSave v3 migration and reset behaviour, plus catForestLife v1 validation/reset.
 13. Verify offline inventory includes both home SVGs and the life extension and that docs/ mirrors game/ byte-identically.
 14. Capture FISH_CAST, FISH_BITE, WOOD_CHOP, WORKSHOP_HOME, HOME and HOME_FURNISHED at all standard viewports and review for clipping, hierarchy, readability and overlap.
+
+
+## Task 493 automated release evidence — 2026-12-22
+
+- PR #39 final feature CI: run 51072065806, success; Cat Forest targeted smoke and fast gate passed.
+- Main CI after merge: run 51097215755, success; Fast, all 42 smoke jobs, Offline E2E, accessibility report, registry/route/game-map negative controls, Cat Forest visual capture and Pages deployment all passed.
+- Visual capture: 13 named states at four viewport classes (phone portrait, phone landscape, tablet portrait, tablet landscape), 52 state images plus four baseline images; TOC, capture manifest and provenance refreshed.
+- CodeQL / Push on main: run 51099751900, success.
+- Extended Chromium/WebKit matrix: skipped by workflow configuration. No local run, human screenshot approval, physical Android-tablet test or real-child playtest is claimed.

@@ -442,3 +442,8 @@ Each card is self-contained: an AI that reads `README.md`, this card and the fil
 - **Approved changes:** timing-based rod fishing; three-swing cartoon axe chopping; fish bucket and woodpile visuals; six useful home-furniture recipes; enterable house with encountered cats; local synthesized activity sounds and a gentle gesture-unlocked melody.
 - **Constraints:** Serbian Cyrillic, offline-only, no currency/counters/timers/failure/pressure, large forgiving controls, reduced-motion support, existing v3 save compatibility, reversible placement, no new shared runtime dependencies.
 - **Acceptance:** targeted smoke covers timing/catch/miss, chopping/resource increment, recipes/costs, placement/replacement/removal, home entry and met-cat presence, audio controls and persistence. Capture/review all changed visual states at the standard viewports. Run Fast, affected smokes, offline/release/accessibility and CI. Merge only after the complete evidence is green.
+
+
+### CF-23 — Result (2026-12-22): DONE
+
+Merged in PR #39 to main as app 4.0.14 (`3aacdf6eec497b388fd86caf8c675ca63c6c7d29`). Main CI run 51097215755 passed Fast, all 42 smoke jobs, Offline E2E, accessibility, three negative-control guards, Cat Forest's 13-state/four-viewport screenshot capture and Pages deployment. CodeQL run 51099751900 passed on screenshot commit `dd083d94dc79570882b1b7e6aa282d0f8e182720`. Extended Chromium/WebKit matrix skipped. Human screenshot approval, physical tablet and real-child tests remain owner-run gates.

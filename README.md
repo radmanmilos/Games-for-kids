@@ -112,7 +112,7 @@ The authoritative live catalogue is **[game/data/app-registry.js](game/data/app-
 - **Мала истраживачица** — a gentle exploration adventure with tap-and-hold movement controls.
 - **Возила**, **Океан**, **Дино** and **Свемир** — themed worlds to explore.
 - **Мала тркачица 3Д** and **Брзи мачак** — action and movement-based play.
-- **Мачја шума** — a quiet collecting and decorating experience.
+- **Мачја шума** — a cozy cat village with timed rod fishing, axe-and-log woodcraft, a furnished home and friendly cats.
 
 The catalogue will evolve, but adding more games is not the goal by itself. Existing activities should become clearer, more useful, more accessible and more delightful before the project grows just for the sake of a larger number.
 

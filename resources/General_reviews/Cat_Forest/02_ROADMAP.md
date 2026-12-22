@@ -86,3 +86,8 @@ This owner-approved follow-on is a new milestone beyond the original CF-00…CF-
 | Audio | Activity-specific synthesized SFX, calm music, mute toggle | First-gesture unlock, all audio muted when toggled off, no audio/network dependency |
 | Quality | Six visual states, smoke, four-viewport screenshot review, offline and release checks | CI green; docs mirror and offline hashes valid; screenshots reviewed |
 
+
+
+### Task 493 release outcome — 2026-12-22
+
+CF-23 is complete and merged through PR #39 as app 4.0.14. Automated evidence: main CI 51097215755 passed Fast, all 42 smokes, Offline E2E, accessibility, negative-control guards, Cat Forest 13-state × 4-viewport screenshot capture and Pages deployment; CodeQL run 51099751900 passed. Extended Chromium/WebKit was skipped. Manual visual approval, physical tablet and real-child playtesting remain owner checks.
