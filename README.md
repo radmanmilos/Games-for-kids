@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="https://github.com/radmanmilos/Games-for-kids/actions/workflows/ci.yml"><img src="https://github.com/radmanmilos/Games-for-kids/actions/workflows/ci.yml/badge.svg?branch=main" alt="Build and quality checks"></a>
-  <img src="https://img.shields.io/badge/release-4.0.13-438b65" alt="App version 4.0.13">
+  <img src="https://img.shields.io/badge/release-4.0.14-438b65" alt="App version 4.0.14">
   <img src="https://img.shields.io/badge/platform-web%20%2F%20PWA-6b5b86" alt="Web and PWA">
   <img src="https://img.shields.io/badge/language-Serbian%20Cyrillic-6b5b86" alt="Serbian Cyrillic">
   <img src="https://img.shields.io/badge/ads-none-438b65" alt="No ads">

@@ -86,3 +86,13 @@ artwork and not raster cut-outs. The four approved prototypes above remain the
 visual reference. The new scene set must be judged from the refreshed
 four-viewport Screenshot_Review battery before the owner flips the registry's
 `screenshot:false` baseline gate; screenshot capture alone is not approval.
+
+
+## Task 493 — home and activity art
+
+- New home-interior landscape/portrait SVGs use the existing cream plaster, warm timber, muted terracotta, sage and amber palette. They add a broad forest window, fireplace, bookcase, rug, soft bed, plants and warm light while keeping clear negative space for cats and furniture anchors.
+- Fishing should read immediately as a rod, line, bobber and fish-bite cue; use motion and a warm glow, not a countdown or numeric meter.
+- Woodland gathering uses a rounded, friendly cartoon axe and a clearly visible chopped-log stack. The tool is playful and never depicts harm.
+- Fish storage reads as a bucket; wood storage reads as a stacked pile. Keep the resource display visual and number-free.
+- Furniture silhouettes should remain distinct at small size and visibly change how cats behave.
+- Furniture is drawn as a matching warm-wood/linen/sage SVG icon set (bed, climbing tree, toy basket, window seat, keepsake shelf and lamp), not generic floating emoji, so crafted pieces visually belong in the painted interior.

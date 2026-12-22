@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="120" viewBox="0 0 960 120">
+<defs>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#c99568"/><stop offset="1" stop-color="#8b5f43"/></linearGradient>
+ <linearGradient id="cushion" x2="0" y2="1"><stop stop-color="#f4d8b1"/><stop offset="1" stop-color="#d9aa8a"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffe7a2" stop-opacity=".8"/><stop offset="1" stop-color="#ffe7a2" stop-opacity="0"/></radialGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<symbol id="bed" viewBox="0 0 160 120">
+ <ellipse cx="80" cy="102" rx="67" ry="9" fill="#5a4338" opacity=".16" filter="url(#shadow)"/>
+ <path d="M17 73Q80 55 143 73V93Q80 111 17 93Z" fill="url(#wood)" stroke="#704a37" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M24 62Q80 47 136 62L130 85Q80 101 30 85Z" fill="url(#cushion)" stroke="#b87f67" stroke-width="4"/>
+ <path d="M35 62Q49 48 65 62L63 75Q47 82 33 74Z" fill="#fff0d5" stroke="#d2ae8b" stroke-width="3"/>
+ <path d="M72 66Q100 51 126 65L119 85Q94 92 72 80Z" fill="#d58c7d"/>
+ <path d="M27 92V108M132 92V108" stroke="#80543e" stroke-width="8" stroke-linecap="round"/>
+ <path d="M18 73Q80 55 142 73" fill="none" stroke="#f4dfbd" stroke-width="4"/>
+</symbol>
+<symbol id="tree" viewBox="0 0 160 120">
+ <ellipse cx="80" cy="106" rx="52" ry="8" fill="#5a4338" opacity=".16" filter="url(#shadow)"/>
+ <path d="M75 99V29Q80 18 86 29V99Z" fill="#bd8b5c" stroke="#80583f" stroke-width="4"/>
+ <path d="M29 39Q78 27 131 39L125 53Q80 65 35 53Z" fill="#8ba17a" stroke="#607957" stroke-width="4"/>
+ <path d="M48 68Q80 56 113 68L108 81Q80 91 53 81Z" fill="#d89a7d" stroke="#a96e5d" stroke-width="4"/>
+ <path d="M60 98Q80 88 100 98L109 109H51Z" fill="url(#wood)" stroke="#80583f" stroke-width="4"/>
+ <path d="M73 30Q44 9 34 23Q43 45 73 42M86 30Q111 6 127 23Q115 45 86 42" fill="#91aa7e" stroke="#68845f" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="80" cy="23" r="12" fill="#f0c58e" stroke="#a77b57" stroke-width="3"/>
+</symbol>
+<symbol id="toys" viewBox="0 0 160 120">
+ <ellipse cx="80" cy="104" rx="57" ry="8" fill="#5a4338" opacity=".16" filter="url(#shadow)"/>
+ <path d="M29 56Q80 42 131 56L121 101Q80 115 39 101Z" fill="url(#wood)" stroke="#80583f" stroke-width="5"/>
+ <path d="M40 66Q80 55 120 66M43 78Q80 68 117 78M47 90Q80 82 113 90" fill="none" stroke="#e8c18d" stroke-width="5" stroke-linecap="round"/>
+ <path d="M49 56Q48 18 80 22Q112 18 111 56" fill="none" stroke="#80583f" stroke-width="7"/>
+ <circle cx="65" cy="37" r="19" fill="#d98f80" stroke="#a7655c" stroke-width="4"/>
+ <path d="M53 25Q78 17 78 41Q69 56 54 45Z" fill="#f1c4a7"/>
+ <circle cx="105" cy="48" r="15" fill="#8fa47c" stroke="#637c5d" stroke-width="4"/>
+ <path d="M99 37Q115 42 111 57" fill="none" stroke="#e7d6b3" stroke-width="4"/>
+</symbol>
+<symbol id="window" viewBox="0 0 160 120">
+ <ellipse cx="80" cy="104" rx="63" ry="8" fill="#5a4338" opacity=".16" filter="url(#shadow)"/>
+ <path d="M32 78V28Q80 -3 128 28V78" fill="#a87955" stroke="#80583f" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M42 72V31Q80 6 118 31V72Z" fill="#bfd4c7" stroke="#f0dfc0" stroke-width="5"/>
+ <path d="M80 17V72M42 48H118" stroke="#a87955" stroke-width="5"/>
+ <path d="M17 74Q80 58 143 74L137 91Q80 106 23 91Z" fill="url(#wood)" stroke="#80583f" stroke-width="5"/>
+ <path d="M27 68Q80 54 133 68L127 82Q80 95 33 82Z" fill="#d88e7c" stroke="#a86b5c" stroke-width="4"/>
+ <path d="M39 91V108M121 91V108" stroke="#80583f" stroke-width="8" stroke-linecap="round"/>
+ <circle cx="102" cy="35" r="9" fill="#f0d18f"/>
+</symbol>
+<symbol id="shelf" viewBox="0 0 160 120">
+ <ellipse cx="80" cy="105" rx="62" ry="8" fill="#5a4338" opacity=".16" filter="url(#shadow)"/>
+ <path d="M20 34H140V48H20ZM25 48V94H135V48" fill="url(#wood)" stroke="#80583f" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M30 88H130" stroke="#80583f" stroke-width="7"/>
+ <path d="M39 24H53V44H39Z" fill="#d88c7b" stroke="#a96e5d" stroke-width="3"/>
+ <path d="M58 18H72V44H58Z" fill="#8fa47c" stroke="#637c5d" stroke-width="3"/>
+ <path d="M78 25H93V44H78Z" fill="#e7c38f" stroke="#b68c61" stroke-width="3"/>
+ <path d="M101 16H116V44H101Z" fill="#c9a6a0" stroke="#9e7772" stroke-width="3"/>
+ <path d="M58 80Q55 58 75 59Q94 58 91 80Z" fill="#8fa47c" stroke="#637c5d" stroke-width="3"/>
+ <path d="M75 60Q68 42 59 44M76 60Q83 39 94 43" fill="none" stroke="#6e8b66" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="76" cy="58" r="7" fill="#d98f80"/>
+</symbol>
+<symbol id="lamp" viewBox="0 0 160 120">
+ <ellipse cx="80" cy="106" rx="42" ry="7" fill="#5a4338" opacity=".16" filter="url(#shadow)"/>
+ <ellipse cx="80" cy="65" rx="62" ry="52" fill="url(#glow)"/>
+ <path d="M43 47Q80 25 117 47L104 80H56Z" fill="#e4b66f" stroke="#a87955" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M54 48Q80 60 106 48" fill="none" stroke="#f8e4b9" stroke-width="4"/>
+ <path d="M80 80V99M59 101Q80 91 101 101L107 109H53Z" fill="url(#wood)" stroke="#80583f" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M80 33Q69 20 80 9Q91 20 80 33Z" fill="#fff0b2" stroke="#d5a65f" stroke-width="3"/>
+ <circle cx="80" cy="56" r="7" fill="#fff2c1"/>
+</symbol>
+</svg>

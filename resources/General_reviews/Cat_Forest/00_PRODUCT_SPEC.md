@@ -159,3 +159,32 @@ Zero new audio files. Every audio call is guarded (`window.x &&`) and the game w
 ## 10. Non-goals — do NOT add (reviewers: reject on sight)
 
 Currency/fish/coins/gems · shop/prices/"can't afford" · XP/levels/stars/ratings · locks/unlock gates/"coming soon" tiles · visible scores, counters, percentages, timers · fail/lose/game-over/lives · notifications/offline earnings/daily rewards/streaks · ads/tracking/analytics/IAP/network calls · reading-dependent UI · image assets/new audio files/new libraries · edits to `game/shared/*` · real-clock-driven behaviour · rarity labels.
+
+
+## Task 493 — approved cozy-life expansion (2026-12-22)
+
+The owner approved these changes to make Cat Forest feel like a beautiful, playful, lived-in woodland home while preserving the project's child-first rules.
+
+### Fishing and gathering
+- Fishing is an actual rod-and-reel activity: cast, watch the bobber, and tap during a clear, generous bite window. The timing cue is visual and accessible; sound is additional feedback, never the only cue.
+- Missing a bite is harmless. The next attempt is available without losing fish, time, progress or resources. No visible countdown or failure state.
+- Wood gathering uses a friendly cartoon axe and a three-swing chopping rhythm. Three swings create one stored log; no injury, danger or frightening impact.
+- Fish are displayed in a bucket and chopped wood in a tidy pile. Resource quantities remain invisible.
+
+### A home with a purpose
+- The cottage is enterable and has a dedicated interior scene with landscape and portrait compositions.
+- Cats already encountered in the village may appear inside. Tapping a cat invites it to interact with placed furniture.
+- The workshop offers a soft bed, cat tree, toy basket, window seat, keepsake shelf and warm lamp. Furniture is crafted from the existing wood + keepsake loop, stored until placed, and can be removed/replaced without loss.
+- Furniture changes play: cats move to the placed item and show a fitting rest, play, climb or window-watching response.
+
+### Audio
+- Local synthesized effects respond to all key activities and navigation.
+- A calm looping pentatonic background melody begins only after a user gesture, so it respects browser audio unlock rules.
+- A visible sound/music toggle controls the game audio. The game remains fully playable when muted.
+- No remote audio, new runtime library or mandatory audio file is introduced.
+
+### Acceptance
+- Timing, missed-attempt, chop rhythm, resource persistence, craft costs, reversible placement, home entry, met-cat presence, audio toggle and reduced-motion behaviour are smoke-tested.
+- Both home compositions and every changed gameplay state are captured in the four-viewport visual review.
+- Existing v3 Cat Forest saves remain readable; the new extension stores only its additive house/audio state separately and reset clears it.
+- No currencies, scores, visible counts, timers, fail states, pressure, ads, tracking, purchases or network dependencies.

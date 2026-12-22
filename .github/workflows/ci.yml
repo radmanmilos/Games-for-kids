@@ -197,7 +197,7 @@ jobs:
   # refreshed and committed before Pages deploys.
   # ---------------------------------------------------------------------------
   visual:
-    name: Cat Forest visual review (4 viewports, 7 states)
+    name: Cat Forest visual review (4 viewports, 13 states)
     if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(needs.setup.outputs.smokes, 'cat_forest_smoke.js') }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
@@ -224,6 +224,12 @@ jobs:
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=467 --state=WORKSHOP
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=467 --state=DECOR
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=467 --state=DIARY
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=FISH_CAST
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=FISH_BITE
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=WOOD_CHOP
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=WORKSHOP_HOME
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=HOME
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=HOME_FURNISHED
         timeout-minutes: 25
       - name: Commit refreshed review screenshots
         run: |

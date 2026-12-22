@@ -122,3 +122,21 @@ Questions answered (from PS/05 §2): …
 Proposed changes (each with the evidence line above): …
 ```
 Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes a new card; record evidence → decision in `project/DECISIONS.md`.
+
+
+## Task 493 regression cases
+
+1. Cast fishing rod; wait for bobber bite; tap during the visible window; exactly one fish is added to the fish bucket.
+2. Tap before the bite and allow the bite window to pass; no fish is removed, no failure state appears, and another cast remains available.
+3. Verify the fishing phase is driven by the deterministic game clock and freezes when the page is hidden/paused.
+4. Tap the axe three times; exactly one wood is added to the visible pile. Repeat and verify no duplicate increments from one event.
+5. Verify the home-furniture recipes use the declared wood and keepsake exactly once; insufficient materials do not craft.
+6. Craft furniture, leave the workshop, enter the house, place it, reload, and verify it remains.
+7. Replace and remove placed furniture; the old item returns to storage and is never destroyed.
+8. Enter the house with known cats; only met cats appear. Tap a cat near each furniture type and verify the appropriate rest/play/climb/watch feedback.
+9. Verify home entry/exit and all anchors are inside and hit-testable at phone/tablet viewports.
+10. Verify the sound/music toggle mutes SFX and music; first audio begins only after a user gesture; hidden-page pause stops soundtrack scheduling.
+11. Verify reduced-motion mode removes non-essential movement while preserving clear fishing/chop feedback.
+12. Verify existing catForestSave v3 migration and reset behaviour, plus catForestLife v1 validation/reset.
+13. Verify offline inventory includes both home SVGs and the life extension and that docs/ mirrors game/ byte-identically.
+14. Capture FISH_CAST, FISH_BITE, WOOD_CHOP, WORKSHOP_HOME, HOME and HOME_FURNISHED at all standard viewports and review for clipping, hierarchy, readability and overlap.

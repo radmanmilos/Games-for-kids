@@ -1,6 +1,6 @@
 # PROGRESS — Мачја шума (Cat Forest)
 
-Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** Keep it short: one row per task, newest notes at the bottom of *Log*. Last updated: 2026-11-30 (task 467 — porch-bowl geometry and screenshot-mapping CI repair in progress).
+Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** Keep it short: one row per task, newest notes at the bottom of *Log*. Last updated: 2026-12-22 (task 493 — approved cozy-life expansion started).
 
 Repo base when the plan was written: `main` @ `d83d6fc`. Next repo task number at that time: **250** (take the live number from `project/tasks/INDEX.md`; live number when execution started: **261**).
 
@@ -39,6 +39,7 @@ Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. "Repo #" is
 | CF-20 | 6 | Docs, decisions, lessons | CF-17, CF-18 | DONE | 282 | OpenCode/Big Pickle | 2026-10-20 | new `project/games/cat-forest.md` (3797 B ≤ 4 KB); `tools/README.md` smoke row rewritten (210 checks); `folder-structure.md` page/module lists; `DECISIONS.md` final decisions + accepted audit WARN; a new lesson (poll-to-phase, never a fixed step). `check_docs` OK (41 live docs) | |
 | CF-21 | 6 | Release gate + version bump + user commit | CF-17–CF-20 | DONE | 283 | OpenCode/Big Pickle | 2026-10-20 | version **2.3.4 → 2.4.0** (user decision; B = major feature drop → installed devices re-cache and receive the game). `build_offline.js` then `sync-docs.sh`; 4 `parent_*` review shots refreshed (the parent page shows the version). `check_fast` 8/8, `check_docs` OK, cat_forest+parent+sw_update+hub PASS, 6/6 guards, offline_smoke all green. §3 checklist ticked in `05_DECISIONS_AND_RISKS.md`. `check_release` **UNVERIFIED-clean** on this host: its only red leg is the pre-existing fastcat reduced-motion assertion (see the log entry) — CI run 39481714681 is green on all 35 smokes. Hand-off below; **not committed** (the last card leaves the commit to the user). | |
 | CF-22 | 7 | Play-test rounds + tuning (repeatable) | CF-21 | NEW | | | | |
+| CF-23 | 8 | Cozy life expansion: fishing, woodcraft, home, furniture and audio | CF-21 | IN PROGRESS | 493 | ChatGPT/GPT-6 | 2026-12-22 | Implementation candidate on feature/cat-forest-cozy-life; automated and visual validation pending. See task 493 log below. |
 
 ## Blocked / questions for the user
 
@@ -124,3 +125,35 @@ Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. "Repo #" is
 - Implementation candidate: replace plate glyphs with dimensional bowl styling; author separate landscape/portrait points on the porch; project them through the scene image's centered object-fit:cover crop; place the seated cat just behind the bowl's front rim. Keep existing gameplay slot IDs and tap/drag behavior.
 - CI follow-up: run 46386811915 failed at Fast validation before smoke/release/screenshot jobs. The validator was reading the mapping from ci_affected_matrix.js, although the mapping is in tools/run_all.js; correct the assertion source before relying on the screenshot gate.
 - Status: candidate implementation is being prepared for CI verification. Screenshots must be captured and inspected; visual approval, device testing and child playtesting remain open.
+
+
+## Task 493 — cozy life expansion (2026-12-22, ChatGPT/GPT-6)
+
+**Status: IN PROGRESS.** Owner approved a substantial quality expansion and requested that the completed work be merged to main.
+
+### Approved direction
+- Replace one-tap fish collection with a forgiving, skillful rod-and-reel timing loop: cast, watch/feel the bobber, respond in a generous timing window, and reel the fish in with satisfying feedback. No punishment, resource loss or pressure timer.
+- Replace one-tap wood collection with a friendly, clearly illustrated axe/chopping interaction and visible stacked woodpile storage. Keep tool art rounded and cartoon-safe; no injury or frightening effects.
+- Show fish as a bucketful and wood as a neatly chopped stack, with resource state persistent and no visible numeric counters.
+- Make crafted items useful in the world: meaningful furniture/props with clear compatible placement and visible effects or interactions, not arbitrary decorations only.
+- Make the house genuinely enterable and furnished; cats seen outdoors can also appear inside, with gentle play/rest/interaction behaviours. Crafting should progressively make the home feel lived-in.
+- Add a coherent soundscape: distinct gentle effects for navigation, cast, bobber bite, reel, catch, chop, wood stack, craft, placement, cat actions and ambience, plus a calm looping background music bed. Respect first-gesture audio unlock, mute/volume controls if available, pause/visibility, reduced motion and offline constraints.
+
+### Non-negotiable constraints retained
+Serbian Cyrillic child-facing text/speech; offline/local assets only; no ads, tracking, purchases, currency, scores, counters, visible timers, failure, lives, loss or pressure; forgiving large touch targets; preserve existing cats and saves; no new runtime dependency on resources/ or tools/.
+
+### Implementation and acceptance
+- Keep the world calm, beautiful, cohesive and legible across phone/tablet/desktop.
+- Preserve/migrate current v3 saves; new fields must be optional and migration-tested.
+- Update deterministic visual states and four-viewport screenshot review for all changed scenes.
+- Add deterministic smoke coverage for fishing timing windows, missed timing (no resource loss), wood-chop sequence, storage, recipes/placement, house entry/interior cats, audio event wiring and save/reload.
+- Run Fast, Cat Forest smoke, release/offline/accessibility gates and CI. Extended browser matrix status must be reported honestly.
+- Owner's explicit request: finish the whole pass and merge to main; do not report completion until CI and merge are verified.
+
+### Log
+- 2026-12-22 — Started task 493 on feature/cat-forest-cozy-life, branched from the verified green main tip 09239a0be7efbcccb5a6bde579730463f7331528.
+
+
+- 2026-12-22 — Task 493 implementation candidate — Added game/games/cat_forest_life.js (additive timing-based rod fishing, three-swing axe chopping, fish bucket/woodpile presentation, interior cats, six purpose-built home furniture recipes, reversible placement, local synthesized SFX and a gesture-unlocked pentatonic background loop). Added original landscape/portrait interior SVGs; wired the page; added six deterministic visual states; expanded Cat Forest smoke for catch/miss, chopping, met cats, craft costs, reversible placement and sound toggle; extended the main-branch visual workflow to capture the six new states. Updated offline cache list and SHA-256 manifest, docs/ runtime mirrors, product/technical/task/test/art/decision docs. **Not yet verified:** no local Chrome/runtime test has been run; waiting for PR CI and main-branch screenshot review. Task remains IN PROGRESS.
+- 2026-12-22 — Release version set to 4.0.14 in the PWA manifest (single source of truth), README badge and docs mirror so the service-worker registration version changes for installed/offline users. Offline hash updated; final CI pending.
+- 2026-12-22 — Visual polish: added a coordinated six-piece vector furniture sprite set (bed, cat tree, toy basket, window seat, keepsake shelf and lamp) and wired placed furniture to render from those illustrations rather than emoji. Added the sprite to offline cache, SHA-256 manifest and docs mirror. Final CI and four-viewport screenshot review remain pending.

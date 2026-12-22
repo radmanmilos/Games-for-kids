@@ -1611,6 +1611,18 @@
     "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee",
     "size": 687458
   },
+  "assets/scenes/cat-forest-home-furniture.svg": {
+    "sha256": "e39b5b71fa4bbe0266bec9f1cc7d361da7ebcb566d00a1ec06c3836605a1fad4",
+    "size": 5204
+  },
+  "assets/scenes/cat-forest-home-portrait.svg": {
+    "sha256": "30b3ae80cbe2383315a8088e2006f78b4b56fe003c77da3982489f1e29cb81c9",
+    "size": 3873
+  },
+  "assets/scenes/cat-forest-home.svg": {
+    "sha256": "a8375fcdcda0f55a6d0a26caeef580e1c1cec7f88ba0b8c79e62cfca950bebf0",
+    "size": 5289
+  },
   "assets/scenes/cat-forest-pond-portrait.svg": {
     "sha256": "b7ba7c2e23c2486fc1379bc6c7039b3d3074a3f1f8aca6b126fcd9a9a7ebc62e",
     "size": 4668
@@ -1991,6 +2003,10 @@
     "sha256": "e4d3e31c9650691b9004e64ec6a727b18c5e2c9c0f5a441ef59d06d1db877ca5",
     "size": 88558
   },
+  "games/cat_forest_life.js": {
+    "sha256": "4f006d68460cf9dbe76bf303c09e33cd3a712e9860120607197e5b9d8f76b3ac",
+    "size": 37887
+  },
   "games/classroom.js": {
     "sha256": "12d741c329ab9e7f85439dc1fd9136b740910f36e7ea6f363657deb7093f6713",
     "size": 15286
@@ -2140,7 +2156,7 @@
     "size": 32078
   },
   "manifest.json": {
-    "sha256": "5cb55ce49ba012da371125da423c00710cd6572a0d0aeaff62271f8ce83c74ee",
+    "sha256": "b1e3920b0c1b15c400e2af4aedb256187e42cd8957fbc888116959198d26dd1c",
     "size": 622
   },
   "pages/animal_counting.html": {
@@ -2160,8 +2176,8 @@
     "size": 14607
   },
   "pages/cat_forest.html": {
-    "sha256": "aa11e59f57f0d86cf1cca3da444d74f79244e51109e3665c04164abe72177725",
-    "size": 34554
+    "sha256": "132465d154046312edabd4e6c083eb9e29c14caf5082fad62998f392159bde72",
+    "size": 34612
   },
   "pages/classroom.html": {
     "sha256": "7a9245cc1193d5c9a3ff7662399632a9cbb144269138954d2ee044cd913d2b16",
@@ -2336,8 +2352,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "6e844cee52e4fb05752b3c093d81f4ab85f31fbfdefb2d14128e044929605a61",
-    "size": 19449
+    "sha256": "77684c8409ca598059445750102eb6a83711d1b714d175924c0d0fb073c71a92",
+    "size": 19615
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",

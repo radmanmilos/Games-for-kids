@@ -321,7 +321,7 @@
   #cf-fishing-spot{top:66%;}
   #cf-gather-spot{top:72%;}
   #cf-fishing-spot::before{content:attr(data-e);}
-  #cf-gather-spot::before{content:"🪵";}
+  #cf-gather-spot::before{content:attr(data-e);}
   #app[data-scene="pond"] #cf-fishing-spot,
   #app[data-scene="woodland"] #cf-gather-spot{display:grid;}
   .cf-resource-basket{position:absolute;z-index:11;bottom:clamp(76px,10vmin,92px);min-width:clamp(92px,16vmin,140px);
@@ -518,6 +518,7 @@
 <script src="../shared/utils.js"></script>
 <script src="../games/cat_forest.js"></script>
 <script src="../shared/audio-buses.js"></script>
+<script src="../games/cat_forest_life.js"></script>
 <script src="../shared/viewport.js"></script>
 <script src="../shared/input.js"></script>
 <script src="../shared/feedback.js"></script>

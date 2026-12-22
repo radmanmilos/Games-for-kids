@@ -95,3 +95,8 @@ Quality
 
 **`project/tasks/ACTIVE.md` — claim line (take N from `project/tasks/INDEX.md`):**
 `N. NEW — Cat Forest: approve decisions + install plan package (2026-10-19, <tool/model>)`
+
+
+## 6. Task 493 — owner-approved direction (2026-12-22)
+
+The owner explicitly approved the Cat Forest cozy-life expansion: timing-based rod fishing, friendly cartoon axe chopping, fish bucket and chopped-wood pile, purposeful home furniture, an enterable house with met cats inside, activity sounds and background music. This dated approval supersedes the earlier “no axe / cutting action” art-direction note only for a gentle cartoon-safe three-swing interaction. All other philosophy constraints remain. The furniture must support meaningful cat behaviours and reversible placement. Audio remains offline/local, gesture-unlocked and muteable. Existing v3 save data must remain readable.
