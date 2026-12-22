@@ -141,7 +141,7 @@
       '.cf-life-home-anchor{position:absolute;transform:translate(-50%,-50%);width:clamp(62px,8vmin,88px);height:clamp(62px,8vmin,88px);border:3px dashed rgba(115,137,96,.68);border-radius:22px;background:rgba(255,249,230,.2);font-size:clamp(24px,4vmin,38px);opacity:.0}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.9;background:rgba(255,249,230,.7)}',
       '.cf-life-home-anchor.occupied{opacity:.7;border-style:solid}',
-      '.cf-life-home-cat{position:absolute;transform:translate(-50%,-50%);width:clamp(66px,10vmin,98px);height:clamp(66px,10vmin,98px);border:0;border-radius:50%;background:rgba(255,247,224,.62);font-size:clamp(42px,7vmin,64px);filter:drop-shadow(0 6px 4px rgba(72,53,40,.2));}',
+      '.cf-life-home-cat{position:absolute;transform:translate(-50%,-50%);width:clamp(66px,10vmin,98px);height:clamp(66px,10vmin,98px);border:0;border-radius:50%;background:rgba(255,247,224,.62);font-size:clamp(42px,7vmin,64px);filter:drop-shadow(0 6px 4px rgba(72,53,40,.2));transition:left .55s ease,top .55s ease;}',
       '.cf-life-home-cat:after{content:attr(data-mood);position:absolute;right:-10px;top:-12px;font-size:.5em}',
       '.cf-life-home-cat.playing{animation:cf-life-hop .55s ease-in-out 2}',
       '@keyframes cf-life-hop{50%{transform:translate(-50%,-66%) rotate(-5deg)}}',
@@ -170,6 +170,8 @@
       '#cf-fishing-spot.cf-life-cast{background:rgba(242,239,214,.78);border-color:#f7edc7}',
       '#cf-fishing-spot.cf-life-bite{background:rgba(255,238,174,.94);border-color:#fff4be;box-shadow:0 0 0 10px rgba(255,231,150,.35),0 0 28px rgba(255,214,100,.72)}',
       '#cf-gather-spot{background:rgba(229,210,174,.9);border-color:#e6c99c}',
+      '#cf-gather-spot:after{content:"🪵";position:absolute;right:-13px;bottom:-12px;font-size:.56em;filter:drop-shadow(0 3px 2px rgba(70,49,32,.2))}',
+      '#cf-fishing-spot:after{content:"〰️";position:absolute;right:2%;bottom:4%;font-size:.55em;transform:rotate(-18deg)}',
       '#cf-gather-spot.cf-life-chopping{animation:cf-life-axe .32s ease-in-out}',
       '@keyframes cf-life-axe{0%{transform:translate(-50%,-50%) rotate(0)}45%{transform:translate(-50%,-50%) rotate(-18deg) scale(1.08)}100%{transform:translate(-50%,-50%) rotate(0)}}',
       '#cf-life-chop-pips{position:absolute;left:50%;top:calc(72% + clamp(76px,10vmin,92px));z-index:8;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}',
@@ -338,11 +340,20 @@
       button.dataset.mood = catMoods[cat.id] || '';
       button.addEventListener('click', function () {
         var id = this.dataset.cat;
-        var placed = life.houseItems.map(function (item) { return item.id; });
-        var mood = placed.indexOf('home-toys') !== -1 ? '🧶'
-          : placed.indexOf('home-tree') !== -1 ? '✨'
-          : placed.indexOf('home-bed') !== -1 ? '💤'
-          : placed.indexOf('home-window') !== -1 ? '🐦' : '❤️';
+        var item = life.houseItems.filter(function (x) { return x.id === 'home-toys'; })[0]
+          || life.houseItems.filter(function (x) { return x.id === 'home-bed'; })[0]
+          || life.houseItems.filter(function (x) { return x.id === 'home-tree'; })[0]
+          || life.houseItems.filter(function (x) { return x.id === 'home-window'; })[0]
+          || life.houseItems[0];
+        var recipe = item && HOME_RECIPES.filter(function (x) { return x.id === item.id; })[0];
+        var mood = recipe && recipe.use === 'play' ? '🧶'
+          : recipe && recipe.use === 'rest' ? '💤'
+          : recipe && recipe.use === 'climb' ? '✨'
+          : recipe && recipe.use === 'watch' ? '🐦' : '❤️';
+        if (item && HOME_ANCHORS[item.anchor]) {
+          this.style.left = HOME_ANCHORS[item.anchor].x + '%';
+          this.style.top = HOME_ANCHORS[item.anchor].y + '%';
+        }
         catMoods[id] = mood;
         this.dataset.mood = mood;
         this.classList.remove('playing');
