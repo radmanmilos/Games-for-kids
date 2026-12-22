@@ -188,3 +188,16 @@ The owner approved these changes to make Cat Forest feel like a beautiful, playf
 - Both home compositions and every changed gameplay state are captured in the four-viewport visual review.
 - Existing v3 Cat Forest saves remain readable; the new extension stores only its additive house/audio state separately and reset clears it.
 - No currencies, scores, visible counts, timers, fail states, pressure, ads, tracking, purchases or network dependencies.
+
+
+## 11. Task 494 — quality correction after first owner play-test (2026-12-22)
+
+The first owner play-test reported a major disappointment. The task-493 implementation was therefore not treated as a successful product outcome merely because its automated checks passed. Task 494 corrects the shallow interaction design and the mismatch between documented and actual player experience.
+
+- Fishing: the bite cue is given a more generous 2.45-second response window and clearer cast/bite anticipation. Verification must use the real screen hotspot, not only internal test hooks.
+- Wood: three chops form a paced rhythm; a too-fast repeat is ignored gently and an abandoned sequence resets without penalty. The player receives visible swing progress.
+- Home: cats move between room positions and toward placed furniture, with idle/breathing and playful feedback. Portrait and landscape furniture anchors are authored separately.
+- Crafting: all six furniture recipes use transparent wood-only costs. Random keepsake availability no longer blocks the child's choice; keepsakes remain part of the original forest decoration system and are not consumed by home recipes.
+- Audio: layered, soft local synthesized accompaniment; all audio remains optional and mute-controlled.
+
+No new currency, scores, timers, failure states, network dependencies or mandatory reading are introduced. Task 494 remains in progress until the actual screen interaction tests, offline checks and complete visual capture/review pass.
