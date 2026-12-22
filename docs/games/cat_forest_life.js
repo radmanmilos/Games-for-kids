@@ -22,6 +22,7 @@
   var wood = { chops: 0, lastAt: 0, swingUntil: 0 };
   var music = { unlocked: false, nextAt: 0, step: 0 };
   var catMoods = {};
+  var catCycles = {};
   var itemSeq = 0;
   var rafId = 0;
 
@@ -347,16 +348,17 @@
       button.dataset.mood = catMoods[cat.id] || '';
       button.addEventListener('click', function () {
         var id = this.dataset.cat;
-        var item = life.houseItems.filter(function (x) { return x.id === 'home-toys'; })[0]
-          || life.houseItems.filter(function (x) { return x.id === 'home-bed'; })[0]
-          || life.houseItems.filter(function (x) { return x.id === 'home-tree'; })[0]
-          || life.houseItems.filter(function (x) { return x.id === 'home-window'; })[0]
-          || life.houseItems[0];
+        var available = life.houseItems.slice().sort(function (a, b) { return a.anchor - b.anchor; });
+        var cycle = catCycles[id] || 0;
+        var item = available.length ? available[cycle % available.length] : null;
+        catCycles[id] = cycle + 1;
         var recipe = item && HOME_RECIPES.filter(function (x) { return x.id === item.id; })[0];
         var mood = recipe && recipe.use === 'play' ? '🧶'
           : recipe && recipe.use === 'rest' ? '💤'
           : recipe && recipe.use === 'climb' ? '✨'
-          : recipe && recipe.use === 'watch' ? '🐦' : '❤️';
+          : recipe && recipe.use === 'watch' ? '🐦'
+          : recipe && recipe.use === 'display' ? '📚'
+          : recipe && recipe.use === 'glow' ? '✨' : '❤️';
         if (item && HOME_ANCHORS[item.anchor]) {
           this.style.left = HOME_ANCHORS[item.anchor].x + '%';
           this.style.top = HOME_ANCHORS[item.anchor].y + '%';
@@ -608,8 +610,8 @@
     }
     if (music.unlocked && life.sound && !document.hidden && clock >= music.nextAt) {
       var note = MUSIC_NOTES[music.step % MUSIC_NOTES.length];
-      playTone('music', note, 0.72, 'triangle', 0.028);
-      if (music.step % 4 === 0) playTone('music', note / 2, 1.05, 'sine', 0.018, 0.02);
+      playTone('music', note, 0.72, 'triangle', 0.09);
+      if (music.step % 4 === 0) playTone('music', note / 2, 1.05, 'sine', 0.045, 0.02);
       music.step++;
       music.nextAt = clock + 820;
     }
@@ -646,7 +648,7 @@
       originalReset();
       life.houseCrafted = []; life.houseItems = []; life.selectedHomeItem = null;
       life.home = false; life.sound = true; itemSeq = 0; fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
-      wood = { chops: 0, lastAt: 0, swingUntil: 0 }; catMoods = {};
+      wood = { chops: 0, lastAt: 0, swingUntil: 0 }; catMoods = {}; catCycles = {};
       try { localStorage.removeItem(KEY); } catch (e) {}
       if (ui.home) ui.home.hidden = true;
       app.classList.remove('cf-home-open'); app.setAttribute('data-home-crafting', 'false');
@@ -732,7 +734,7 @@
         itemSeq = 0;
         fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
         wood = { chops: 0, lastAt: 0, swingUntil: 0 };
-        catMoods = {};
+        catMoods = {}; catCycles = {};
         try { localStorage.removeItem(KEY); } catch (e) {}
         closeHome();
         renderHomeCrafted(); updateAudioButton();
