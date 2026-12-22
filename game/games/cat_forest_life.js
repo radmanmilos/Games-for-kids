@@ -719,6 +719,7 @@
       },
       enterHome: openHome,
       exitHome: closeHome,
+      stepHomeCats: updateHomeCats,
       startFishing: startFishing,
       tapFishing: onFishingClick,
       tapWood: onWoodClick,
