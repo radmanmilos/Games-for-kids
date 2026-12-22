@@ -710,6 +710,7 @@
           fishing: { phase: fish.phase, biteAt: fish.biteAt, biteUntil: fish.biteUntil },
           woodChops: wood.chops,
           woodLastAt: wood.lastAt,
+          homeCats: Object.keys(homeCatMotion).map(function (id) { return { id: id, targetX: homeCatMotion[id].targetX, targetY: homeCatMotion[id].targetY, index: homeCatMotion[id].index }; }),
           homeOpen: !!life.home,
           houseCrafted: life.houseCrafted.map(function (x) { return x.id; }),
           houseItems: life.houseItems.map(function (x) { return { id: x.id, anchor: x.anchor }; }),
