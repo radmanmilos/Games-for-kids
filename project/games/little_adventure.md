@@ -80,8 +80,8 @@ Adaptive step-down only (never up). Per-zone measured proof: `resources/General_
 
 ## Level 1 completability work (LV-00)
 
-- Zone boundaries are represented by `cfg.walls` and rendered as stone walls; gate openings span the full 10-unit passage. Bushes are dynamic solids: they block hero/enemies only until cut, after which their gem drops can be approached. Closed chests use `cfg.chest.radius` (0.8) and a 1.7-unit interaction range. These changes are under verification; the full Level 1 plan and progress ledger will be kept under `resources/General_reviews/Little_adventure/Level1_Plan/`.
-- Node regression entry point: `node tools/little_adventure_level_smoke.js`; existing logic smoke remains required. The existing completion bot is not yet the plan's strict BFS bot.
+- Zone boundaries are represented by `cfg.walls` and rendered as stone walls; gate openings span the full 10-unit passage. Bushes are dynamic solids: they block hero/enemies only until cut, after which their gem drops can be approached. Closed chests use `cfg.chest.radius` (0.8) and a 1.7-unit interaction range. The implementation and regression history are recorded under `resources/General_reviews/Little_adventure/Level1_Plan/`; the owner confirmed the completed game tested and accepted on 2026-12-22.
+- Node regression entry point: `node tools/little_adventure_level_smoke.js`; existing logic smoke remains required. The Level 1 completion regression and BFS-bot work are recorded in archived task 470.
 
 
 ## Island expansion
@@ -99,3 +99,8 @@ Adaptive step-down only (never up). Per-zone measured proof: `resources/General_
 ## Portrait tablet orientation
 
 On portrait tablets (viewport width at least 520px), the Serbian rotate-device overlay sits above all game panels, including sequence puzzles. The puzzle remains paused beneath it until the device is rotated to landscape.
+
+
+## Owner testing and acceptance — 2026-12-22
+
+The owner explicitly confirmed that Little Adventure has been tested and is done. The owner acceptance gates for the island expansion and the quality plan are closed. This is recorded as owner-confirmed testing/acceptance; no particular device, participant, test duration or measured performance result is asserted because those details were not supplied. Automated evidence remains separately documented in the two Little Adventure progress ledgers. The extended Chromium/WebKit matrix was skipped by workflow configuration and is not described as passed.
