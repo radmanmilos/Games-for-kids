@@ -149,3 +149,8 @@ The owner approved a substantial quality pass that expands the existing four-spa
 - Main CI run 51097215755 passed Fast, all 42 smoke jobs, Offline E2E, accessibility, registry/route/game-map negative guards, Cat Forest visual capture and GitHub Pages deployment.
 - CodeQL / Push on main run 51099751900 passed on screenshot commit `dd083d94dc79570882b1b7e6aa282d0f8e182720`.
 - Extended Chromium/WebKit matrix was skipped. No local test run, physical Android-tablet test, real-child playtest or human screenshot approval is claimed.
+
+
+## Task 494 — quality rebuild (in progress, 2026-12-22)
+
+The first owner play-test found the task-493 result disappointing. A quality rebuild is in progress: paced wood chopping, more forgiving fishing timing, autonomous home cats, portrait-specific furniture anchors and wood-only furniture crafting. See `resources/General_reviews/Cat_Forest/PROGRESS.md` and task 494. Do not treat implementation as accepted until the new UI-level tests and visual review pass.
