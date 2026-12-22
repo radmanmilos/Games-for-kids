@@ -606,11 +606,6 @@
       spot.dataset.e = '🎣';
       spot.setAttribute('aria-label', 'Забаци удицу');
     }
-    if (clock - wood.lastAt > 1800 && wood.chops) {
-      wood.chops = 0;
-      var pips = ui.pips.querySelectorAll('.cf-life-chop-pip');
-      for (var i = 0; i < pips.length; i++) pips[i].classList.remove('done');
-    }
     if (music.unlocked && life.sound && !document.hidden && clock >= music.nextAt) {
       var note = MUSIC_NOTES[music.step % MUSIC_NOTES.length];
       playTone('music', note, 0.72, 'triangle', 0.028);
@@ -662,6 +657,10 @@
     ui.homeExit.addEventListener('click', closeHome);
     ui.audio.addEventListener('click', function (event) { event.stopPropagation(); toggleAudio(); });
     ui.toggle.addEventListener('click', toggleHomeCrafting);
+    document.getElementById('cf-workshop-path').addEventListener('click', function () {
+      if (app.getAttribute('data-home-crafting') === 'true') renderHomeRecipes();
+      renderHomeCrafted();
+    });
     var pond = document.getElementById('cf-fishing-spot');
     var gather = document.getElementById('cf-gather-spot');
     pond.dataset.e = '🎣';
