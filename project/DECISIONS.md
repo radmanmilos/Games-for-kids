@@ -233,3 +233,11 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 ## Little Adventure completion and owner acceptance (2026-12-22)
 
 - The owner explicitly confirmed that Little Adventure has been tested and is done. Close the remaining owner acceptance gates for the quality plan (task 453 / QG2–QG7 / Q-24) and island expansion (tasks 478–483). Record this as owner-confirmed testing and acceptance; do not infer the exact device, participant, session details or performance measurements. Existing automated CI and screenshot evidence remains as originally recorded, and the extended Chromium/WebKit matrix remains a workflow skip, not a pass. (Source: owner confirmation in project conversation, 2026-12-22.)
+
+
+## Мачја шума — cozy-life expansion (2026-12-22)
+
+- The owner explicitly approved a broad Cat Forest quality expansion: timing-based rod fishing; friendly three-swing axe chopping; fish bucket and chopped-wood pile; meaningful home furniture crafted from existing wood/keepsakes; an enterable furnished house with met cats inside; activity-specific sound effects and gentle background music. (Source: owner request, 2026-12-22.)
+- This approval supersedes the earlier Cat Forest art-direction prohibition on an axe/cutting action only for a soft, cartoon-safe chopping interaction. No harm, injury, danger, punishment or frightening effects. All existing child-first constraints remain: offline/local, Serbian Cyrillic, no currency/counters/timers/fail states/pressure, forgiving controls, reduced-motion support and save compatibility.
+- Home furniture must have a real play purpose (rest/play/climb/watch/display/light) and remain reversible: removing/replacing returns it to storage. Existing catForestSave v3 remains readable; additive home state is separately validated and reset with Cat Forest.
+- Audio is local synthesized Web Audio using existing shared buses. Music starts only after the first gesture and can be muted; no new runtime dependency or remote media.
