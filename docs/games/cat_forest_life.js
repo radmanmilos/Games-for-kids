@@ -35,12 +35,12 @@
     { id: 'home-lamp', emoji: '🪔', name: 'Топла лампа', wood: 1, gift: '🌸', use: 'glow' }
   ];
   var HOME_ANCHORS = [
-    { x: 20, y: 57 }, { x: 50, y: 48 }, { x: 80, y: 58 },
-    { x: 30, y: 82 }, { x: 70, y: 82 }
+    { x: 26, y: 76 }, { x: 50, y: 80 }, { x: 75, y: 76 },
+    { x: 38, y: 65 }, { x: 86, y: 78 }
   ];
   var HOME_ANCHORS_PORTRAIT = [
-    { x: 18, y: 59 }, { x: 50, y: 48 }, { x: 82, y: 59 },
-    { x: 30, y: 82 }, { x: 70, y: 82 }
+    { x: 26, y: 70 }, { x: 50, y: 82 }, { x: 75, y: 72 },
+    { x: 35, y: 82 }, { x: 82, y: 72 }
   ];
   var homeCatMotion = {};
   var MUSIC_NOTES = [392, 494, 587, 659, 587, 494, 440, 523, 587, 494, 440, 392];
@@ -142,6 +142,9 @@
       '#cf-life-audio{position:absolute;top:clamp(12px,2.6vmin,28px);right:clamp(150px,22vmin,210px);z-index:22;width:clamp(52px,7vmin,66px);height:clamp(52px,7vmin,66px);border:2px solid rgba(111,91,68,.22);border-radius:50%;background:rgba(255,249,235,.94);box-shadow:0 4px 0 rgba(105,85,61,.16);font-size:clamp(25px,4vmin,36px);cursor:pointer}',
       '#cf-life-audio:before{content:attr(data-e)}',
       '#cf-life-bobber:before{content:attr(data-e)}',
+      '#cf-life-rod{position:absolute;left:12%;top:49%;z-index:8;pointer-events:none;transform:rotate(-18deg);font-size:clamp(52px,9vmin,78px);filter:drop-shadow(0 5px 3px rgba(50,58,54,.2));display:none}',
+      '#cf-life-rod:before{content:"🎣"}',
+      '#app[data-scene="pond"] #cf-life-rod{display:block}',
       '#cf-life-bobber{left:50%;top:58%;font-size:clamp(28px,5.5vmin,46px)}',
       '#cf-life-bobber:after{content:"";position:absolute;left:50%;bottom:72%;height:clamp(36px,7vmin,64px);border-left:2px solid rgba(74,83,78,.58);transform:rotate(8deg);transform-origin:bottom}',
       '#cf-life-home{position:absolute;inset:0;z-index:24;overflow:hidden;background:#ead8bd}',
@@ -210,11 +213,14 @@
       '.cf-life-chop-pip{width:clamp(25px,3.2vmin,38px);height:clamp(13px,1.7vmin,19px);transition:transform .14s ease,background .14s ease}',
       '.cf-life-chop-pip.done{transform:scale(1.12);background:#e8bf78}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.96;border-color:#678b63;box-shadow:0 0 0 5px rgba(231,239,208,.48)}',
-      '.cf-life-home-item{width:clamp(88px,12vmin,148px);height:clamp(74px,10vmin,122px)}',
+      '.cf-life-home-item{width:clamp(112px,15vmin,176px);height:clamp(84px,11vmin,132px)}',
+      '.cf-life-home-cat{background:transparent;border:0;border-radius:0;width:clamp(76px,10vmin,104px);height:clamp(76px,10vmin,104px);font-size:clamp(52px,8vmin,72px);filter:drop-shadow(0 7px 5px rgba(72,53,40,.2))}',
+      '.cf-life-home-cat .art{width:1em;height:1em;display:block;object-fit:contain}',
+      '.cf-life-home-cat-acc{position:absolute;right:-.08em;top:-.12em;font-size:.48em;line-height:1;filter:drop-shadow(0 2px 2px rgba(72,53,40,.2))}',
       '#cf-life-home-tray{max-width:min(88vw,760px);min-height:70px;align-items:center}',
       '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
       '.cf-life-recipe.unavailable{opacity:.66;filter:saturate(.72)}',
-      '@media(orientation:portrait){.cf-life-home-item{width:clamp(76px,17vw,112px);height:clamp(64px,14vw,96px)}.cf-life-home-cat{width:clamp(58px,13vw,82px);height:clamp(58px,13vw,82px);font-size:clamp(38px,9vw,54px)}#cf-life-home-tray{max-width:94vw;bottom:max(12px,env(safe-area-inset-bottom))}}',
+      '@media(orientation:portrait){.cf-life-home-item{width:clamp(96px,23vw,132px);height:clamp(76px,18vw,104px)}.cf-life-home-cat{width:clamp(72px,17vw,96px);height:clamp(72px,17vw,96px);font-size:clamp(48px,11vw,64px)}#cf-life-home-tray{max-width:94vw;bottom:max(12px,env(safe-area-inset-bottom))}}',
       '@media(prefers-reduced-motion:reduce){.cf-life-home-cat,.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite{opacity:1}}'
     ].join('\n');
     document.head.appendChild(style);
@@ -235,6 +241,11 @@
     audio.setAttribute('aria-pressed', life.sound ? 'true' : 'false');
     audio.setAttribute('data-e', life.sound ? '🔊' : '🔇');
     stage.appendChild(audio);
+
+    var rod = document.createElement('span');
+    rod.id = 'cf-life-rod';
+    rod.setAttribute('aria-hidden', 'true');
+    stage.appendChild(rod);
 
     var bobber = document.createElement('span');
     bobber.id = 'cf-life-bobber';
@@ -280,6 +291,7 @@
     ui.door = door;
     ui.audio = audio;
     ui.bobber = bobber;
+    ui.rod = rod;
     ui.pips = pips;
     ui.toggle = toggle;
     ui.recipes = recipes;
@@ -373,7 +385,12 @@
     for (var i = 0; i < known.length; i++) {
       var cat = hk.data.cats.filter(function (x) { return x.id === known[i]; })[0]; if (!cat) continue;
       var button = document.createElement('button'); button.type = 'button'; button.className = 'cf-life-home-cat';
-      button.style.left = positions[i].x + '%'; button.style.top = positions[i].y + '%'; button.textContent = cat.emoji;
+      button.style.left = positions[i].x + '%'; button.style.top = positions[i].y + '%';
+      if (cat.art && window.Art && window.Art.stemUrl) {
+        var catImage = document.createElement('img'); catImage.className = 'art'; catImage.alt = ''; catImage.draggable = false;
+        catImage.src = window.Art.stemUrl(cat.art); button.appendChild(catImage);
+      } else { button.textContent = cat.emoji; }
+      if (cat.acc) { var accessory = document.createElement('span'); accessory.className = 'cf-life-home-cat-acc'; accessory.textContent = cat.acc; button.appendChild(accessory); }
       button.setAttribute('aria-label', 'Поздрави мачку ' + cat.name); button.dataset.cat = cat.id; button.dataset.mood = catMoods[cat.id] || '';
       homeCatMotion[cat.id] = { targetX: positions[i].x, targetY: positions[i].y, nextAt: now() + 900 + i * 650, index: i };
       button.addEventListener('click', function () {
