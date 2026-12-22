@@ -48,7 +48,7 @@
       life.houseItems = Array.isArray(saved.houseItems) ? saved.houseItems.filter(validPlaced) : [];
       life.sound = saved.sound !== false;
       life.houseCrafted.concat(life.houseItems).forEach(function (item) {
-        var match = /^home-(\\d+)$/.exec(item.uid || '');
+        var match = /^home-(\d+)$/.exec(item.uid || '');
         if (match) itemSeq = Math.max(itemSeq, Number(match[1]));
       });
     } catch (e) { /* malformed/private storage: keep a fresh room */ }
