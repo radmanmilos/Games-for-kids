@@ -447,3 +447,17 @@ Each card is self-contained: an AI that reads `README.md`, this card and the fil
 ### CF-23 — Result (2026-12-22): DONE
 
 Merged in PR #39 to main as app 4.0.14 (`3aacdf6eec497b388fd86caf8c675ca63c6c7d29`). Main CI run 51097215755 passed Fast, all 42 smoke jobs, Offline E2E, accessibility, three negative-control guards, Cat Forest's 13-state/four-viewport screenshot capture and Pages deployment. CodeQL run 51099751900 passed on screenshot commit `dd083d94dc79570882b1b7e6aa282d0f8e182720`. Extended Chromium/WebKit matrix skipped. Human screenshot approval, physical tablet and real-child tests remain owner-run gates.
+
+
+## CF-24 — Task 494 quality correction
+
+- [x] Replace unconditional wood counter with a paced, forgiving three-swing rhythm and timeout reset.
+- [x] Widen fishing bite response window and strengthen cast/bite cues.
+- [x] Remove random keepsake gate from home furniture recipes; use predictable wood-only costs.
+- [x] Add deterministic autonomous cat movement and furniture approach behaviour.
+- [x] Author separate portrait room anchors and improve home/activity motion styling.
+- [ ] Verify actual hotspot interactions in browser smoke and add negative/edge-case assertions.
+- [ ] Verify offline hash, runtime/docs mirror, Fast CI and full Cat Forest smoke.
+- [ ] Capture and inspect all four viewport classes; fix any overlap/readability issues found.
+- [ ] Update release records and merge only after all automated gates pass.
+- Owner physical-tablet/child playtesting remains a separate acceptance gate; it cannot be completed by CI.
