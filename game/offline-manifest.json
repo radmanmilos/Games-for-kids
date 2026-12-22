@@ -1611,6 +1611,10 @@
     "sha256": "f7cee3c7533449a1505cc12cb5128b89e3d4fd3d7ea62b05f9f5464a217472ee",
     "size": 687458
   },
+  "assets/scenes/cat-forest-home-furniture.svg": {
+    "sha256": "e39b5b71fa4bbe0266bec9f1cc7d361da7ebcb566d00a1ec06c3836605a1fad4",
+    "size": 5204
+  },
   "assets/scenes/cat-forest-home-portrait.svg": {
     "sha256": "30b3ae80cbe2383315a8088e2006f78b4b56fe003c77da3982489f1e29cb81c9",
     "size": 3873
@@ -2000,8 +2004,8 @@
     "size": 88558
   },
   "games/cat_forest_life.js": {
-    "sha256": "d3c8df49eefd873323590b5c4456f329ae74785710cb0ba3b7c7fd98cbab1350",
-    "size": 36731
+    "sha256": "97ccce994e76f7dbb3ce2f59e99c3a6386544a54cea5f1ce2ecba5c7fda85a81",
+    "size": 37394
   },
   "games/classroom.js": {
     "sha256": "12d741c329ab9e7f85439dc1fd9136b740910f36e7ea6f363657deb7093f6713",
@@ -2348,8 +2352,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "1d432d7f5a29f5ca7812094bde831a6d36119df8b0254f30a049209ae411304e",
-    "size": 19566
+    "sha256": "77684c8409ca598059445750102eb6a83711d1b714d175924c0d0fb073c71a92",
+    "size": 19615
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
