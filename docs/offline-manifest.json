@@ -2000,7 +2000,7 @@
     "size": 88558
   },
   "games/cat_forest_life.js": {
-    "sha256": "b2ef553ce8b71b2282828c380661aa9286fe7f6c99230cd218dc42be27f21939",
+    "sha256": "e9e049d1419617aff71ed8e8962f50ae1082e0486a102319cc0ea01ccace94c1",
     "size": 36620
   },
   "games/classroom.js": {
@@ -2348,7 +2348,7 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "6347bc3f59ce49cf9a052ae46dbc273ea7ce07496227dc7a4e1482cc009251bd",
+    "sha256": "1d432d7f5a29f5ca7812094bde831a6d36119df8b0254f30a049209ae411304e",
     "size": 19566
   },
   "sw.js": {
