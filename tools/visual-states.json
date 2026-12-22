@@ -39,13 +39,13 @@
     "WOODLAND": "(() => { const hk=window.__catForest; hk.reset(); hk.setResources(0,18,[]); hk.setScene('woodland'); return true; })()",
     "WORKSHOP": "(() => { const hk=window.__catForest; hk.reset(); hk.setResources(0,8,['🌸','🍀','🦋','🌷','🍄']); hk.setScene('workshop'); hk.selectRecipe('bench'); hk.craftNow(); return true; })()",
     "DECOR": "(() => { const hk=window.__catForest; hk.reset(); hk.setResources(0,5,['🌸','🍀']); hk.selectRecipe('pot'); hk.craftNow(); hk.placeCrafted(0); hk.selectRecipe('birdhouse'); hk.craftNow(); hk.placeCrafted(1); hk.setScene('village'); return true; })()",
-    "DIARY": "(() => { const hk=window.__catForest; hk.reset(); hk.setMet(['maca','mica','puhko','senka']); document.getElementById('cf-friends').click(); return !document.getElementById('cf-book').hidden; })()",
+    "DIARY": "(() => { const hk=window.__catForest; hk.reset(); hk.setMet(['maca','mica','cveta','senka']); document.getElementById('cf-friends').click(); return !document.getElementById('cf-book').hidden; })()",
     "FISH_CAST": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setScene('pond'); life.startFishing(); return life.state().fishing.phase === 'waiting'; })()",
     "FISH_BITE": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setScene('pond'); life.prepareFishBite(); return life.state().fishing.phase === 'bite'; })()",
     "WOOD_CHOP": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setScene('woodland'); life.prepareWood(2); return life.state().woodChops === 2; })()",
     "WORKSHOP_HOME": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setResources(0,6,['🌷','🍀','🦋','🌸','🍄']); hk.setScene('workshop'); life.showHomeCrafting(); return document.getElementById('cf-life-home-recipes').children.length === 6; })()",
-    "HOME": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setMet(['maca','mica','puhko']); life.enterHome(); return life.state().homeOpen; })()",
-    "HOME_FURNISHED": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setMet(['maca','mica','puhko']); life.setHouseItems([{id:'home-bed',emoji:'🛏️',name:'Мекани кревет',anchor:0},{id:'home-toys',emoji:'🧶',name:'Корпа играчака',anchor:2},{id:'home-lamp',emoji:'🪔',name:'Топла лампа',anchor:4}]); life.enterHome(); return life.state().houseItems.length === 3; })()"
+    "HOME": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setMet(['maca','mica','cveta']); life.enterHome(); return life.state().homeOpen; })()",
+    "HOME_FURNISHED": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setMet(['maca','mica','cveta']); life.setHouseItems([{id:'home-bed',emoji:'🛏️',name:'Мекани кревет',anchor:0},{id:'home-toys',emoji:'🧶',name:'Корпа играчака',anchor:2},{id:'home-lamp',emoji:'🪔',name:'Топла лампа',anchor:4}]); life.enterHome(); return life.state().houseItems.length === 3; })()"
   },
   "phonics": {
     "INIT": "true",
