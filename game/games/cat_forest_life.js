@@ -471,7 +471,17 @@
     sfx('tap');
   }
 
+  function applyAudio() {
+    try {
+      if (window.audioBuses && window.audioBuses.setBus) {
+        window.audioBuses.setBus('sfx', life.sound ? 1 : 0, 80);
+        window.audioBuses.setBus('music', life.sound ? 0.42 : 0, 120);
+      }
+    } catch (e) { /* optional audio */ }
+  }
+
   function updateAudioButton() {
+    applyAudio();
     ui.audio.setAttribute('data-e', life.sound ? '🔊' : '🔇');
     ui.audio.setAttribute('aria-pressed', life.sound ? 'true' : 'false');
     ui.audio.setAttribute('aria-label', life.sound ? 'Искључи звук и музику' : 'Укључи звук и музику');
@@ -604,6 +614,16 @@
     stage = document.getElementById('cf-stage');
     if (!app || !stage) return;
     readLife();
+    if (!window.__cfLifeToneWrapped && window.tone) {
+      var originalTone = window.tone;
+      window.tone = function () { if (life.sound) return originalTone.apply(window, arguments); };
+      window.__cfLifeToneWrapped = true;
+    }
+    if (!window.__cfLifeSweepWrapped && window.sweep) {
+      var originalSweep = window.sweep;
+      window.sweep = function () { if (life.sound) return originalSweep.apply(window, arguments); };
+      window.__cfLifeSweepWrapped = true;
+    }
     addStyle();
     addUI();
     updateAudioButton();
@@ -657,6 +677,27 @@
       },
       place: placeHomeItem,
       remove: removeHomeItem,
+      prepareFishBite: function () {
+        fish.phase = 'bite'; fish.biteUntil = now() + 2000;
+        ui.bobber.className = 'cf-life-fishing-bobber bite'; ui.bobber.textContent = '🐟';
+        var spot = document.getElementById('cf-fishing-spot');
+        spot.classList.add('cf-life-bite'); spot.dataset.e = '🐟';
+        spot.setAttribute('aria-label', 'Риба је загризла — повуци удицу'); return true;
+      },
+      prepareWood: function (n) {
+        wood.chops = Math.max(0, Math.min(2, n | 0));
+        var pips = ui.pips.querySelectorAll('.cf-life-chop-pip');
+        for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < wood.chops);
+        return true;
+      },
+      setHouseItems: function (items) {
+        life.houseItems = (items || []).filter(validPlaced).slice(0, HOME_ANCHORS.length);
+        life.houseCrafted = []; life.selectedHomeItem = null; saveLife();
+        if (life.home) renderHome(); renderHomeCrafted(); return life.houseItems.length;
+      },
+      showHomeCrafting: function () {
+        app.setAttribute('data-home-crafting', 'true'); renderHomeRecipes(); renderHomeCrafted(); return true;
+      },
       reset: function () {
         life = { houseCrafted: [], houseItems: [], selectedHomeItem: null, sound: true };
         fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
