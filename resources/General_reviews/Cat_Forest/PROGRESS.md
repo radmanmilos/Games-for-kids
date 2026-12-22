@@ -1,6 +1,6 @@
 # PROGRESS — Мачја шума (Cat Forest)
 
-Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** Keep it short: one row per task, newest notes at the bottom of *Log*. Last updated: 2026-11-30 (task 467 — porch-bowl geometry and screenshot-mapping CI repair in progress).
+Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** Keep it short: one row per task, newest notes at the bottom of *Log*. Last updated: 2026-12-22 (task 493 — approved cozy-life expansion started).
 
 Repo base when the plan was written: `main` @ `d83d6fc`. Next repo task number at that time: **250** (take the live number from `project/tasks/INDEX.md`; live number when execution started: **261**).
 
@@ -124,3 +124,30 @@ Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. "Repo #" is
 - Implementation candidate: replace plate glyphs with dimensional bowl styling; author separate landscape/portrait points on the porch; project them through the scene image's centered object-fit:cover crop; place the seated cat just behind the bowl's front rim. Keep existing gameplay slot IDs and tap/drag behavior.
 - CI follow-up: run 46386811915 failed at Fast validation before smoke/release/screenshot jobs. The validator was reading the mapping from ci_affected_matrix.js, although the mapping is in tools/run_all.js; correct the assertion source before relying on the screenshot gate.
 - Status: candidate implementation is being prepared for CI verification. Screenshots must be captured and inspected; visual approval, device testing and child playtesting remain open.
+
+
+## Task 493 — cozy life expansion (2026-12-22, ChatGPT/GPT-6)
+
+**Status: IN PROGRESS.** Owner approved a substantial quality expansion and requested that the completed work be merged to main.
+
+### Approved direction
+- Replace one-tap fish collection with a forgiving, skillful rod-and-reel timing loop: cast, watch/feel the bobber, respond in a generous timing window, and reel the fish in with satisfying feedback. No punishment, resource loss or pressure timer.
+- Replace one-tap wood collection with a friendly, clearly illustrated axe/chopping interaction and visible stacked woodpile storage. Keep tool art rounded and cartoon-safe; no injury or frightening effects.
+- Show fish as a bucketful and wood as a neatly chopped stack, with resource state persistent and no visible numeric counters.
+- Make crafted items useful in the world: meaningful furniture/props with clear compatible placement and visible effects or interactions, not arbitrary decorations only.
+- Make the house genuinely enterable and furnished; cats seen outdoors can also appear inside, with gentle play/rest/interaction behaviours. Crafting should progressively make the home feel lived-in.
+- Add a coherent soundscape: distinct gentle effects for navigation, cast, bobber bite, reel, catch, chop, wood stack, craft, placement, cat actions and ambience, plus a calm looping background music bed. Respect first-gesture audio unlock, mute/volume controls if available, pause/visibility, reduced motion and offline constraints.
+
+### Non-negotiable constraints retained
+Serbian Cyrillic child-facing text/speech; offline/local assets only; no ads, tracking, purchases, currency, scores, counters, visible timers, failure, lives, loss or pressure; forgiving large touch targets; preserve existing cats and saves; no new runtime dependency on resources/ or tools/.
+
+### Implementation and acceptance
+- Keep the world calm, beautiful, cohesive and legible across phone/tablet/desktop.
+- Preserve/migrate current v3 saves; new fields must be optional and migration-tested.
+- Update deterministic visual states and four-viewport screenshot review for all changed scenes.
+- Add deterministic smoke coverage for fishing timing windows, missed timing (no resource loss), wood-chop sequence, storage, recipes/placement, house entry/interior cats, audio event wiring and save/reload.
+- Run Fast, Cat Forest smoke, release/offline/accessibility gates and CI. Extended browser matrix status must be reported honestly.
+- Owner's explicit request: finish the whole pass and merge to main; do not report completion until CI and merge are verified.
+
+### Log
+- 2026-12-22 — Started task 493 on feature/cat-forest-cozy-life, branched from the verified green main tip 09239a0be7efbcccb5a6bde579730463f7331528.
