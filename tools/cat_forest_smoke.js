@@ -134,10 +134,10 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const fishCatch = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
     life.tapFishing();
-    return { phase: life.state().fishing.phase, fish: hk.state().fishCount };
+    return { phase: life.state().fishing.phase, fish: hk.state().fishCount, musicUnlocked: life.state().musicUnlocked };
   })()`);
   check('task 493: reeling during the bite window catches and stores exactly one fish',
-    fishCatch.phase === 'caught' && fishCatch.fish === 1, JSON.stringify(fishCatch));
+    fishCatch.phase === 'caught' && fishCatch.fish === 1 && fishCatch.musicUnlocked === true, JSON.stringify(fishCatch));
 
   await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
