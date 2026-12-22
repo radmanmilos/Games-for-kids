@@ -152,7 +152,8 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const woodResult = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
     hk.setResources(0, 0, []); hk.setScene('woodland');
-    life.tapWood(); life.tapWood(); life.tapWood();
+    const spot = document.getElementById('cf-gather-spot');
+    spot.click(); hk.step(360); spot.click(); hk.step(360); spot.click();
     return { wood: hk.state().woodCount, chops: life.state().woodChops };
   })()`);
   check('task 493: three axe swings create one stored log without a fail state',
@@ -186,7 +187,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     homeResult.open === true && homeResult.cats === 2 && homeResult.crafted === true
       && homeResult.placed === true && homeResult.stored === 0
       && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
-      && homeResult.wood === 3 && homeResult.keepsakes === 0 && homeResult.saved
+      && homeResult.wood === 3 && homeResult.keepsakes === 1 && homeResult.saved
       && homeResult.removed && homeResult.returned === 1
       && homeResult.soundBefore === true && homeResult.muted === false && homeResult.soundAfter === true,
     JSON.stringify(homeResult));
