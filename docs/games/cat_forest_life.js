@@ -38,6 +38,11 @@
     { x: 20, y: 57 }, { x: 50, y: 48 }, { x: 80, y: 58 },
     { x: 30, y: 82 }, { x: 70, y: 82 }
   ];
+  var HOME_ANCHORS_PORTRAIT = [
+    { x: 18, y: 59 }, { x: 50, y: 48 }, { x: 82, y: 59 },
+    { x: 30, y: 82 }, { x: 70, y: 82 }
+  ];
+  var homeCatMotion = {};
   var MUSIC_NOTES = [392, 494, 587, 659, 587, 494, 440, 523, 587, 494, 440, 392];
 
   function readLife() {
@@ -196,7 +201,21 @@
       '#app.cf-home-open #cf-scene-bg{opacity:0}',
       '@media(max-width:640px){#cf-life-home-recipes{width:94vw;grid-template-columns:repeat(2,minmax(0,1fr));max-height:45%}#cf-life-workshop-tray{max-width:70vw}}',
       '@media(max-height:500px){#cf-life-home-recipes{top:46%;max-height:38%;width:82vw}#cf-life-workshop-tray{bottom:66px}}',
-      '@media(prefers-reduced-motion:reduce){.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite{opacity:1}}'
+      '.cf-life-home-cat{animation:cf-life-breathe 2.8s ease-in-out infinite;will-change:left,top,transform}',
+      '.cf-life-home-cat:nth-child(2){animation-delay:-.8s}.cf-life-home-cat:nth-child(3){animation-delay:-1.6s}',
+      '@keyframes cf-life-breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-53%) scale(1.035)}}',
+      '.cf-life-home-cat.walking{transition:left 1.15s cubic-bezier(.2,.7,.25,1),top 1.15s cubic-bezier(.2,.7,.25,1)}',
+      '.cf-life-home-cat.playing{animation:cf-life-hop .42s ease-in-out 3}',
+      '#cf-life-chop-pips{background:rgba(255,248,230,.72);padding:7px 11px;border-radius:20px;box-shadow:0 3px 9px rgba(65,52,38,.12)}',
+      '.cf-life-chop-pip{width:clamp(25px,3.2vmin,38px);height:clamp(13px,1.7vmin,19px);transition:transform .14s ease,background .14s ease}',
+      '.cf-life-chop-pip.done{transform:scale(1.12);background:#e8bf78}',
+      '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.96;border-color:#678b63;box-shadow:0 0 0 5px rgba(231,239,208,.48)}',
+      '.cf-life-home-item{width:clamp(88px,12vmin,148px);height:clamp(74px,10vmin,122px)}',
+      '#cf-life-home-tray{max-width:min(88vw,760px);min-height:70px;align-items:center}',
+      '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
+      '.cf-life-recipe.unavailable{opacity:.66;filter:saturate(.72)}',
+      '@media(orientation:portrait){.cf-life-home-item{width:clamp(76px,17vw,112px);height:clamp(64px,14vw,96px)}.cf-life-home-cat{width:clamp(58px,13vw,82px);height:clamp(58px,13vw,82px);font-size:clamp(38px,9vw,54px)}#cf-life-home-tray{max-width:94vw;bottom:max(12px,env(safe-area-inset-bottom))}}',
+      '@media(prefers-reduced-motion:reduce){.cf-life-home-cat,.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite{opacity:1}}'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -304,7 +323,7 @@
     ui.homeItems.innerHTML = '';
     ui.homeAnchors.innerHTML = '';
     for (var i = 0; i < HOME_ANCHORS.length; i++) {
-      var anchor = HOME_ANCHORS[i];
+      var anchor = homeAnchors()[i];
       var placed = life.houseItems.filter(function (item) { return item.anchor === i; })[0];
       var hit = document.createElement('button');
       hit.type = 'button';
@@ -344,49 +363,42 @@
     renderHomeTray(ui.homeTray);
   }
 
+  function homeAnchors() { return window.innerHeight > window.innerWidth ? HOME_ANCHORS_PORTRAIT : HOME_ANCHORS; }
+
   function renderHomeCats() {
     ui.homeCats.innerHTML = '';
-    var snapshot = hk.state();
-    var known = snapshot.met || [];
-    var cats = hk.data.cats;
-    var positions = [{ x: 42, y: 68 }, { x: 62, y: 76 }, { x: 78, y: 64 }];
-    for (var i = 0; i < known.length && i < 3; i++) {
-      var cat = cats.filter(function (c) { return c.id === known[i]; })[0];
-      if (!cat) continue;
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'cf-life-home-cat';
-      button.style.left = positions[i].x + '%';
-      button.style.top = positions[i].y + '%';
-      button.textContent = cat.emoji;
-      button.setAttribute('aria-label', 'Поздрави мачку ' + cat.name);
-      button.dataset.cat = cat.id;
-      button.dataset.mood = catMoods[cat.id] || '';
+    var known = (hk.state().met || []).slice(0, 3);
+    var positions = [{ x: 36, y: 68 }, { x: 58, y: 74 }, { x: 78, y: 65 }];
+    homeCatMotion = {};
+    for (var i = 0; i < known.length; i++) {
+      var cat = hk.data.cats.filter(function (x) { return x.id === known[i]; })[0]; if (!cat) continue;
+      var button = document.createElement('button'); button.type = 'button'; button.className = 'cf-life-home-cat';
+      button.style.left = positions[i].x + '%'; button.style.top = positions[i].y + '%'; button.textContent = cat.emoji;
+      button.setAttribute('aria-label', 'Поздрави мачку ' + cat.name); button.dataset.cat = cat.id; button.dataset.mood = catMoods[cat.id] || '';
+      homeCatMotion[cat.id] = { targetX: positions[i].x, targetY: positions[i].y, nextAt: now() + 900 + i * 650, index: i };
       button.addEventListener('click', function () {
-        var id = this.dataset.cat;
-        var available = life.houseItems.slice().sort(function (a, b) { return a.anchor - b.anchor; });
-        var cycle = catCycles[id] || 0;
-        var item = available.length ? available[cycle % available.length] : null;
-        catCycles[id] = cycle + 1;
+        var id = this.dataset.cat, available = life.houseItems.slice().sort(function (a, b) { return a.anchor - b.anchor; });
+        var cycle = catCycles[id] || 0, item = available.length ? available[cycle % available.length] : null; catCycles[id] = cycle + 1;
         var recipe = item && HOME_RECIPES.filter(function (x) { return x.id === item.id; })[0];
-        var mood = recipe && recipe.use === 'play' ? '🧶'
-          : recipe && recipe.use === 'rest' ? '💤'
-          : recipe && recipe.use === 'climb' ? '✨'
-          : recipe && recipe.use === 'watch' ? '🐦'
-          : recipe && recipe.use === 'display' ? '📚'
-          : recipe && recipe.use === 'glow' ? '✨' : '❤️';
-        if (item && HOME_ANCHORS[item.anchor]) {
-          this.style.left = HOME_ANCHORS[item.anchor].x + '%';
-          this.style.top = HOME_ANCHORS[item.anchor].y + '%';
-        }
-        catMoods[id] = mood;
-        this.dataset.mood = mood;
-        this.classList.remove('playing');
-        this.classList.add('playing');
-        sfx('cat');
-        if (window.playAnimalSound) window.playAnimalSound('Cat');
+        var mood = recipe && recipe.use === 'play' ? '🧶' : recipe && recipe.use === 'rest' ? '💤' : recipe && recipe.use === 'climb' ? '✨' : recipe && recipe.use === 'watch' ? '🐦' : recipe && recipe.use === 'display' ? '📚' : recipe && recipe.use === 'glow' ? '✨' : '❤️';
+        var motion = homeCatMotion[id];
+        if (item && motion && homeAnchors()[item.anchor]) { var target = homeAnchors()[item.anchor]; motion.targetX = target.x; motion.targetY = Math.max(34, target.y - 9); motion.nextAt = now() + 2600; this.classList.add('walking'); this.style.left = motion.targetX + '%'; this.style.top = motion.targetY + '%'; }
+        catMoods[id] = mood; this.dataset.mood = mood; this.classList.remove('playing'); void this.offsetWidth; this.classList.add('playing');
+        sfx('cat'); if (window.playAnimalSound) window.playAnimalSound('Cat');
       });
       ui.homeCats.appendChild(button);
+    }
+  }
+
+  function updateHomeCats() {
+    if (!life.home || !ui.home || ui.home.hidden) return;
+    var clock = now(), nodes = ui.homeCats.querySelectorAll('.cf-life-home-cat');
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i], motion = homeCatMotion[node.dataset.cat]; if (!motion || clock < motion.nextAt) continue;
+      var anchors = homeAnchors(), placed = life.houseItems.length ? life.houseItems[(motion.index + Math.floor(clock / 2400)) % life.houseItems.length] : null;
+      if (placed && anchors[placed.anchor]) { motion.targetX = anchors[placed.anchor].x + (motion.index % 2 ? -8 : 8); motion.targetY = anchors[placed.anchor].y - 12; }
+      else { var roam = [{x:24,y:70},{x:50,y:76},{x:76,y:68},{x:40,y:58},{x:64,y:58}], point = roam[(motion.index * 2 + Math.floor(clock / 2400)) % roam.length]; motion.targetX = point.x; motion.targetY = point.y; }
+      node.classList.add('walking'); node.style.left = motion.targetX + '%'; node.style.top = motion.targetY + '%'; motion.nextAt = clock + 2100 + motion.index * 320;
     }
   }
 
@@ -447,15 +459,13 @@
 
   function canCraft(recipe) {
     var s = hk.state();
-    return s.woodCount >= recipe.wood && s.keepsakes.indexOf(recipe.gift) !== -1;
+    return s.woodCount >= recipe.wood;
   }
 
   function craftHomeItem(recipe) {
     if (!canCraft(recipe)) return false;
     var s = hk.state();
-    var gifts = s.keepsakes.slice();
-    gifts.splice(gifts.indexOf(recipe.gift), 1);
-    hk.setResources(s.fishCount, s.woodCount - recipe.wood, gifts);
+    hk.setResources(s.fishCount, s.woodCount - recipe.wood, s.keepsakes.slice());
     var item = { uid: 'home-' + (++itemSeq), id: recipe.id, emoji: recipe.emoji, name: recipe.name };
     life.houseCrafted.push(item);
     life.selectedHomeItem = item.uid;
@@ -538,7 +548,7 @@
     if (fish.phase !== 'ready') return;
     fish.phase = 'waiting';
     fish.cycle++;
-    fish.biteAt = now() + 1700 + (fish.cycle % 3) * 310;
+    fish.biteAt = now() + 2100 + (fish.cycle % 3) * 420;
     ui.bobber.className = 'cf-life-fishing-bobber waiting';
     ui.bobber.setAttribute('data-e', '🫧');
     var spot = document.getElementById('cf-fishing-spot');
@@ -578,26 +588,16 @@
   }
 
   function onWoodClick(event) {
-    if (event) { event.preventDefault(); event.stopImmediatePropagation(); }
-    unlockAudio();
-    var s = hk.state();
-    if (s.woodCount >= 50) return;
-    wood.chops++;
-    wood.lastAt = now();
-    wood.swingUntil = now() + 360;
-    var spot = document.getElementById('cf-gather-spot');
-    spot.classList.remove('cf-life-chopping');
-    void spot.offsetWidth;
-    spot.classList.add('cf-life-chopping');
-    var pips = ui.pips.querySelectorAll('.cf-life-chop-pip');
-    for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < wood.chops);
+    if (event) { event.preventDefault(); event.stopImmediatePropagation(); } unlockAudio();
+    var s = hk.state(); if (s.woodCount >= 50) return;
+    var clock = now(), elapsed = wood.lastAt ? clock - wood.lastAt : 0;
+    if (wood.chops && elapsed > 1650) wood.chops = 0;
+    if (wood.chops && elapsed < 220) { playTone('sfx', 250, 0.045, 'sine', 0.035); return; }
+    wood.chops++; wood.lastAt = clock || (wood.lastAt + 360); wood.swingUntil = clock + 420;
+    var spot = document.getElementById('cf-gather-spot'); spot.classList.remove('cf-life-chopping'); void spot.offsetWidth; spot.classList.add('cf-life-chopping');
+    var pips = ui.pips.querySelectorAll('.cf-life-chop-pip'); for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < wood.chops);
     sfx('chop');
-    if (wood.chops >= 3) {
-      hk.setResources(s.fishCount, s.woodCount + 1, s.keepsakes);
-      wood.chops = 0;
-      for (var j = 0; j < pips.length; j++) pips[j].classList.remove('done');
-      sfx('wood');
-    }
+    if (wood.chops >= 3) { hk.setResources(s.fishCount, s.woodCount + 1, s.keepsakes); wood.chops = 0; wood.lastAt = 0; for (var j = 0; j < pips.length; j++) pips[j].classList.remove('done'); sfx('wood'); }
   }
 
   function updateMechanics() {
@@ -605,7 +605,7 @@
     var spot = document.getElementById('cf-fishing-spot');
     if (fish.phase === 'waiting' && clock >= fish.biteAt) {
       fish.phase = 'bite';
-      fish.biteUntil = fish.biteAt + 1550;
+      fish.biteUntil = fish.biteAt + 2450;
       ui.bobber.className = 'cf-life-fishing-bobber bite';
       ui.bobber.setAttribute('data-e', '🐟');
       spot.classList.add('cf-life-bite');
@@ -624,10 +624,12 @@
       spot.dataset.e = '🎣';
       spot.setAttribute('aria-label', 'Забаци удицу');
     }
+    if (wood.chops && wood.lastAt && clock - wood.lastAt > 1650) { wood.chops = 0; var resetPips = ui.pips.querySelectorAll('.cf-life-chop-pip'); for (var p = 0; p < resetPips.length; p++) resetPips[p].classList.remove('done'); }
+    if (life.home) updateHomeCats();
     if (music.unlocked && life.sound && !document.hidden && clock >= music.nextAt) {
       var note = MUSIC_NOTES[music.step % MUSIC_NOTES.length];
-      playTone('music', note, 0.72, 'triangle', 0.09);
-      if (music.step % 4 === 0) playTone('music', note / 2, 1.05, 'sine', 0.045, 0.02);
+      playTone('music', note, 1.05, 'sine', 0.075); playTone('music', note * 1.5, 0.62, 'triangle', 0.026, 0.08);
+      if (music.step % 4 === 0) { playTone('music', note / 2, 1.35, 'sine', 0.052, 0.02); playTone('music', note * 1.25, 0.9, 'triangle', 0.022, 0.16); }
       music.step++;
       music.nextAt = clock + 820;
     }
@@ -707,6 +709,7 @@
         return {
           fishing: { phase: fish.phase, biteAt: fish.biteAt, biteUntil: fish.biteUntil },
           woodChops: wood.chops,
+          woodLastAt: wood.lastAt,
           homeOpen: !!life.home,
           houseCrafted: life.houseCrafted.map(function (x) { return x.id; }),
           houseItems: life.houseItems.map(function (x) { return { id: x.id, anchor: x.anchor }; }),
@@ -733,7 +736,7 @@
         spot.setAttribute('aria-label', 'Риба је загризла — повуци удицу'); return true;
       },
       prepareWood: function (n) {
-        wood.chops = Math.max(0, Math.min(2, n | 0));
+        wood.chops = Math.max(0, Math.min(2, n | 0)); wood.lastAt = now() - 420;
         var pips = ui.pips.querySelectorAll('.cf-life-chop-pip');
         for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < wood.chops);
         return true;
