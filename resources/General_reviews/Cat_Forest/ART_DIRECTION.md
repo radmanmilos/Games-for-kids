@@ -95,3 +95,4 @@ four-viewport Screenshot_Review battery before the owner flips the registry's
 - Woodland gathering uses a rounded, friendly cartoon axe and a clearly visible chopped-log stack. The tool is playful and never depicts harm.
 - Fish storage reads as a bucket; wood storage reads as a stacked pile. Keep the resource display visual and number-free.
 - Furniture silhouettes should remain distinct at small size and visibly change how cats behave.
+- Furniture is drawn as a matching warm-wood/linen/sage SVG icon set (bed, climbing tree, toy basket, window seat, keepsake shelf and lamp), not generic floating emoji, so crafted pieces visually belong in the painted interior.
