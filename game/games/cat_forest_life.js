@@ -124,6 +124,10 @@
     style.textContent = [
       '#cf-life-house-door{position:absolute;left:50%;top:61%;transform:translate(-50%,-50%);z-index:14;width:clamp(58px,8vmin,82px);height:clamp(58px,8vmin,82px);border:3px solid #f8e8c9;border-radius:50%;background:rgba(255,246,222,.94);box-shadow:0 5px 0 rgba(86,62,43,.22),0 0 0 6px rgba(255,255,255,.22);font-size:clamp(32px,5vmin,46px);cursor:pointer}',
       '#cf-life-house-door:before{content:"🚪"}',
+      '#app[data-scene="village"] #cf-life-house-door{display:block}',
+      '#app:not([data-scene="village"]) #cf-life-house-door{display:none}',
+      '#app[data-scene="workshop"] #cf-life-workshop-toggle{display:block}',
+      '#app:not([data-scene="workshop"]) #cf-life-workshop-toggle{display:none}',
       '#cf-life-audio{position:absolute;top:clamp(12px,2.6vmin,28px);right:clamp(150px,22vmin,210px);z-index:22;width:clamp(52px,7vmin,66px);height:clamp(52px,7vmin,66px);border:2px solid rgba(111,91,68,.22);border-radius:50%;background:rgba(255,249,235,.94);box-shadow:0 4px 0 rgba(105,85,61,.16);font-size:clamp(25px,4vmin,36px);cursor:pointer}',
       '#cf-life-audio:before{content:attr(data-e)}',
       '#cf-life-home{position:absolute;inset:0;z-index:24;overflow:hidden;background:#ead8bd}',
