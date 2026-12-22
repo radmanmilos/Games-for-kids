@@ -672,6 +672,7 @@
     pond.addEventListener('click', onFishingClick, true);
     gather.addEventListener('click', onWoodClick, true);
 
+    app.addEventListener('click', function () { unlockAudio(); }, true);
     app.addEventListener('pointerdown', function (event) {
       unlockAudio();
       var target = event.target && event.target.closest ? event.target.closest(
