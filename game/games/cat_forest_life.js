@@ -136,6 +136,7 @@
       '#app:not([data-scene="workshop"]) #cf-life-workshop-toggle{display:none}',
       '#cf-life-audio{position:absolute;top:clamp(12px,2.6vmin,28px);right:clamp(150px,22vmin,210px);z-index:22;width:clamp(52px,7vmin,66px);height:clamp(52px,7vmin,66px);border:2px solid rgba(111,91,68,.22);border-radius:50%;background:rgba(255,249,235,.94);box-shadow:0 4px 0 rgba(105,85,61,.16);font-size:clamp(25px,4vmin,36px);cursor:pointer}',
       '#cf-life-audio:before{content:attr(data-e)}',
+      '#cf-life-bobber:before{content:attr(data-e)}',
       '#cf-life-home{position:absolute;inset:0;z-index:24;overflow:hidden;background:#ead8bd}',
       '#cf-life-home[hidden]{display:none}',
       '#cf-life-home-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
@@ -143,7 +144,8 @@
       '#cf-life-home-exit:before{content:"🏡"}',
       '#cf-life-home-cats,#cf-life-home-items,#cf-life-home-anchors{position:absolute;inset:0}',
       '#cf-life-home-items{pointer-events:none;z-index:3}',
-      '.cf-life-home-item{position:absolute;transform:translate(-50%,-50%);font-size:clamp(36px,7vmin,72px);filter:drop-shadow(0 5px 4px rgba(67,47,35,.2))}',
+      '.cf-life-home-item{position:absolute;display:block;transform:translate(-50%,-50%);width:clamp(72px,10vmin,124px);height:clamp(60px,8vmin,104px);filter:drop-shadow(0 5px 4px rgba(67,47,35,.2))}',
+      '.cf-life-home-item svg{width:100%;height:100%;overflow:visible}',
       '.cf-life-home-anchor{position:absolute;transform:translate(-50%,-50%);width:clamp(62px,8vmin,88px);height:clamp(62px,8vmin,88px);border:3px dashed rgba(115,137,96,.68);border-radius:22px;background:rgba(255,249,230,.2);font-size:clamp(24px,4vmin,38px);opacity:.0}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.9;background:rgba(255,249,230,.7)}',
       '.cf-life-home-anchor.occupied{opacity:.7;border-style:solid}',
@@ -192,7 +194,7 @@
       '#app.cf-home-open #cf-life-home{display:block}',
       '#app.cf-home-open #cf-world-nav,#app.cf-home-open #cf-plates,#app.cf-home-open #cf-cats,#app.cf-home-open #cf-gifts,#app.cf-home-open #cf-tray,#app.cf-home-open .cf-toggles,#app.cf-home-open #cf-placement-anchors,#app.cf-home-open #cf-fx,#app.cf-home-open #cf-rain{display:none!important}',
       '#app.cf-home-open #cf-scene-bg{opacity:0}',
-      '@media(max-width:640px){#cf-life-home-recipes{width:94vw;grid-template-columns:repeat(2,minmax(0,1fr));max-height:45%}#cf-life-house-door{top:64%}#cf-life-workshop-tray{max-width:70vw}}',
+      '@media(max-width:640px){#cf-life-home-recipes{width:94vw;grid-template-columns:repeat(2,minmax(0,1fr));max-height:45%}#cf-life-workshop-tray{max-width:70vw}}',
       '@media(max-height:500px){#cf-life-home-recipes{top:46%;max-height:38%;width:82vw}#cf-life-workshop-tray{bottom:66px}}',
       '@media(prefers-reduced-motion:reduce){.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,#cf-gather-spot.cf-life-chopping{animation:none!important;transition:none!important}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite{opacity:1}}'
     ].join('\n');
@@ -219,7 +221,7 @@
     bobber.id = 'cf-life-bobber';
     bobber.className = 'cf-life-fishing-bobber';
     bobber.setAttribute('aria-hidden', 'true');
-    bobber.textContent = '🫧';
+    bobber.setAttribute('data-e', '🫧');
     stage.appendChild(bobber);
 
     var pips = document.createElement('div');
@@ -538,7 +540,7 @@
     fish.cycle++;
     fish.biteAt = now() + 1700 + (fish.cycle % 3) * 310;
     ui.bobber.className = 'cf-life-fishing-bobber waiting';
-    ui.bobber.textContent = '🫧';
+    ui.bobber.setAttribute('data-e', '🫧');
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.add('cf-life-cast');
     spot.classList.remove('cf-life-bite');
@@ -553,7 +555,7 @@
     fish.phase = 'caught';
     fish.resetAt = now() + 800;
     ui.bobber.className = 'cf-life-fishing-bobber';
-    ui.bobber.textContent = '🐟';
+    ui.bobber.setAttribute('data-e', '🐟');
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.remove('cf-life-bite');
     spot.classList.add('cf-life-cast');
@@ -605,7 +607,7 @@
       fish.phase = 'bite';
       fish.biteUntil = fish.biteAt + 1550;
       ui.bobber.className = 'cf-life-fishing-bobber bite';
-      ui.bobber.textContent = '🐟';
+      ui.bobber.setAttribute('data-e', '🐟');
       spot.classList.add('cf-life-bite');
       spot.dataset.e = '🐟';
       spot.setAttribute('aria-label', 'Риба је загризла — повуци удицу');
@@ -725,7 +727,7 @@
       remove: removeHomeItem,
       prepareFishBite: function () {
         fish.phase = 'bite'; fish.biteUntil = now() + 2000;
-        ui.bobber.className = 'cf-life-fishing-bobber bite'; ui.bobber.textContent = '🐟';
+        ui.bobber.className = 'cf-life-fishing-bobber bite'; ui.bobber.setAttribute('data-e', '🐟');
         var spot = document.getElementById('cf-fishing-spot');
         spot.classList.add('cf-life-bite'); spot.dataset.e = '🐟';
         spot.setAttribute('aria-label', 'Риба је загризла — повуци удицу'); return true;
