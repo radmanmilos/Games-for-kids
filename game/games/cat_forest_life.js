@@ -663,7 +663,7 @@
     hk.reset = function () {
       originalReset();
       life.houseCrafted = []; life.houseItems = []; life.selectedHomeItem = null;
-      life.home = false; life.sound = true; itemSeq = 0; fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
+      life.home = false; life.sound = true; music.unlocked = false; music.step = 0; music.nextAt = 0; itemSeq = 0; fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
       wood = { chops: 0, lastAt: 0, swingUntil: 0 }; catMoods = {}; catCycles = {};
       try { localStorage.removeItem(KEY); } catch (e) {}
       if (ui.home) ui.home.hidden = true;
@@ -749,6 +749,7 @@
       reset: function () {
         life = { houseCrafted: [], houseItems: [], selectedHomeItem: null, sound: true, home: false };
         itemSeq = 0;
+        music.unlocked = false; music.step = 0; music.nextAt = 0;
         fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
         wood = { chops: 0, lastAt: 0, swingUntil: 0 };
         catMoods = {}; catCycles = {};
