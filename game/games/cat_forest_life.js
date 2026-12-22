@@ -491,6 +491,7 @@
       if (window.audioBuses && window.audioBuses.setBus) {
         window.audioBuses.setBus('sfx', life.sound ? 1 : 0, 80);
         window.audioBuses.setBus('music', life.sound ? 0.42 : 0, 120);
+        window.audioBuses.setBus('speech', life.sound ? 1 : 0, 80);
       }
     } catch (e) { /* optional audio */ }
   }
