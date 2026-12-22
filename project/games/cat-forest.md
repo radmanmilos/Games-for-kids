@@ -118,7 +118,7 @@ The cat-visit timing guard remains important: a cat is in the `sitting` phase on
 - The screenshot review is required at phone portrait, phone landscape, tablet and desktop. Automated screenshot capture does not replace real-device performance or child playtesting.
 
 
-## Cozy-life expansion — task 493 (2026-12-22)
+## Cozy-life expansion — task 493 (2026-12-22, app version 4.0.14)
 
 The owner approved a substantial quality pass that expands the existing four-space village into a lived-in home experience.
 
