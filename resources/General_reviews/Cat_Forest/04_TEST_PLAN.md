@@ -149,3 +149,15 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 - Visual capture: 13 named states at four viewport classes (phone portrait, phone landscape, tablet portrait, tablet landscape), 52 state images plus four baseline images; TOC, capture manifest and provenance refreshed.
 - CodeQL / Push on main: run 51099751900, success.
 - Extended Chromium/WebKit matrix: skipped by workflow configuration. No local run, human screenshot approval, physical Android-tablet test or real-child playtest is claimed.
+
+
+## Task 494 — interaction-level acceptance additions
+
+1. Tap the visible fishing hotspot to cast; confirm bobber anticipation and bite state are visible. Tap the same hotspot during the bite window and confirm exactly one fish is added.
+2. Miss the bite; confirm no resource is lost and a new cast is available.
+3. Tap the visible wood hotspot with approximately 300–700 ms between swings. Three valid swings should produce exactly one log. Too-fast repeats must not advance the rhythm; a pause longer than 1.65 seconds resets progress without penalty.
+4. Open the home with two met cats; confirm both appear. Advance the deterministic clock and verify their target positions change. Tap a cat with furniture present and verify it moves toward the relevant item.
+5. Craft a furniture item with enough wood and no keepsake; verify the item can be crafted and keepsakes remain unchanged. Place, remove and replace furniture; verify persistence.
+6. Verify sound toggle, reduced-motion CSS, all four viewport layouts, offline manifests and runtime/docs byte identity.
+
+These automated checks are necessary but do not replace human screenshot review, real tablet interaction or child playtesting.
