@@ -461,3 +461,4 @@ One line per task: `number | status | date | title | archive file`. Every finish
 491 | DONE | 2026-12-21 | Short-landscape audit false positive on decorative water_sort backdrop (2026-12-21, Freebuff/Buffy) —… | tasks-400-499.md
 415 | DONE | 2026-12-21 | Spring pilot gameplay screenshot review (2026-12-21, Freebuff/Buffy) — Captured and reviewed Explorer SPRING… | tasks-400-499.md
 492 | DONE | 2026-12-21 | Little Explorer in-game PLAY screenshot states for all 11 worlds (2026-12-21, Freebuff/Buffy) — Added… | tasks-400-499.md
+493 | DONE | 2026-12-22 | Cat Forest cozy-life expansion: fishing, woodcraft, furnished home and soundscape (2026-12-22, GitHub tools/ChatGPT/GPT-6) | tasks-400-499.md

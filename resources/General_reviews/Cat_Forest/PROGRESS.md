@@ -1,6 +1,6 @@
 # PROGRESS — Мачја шума (Cat Forest)
 
-Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** Keep it short: one row per task, newest notes at the bottom of *Log*. Last updated: 2026-12-22 (task 493 — approved cozy-life expansion started).
+Live ledger. **Every AI updates this at the start (claim) and end (result) of its session.** Keep it short: one row per task, newest notes at the bottom of *Log*. Last updated: 2026-12-22 (task 493 — merged and automated release gates passed; owner play-test gates remain).
 
 Repo base when the plan was written: `main` @ `d83d6fc`. Next repo task number at that time: **250** (take the live number from `project/tasks/INDEX.md`; live number when execution started: **261**).
 
@@ -129,7 +129,7 @@ Status: `NEW` · `IN PROGRESS` · `DONE` · `BLOCKED` · `DEFERRED`. "Repo #" is
 
 ## Task 493 — cozy life expansion (2026-12-22, ChatGPT/GPT-6)
 
-**Status: IN PROGRESS.** Owner approved a substantial quality expansion and requested that the completed work be merged to main.
+**Status: DONE — merged to main.** Owner-approved expansion delivered in PR #39 as app version 4.0.14; automated release and screenshot gates passed. Owner device/child acceptance remains separate.
 
 ### Approved direction
 - Replace one-tap fish collection with a forgiving, skillful rod-and-reel timing loop: cast, watch/feel the bobber, respond in a generous timing window, and reel the fish in with satisfying feedback. No punishment, resource loss or pressure timer.
@@ -157,3 +157,7 @@ Serbian Cyrillic child-facing text/speech; offline/local assets only; no ads, tr
 - 2026-12-22 — Task 493 implementation candidate — Added game/games/cat_forest_life.js (additive timing-based rod fishing, three-swing axe chopping, fish bucket/woodpile presentation, interior cats, six purpose-built home furniture recipes, reversible placement, local synthesized SFX and a gesture-unlocked pentatonic background loop). Added original landscape/portrait interior SVGs; wired the page; added six deterministic visual states; expanded Cat Forest smoke for catch/miss, chopping, met cats, craft costs, reversible placement and sound toggle; extended the main-branch visual workflow to capture the six new states. Updated offline cache list and SHA-256 manifest, docs/ runtime mirrors, product/technical/task/test/art/decision docs. **Not yet verified:** no local Chrome/runtime test has been run; waiting for PR CI and main-branch screenshot review. Task remains IN PROGRESS.
 - 2026-12-22 — Release version set to 4.0.14 in the PWA manifest (single source of truth), README badge and docs mirror so the service-worker registration version changes for installed/offline users. Offline hash updated; final CI pending.
 - 2026-12-22 — Visual polish: added a coordinated six-piece vector furniture sprite set (bed, cat tree, toy basket, window seat, keepsake shelf and lamp) and wired placed furniture to render from those illustrations rather than emoji. Added the sprite to offline cache, SHA-256 manifest and docs mirror. Final CI and four-viewport screenshot review remain pending.
+
+- 2026-12-22 — Task 493 merged: PR #39 squash merge `3aacdf6eec497b388fd86caf8c675ca63c6c7d29` (app 4.0.14). Final feature-branch CI run 51072065806 passed; post-merge main CI run 51097215755 passed Fast, all 42 smoke jobs (including Cat Forest), Offline E2E, accessibility, registry/route/game-map negative guards, Cat Forest visual capture and GitHub Pages deployment. CodeQL / Push on main run 51099751900 passed on screenshot refresh commit `dd083d94dc79570882b1b7e6aa282d0f8e182720`.
+- 2026-12-22 — Screenshot capture completed: 13 named states × 4 viewports = 52 state captures, plus four baseline captures. TOC, capture manifest and provenance refreshed in `resources/General_reviews/Screenshot_Review/`. Capture is automated evidence, not human visual approval.
+- 2026-12-22 — Remaining owner gates: manually inspect/approve the screenshots; test performance/touch on the physical Android tablet; conduct real-child playtesting and record feedback. Extended Chromium/WebKit matrix was skipped. No local test command or physical/child test is claimed.

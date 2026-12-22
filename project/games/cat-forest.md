@@ -114,8 +114,8 @@ The cat-visit timing guard remains important: a cat is in the `sitting` phase on
 - Targeted smoke: `node tools/run_all.js cat_forest_smoke.js` (the runner supplies Chrome boot-crash retries).
 - Fast project gate: `node tools/check_fast.js` (includes syntax, registry, generated-artifact and offline-inventory checks).
 - Release gate: `node tools/run_all.js offline_smoke.mjs --concurrency 1` plus the configured Cat Forest smoke matrix.
-- Screenshot capture: `node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=469`, plus the named visual states (`--state=INIT|PLAY|POND|WOODLAND|WORKSHOP|DECOR|DIARY`).
-- The screenshot review is required at phone portrait, phone landscape, tablet and desktop. Automated screenshot capture does not replace real-device performance or child playtesting.
+- Screenshot capture: main CI run 51097215755 captured 13 named states (INIT, PLAY, POND, WOODLAND, WORKSHOP, DECOR, DIARY, FISH_CAST, FISH_BITE, WOOD_CHOP, WORKSHOP_HOME, HOME, HOME_FURNISHED) at phone portrait, phone landscape, tablet portrait and tablet landscape. The 52 state images plus four baseline captures, TOC, manifest and provenance are committed in `resources/General_reviews/Screenshot_Review/` (task 493).
+- Automated screenshot capture does not equal human visual approval. The task 493 capture covers phone portrait/landscape and tablet portrait/landscape; manual screenshot inspection, real-device performance and child playtesting remain owner checks.
 
 
 ## Cozy-life expansion — task 493 (2026-12-22, app version 4.0.14)
@@ -141,3 +141,11 @@ The owner approved a substantial quality pass that expands the existing four-spa
 - Cat Forest smoke now checks the bite window/catch, three-swing wood gathering, met cats inside the home, and craft/place flow.
 - Offline inventory and docs mirror include the new module and both home illustrations.
 - Automated CI and visual capture are still required before release/merge; physical tablet and child playtest remain separate owner checks.
+
+
+## Release 4.0.14 verification — task 493 (2026-12-22)
+
+- PR #39 merged to main: `3aacdf6eec497b388fd86caf8c675ca63c6c7d29`.
+- Main CI run 51097215755 passed Fast, all 42 smoke jobs, Offline E2E, accessibility, registry/route/game-map negative guards, Cat Forest visual capture and GitHub Pages deployment.
+- CodeQL / Push on main run 51099751900 passed on screenshot commit `dd083d94dc79570882b1b7e6aa282d0f8e182720`.
+- Extended Chromium/WebKit matrix was skipped. No local test run, physical Android-tablet test, real-child playtest or human screenshot approval is claimed.
