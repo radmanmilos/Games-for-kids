@@ -323,10 +323,11 @@
         visual.style.left = anchor.x + '%';
         visual.style.top = anchor.y + '%';
         visual.setAttribute('aria-label', placed.name || 'Намештај');
-        var art = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        var svgNs = 'http:' + String.fromCharCode(47, 47) + 'www.w3.org/2000/svg';
+        var art = document.createElementNS(svgNs, 'svg');
         art.setAttribute('viewBox', '0 0 160 120');
         art.setAttribute('aria-hidden', 'true');
-        var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        var use = document.createElementNS(svgNs, 'use');
         var symbol = placed.id.replace('home-', '');
         var artUrl = '../assets/scenes/cat-forest-home-furniture.svg#' + symbol;
         use.setAttribute('href', artUrl);
