@@ -142,6 +142,8 @@
       '#cf-life-audio{position:absolute;top:clamp(12px,2.6vmin,28px);right:clamp(150px,22vmin,210px);z-index:22;width:clamp(52px,7vmin,66px);height:clamp(52px,7vmin,66px);border:2px solid rgba(111,91,68,.22);border-radius:50%;background:rgba(255,249,235,.94);box-shadow:0 4px 0 rgba(105,85,61,.16);font-size:clamp(25px,4vmin,36px);cursor:pointer}',
       '#cf-life-audio:before{content:attr(data-e)}',
       '#cf-life-bobber:before{content:attr(data-e)}',
+      '#cf-life-bobber{left:50%;top:58%;font-size:clamp(28px,5.5vmin,46px)}',
+      '#cf-life-bobber:after{content:"";position:absolute;left:50%;bottom:72%;height:clamp(36px,7vmin,64px);border-left:2px solid rgba(74,83,78,.58);transform:rotate(8deg);transform-origin:bottom}',
       '#cf-life-home{position:absolute;inset:0;z-index:24;overflow:hidden;background:#ead8bd}',
       '#cf-life-home[hidden]{display:none}',
       '#cf-life-home-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
@@ -593,7 +595,7 @@
     var clock = now(), elapsed = wood.lastAt ? clock - wood.lastAt : 0;
     if (wood.chops && elapsed > 1650) wood.chops = 0;
     if (wood.chops && elapsed < 220) { playTone('sfx', 250, 0.045, 'sine', 0.035); return; }
-    wood.chops++; wood.lastAt = clock || (wood.lastAt + 360); wood.swingUntil = clock + 420;
+    wood.chops++; wood.lastAt = clock || -1; wood.swingUntil = clock + 420;
     var spot = document.getElementById('cf-gather-spot'); spot.classList.remove('cf-life-chopping'); void spot.offsetWidth; spot.classList.add('cf-life-chopping');
     var pips = ui.pips.querySelectorAll('.cf-life-chop-pip'); for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < wood.chops);
     sfx('chop');
