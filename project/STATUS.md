@@ -1,12 +1,12 @@
 # Project status
 
-Updated: 2026-12-21
+Updated: 2026-12-22
 Repository: radmanmilos/Games-for-kids
-Main commit: `1ba2ff91fab89ee03a36e7eaa39dcfcea1c5a9ce`
+Main commit: `4486a616803cfd32a1b857ed85867bf7dce372dc`
 
 ## CI state
 
-- Working tree clean on `main`, equal to `origin/main` (`1ba2ff9`).
+- Latest verified `main` tip: `4486a616803cfd32a1b857ed85867bf7dce372dc` (docs-only acceptance closeout).
 - Latest CI run on `main`: 50758497019 — **success** (Fast gate and Deploy Pages; smokes skipped for a docs-only push). No run is running or queued.
 - Task 467 follow-up is resolved: `0591e04` failed only `cat_forest_smoke.js` (short-landscape 844x390 hit-test, run 46404976421); `179eaac` fixed it and passed CI run 46416561641. Later `788505f` passed run 46877413776.
 
@@ -20,12 +20,13 @@ Main commit: `1ba2ff91fab89ee03a36e7eaa39dcfcea1c5a9ce`
 - Task 492 (Little Explorer review screenshots): 44 in-game captures (11 worlds × 4 viewports) in `resources/General_reviews/Screenshot_Review/explorer__<viewport>__<WORLD>.png`; review done for all 11 worlds in phone-landscape plus portrait/tablet samples; no browser runtime errors. Task 415 closed; task 437 partly advanced (goals/enemies, desktop viewports and contact sheets still open).
 - Task 490 (Башта боја): merged in PR #38 as app version 4.0.13. CI run 50755628761 passed Fast, Water Sort smokes, four-viewport visual review, screenshot writeback and Release QA. Extended Chromium/WebKit matrix skipped by workflow configuration.
 - Task 491: short-landscape audit now ignores non-interactive decorative fixed layers, so the `water_sort` garden backdrop no longer counts as chrome overlap. No `game/` change.
+- Little Adventure owner acceptance (2026-12-22): owner confirmed the game has been tested and is done. Tasks 453 and 478–483 are closed and archived. Automated evidence remains in the Little Adventure progress ledgers; the owner did not specify test device, participants or session details. The extended Chromium/WebKit matrix remains a recorded skip, not a pass.
 
 ## Remaining owner checks
 
-- Physical Android-tablet testing and real-child playtesting remain owner-run checks for tasks 490, 489, 488, 467 and 478–483. Automated browser tests and screenshots do not replace them.
+- Little Adventure owner acceptance is complete (tasks 453 and 478–483 closed on 2026-12-22). Physical Android-tablet testing and real-child playtesting remain owner-run checks for tasks 490, 489, 488 and 467; do not infer those checks from Little Adventure's acceptance.
 - Open warnings from the short-landscape audit need human decisions (hub header 84px, v-scroll or missing header text on several stage-led pages). They are WARN, not FAIL.
 
 ## Open tasks
 
-See `project/tasks/ACTIVE.md`. Highest-value next work: Little Adventure quality cards from task 453 (Q-07 to Q-24), art regeneration tasks 444–452, Little Explorer review tasks 435–437.
+See `project/tasks/ACTIVE.md`. Highest-value next work: art regeneration tasks 444–452, Little Explorer review tasks 435–437, and remaining game-specific owner checks recorded in ACTIVE.md.
