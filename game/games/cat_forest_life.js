@@ -608,8 +608,8 @@
     }
     if (music.unlocked && life.sound && !document.hidden && clock >= music.nextAt) {
       var note = MUSIC_NOTES[music.step % MUSIC_NOTES.length];
-      playTone('music', note, 0.72, 'triangle', 0.028);
-      if (music.step % 4 === 0) playTone('music', note / 2, 1.05, 'sine', 0.018, 0.02);
+      playTone('music', note, 0.72, 'triangle', 0.09);
+      if (music.step % 4 === 0) playTone('music', note / 2, 1.05, 'sine', 0.045, 0.02);
       music.step++;
       music.nextAt = clock + 820;
     }
