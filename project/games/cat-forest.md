@@ -153,4 +153,4 @@ The owner approved a substantial quality pass that expands the existing four-spa
 
 ## Task 494 — quality rebuild (in progress, 2026-12-22)
 
-The first owner play-test found the task-493 result disappointing. A quality rebuild is in progress: paced wood chopping, more forgiving fishing timing, autonomous home cats, portrait-specific furniture anchors and wood-only furniture crafting. See `resources/General_reviews/Cat_Forest/PROGRESS.md` and task 494. Do not treat implementation as accepted until the new UI-level tests and visual review pass.
+The first owner play-test found the task-493 result disappointing. A quality rebuild is in progress: paced wood chopping, a three-pull fishing reel after the bite, autonomous home cats with idle/walk/play motion, portrait-specific furniture anchors and clear wood-only furniture crafting. The 17-state/four-viewport visual battery includes the new FISH_REEL state. See `resources/General_reviews/Cat_Forest/PROGRESS.md` and task 494. Do not treat implementation as accepted until the new UI-level tests and visual review pass.
