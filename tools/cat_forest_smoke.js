@@ -185,6 +185,9 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const roaming = life.state().homeCats;
     const moved = after.some((position, index) => position !== before[index]);
     life.exitHome();
+    hk.setMet(['puhko', 'senka', 'kralj']); life.enterHome();
+    const artCoverage = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat img.art').length;
+    life.exitHome();
     hk.setScene('workshop'); hk.setResources(0, 0, []); life.showHomeCrafting();
     const unavailableCard = [...document.querySelectorAll('#cf-life-home-recipes .cf-life-recipe')].find(x => x.getAttribute('aria-label').includes('Мекани кревет'));
     const unavailableDisabled = !!unavailableCard && unavailableCard.disabled;
@@ -207,7 +210,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-life-audio').click(); const muted = life.state().sound;
     document.getElementById('cf-life-audio').click(); const soundAfter = life.state().sound;
     life.exitHome();
-    return { open: state.homeOpen, cats, paintedCats, roaming, moved, crafted, unavailableDisabled, recipeCost,
+    return { open: state.homeOpen, cats, paintedCats, artCoverage, roaming, moved, crafted, unavailableDisabled, recipeCost,
       placed: state.houseItems.some(x => x.id === 'home-bed' && x.anchor === 0), stored: state.houseCrafted.length,
       items: state.houseItems, wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved,
       catResponded: !!cat && catBefore !== catAfter, returned, soundBefore, muted, soundAfter };
@@ -218,7 +221,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('task 494: home cats visibly roam and respond to placed furniture',
     homeResult.open === true && homeResult.cats === 2 && homeResult.paintedCats === 2
       && homeResult.roaming.length === 2 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY))
-      && homeResult.moved === true && homeResult.placed === true && homeResult.catResponded === true
+      && homeResult.artCoverage === 3 && homeResult.moved === true && homeResult.placed === true && homeResult.catResponded === true
       && homeResult.stored === 0 && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
       && homeResult.saved && homeResult.returned === 1, JSON.stringify(homeResult));
   check('task 493: sound toggle remains reversible',
