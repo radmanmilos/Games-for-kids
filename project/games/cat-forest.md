@@ -125,7 +125,7 @@ The owner approved a substantial quality pass that expands the existing four-spa
 - **Fishing:** a rod-and-reel loop replaces one-tap collection. Cast, watch the bobber, set the hook at the bite, then complete three paced reel pulls shown by large progress pips. Too-fast repeats are ignored; a long pause restarts reel progress without losing the hooked fish. Missing the bite simply resets the attempt; no fish/resource is lost and there is no countdown or failure state.
 - **Wood:** the woodland uses a friendly axe interaction. Three satisfying swings chop and add one log to the visible woodpile. No dangerous or realistic injury depiction.
 - **Storage:** the pond basket is visually a fish bucket; the woodland basket reads as stacked chopped logs. Counts remain hidden.
-- **Home:** the village cottage door opens a separate illustrated interior. Cats already met outdoors can visit inside. The home has five furniture placement anchors and a reversible crafted-item tray.
+- **Home:** the village cottage door opens a separate illustrated interior. Cats already met outdoors can visit inside using their matching full-body local art (cat, tabby, black-cat, tiger, leopard and lion variants) at a readable scale. Cats have gentle idle/walk/play motion. The home has five orientation-specific furniture placement anchors and a reversible crafted-item tray.
 - **Purposeful furniture:** the workshop adds a home-furnishing collection: a soft bed, cat tree, toy basket, window seat, keepsake shelf and warm lamp. Cats move to placed furniture and show a matching rest/play/climb/watch response when tapped. Replacing/removing furniture returns it to storage.
 - **Soundscape:** synthesized, local Web Audio effects cover casting, bite, catch, chopping, gathering, crafting, placement, navigation and cat interactions. A gentle looping pentatonic melody starts after the first real gesture. A visible sound/music toggle mutes all game audio; no remote media or new audio dependency is used.
 
@@ -137,7 +137,7 @@ The owner approved a substantial quality pass that expands the existing four-spa
 - The extension uses the existing __catForest hook for resources/cat data and stores only its new furniture/audio preferences under catForestLife v1. Existing catForestSave v3 data remains intact. The parent reset path is wired through the Cat Forest reset hook.
 
 ### Validation additions
-- Deterministic visual states: FISH_CAST, FISH_BITE, WOOD_CHOP, WORKSHOP_HOME, HOME, HOME_FURNISHED.
+- Deterministic visual states: FISH_CAST, FISH_BITE, FISH_REEL, WOOD_CHOP, WORKSHOP_HOME, HOME, HOME_FURNISHED (plus the original village/scene states).
 - Cat Forest smoke now checks the bite window/catch, three-swing wood gathering, met cats inside the home, and craft/place flow.
 - Offline inventory and docs mirror include the new module and both home illustrations.
 - Automated CI and visual capture are still required before release/merge; physical tablet and child playtest remain separate owner checks.
