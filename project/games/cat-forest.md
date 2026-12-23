@@ -19,7 +19,7 @@
 - Scene illustrations: village, pond, woodland, workshop and the landscape/portrait home interior SVGs in `game/assets/scenes/`
 - Registry: `game/data/app-registry.js` (`cat_forest`, offline/toddler)
 - Smoke: `tools/cat_forest_smoke.js`
-- Deterministic visual states: `tools/visual-states.json` (original village/scene states plus `FISH_CAST`, `FISH_BITE`, `FISH_REEL`, `WOOD_CHOP`, `WORKSHOP_HOME`, `HOME`, `HOME_FURNISHED`)
+- Deterministic visual states: `tools/visual-states.json` (original village/scene states plus `FISH_CAST`, `FISH_BITE`, `FISH_LINE`, `FISH_REEL`, `WOOD_CHOP`, `WOOD_RHYTHM`, `WORKSHOP_HOME`, `HOME`, `HOME_FURNISHED`, `HOME_CATS_ACTIVE`)
 - Review battery: `resources/General_reviews/Screenshot_Review/`
 - Product/visual decisions: `project/DECISIONS.md`, `resources/General_reviews/Cat_Forest/`
 
@@ -34,7 +34,7 @@
 
 ### Pond
 
-- `#cf-fishing-spot` is a rod-and-bobber activity, not a fish tap. Cast, wait for the bobber bite, tap once to set the hook, then complete two more paced reel pulls. Too-fast taps are ignored; a pause longer than 2.2 seconds gently restarts reel progress without losing the hooked fish.
+- `#cf-fishing-spot` is a rod-and-bobber activity, not a fish tap. Cast, wait for the bobber bite, tap once to set the hook, then complete three timed reel pulls. Too-fast taps are ignored; a pause longer than 2.2 seconds gently restarts reel progress without losing the hooked fish.
 - Rod movement, bobber anticipation, bite feedback and three large reel pips communicate the sequence. Missing the bite is harmless.
 - `#cf-fish-basket` is visually a bucket; successful catches appear as fish sprites inside it. No numeric count is displayed.
 - Fish are consumed once when a cat begins eating, not when a treat is merely placed.
@@ -48,13 +48,13 @@
 
 - The original six garden-decoration recipes (`RECIPES`) remain visible and use their declared wood plus keepsake costs. They place decorative items at the four garden anchors; replacing/removing a decoration returns it to storage.
 - A separate home-furnishing panel offers six purposeful items (`HOME_RECIPES`): soft bed, cat tree, toy basket, window seat, keepsake shelf and warm lamp. These home recipes consume only their visible wood cost; random keepsake availability never blocks a home-furniture choice.
-- Crafted home furniture enters a storage tray and can be placed at one of five interior anchors. Removing/replacing a piece returns it to storage; no crafted item is destroyed.
+- Crafted home furniture enters a storage tray and can be placed at one of six interior anchors. Removing/replacing a piece returns it to storage; no crafted item is destroyed.
 
 ### Home interior
 
 - The cottage opens a separate illustrated home with landscape and portrait compositions. Only met cats appear, using matching full-body local sprites (cat, tabby, black-cat, tiger, leopard and lion variants) at a readable scale.
-- Cats gently idle, wander and approach placed furniture. Tapping a cat near furniture triggers the corresponding rest, play, climb or watch response; they do not teleport to a fixed position.
-- Five furniture anchors are authored separately for portrait and landscape layouts. Rotating while the home is open re-renders the room, furniture and cat positions against the matching artwork.
+- Cats gently idle, wander and approach placed furniture. After reaching an item they visibly rest on the bed, climb the tree, play with toys, watch at the window, investigate the keepsake shelf or settle beside the warm lamp. Tapping a cat still triggers a friendly greeting; movement is animated rather than teleporting.
+- Six furniture anchors are authored separately for portrait and landscape layouts. Rotating while the home is open re-renders the room, furniture and cat positions against the matching artwork.
 
 ### Cat diary
 
@@ -81,7 +81,7 @@ The engine owns the only source of tunables and data:
 - `RECIPES`: six garden-decoration wood + keepsake recipes.
 - `HOME_RECIPES`: six wood-only furniture recipes.
 - `HOME_CAT_ART`: local full-body cat sprite mapping for all ten cat identities.
-- `HOME_ANCHORS` / `HOME_ANCHORS_PORTRAIT`: five interior furniture positions per orientation.
+- `HOME_ANCHORS` / `HOME_ANCHORS_PORTRAIT`: six interior furniture positions per orientation.
 - `FEED_ANCHORS`: three feeding points in the landscape/portrait SVG viewBoxes.
 - `DECOR_ANCHORS`: four fixed garden decoration positions.
 - `SCENES` / `SCENE_ART`: four navigable world scenes and their local SVG paths.
