@@ -506,11 +506,17 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
         const h=Math.max(0,Math.min(rects[i].bottom,rects[j].bottom)-Math.max(rects[i].top,rects[j].top));
         if(w*h>Math.min(rects[i].width*rects[i].height,rects[j].width*rects[j].height)*.08)overlaps++;
       }
-      const result={count:nodes.length,inside,overlaps,boxes:rects.map(r=>[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)])};
+      const lamp=nodes[5];
+      const result={count:nodes.length,inside,overlaps,portrait:innerHeight>innerWidth,
+        lampAnchor:lamp?{x:parseFloat(lamp.style.left),y:parseFloat(lamp.style.top)}:null,
+        boxes:rects.map(r=>[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)])};
       life.exitHome(); return result;
     })()`);
-    check(`${vp.name}: six crafted furniture pieces stay visible and do not collide`,
-      homeFurniture.count===6 && homeFurniture.inside===6 && homeFurniture.overlaps===0, JSON.stringify(homeFurniture));
+    const expectedLamp=homeFurniture.portrait?{x:50,y:66}:{x:90,y:82};
+    check(`${vp.name}: six crafted furniture pieces stay visible, distinct and the lamp clears the fireplace`,
+      homeFurniture.count===6 && homeFurniture.inside===6 && homeFurniture.overlaps===0
+        && homeFurniture.lampAnchor && Math.abs(homeFurniture.lampAnchor.x-expectedLamp.x)<0.1
+        && Math.abs(homeFurniture.lampAnchor.y-expectedLamp.y)<0.1, JSON.stringify(homeFurniture));
 
     await hv.close();
   }
