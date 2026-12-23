@@ -142,7 +142,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
     hk.reset(); hk.setResources(2, 0, []); hk.setScene('pond');
-    life.startFishing(); hk.step(5000); return true;
+    document.getElementById('cf-fishing-spot').click(); hk.step(5000); return true;
   })()`);
   const missedPhase = await settle(h, 'window.__catForestLife.state().fishing.phase', { until: v => v === 'ready' });
   const missedFish = await h.evalv('window.__catForest.state().fishCount');
@@ -175,34 +175,50 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     life.enterHome();
     const cats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat').length;
     const paintedCats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat img.art').length;
-    hk.step(2400); life.stepHomeCats(); const roaming = life.state().homeCats;
-    hk.setResources(0, 5, []);
-    const crafted = life.craft('home-bed');
-    const placed = life.place(0);
-    const state = life.state();
-    const afterCraft = hk.state();
+    const before = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => x.style.left + '|' + x.style.top);
+    hk.step(2400); life.stepHomeCats();
+    const after = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => x.style.left + '|' + x.style.top);
+    const roaming = life.state().homeCats;
+    const moved = after.some((position, index) => position !== before[index]);
+    life.exitHome();
+    hk.setScene('workshop'); hk.setResources(0, 0, []); life.showHomeCrafting();
+    const unavailableCard = [...document.querySelectorAll('#cf-life-home-recipes .cf-life-recipe')].find(x => x.getAttribute('aria-label').includes('Мекани кревет'));
+    const unavailableDisabled = !!unavailableCard && unavailableCard.disabled;
+    hk.setResources(0, 5, []); life.showHomeCrafting();
+    const recipeCard = [...document.querySelectorAll('#cf-life-home-recipes .cf-life-recipe')].find(x => x.getAttribute('aria-label').includes('Мекани кревет'));
+    const recipeCost = recipeCard ? recipeCard.querySelector('.cf-life-recipe-cost').textContent : '';
+    const crafted = !!recipeCard && !recipeCard.disabled;
+    if (recipeCard) recipeCard.click();
+    life.enterHome();
+    const anchor = document.querySelector('#cf-life-home-anchors [data-anchor="0"]');
+    if (anchor) anchor.click();
+    const state = life.state(), afterCraft = hk.state();
     const saved = !!JSON.parse(localStorage.getItem('catForestLife') || 'null');
-    const removed = life.remove(0);
+    const cat = document.querySelector('#cf-life-home-cats .cf-life-home-cat');
+    const catBefore = cat && cat.style.left; if (cat) cat.click(); const catAfter = cat && cat.style.left;
+    const removeAnchor = document.querySelector('#cf-life-home-anchors [data-anchor="0"]');
+    if (removeAnchor) removeAnchor.click();
     const returned = life.state().houseCrafted.length;
     const soundBefore = life.state().sound;
-    document.getElementById('cf-life-audio').click();
-    const muted = life.state().sound;
-    document.getElementById('cf-life-audio').click();
-    const soundAfter = life.state().sound;
+    document.getElementById('cf-life-audio').click(); const muted = life.state().sound;
+    document.getElementById('cf-life-audio').click(); const soundAfter = life.state().sound;
     life.exitHome();
-    return { open: state.homeOpen, cats: cats, paintedCats: paintedCats, roaming: roaming, crafted: crafted, placed: placed,
-      stored: state.houseCrafted.length, items: state.houseItems,
-      wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved: saved,
-      removed: removed, returned: returned, soundBefore: soundBefore, muted: muted, soundAfter: soundAfter };
+    return { open: state.homeOpen, cats, paintedCats, roaming, moved, crafted, unavailableDisabled, recipeCost,
+      placed: state.houseItems.some(x => x.id === 'home-bed' && x.anchor === 0), stored: state.houseCrafted.length,
+      items: state.houseItems, wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved,
+      catResponded: !!cat && catBefore !== catAfter, returned, soundBefore, muted, soundAfter };
   })()`);
-  check('task 493: the enterable home shows met cats and crafted furniture can be placed',
-    homeResult.open === true && homeResult.cats === 2 && homeResult.paintedCats === 2 && homeResult.roaming.length === 2 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY)) && homeResult.crafted === true
-      && homeResult.placed === true && homeResult.stored === 0
-      && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
-      && homeResult.wood === 3 && homeResult.keepsakes === 0 && homeResult.saved
-      && homeResult.removed && homeResult.returned === 1
-      && homeResult.soundBefore === true && homeResult.muted === false && homeResult.soundAfter === true,
-    JSON.stringify(homeResult));
+  check('task 494: visible recipe controls enforce wood-only costs and disabled state',
+    homeResult.crafted === true && homeResult.unavailableDisabled === true && homeResult.recipeCost === '🪵🪵'
+      && homeResult.wood === 3 && homeResult.keepsakes === 0, JSON.stringify(homeResult));
+  check('task 494: home cats visibly roam and respond to placed furniture',
+    homeResult.open === true && homeResult.cats === 2 && homeResult.paintedCats === 2
+      && homeResult.roaming.length === 2 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY))
+      && homeResult.moved === true && homeResult.placed === true && homeResult.catResponded === true
+      && homeResult.stored === 0 && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
+      && homeResult.saved && homeResult.returned === 1, JSON.stringify(homeResult));
+  check('task 493: sound toggle remains reversible',
+    homeResult.soundBefore === true && homeResult.muted === false && homeResult.soundAfter === true, JSON.stringify(homeResult));
 
   const root = path.join(__dirname, '..');
   const indexHtml = fs.readFileSync(path.join(root, 'game', 'index.html'), 'utf8');
