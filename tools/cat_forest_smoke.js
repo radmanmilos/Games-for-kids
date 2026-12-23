@@ -130,7 +130,9 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-fishing-spot').click(); hk.step(3000); return true;
   })()`);
   const fishPhase = await settle(h, 'window.__catForestLife.state().fishing.phase', { until: v => v === 'bite' });
+  const rodLine = await h.evalv(`(() => { const rod = document.getElementById('cf-life-rod'); const line = getComputedStyle(rod, '::after'); return { width: parseFloat(line.width), visible: line.content !== 'none' && line.content !== 'normal' }; })()`);
   check('task 493: the fishing rod reaches a visible bite window after casting', fishPhase === 'bite', String(fishPhase));
+  check('task 494: fishing line visibly connects the rod to the bobber', rodLine.visible === true && rodLine.width >= 90, JSON.stringify(rodLine));
   const fishCatch = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-fishing-spot');
     spot.click(); const reelsAtHook = life.state().fishing.reels;
@@ -177,15 +179,19 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-gather-spot');
     hk.setResources(0, 0, []); life.prepareWood(1); spot.click(); const afterGood = life.state().woodChops;
     spot.click(); const afterTooFast = life.state().woodChops; hk.step(360); spot.click();
+    const axeCue = getComputedStyle(spot, '::after').content; const swingActive = spot.classList.contains('cf-life-chopping');
+    hk.step(500); life.stepMechanics(); const swingCleared = !spot.classList.contains('cf-life-chopping');
     const wood = hk.state().woodCount; life.prepareWood(2); hk.step(1800); life.stepMechanics();
-    return { afterGood, afterTooFast, wood, reset: life.state().woodChops };
+    return { afterGood, afterTooFast, wood, reset: life.state().woodChops, axeCue, swingActive, swingCleared };
   })()`);
   check('task 494: chopping rewards a paced rhythm, ignores frantic repeats and gently resets after a pause',
     woodRhythm.afterGood === 2 && woodRhythm.afterTooFast === 2 && woodRhythm.wood === 1 && woodRhythm.reset === 0, JSON.stringify(woodRhythm));
+  check('task 494: each chop shows a visible axe swing that clears after impact',
+    woodRhythm.axeCue === '"🪓"' && woodRhythm.swingActive === true && woodRhythm.swingCleared === true, JSON.stringify(woodRhythm));
 
   const homeResult = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
-    hk.setMet(['maca', 'mica']);
+    hk.setMet(['maca', 'mica', 'puhko', 'senka', 'kralj', 'cveta']);
     life.enterHome();
     const cats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat').length;
     const paintedCats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat img.art').length;
@@ -220,7 +226,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-life-audio').click(); const muted = life.state().sound;
     document.getElementById('cf-life-audio').click(); const soundAfter = life.state().sound;
     life.exitHome();
-    return { open: state.homeOpen, cats, paintedCats, artCoverage, roaming, moved, crafted, unavailableDisabled, recipeCost,
+    return { open: state.homeOpen, cats, paintedCats, crowded: [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].some(x => x.classList.contains('crowded')), artCoverage, roaming, moved, crafted, unavailableDisabled, recipeCost,
       placed: state.houseItems.some(x => x.id === 'home-bed' && x.anchor === 0), stored: state.houseCrafted.length,
       items: state.houseItems, wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved,
       catResponded: !!cat && catBefore !== catAfter, returned, soundBefore, muted, soundAfter };
@@ -229,8 +235,8 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     homeResult.crafted === true && homeResult.unavailableDisabled === true && homeResult.recipeCost === '🪵🪵'
       && homeResult.wood === 3 && homeResult.keepsakes === 0, JSON.stringify(homeResult));
   check('task 494: home cats visibly roam and respond to placed furniture',
-    homeResult.open === true && homeResult.cats === 2 && homeResult.paintedCats === 2
-      && homeResult.roaming.length === 2 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY))
+    homeResult.open === true && homeResult.cats === 6 && homeResult.paintedCats === 6 && homeResult.crowded === true
+      && homeResult.roaming.length === 6 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY))
       && homeResult.artCoverage === 3 && homeResult.moved === true && homeResult.placed === true && homeResult.catResponded === true
       && homeResult.stored === 0 && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
       && homeResult.saved && homeResult.returned === 1, JSON.stringify(homeResult));
