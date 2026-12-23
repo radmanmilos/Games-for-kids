@@ -466,3 +466,7 @@ Merged in PR #39 to main as app 4.0.14 (`3aacdf6eec497b388fd86caf8c675ca63c6c7d2
 - [ ] Capture the expanded 17-state battery at all four viewport classes; inspect the images and fix any overlap/readability issues found.
 - [ ] Update release records and merge only after all automated gates pass.
 - Owner physical-tablet/child playtesting remains a separate acceptance gate; it cannot be completed by CI.
+
+- [x] Add a visible rod-to-bobber fishing line and animated axe overlay with timed cleanup.
+- [x] Expand the home layout to show up to six discovered cats with compact responsive positioning.
+- [ ] Verify the new line/axe/six-cat visual assertions on the current final branch head and inspect all 17 screenshot states at four viewports.
