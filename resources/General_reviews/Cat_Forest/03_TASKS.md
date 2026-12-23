@@ -455,10 +455,14 @@ Merged in PR #39 to main as app 4.0.14 (`3aacdf6eec497b388fd86caf8c675ca63c6c7d2
 - [x] Replace tap-to-catch with a three-pull reel after the bite; add rod cast/reel, bobber catch pop and visible reel progress.
 - [x] Remove random keepsake gate from home furniture recipes; use predictable wood-only costs.
 - [x] Add deterministic autonomous cat movement and furniture approach behaviour.
+- [x] Render larger full-body local art for every met-cat identity, including tabby, black-cat, tiger, leopard and lion variants.
+- [x] Show caught fish inside a bucket and chopped logs as a visible stacked pile.
+- [x] Clear partial reel state and fishing visuals on parent reset.
 - [x] Author separate portrait room anchors and improve home/activity motion styling.
 - [x] Extend browser smoke to use visible fishing/chopping/recipe/anchor/cat controls; assert paced reel, too-fast repeat, visible wood-only cost, disabled recipe and actual cat DOM movement.
 - [ ] Verify the new smoke assertions pass on the current head and add any missing negative/edge-case coverage.
-- [ ] Verify offline hash, runtime/docs mirror, Fast CI and full Cat Forest smoke.
+- [x] Verify offline hash, runtime/docs mirror and mirrored page HTML.
+- [ ] Verify Fast CI and full Cat Forest smoke on the final head.
 - [ ] Capture the expanded 17-state battery at all four viewport classes; inspect the images and fix any overlap/readability issues found.
 - [ ] Update release records and merge only after all automated gates pass.
 - Owner physical-tablet/child playtesting remains a separate acceptance gate; it cannot be completed by CI.
