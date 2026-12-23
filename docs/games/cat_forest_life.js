@@ -164,7 +164,7 @@
       '#cf-life-bobber{left:50%;top:58%;font-size:0}',
       '#cf-life-bobber:after{content:none}',
       '#cf-life-rod:after{content:"";position:absolute;left:82%;top:10%;width:clamp(84px,35vw,420px);height:2px;background:linear-gradient(90deg,rgba(248,255,249,.98),rgba(207,229,218,.88));transform:rotate(27deg);transform-origin:left center;box-shadow:0 1px 2px rgba(34,65,59,.28)}',
-      '#cf-life-rod.reeling:after{transform:rotate(-2deg);height:2.5px;background:linear-gradient(90deg,rgba(248,255,249,.98),rgba(207,229,218,.72))}',
+      '#cf-life-rod.reeling:after{transform:rotate(18deg);height:2.5px;background:linear-gradient(90deg,rgba(248,255,249,.98),rgba(207,229,218,.72))}',
       '#cf-life-home{position:absolute;inset:0;z-index:24;overflow:hidden;background:#ead8bd}',
       '#cf-life-home[hidden]{display:none}',
       '#cf-life-home-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
@@ -255,7 +255,7 @@
       '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
       '.cf-life-recipe.unavailable{opacity:.66;filter:saturate(.72)}',
       '@media(orientation:portrait){#cf-life-home-tray{max-width:46vw;top:max(12px,env(safe-area-inset-top))}}',
-      '@media(orientation:portrait){#cf-life-rod:after{width:clamp(84px,33vw,320px);transform:rotate(38deg)}#cf-life-rod.reeling:after{transform:rotate(12deg)}}',
+      '@media(orientation:portrait){#cf-life-rod:after{width:clamp(84px,33vw,320px);transform:rotate(38deg)}#cf-life-rod.reeling:after{transform:rotate(29deg)}}',
       '@media(prefers-reduced-motion:reduce){.cf-life-home-cat,.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught,#cf-life-rod.casting,#cf-life-rod.reeling,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}#cf-gather-spot.cf-life-chopping .cf-life-axe{animation:none!important;opacity:1}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught{opacity:1}}'
     ].join('\n');
     document.head.appendChild(style);
