@@ -817,8 +817,8 @@
     ui.reelPips.classList.remove('active', 'cue');
     ui.rod.classList.remove('reeling');
     ui.line.classList.remove('reeling'); ui.line.classList.add('active', 'caught');
-    updateFishingLine();
     ui.bobber.className = 'cf-life-fishing-bobber caught';
+    updateFishingLine();
 
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.remove('cf-life-bite');
