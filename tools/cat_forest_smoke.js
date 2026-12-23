@@ -239,7 +239,13 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const recipeCard = [...document.querySelectorAll('#cf-life-home-recipes .cf-life-recipe')].find(x => x.getAttribute('aria-label').includes('Мекани кревет'));
     const recipeCost = recipeCard ? recipeCard.querySelector('.cf-life-recipe-cost').textContent : '';
     const crafted = !!recipeCard && !recipeCard.disabled;
+    const recipeSymbols = [...document.querySelectorAll('#cf-life-home-recipes .cf-life-recipe')].map(card => {
+      const use = card.querySelector('.cf-life-recipe-icon svg use');
+      return use ? use.getAttribute('href') : '';
+    });
     if (recipeCard) recipeCard.click();
+    const craftedUse = document.querySelector('#cf-life-workshop-tray .cf-life-home-crafted svg use');
+    const craftedSymbol = craftedUse ? craftedUse.getAttribute('href') : '';
     life.enterHome();
     const anchor = document.querySelector('#cf-life-home-anchors [data-anchor="0"]');
     const anchorRect = anchor && anchor.getBoundingClientRect(); const anchorTopHit = anchorRect && document.elementFromPoint(anchorRect.left + anchorRect.width / 2, anchorRect.top + anchorRect.height / 2);
@@ -268,7 +274,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-life-audio').click(); const muted = life.state().sound;
     document.getElementById('cf-life-audio').click(); const soundAfter = life.state().sound;
     life.exitHome();
-    return { open: state.homeOpen, cats, paintedCats, crowded, artCoverage, roaming, roamingOnFloor, visibleCats, overlapPairs, uniqueTargets, moved, crafted, unavailableDisabled, recipeCost,
+    return { open: state.homeOpen, cats, paintedCats, crowded, artCoverage, roaming, roamingOnFloor, visibleCats, overlapPairs, uniqueTargets, moved, crafted, unavailableDisabled, recipeCost, recipeSymbols, craftedSymbol,
       placed: state.houseItems.some(x => x.id === 'home-bed' && x.anchor === 0), stored: state.houseCrafted.length,
       items: state.houseItems, wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved,
       homeAnchorCount, furnitureWidth, anchorHit, catHit, catResponded: !!cat && catBefore !== catAfter, catTargetY, windowApproachTargetY, threeCatXs, autonomousFurnitureTargetY, furnitureReactions, visibleMoodBubbles, returned, soundBefore, muted, soundAfter };
@@ -276,6 +282,10 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('task 494: visible recipe controls enforce wood-only costs and disabled state',
     homeResult.crafted === true && homeResult.unavailableDisabled === true && homeResult.recipeCost === '🪵🪵'
       && homeResult.wood === 3 && homeResult.keepsakes === 0, JSON.stringify(homeResult));
+  check('task 494: all six recipes and the crafted tray use matching illustrated furniture sprites',
+    homeResult.recipeSymbols.length === 6
+      && homeResult.recipeSymbols.every((href, index) => href.endsWith(['#bed', '#tree', '#toys', '#window', '#shelf', '#lamp'][index]))
+      && homeResult.craftedSymbol.endsWith('#bed'), JSON.stringify({ symbols: homeResult.recipeSymbols, crafted: homeResult.craftedSymbol }));
   check('task 494: home cats visibly roam and respond to placed furniture',
     homeResult.open === true && homeResult.cats === 6 && homeResult.paintedCats === 6 && homeResult.crowded === true
       && homeResult.homeAnchorCount === 6 && homeResult.furnitureWidth >= 100 && homeResult.anchorHit === true
