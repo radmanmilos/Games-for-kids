@@ -130,9 +130,9 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-fishing-spot').click(); hk.step(3000); return true;
   })()`);
   const fishPhase = await settle(h, 'window.__catForestLife.state().fishing.phase', { until: v => v === 'bite' });
-  const rodLine = await h.evalv(`(() => { const rod = document.getElementById('cf-life-rod'); const line = getComputedStyle(rod, '::after'); return { width: parseFloat(line.width), visible: line.content !== 'none' && line.content !== 'normal' }; })()`);
+  const rodLine = await h.evalv(`(() => { const rod = document.getElementById('cf-life-rod'); const line = getComputedStyle(rod, '::after'); return { width: parseFloat(line.width), visible: line.content !== 'none' && line.content !== 'normal', vector: !!(rod.querySelector('svg') && rod.querySelectorAll('svg path').length >= 3) }; })()`);
   check('task 493: the fishing rod reaches a visible bite window after casting', fishPhase === 'bite', String(fishPhase));
-  check('task 494: fishing line visibly connects the rod to the bobber', rodLine.visible === true && rodLine.width >= 90, JSON.stringify(rodLine));
+  check('task 494: custom vector rod and fishing line visibly connect to the bobber', rodLine.visible === true && rodLine.width >= 90 && rodLine.vector === true, JSON.stringify(rodLine));
   const fishCatch = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-fishing-spot');
     spot.click(); const reelsAtHook = life.state().fishing.reels;
@@ -179,15 +179,17 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-gather-spot');
     hk.setResources(0, 0, []); life.prepareWood(1); spot.click(); const afterGood = life.state().woodChops;
     spot.click(); const afterTooFast = life.state().woodChops; hk.step(360); spot.click();
-    const axeCue = getComputedStyle(spot, '::after').content; const swingActive = spot.classList.contains('cf-life-chopping');
+    const axe = spot.querySelector('.cf-life-axe'); const axeCue = !!(axe && axe.querySelector('svg path'));
+    const axeVisible = !!axe && getComputedStyle(axe).opacity === '1'; const swingActive = spot.classList.contains('cf-life-chopping');
     hk.step(500); life.stepMechanics(); const swingCleared = !spot.classList.contains('cf-life-chopping');
+    const axeHidden = !!axe && getComputedStyle(axe).opacity === '0';
     const wood = hk.state().woodCount; life.prepareWood(2); hk.step(1800); life.stepMechanics();
-    return { afterGood, afterTooFast, wood, reset: life.state().woodChops, axeCue, swingActive, swingCleared };
+    return { afterGood, afterTooFast, wood, reset: life.state().woodChops, axeCue, axeVisible, swingActive, swingCleared, axeHidden };
   })()`);
   check('task 494: chopping rewards a paced rhythm, ignores frantic repeats and gently resets after a pause',
     woodRhythm.afterGood === 2 && woodRhythm.afterTooFast === 2 && woodRhythm.wood === 1 && woodRhythm.reset === 0, JSON.stringify(woodRhythm));
   check('task 494: each chop shows a visible axe swing that clears after impact',
-    woodRhythm.axeCue === '"🪓"' && woodRhythm.swingActive === true && woodRhythm.swingCleared === true, JSON.stringify(woodRhythm));
+    woodRhythm.axeCue === true && woodRhythm.axeVisible === true && woodRhythm.swingActive === true && woodRhythm.swingCleared === true && woodRhythm.axeHidden === true, JSON.stringify(woodRhythm));
 
   const homeResult = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
