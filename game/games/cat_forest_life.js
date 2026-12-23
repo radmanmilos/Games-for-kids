@@ -156,8 +156,9 @@
       '@keyframes cf-life-bobber-reel{to{transform:translate(-50%,-78%) rotate(9deg) scale(1.12)}}',
       '#cf-life-rod.reeling{animation:cf-life-rod-reel .34s ease-in-out infinite alternate}',
       '@keyframes cf-life-rod-reel{to{transform:rotate(-9deg) translateY(-7px)}}',
-      '#cf-life-rod{position:absolute;left:12%;top:49%;z-index:8;pointer-events:none;transform:rotate(-18deg);font-size:clamp(52px,9vmin,78px);filter:drop-shadow(0 5px 3px rgba(50,58,54,.2));display:none}',
-      '#cf-life-rod:before{content:"🎣"}',
+      '#cf-life-rod{position:absolute;left:12%;top:49%;z-index:8;pointer-events:none;transform:rotate(-18deg);width:clamp(58px,8vmin,78px);height:clamp(70px,11vmin,96px);filter:drop-shadow(0 5px 3px rgba(50,58,54,.2));display:none}',
+      '#cf-life-rod:before{content:none}',
+      '#cf-life-rod svg{width:100%;height:100%;display:block;overflow:visible}',
       '#app[data-scene="pond"] #cf-life-rod{display:block}',
       '#cf-life-rod.casting{animation:cf-life-rod-cast .58s cubic-bezier(.2,.7,.2,1)}',
       '@keyframes cf-life-rod-cast{0%{transform:rotate(-18deg) translateY(0)}42%{transform:rotate(12deg) translateY(-12px)}100%{transform:rotate(-18deg) translateY(0)}}',
@@ -214,8 +215,9 @@
       '#cf-gather-spot:after{content:"🪵";position:absolute;right:-13px;bottom:-12px;font-size:.56em;filter:drop-shadow(0 3px 2px rgba(70,49,32,.2))}',
       '#cf-fishing-spot:after{content:"〰️";position:absolute;right:2%;bottom:4%;font-size:.55em;transform:rotate(-18deg)}',
       '#cf-gather-spot.cf-life-chopping{animation:cf-life-axe .32s ease-in-out}',
-      '#cf-gather-spot:after{content:"🪓";position:absolute;z-index:2;right:-8%;top:-20%;font-size:clamp(42px,7vmin,64px);line-height:1;opacity:0;transform:rotate(-48deg);transform-origin:72% 78%;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(62,45,32,.25))}',
-      '#cf-gather-spot.cf-life-chopping:after{opacity:1;animation:cf-life-axe-swing .42s cubic-bezier(.25,.72,.28,1) both}',
+      '.cf-life-axe{position:absolute;z-index:2;right:-8%;top:-22%;width:clamp(48px,7.5vmin,70px);height:clamp(58px,9vmin,86px);opacity:0;transform:rotate(-48deg);transform-origin:72% 78%;pointer-events:none;filter:drop-shadow(0 4px 3px rgba(62,45,32,.25))}',
+      '.cf-life-axe svg{width:100%;height:100%;display:block;overflow:visible}',
+      '#cf-gather-spot.cf-life-chopping .cf-life-axe{opacity:1;animation:cf-life-axe-swing .42s cubic-bezier(.25,.72,.28,1) both}',
       '@keyframes cf-life-axe-swing{0%{transform:rotate(-52deg) translate(-4px,-8px)}52%{transform:rotate(24deg) translate(4px,5px)}72%{transform:rotate(12deg) translate(1px,2px)}100%{transform:rotate(-48deg) translate(0,0)}}',
       '@keyframes cf-life-axe{0%{transform:translate(-50%,-50%) rotate(0)}45%{transform:translate(-50%,-50%) rotate(-18deg) scale(1.08)}100%{transform:translate(-50%,-50%) rotate(0)}}',
       '#cf-life-chop-pips{position:absolute;left:50%;top:calc(72% + clamp(76px,10vmin,92px));z-index:8;transform:translateX(-50%);display:flex;gap:8px;pointer-events:none}',
@@ -250,7 +252,7 @@
       '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
       '.cf-life-recipe.unavailable{opacity:.66;filter:saturate(.72)}',
       '@media(orientation:portrait){.cf-life-home-item{width:clamp(96px,23vw,132px);height:clamp(76px,18vw,104px)}.cf-life-home-cat{width:clamp(88px,23vw,118px);height:clamp(88px,23vw,118px);font-size:clamp(60px,14vw,84px)}#cf-life-home-tray{max-width:94vw;bottom:max(12px,env(safe-area-inset-bottom))}}',
-      '@media(prefers-reduced-motion:reduce){.cf-life-home-cat,.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught,#cf-life-rod.casting,#cf-life-rod.reeling,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}#cf-gather-spot.cf-life-chopping:after{animation:none!important;opacity:1}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught{opacity:1}}'
+      '@media(prefers-reduced-motion:reduce){.cf-life-home-cat,.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught,#cf-life-rod.casting,#cf-life-rod.reeling,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}#cf-gather-spot.cf-life-chopping .cf-life-axe{animation:none!important;opacity:1}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught{opacity:1}}'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -274,7 +276,17 @@
     var rod = document.createElement('span');
     rod.id = 'cf-life-rod';
     rod.setAttribute('aria-hidden', 'true');
+    rod.innerHTML = '<svg viewBox="0 0 100 120" focusable="false"><path d="M22 108Q38 52 84 12" fill="none" stroke="#704b38" stroke-width="11" stroke-linecap="round"/><path d="M22 108Q38 52 84 12" fill="none" stroke="#d7aa72" stroke-width="5" stroke-linecap="round"/><path d="M20 90L13 113Q24 122 36 112L33 92Z" fill="#9a6a4c" stroke="#704b38" stroke-width="4"/><circle cx="29" cy="87" r="13" fill="#d9b27d" stroke="#704b38" stroke-width="5"/><circle cx="29" cy="87" r="5" fill="#f5e4c4"/><path d="M30 74Q45 63 55 49" fill="none" stroke="#f2d7a6" stroke-width="3" stroke-linecap="round"/></svg>';
     stage.appendChild(rod);
+
+    var woodSpot = document.getElementById('cf-gather-spot');
+    if (woodSpot && !woodSpot.querySelector('.cf-life-axe')) {
+      var axe = document.createElement('span');
+      axe.className = 'cf-life-axe';
+      axe.setAttribute('aria-hidden', 'true');
+      axe.innerHTML = '<svg viewBox="0 0 100 120" focusable="false"><path d="M27 105Q45 68 71 29" fill="none" stroke="#704b38" stroke-width="13" stroke-linecap="round"/><path d="M28 104Q47 67 72 29" fill="none" stroke="#d4a16d" stroke-width="5" stroke-linecap="round"/><path d="M62 39Q57 12 77 7Q98 12 94 35Q88 52 67 53L57 47Z" fill="#c5d2cb" stroke="#667b77" stroke-width="5" stroke-linejoin="round"/><path d="M76 13Q88 20 85 34" fill="none" stroke="#f7f3df" stroke-width="4" stroke-linecap="round"/><path d="M64 47L56 59" stroke="#704b38" stroke-width="6" stroke-linecap="round"/></svg>';
+      woodSpot.appendChild(axe);
+    }
 
     var bobber = document.createElement('span');
     bobber.id = 'cf-life-bobber';
