@@ -151,8 +151,9 @@
       '#cf-life-reel-pips.active{display:flex}',
       '.cf-life-reel-pip{width:clamp(18px,2.5vmin,28px);height:clamp(18px,2.5vmin,28px);border:2px solid #a47b54;border-radius:50%;background:#ead8b8;box-shadow:inset 0 2px rgba(255,255,255,.5)}',
       '.cf-life-reel-pip.done{background:#8cae78;border-color:#6e9564;box-shadow:0 0 10px rgba(149,196,123,.5)}',
-      '#cf-life-reel-pips.cue{box-shadow:0 0 0 5px rgba(238,202,111,.45),0 3px 12px rgba(48,61,57,.16)}',
-      '#cf-life-bobber.tug{animation:cf-life-fish-tug .22s ease-in-out infinite alternate}',
+      '#cf-life-reel-pips.cue{border:2px solid #e5b34b;box-shadow:0 0 0 7px rgba(255,211,102,.62),0 0 22px rgba(255,190,70,.78),0 3px 12px rgba(48,61,57,.16)}',
+      '.cf-life-reel-pip.cue{background:#ffd36a;border-color:#9f6429;box-shadow:0 0 0 4px rgba(255,246,214,.95),0 0 18px rgba(255,185,60,.95);transform:scale(1.28)}',
+      '#cf-life-bobber.tug{animation:cf-life-fish-tug .22s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px rgba(255,205,91,.95))}',
       '@keyframes cf-life-fish-tug{to{transform:translate(-50%,-8%) scale(1.18) rotate(8deg)}}',
       '#cf-life-bobber.reeling{opacity:1;animation:cf-life-bobber-reel .32s ease-in-out infinite alternate}',
       '@keyframes cf-life-bobber-reel{to{transform:translate(-50%,-78%) rotate(9deg) scale(1.12)}}',
@@ -628,7 +629,7 @@
     ui.bobber.className = 'cf-life-fishing-bobber';
     ui.reelPips.classList.remove('active', 'cue');
     var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
-    for (var i = 0; i < pips.length; i++) pips[i].classList.remove('done');
+    for (var i = 0; i < pips.length; i++) pips[i].classList.remove('done', 'cue');
     ui.rod.classList.remove('reeling', 'casting');
     var spot = document.getElementById('cf-fishing-spot');
     if (spot) { spot.classList.remove('cf-life-bite', 'cf-life-cast'); spot.dataset.e = '🎣'; spot.setAttribute('aria-label', 'Забаци удицу'); }
@@ -636,7 +637,7 @@
 
   function renderReelPips() {
     var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
-    for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < fish.reels);
+    for (var i = 0; i < pips.length; i++) { pips[i].classList.toggle('done', i < fish.reels); pips[i].classList.toggle('cue', fish.phase === 'reeling' && fish.tugVisible && i === fish.reels); }
     ui.reelPips.classList.toggle('active', fish.phase === 'reeling');
     ui.reelPips.classList.toggle('cue', fish.phase === 'reeling' && fish.tugVisible);
   }
