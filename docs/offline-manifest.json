@@ -1616,12 +1616,12 @@
     "size": 5204
   },
   "assets/scenes/cat-forest-home-portrait.svg": {
-    "sha256": "30b3ae80cbe2383315a8088e2006f78b4b56fe003c77da3982489f1e29cb81c9",
-    "size": 3873
+    "sha256": "6d86c7d167a3079f428c52eb61d58810dd7723f2b3613df13fc41d095df35e57",
+    "size": 3005
   },
   "assets/scenes/cat-forest-home.svg": {
-    "sha256": "a8375fcdcda0f55a6d0a26caeef580e1c1cec7f88ba0b8c79e62cfca950bebf0",
-    "size": 5289
+    "sha256": "963dd818685dda0c4ed600d3045bfe7085594097175453775f98a40ee44c7c87",
+    "size": 3562
   },
   "assets/scenes/cat-forest-pond-portrait.svg": {
     "sha256": "b7ba7c2e23c2486fc1379bc6c7039b3d3074a3f1f8aca6b126fcd9a9a7ebc62e",
@@ -2004,8 +2004,8 @@
     "size": 88558
   },
   "games/cat_forest_life.js": {
-    "sha256": "66316df865c2435fb8159e675005a417dea4c9edb1fc8fd2bd604d9da9b3ddbd",
-    "size": 53781
+    "sha256": "b30b8dab46ea3340a8b6cf96a50c510978709caee5e67781ee8d6d3ee74d11e1",
+    "size": 53839
   },
   "games/classroom.js": {
     "sha256": "12d741c329ab9e7f85439dc1fd9136b740910f36e7ea6f363657deb7093f6713",
@@ -2156,7 +2156,7 @@
     "size": 32078
   },
   "manifest.json": {
-    "sha256": "a6ff3ec506c2e999f2aa93ed0ef49fbe59eff4b5fd8c9fa076c27634cd155f3c",
+    "sha256": "5391b48b9a24919e98b0d97a4c95d1c60da227a2793f047e96e243584d665586",
     "size": 622
   },
   "pages/animal_counting.html": {
