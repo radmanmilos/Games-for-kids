@@ -167,8 +167,13 @@
       '@keyframes cf-life-rod-cast{0%{transform:rotate(-18deg) translateY(0)}42%{transform:rotate(12deg) translateY(-12px)}100%{transform:rotate(-18deg) translateY(0)}}',
       '#cf-life-bobber{left:50%;top:58%;font-size:0}',
       '#cf-life-bobber:after{content:none}',
-      '#cf-life-rod:after{content:"";position:absolute;left:82%;top:10%;width:clamp(84px,35vw,420px);height:2px;background:linear-gradient(90deg,rgba(248,255,249,.98),rgba(207,229,218,.88));transform:rotate(27deg);transform-origin:left center;box-shadow:0 1px 2px rgba(34,65,59,.28)}',
-      '#cf-life-rod.reeling:after{transform:rotate(18deg);height:2.5px;background:linear-gradient(90deg,rgba(248,255,249,.98),rgba(207,229,218,.72))}',
+      '#cf-life-rod:after{content:none}',
+      '#cf-life-line{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:visible}',
+      '#cf-life-line path{fill:none;stroke:#f8fff7;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:7 3;filter:drop-shadow(0 1px 2px rgba(34,65,59,.42))}',
+      '#cf-life-line.casting path{animation:cf-life-line-cast .62s ease-out}',
+      '@keyframes cf-life-line-cast{0%{stroke-dashoffset:34;opacity:.2}100%{stroke-dashoffset:0;opacity:1}}',
+      '#cf-life-line.reeling path{stroke-width:3.2;stroke-dasharray:5 2;filter:drop-shadow(0 1px 3px rgba(34,65,59,.55))}',
+      '#cf-life-line.caught path{stroke:#fff3c7;stroke-width:3.8;stroke-dasharray:none}',
       '#cf-life-home{position:absolute;inset:0;z-index:24;overflow:hidden;background:#ead8bd}',
       '#cf-life-home[hidden]{display:none}',
       '#cf-life-home-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
@@ -260,7 +265,7 @@
       '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
       '.cf-life-recipe.unavailable{opacity:.66;filter:saturate(.72)}',
       '@media(orientation:portrait){#cf-life-home-tray{max-width:46vw;top:max(12px,env(safe-area-inset-top))}}',
-      '@media(orientation:portrait){#cf-life-rod:after{width:clamp(84px,33vw,320px);transform:rotate(38deg)}#cf-life-rod.reeling:after{transform:rotate(29deg)}}',
+      
       '@media(prefers-reduced-motion:reduce){.cf-life-home-cat,.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught,#cf-life-rod.casting,#cf-life-rod.reeling,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}#cf-gather-spot.cf-life-chopping .cf-life-axe{animation:none!important;opacity:1}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught{opacity:1}}'
     ].join('\n');
     document.head.appendChild(style);
@@ -287,6 +292,18 @@
     rod.setAttribute('aria-hidden', 'true');
     rod.innerHTML = '<svg viewBox="0 0 100 120" focusable="false"><path d="M22 108Q38 52 84 12" fill="none" stroke="#704b38" stroke-width="11" stroke-linecap="round"/><path d="M22 108Q38 52 84 12" fill="none" stroke="#d7aa72" stroke-width="5" stroke-linecap="round"/><path d="M20 90L13 113Q24 122 36 112L33 92Z" fill="#9a6a4c" stroke="#704b38" stroke-width="4"/><circle cx="29" cy="87" r="13" fill="#d9b27d" stroke="#704b38" stroke-width="5"/><circle cx="29" cy="87" r="5" fill="#f5e4c4"/><path d="M30 74Q45 63 55 49" fill="none" stroke="#f2d7a6" stroke-width="3" stroke-linecap="round"/></svg>';
     stage.appendChild(rod);
+
+    stage.appendChild(rod);
+
+    var lineSvg = document.createElementNS('http:' + String.fromCharCode(47, 47) + 'www.w3.org/2000/svg', 'svg');
+    lineSvg.id = 'cf-life-line';
+    lineSvg.setAttribute('viewBox', '0 0 1000 1000');
+    lineSvg.setAttribute('preserveAspectRatio', 'none');
+    lineSvg.setAttribute('aria-hidden', 'true');
+    var linePath = document.createElementNS('http:' + String.fromCharCode(47, 47) + 'www.w3.org/2000/svg', 'path');
+    linePath.setAttribute('d', 'M 190 505 Q 340 540 500 510');
+    lineSvg.appendChild(linePath);
+    stage.appendChild(lineSvg);
 
     var woodSpot = document.getElementById('cf-gather-spot');
     if (woodSpot && !woodSpot.querySelector('.cf-life-axe')) {
@@ -349,6 +366,7 @@
     ui.bobber = bobber;
     ui.reelPips = reelPips;
     ui.rod = rod;
+    ui.line = lineSvg;
     ui.pips = pips;
     ui.toggle = toggle;
     ui.recipes = recipes;
@@ -638,6 +656,7 @@
     var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
     for (var i = 0; i < pips.length; i++) pips[i].classList.remove('done', 'cue');
     ui.rod.classList.remove('reeling', 'casting');
+    if (ui.line) ui.line.classList.remove('casting', 'reeling', 'caught');
     var spot = document.getElementById('cf-fishing-spot');
     if (spot) { spot.classList.remove('cf-life-bite', 'cf-life-cast'); spot.dataset.e = '🎣'; spot.setAttribute('aria-label', 'Забаци удицу'); }
   }
@@ -658,6 +677,7 @@
     fish.tugVisible = false;
     ui.bobber.className = 'cf-life-fishing-bobber reeling';
     ui.rod.classList.add('reeling');
+    ui.line.classList.remove('casting', 'caught'); ui.line.classList.add('reeling');
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.remove('cf-life-bite');
     spot.classList.add('cf-life-cast');
@@ -699,6 +719,7 @@
     ui.rod.classList.remove('casting');
     void ui.rod.offsetWidth;
     ui.rod.classList.add('casting');
+    ui.line.classList.remove('reeling', 'caught'); ui.line.classList.add('casting');
     spot.classList.remove('cf-life-bite');
     spot.dataset.e = '🎣';
     spot.setAttribute('aria-label', 'Чекај да риба загризе');
@@ -714,6 +735,7 @@
     fish.tugVisible = false;
     ui.reelPips.classList.remove('active', 'cue');
     ui.rod.classList.remove('reeling');
+    ui.line.classList.remove('reeling'); ui.line.classList.add('caught');
     ui.bobber.className = 'cf-life-fishing-bobber caught';
 
     var spot = document.getElementById('cf-fishing-spot');
