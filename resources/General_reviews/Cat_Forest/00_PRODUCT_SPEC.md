@@ -166,7 +166,7 @@ Currency/fish/coins/gems · shop/prices/"can't afford" · XP/levels/stars/rating
 The owner approved these changes to make Cat Forest feel like a beautiful, playful, lived-in woodland home while preserving the project's child-first rules.
 
 ### Fishing and gathering
-- Fishing is an actual rod-and-reel activity: cast, watch the bobber, set the hook at the bite, then complete three paced reel pulls. The rod, bobber and three large progress pips show the sequence. Too-fast taps are ignored; a long pause restarts reel progress without losing the hooked fish. The timing cue is visual and accessible; sound is additional feedback, never the only cue.
+- Fishing is an actual rod-and-reel activity: cast, watch the bobber, set the hook at the bite, then watch for three visible fish-tug cues and time a reel pull into each generous window. The bobber dips and the progress rail highlights the active cue. Early taps do not advance progress; a missed tug simply cycles to another cue without losing the hooked fish. The timing cue is visual and accessible; sound is additional feedback, never the only cue.
 - Missing a bite is harmless. The next attempt is available without losing fish, time, progress or resources. No visible countdown or failure state.
 - Wood gathering uses a friendly cartoon axe and a three-swing chopping rhythm. Three swings create one stored log; no injury, danger or frightening impact.
 - Fish are displayed in a bucket and chopped wood in a tidy pile. Resource quantities remain invisible.
@@ -196,7 +196,7 @@ The first owner play-test reported a major disappointment. The task-493 implemen
 
 - Fishing: after the bobber bite, the first tap sets the hook and starts a three-pull reel. Two more paced pulls (at least 240 ms apart, with a forgiving 2.2-second pause reset) land the fish; frantic repeats are ignored. The rod, bobber and three progress pips show the sequence. Missing the bite is harmless. Verification must use the real screen hotspot, not only internal test hooks.
 - Wood: three chops form a paced rhythm; a too-fast repeat is ignored gently and an abandoned sequence resets without penalty. The player receives visible swing progress.
-- Home: cats move between room positions and toward placed furniture, with idle/breathing and playful feedback. Portrait and landscape furniture anchors are authored separately.
+- Home: cats move between room positions and toward placed furniture, with idle/breathing and playful feedback. Portrait and landscape furniture anchors are authored separately (six positions in each orientation). The room background leaves the floor clear so crafted furniture visibly furnishes the home.
 - Crafting: all six furniture recipes use transparent wood-only costs. Random keepsake availability no longer blocks the child's choice; keepsakes remain part of the original forest decoration system and are not consumed by home recipes.
 - Audio: layered, soft local synthesized accompaniment; all audio remains optional and mute-controlled.
 
