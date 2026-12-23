@@ -166,7 +166,7 @@ Currency/fish/coins/gems · shop/prices/"can't afford" · XP/levels/stars/rating
 The owner approved these changes to make Cat Forest feel like a beautiful, playful, lived-in woodland home while preserving the project's child-first rules.
 
 ### Fishing and gathering
-- Fishing is an actual rod-and-reel activity: cast, watch the bobber, and tap during a clear, generous bite window. The timing cue is visual and accessible; sound is additional feedback, never the only cue.
+- Fishing is an actual rod-and-reel activity: cast, watch the bobber, set the hook at the bite, then complete three paced reel pulls. The rod, bobber and three large progress pips show the sequence. Too-fast taps are ignored; a long pause restarts reel progress without losing the hooked fish. The timing cue is visual and accessible; sound is additional feedback, never the only cue.
 - Missing a bite is harmless. The next attempt is available without losing fish, time, progress or resources. No visible countdown or failure state.
 - Wood gathering uses a friendly cartoon axe and a three-swing chopping rhythm. Three swings create one stored log; no injury, danger or frightening impact.
 - Fish are displayed in a bucket and chopped wood in a tidy pile. Resource quantities remain invisible.
