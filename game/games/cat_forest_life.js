@@ -40,7 +40,7 @@
     zvezda: 'cat-forest-black-cat', kralj: 'cat-forest-lion'
   };
   var HOME_ANCHORS = [
-    { x: 20, y: 78 }, { x: 72, y: 76 }, { x: 48, y: 84 }, { x: 50, y: 44 }, { x: 17, y: 48 }, { x: 89, y: 70 }
+    { x: 20, y: 77 }, { x: 72, y: 76 }, { x: 48, y: 84 }, { x: 50, y: 46 }, { x: 17, y: 48 }, { x: 89, y: 70 }
   ];
   var HOME_ANCHORS_PORTRAIT = [
     { x: 18, y: 80 }, { x: 82, y: 80 }, { x: 50, y: 86 }, { x: 50, y: 36 }, { x: 16, y: 55 }, { x: 86, y: 69 }
