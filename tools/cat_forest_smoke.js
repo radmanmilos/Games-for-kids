@@ -202,6 +202,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     hk.step(2400); life.stepHomeCats();
     const after = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => x.style.left + '|' + x.style.top);
     const roaming = life.state().homeCats;
+    const roamingOnFloor = roaming.every(x => x.targetY >= 70 && x.targetY <= 90);
     const moved = after.some((position, index) => position !== before[index]);
     life.exitHome();
     hk.setMet(['puhko', 'senka', 'kralj']); life.enterHome();
@@ -222,6 +223,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const saved = !!JSON.parse(localStorage.getItem('catForestLife') || 'null');
     const cat = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')[1];
     const catBefore = cat && cat.style.left; if (cat) cat.click(); const catAfter = cat && cat.style.left;
+    const catTargetY = parseFloat(cat && cat.style.top || '0');
     const removeAnchor = document.querySelector('#cf-life-home-anchors [data-anchor="0"]');
     if (removeAnchor) removeAnchor.click();
     const returned = life.state().houseCrafted.length;
@@ -229,10 +231,10 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-life-audio').click(); const muted = life.state().sound;
     document.getElementById('cf-life-audio').click(); const soundAfter = life.state().sound;
     life.exitHome();
-    return { open: state.homeOpen, cats, paintedCats, crowded, artCoverage, roaming, moved, crafted, unavailableDisabled, recipeCost,
+    return { open: state.homeOpen, cats, paintedCats, crowded, artCoverage, roaming, roamingOnFloor, moved, crafted, unavailableDisabled, recipeCost,
       placed: state.houseItems.some(x => x.id === 'home-bed' && x.anchor === 0), stored: state.houseCrafted.length,
       items: state.houseItems, wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved,
-      catResponded: !!cat && catBefore !== catAfter, returned, soundBefore, muted, soundAfter };
+      catResponded: !!cat && catBefore !== catAfter, catTargetY, returned, soundBefore, muted, soundAfter };
   })()`);
   check('task 494: visible recipe controls enforce wood-only costs and disabled state',
     homeResult.crafted === true && homeResult.unavailableDisabled === true && homeResult.recipeCost === '🪵🪵'
@@ -240,6 +242,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('task 494: home cats visibly roam and respond to placed furniture',
     homeResult.open === true && homeResult.cats === 6 && homeResult.paintedCats === 6 && homeResult.crowded === true
       && homeResult.roaming.length === 6 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY))
+      && homeResult.roamingOnFloor === true && homeResult.catTargetY >= 70 && homeResult.catTargetY <= 90
       && homeResult.artCoverage === 3 && homeResult.moved === true && homeResult.placed === true && homeResult.catResponded === true
       && homeResult.stored === 0 && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
       && homeResult.saved && homeResult.returned === 1, JSON.stringify(homeResult));
