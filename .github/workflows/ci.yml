@@ -82,7 +82,13 @@ jobs:
           node-version: '22'
 
       - name: Install ffmpeg (required by tools/check_art.js for WebP decode)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            ffmpeg -version | head -n 1
+          else
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
 
       - name: Fast gate (syntax, registry/metadata, CI workflow, generated
             artifacts, offline inventory, hub smoke — all read-only)
