@@ -18,7 +18,7 @@
     selectedHomeItem: null,
     sound: true
   };
-  var fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0 };
+  var fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0, nextTugAt: 0, tugUntil: 0, tugVisible: false };
   var wood = { chops: 0, lastAt: 0, swingUntil: 0 };
   var music = { unlocked: false, nextAt: 0, step: 0 };
   var catMoods = {};
@@ -151,6 +151,9 @@
       '#cf-life-reel-pips.active{display:flex}',
       '.cf-life-reel-pip{width:clamp(18px,2.5vmin,28px);height:clamp(18px,2.5vmin,28px);border:2px solid #a47b54;border-radius:50%;background:#ead8b8;box-shadow:inset 0 2px rgba(255,255,255,.5)}',
       '.cf-life-reel-pip.done{background:#8cae78;border-color:#6e9564;box-shadow:0 0 10px rgba(149,196,123,.5)}',
+      '#cf-life-reel-pips.cue{box-shadow:0 0 0 5px rgba(238,202,111,.45),0 3px 12px rgba(48,61,57,.16)}',
+      '#cf-life-bobber.tug{animation:cf-life-fish-tug .22s ease-in-out infinite alternate}',
+      '@keyframes cf-life-fish-tug{to{transform:translate(-50%,-8%) scale(1.18) rotate(8deg)}}',
       '#cf-life-bobber.reeling{opacity:1;animation:cf-life-bobber-reel .32s ease-in-out infinite alternate}',
       '@keyframes cf-life-bobber-reel{to{transform:translate(-50%,-78%) rotate(9deg) scale(1.12)}}',
       '#cf-life-rod.reeling{animation:cf-life-rod-reel .34s ease-in-out infinite alternate}',
@@ -634,31 +637,42 @@
     var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
     for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < fish.reels);
     ui.reelPips.classList.toggle('active', fish.phase === 'reeling');
+    ui.reelPips.classList.toggle('cue', fish.phase === 'reeling' && fish.tugVisible);
   }
 
   function startReeling() {
     fish.phase = 'reeling';
-    fish.reels = 1;
+    fish.reels = 0;
     fish.lastReelAt = now();
+    fish.nextTugAt = now() + 650;
+    fish.tugUntil = fish.nextTugAt + 1250;
+    fish.tugVisible = false;
     ui.bobber.className = 'cf-life-fishing-bobber reeling';
     ui.rod.classList.add('reeling');
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.remove('cf-life-bite');
     spot.classList.add('cf-life-cast');
     spot.dataset.e = '🎣';
-    spot.setAttribute('aria-label', 'Навијај ролну — још два пута');
+    spot.setAttribute('aria-label', 'Сачекај да риба повуче — онда навијај');
     renderReelPips();
     sfx('reel');
   }
 
   function reelFish() {
-    var clock = now(), elapsed = clock - fish.lastReelAt;
-    if (elapsed < 240) return;
-    fish.reels = elapsed > 2200 ? 1 : fish.reels + 1;
+    var clock = now();
+    if (!fish.tugVisible || clock < fish.nextTugAt || clock > fish.tugUntil) {
+      playTone('sfx', 420, 0.06, 'sine', 0.035);
+      return;
+    }
+    fish.reels++;
     fish.lastReelAt = clock;
+    fish.tugVisible = false;
+    ui.bobber.classList.remove('tug');
+    fish.nextTugAt = clock + 650;
+    fish.tugUntil = fish.nextTugAt + 1250;
     renderReelPips();
     if (fish.reels >= 3) { catchFish(); return; }
-    document.getElementById('cf-fishing-spot').setAttribute('aria-label', 'Навијај ролну — још ' + (3 - fish.reels) + ' пута');
+    document.getElementById('cf-fishing-spot').setAttribute('aria-label', 'Сачекај следећи потез рибе — још ' + (3 - fish.reels) + ' пута');
     sfx('reel');
   }
 
@@ -688,7 +702,8 @@
     fish.phase = 'caught';
     fish.resetAt = now() + 800;
     fish.reels = 3;
-    ui.reelPips.classList.remove('active');
+    fish.tugVisible = false;
+    ui.reelPips.classList.remove('active', 'cue');
     ui.rod.classList.remove('reeling');
     ui.bobber.className = 'cf-life-fishing-bobber caught';
 
@@ -745,7 +760,7 @@
       ui.bobber.className = 'cf-life-fishing-bobber';
       ui.rod.classList.remove('reeling');
       ui.reelPips.classList.remove('active');
-      fish.reels = 0; fish.lastReelAt = 0;
+      fish.reels = 0; fish.lastReelAt = 0; fish.nextTugAt = 0; fish.tugUntil = 0; fish.tugVisible = false;
       spot.classList.remove('cf-life-bite', 'cf-life-cast');
       spot.dataset.e = '🎣';
       spot.setAttribute('aria-label', 'Забаци удицу');
@@ -757,6 +772,22 @@
       spot.classList.remove('cf-life-bite', 'cf-life-cast');
       spot.dataset.e = '🎣';
       spot.setAttribute('aria-label', 'Забаци удицу');
+    }
+    if (fish.phase === 'reeling') {
+      if (!fish.tugVisible && clock >= fish.nextTugAt && clock <= fish.tugUntil) {
+        fish.tugVisible = true;
+        ui.bobber.classList.add('tug');
+        renderReelPips();
+        spot.setAttribute('aria-label', 'Риба повлачи — навијај сада');
+        sfx('bite');
+      } else if (fish.tugVisible && clock > fish.tugUntil) {
+        fish.tugVisible = false;
+        ui.bobber.classList.remove('tug');
+        fish.nextTugAt = clock + 550;
+        fish.tugUntil = fish.nextTugAt + 1250;
+        renderReelPips();
+        spot.setAttribute('aria-label', 'Сачекај следећи потез рибе — још ' + (3 - fish.reels) + ' пута');
+      }
     }
     if (wood.swingUntil && clock >= wood.swingUntil) { var woodSpot = document.getElementById('cf-gather-spot'); if (woodSpot) woodSpot.classList.remove('cf-life-chopping'); wood.swingUntil = 0; }
     if (wood.chops && wood.lastAt && clock - wood.lastAt > 1650) { wood.chops = 0; var resetPips = ui.pips.querySelectorAll('.cf-life-chop-pip'); for (var p = 0; p < resetPips.length; p++) resetPips[p].classList.remove('done'); }
@@ -808,7 +839,7 @@
     hk.reset = function () {
       originalReset();
       life.houseCrafted = []; life.houseItems = []; life.selectedHomeItem = null;
-      life.home = false; life.sound = true; music.unlocked = false; music.step = 0; music.nextAt = 0; itemSeq = 0; fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0 }; resetFishingUI();
+      life.home = false; life.sound = true; music.unlocked = false; music.step = 0; music.nextAt = 0; itemSeq = 0; fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0, nextTugAt: 0, tugUntil: 0, tugVisible: false }; resetFishingUI();
       wood = { chops: 0, lastAt: 0, swingUntil: 0 }; catMoods = {}; catCycles = {};
       try { localStorage.removeItem(KEY); } catch (e) {}
       if (ui.home) ui.home.hidden = true;
@@ -850,7 +881,7 @@
     window.__catForestLife = {
       state: function () {
         return {
-          fishing: { phase: fish.phase, biteAt: fish.biteAt, biteUntil: fish.biteUntil, reels: fish.reels },
+          fishing: { phase: fish.phase, biteAt: fish.biteAt, biteUntil: fish.biteUntil, reels: fish.reels, tugVisible: fish.tugVisible, nextTugAt: fish.nextTugAt, tugUntil: fish.tugUntil },
           woodChops: wood.chops,
           woodLastAt: wood.lastAt,
           homeCats: Object.keys(homeCatMotion).map(function (id) { return { id: id, targetX: homeCatMotion[id].targetX, targetY: homeCatMotion[id].targetY, index: homeCatMotion[id].index }; }),
@@ -876,7 +907,7 @@
       place: placeHomeItem,
       remove: removeHomeItem,
       prepareFishBite: function () {
-        fish.phase = 'bite'; fish.biteUntil = now() + 3500; fish.reels = 0; fish.lastReelAt = 0;
+        fish.phase = 'bite'; fish.biteUntil = now() + 3500; fish.reels = 0; fish.lastReelAt = 0; fish.nextTugAt = 0; fish.tugUntil = 0; fish.tugVisible = false;
         ui.bobber.className = 'cf-life-fishing-bobber bite';
         var spot = document.getElementById('cf-fishing-spot');
         spot.classList.add('cf-life-bite'); spot.dataset.e = '🐟';
@@ -900,7 +931,7 @@
         life = { houseCrafted: [], houseItems: [], selectedHomeItem: null, sound: true, home: false };
         itemSeq = 0;
         music.unlocked = false; music.step = 0; music.nextAt = 0;
-        fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0 };
+        fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0, nextTugAt: 0, tugUntil: 0, tugVisible: false };
         resetFishingUI();
         wood = { chops: 0, lastAt: 0, swingUntil: 0 };
         catMoods = {}; catCycles = {};
