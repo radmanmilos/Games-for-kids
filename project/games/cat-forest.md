@@ -132,10 +132,10 @@ The cat-visit timing guard remains important: a cat is in the `sitting` phase on
 
 The owner approved a substantial quality pass that expands the existing four-space village into a lived-in home experience.
 
-- **Fishing:** a rod-and-reel loop replaces one-tap collection. Cast, watch the bobber, set the hook at the bite, then complete three paced reel pulls shown by large progress pips. Too-fast repeats are ignored; a long pause restarts reel progress without losing the hooked fish. Missing the bite simply resets the attempt; no fish/resource is lost and there is no countdown or failure state.
+- **Fishing:** a rod-and-reel loop replaces one-tap collection. Cast, watch the bobber, set the hook at the bite, then watch for three visible fish-tug cues and time each reel pull into a generous window shown by bobber motion and progress pips. Early taps do not advance progress; a missed tug simply returns with another cue, without losing the hooked fish. Missing the bite simply resets the attempt; no fish/resource is lost and there is no countdown or failure state.
 - **Wood:** the woodland uses a friendly axe interaction. Three satisfying swings chop and add one log to the visible woodpile. No dangerous or realistic injury depiction.
 - **Storage:** the pond basket is visually a fish bucket; the woodland basket reads as stacked chopped logs. Counts remain hidden.
-- **Home:** the village cottage door opens a separate illustrated interior. Cats already met outdoors can visit inside using their matching full-body local art (cat, tabby, black-cat, tiger, leopard and lion variants) at a readable scale. Cats have gentle idle/walk/play motion. The home has five orientation-specific furniture placement anchors and a reversible crafted-item tray.
+- **Home:** the village cottage door opens a separate illustrated interior. Cats already met outdoors can visit inside using their matching full-body local art (cat, tabby, black-cat, tiger, leopard and lion variants) at a readable scale. Cats have gentle idle/walk/play motion. The home has six orientation-specific furniture placement anchors and a reversible crafted-item tray.
 - **Purposeful furniture:** the workshop adds a home-furnishing collection: a soft bed, cat tree, toy basket, window seat, keepsake shelf and warm lamp. Cats move to placed furniture and show a matching rest/play/climb/watch response when tapped. Replacing/removing furniture returns it to storage.
 - **Soundscape:** synthesized, local Web Audio effects cover casting, bite, catch, chopping, gathering, crafting, placement, navigation and cat interactions. A gentle looping pentatonic melody starts after the first real gesture. A visible sound/music toggle mutes all game audio; no remote media or new audio dependency is used.
 
@@ -152,6 +152,16 @@ The owner approved a substantial quality pass that expands the existing four-spa
 - Offline inventory and docs mirror include the new module and both home illustrations.
 - Automated CI and visual capture are still required before release/merge; physical tablet and child playtest remain separate owner checks.
 
+
+## Quality correction — task 494 (in progress, 2026-12-23)
+
+The first owner play-test found the 4.0.14 experience disappointing. This is a product-quality correction, not an acceptance of the earlier feature implementation.
+
+- Fishing now uses a set-hook step followed by three **timed fish-tug cues**. Each cue is visibly shown on the bobber and progress rail; early taps do not count, missed cues repeat without penalty, and the fish is landed only after three correctly timed pulls.
+- The home interior now has six orientation-specific anchors, larger furniture silhouettes and clear floor space reserved for crafted objects rather than duplicating built-in beds, shelves and plants in the background illustration.
+- The visual battery's HOME_FURNISHED state now places all six furniture types. The browser smoke checks the six anchors, minimum rendered furniture size, visible tug cue, too-early reel rejection and missed-cue recovery.
+- Runtime/docs module and SVG mirrors and both offline manifests are synchronized. Candidate app version: 4.0.17.
+- Current verification is pending on the final branch head. No human visual approval, physical tablet test or real-child playtest is claimed.
 
 ## Release 4.0.14 verification — task 493 (2026-12-22)
 
