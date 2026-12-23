@@ -137,7 +137,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-fishing-spot');
     spot.click(); const reelsAtHook = life.state().fishing.reels; const rod = document.getElementById('cf-life-rod'); const lineTransform = getComputedStyle(rod, '::after').transform; const lineMatch = (lineTransform || '').match(/matrix\\(([^)]+)\\)/); const lineParts = lineMatch ? lineMatch[1].split(',').map(Number) : []; const reelLineAngle = lineParts.length >= 2 ? Math.round(Math.atan2(lineParts[1], lineParts[0]) * 180 / Math.PI) : 0; const rodReeling = rod.classList.contains('reeling');
     spot.click(); const tooEarly = life.state().fishing.reels;
-    hk.step(700); life.stepMechanics(); const firstCue = life.state().fishing.tugVisible; spot.click(); const afterFirst = life.state().fishing.reels;
+    hk.step(700); life.stepMechanics(); const firstCue = life.state().fishing.tugVisible; const cueVisual = document.getElementById('cf-life-reel-pips').classList.contains('cue') && document.getElementById('cf-life-bobber').classList.contains('tug'); spot.click(); const afterFirst = life.state().fishing.reels;
     hk.step(700); life.stepMechanics(); const secondCue = life.state().fishing.tugVisible; spot.click();
     hk.step(700); life.stepMechanics(); const thirdCue = life.state().fishing.tugVisible; spot.click();
     return { phase: life.state().fishing.phase, fish: hk.state().fishCount, musicUnlocked: life.state().musicUnlocked,
@@ -146,7 +146,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('task 494: reeling keeps the line taut and attached to the float', fishCatch.rodReeling === true && fishCatch.reelLineAngle >= 16 && fishCatch.reelLineAngle <= 20, JSON.stringify(fishCatch));
   check('task 494: a bite starts a three-pull reel; paced pulls catch one fish and frantic repeats are ignored',
     fishCatch.phase === 'caught' && fishCatch.fish === 1 && fishCatch.musicUnlocked === true
-      && fishCatch.reelsAtHook === 0 && fishCatch.tooEarly === 0 && fishCatch.firstCue && fishCatch.afterFirst === 1 && fishCatch.secondCue && fishCatch.thirdCue && fishCatch.reels === 3, JSON.stringify(fishCatch));
+      && fishCatch.reelsAtHook === 0 && fishCatch.tooEarly === 0 && fishCatch.firstCue && fishCatch.cueVisual && fishCatch.afterFirst === 1 && fishCatch.secondCue && fishCatch.thirdCue && fishCatch.reels === 3, JSON.stringify(fishCatch));
   const tugResume = await h.evalv(`(() => { const hk=window.__catForest, life=window.__catForestLife, spot=document.getElementById('cf-fishing-spot'); hk.reset(); hk.setScene('pond'); life.prepareFishBite(); spot.click(); hk.step(3000); life.stepMechanics(); hk.step(600); life.stepMechanics(); return {phase:life.state().fishing.phase,tug:life.state().fishing.tugVisible,reels:life.state().fishing.reels}; })()`);
   check('task 494: a missed tug simply schedules another readable cue', tugResume.phase === 'reeling' && tugResume.tug === true && tugResume.reels === 0, JSON.stringify(tugResume));
 
