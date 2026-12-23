@@ -170,8 +170,9 @@ check('matrix helper uses a guarded placeholder for an empty selection', emptySe
 const extendedJob = jobs && jobs.extended ? jobs.extended.join('\n') : '';
 const extendedGated = /workflow_dispatch|schedule/.test(extendedJob);
 const extendedCatForestPr = /github.event.pull_request.head.ref == 'feature\/cat-forest-quality-rebuild'/.test(extendedJob) && /github.event.pull_request.head.repo.full_name == github.repository/.test(extendedJob);
-check('extended browser matrix is manual/weekly plus the scoped Cat Forest quality PR', extendedGated && extendedCatForestPr,
-  extendedGated && extendedCatForestPr ? 'manual/weekly and same-repository Cat Forest quality PR only' : 'missing the explicit Cat Forest PR scope or manual/weekly gate');
+const extendedCatForestOnly = /node tools\\/play_matrix\\.mjs --page \\/pages\\/cat_forest\\.html/.test(extendedJob);
+check('extended browser matrix is manual/weekly plus the scoped Cat Forest quality PR', extendedGated && extendedCatForestPr && extendedCatForestOnly,
+  extendedGated && extendedCatForestPr && extendedCatForestOnly ? 'manual/weekly and same-repository Cat Forest quality PR only; five viewports on Chromium and WebKit' : 'missing the explicit Cat Forest PR scope, page-only matrix target or manual/weekly gate');
 const visualJob = jobs && jobs.visual ? jobs.visual.join('\n') : '';
 const visualUsesAffectedMatrix = /contains\(needs\.setup\.outputs\.smokes,\s*'cat_forest_smoke\.js'\)/.test(visualJob);
 check('Cat Forest screenshot review is gated by the affected Cat Forest smoke', visualUsesAffectedMatrix,
