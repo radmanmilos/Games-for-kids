@@ -154,8 +154,8 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 ## Task 494 — interaction-level acceptance additions
 
 1. Tap the visible fishing hotspot to cast; confirm rod movement and bobber anticipation. At the bite, tap once to set the hook, then make two more pulls 300–700 ms apart; confirm the three-step reel feedback and exactly one fish. An immediate repeat must be ignored; a pause over 2.2 seconds restarts reel progress without losing the hooked fish.
-2. Miss the bite; confirm no resource is lost and a new cast is available.
-3. Tap the visible wood hotspot with approximately 300–700 ms between swings. Three valid swings should produce exactly one log. Too-fast repeats must not advance the rhythm; a pause longer than 1.65 seconds resets progress without penalty.
+2. Miss the bite; confirm no resource is lost and a new cast is available. After a catch, confirm the fish is visibly represented inside the bucket.
+3. Tap the visible wood hotspot with approximately 300–700 ms between swings. Three valid swings should produce exactly one log in the visible chopped-log pile. Too-fast repeats must not advance the rhythm; a pause longer than 1.65 seconds resets progress without penalty.
 4. Open the home with two met cats; confirm both appear as full-body illustrated sprites. Also verify tabby, black-cat and lion variants render when those cats are met. Advance the deterministic clock and verify their rendered positions change. Tap a cat with furniture present and verify it walks toward the relevant item.
 5. Craft a furniture item with enough wood and no keepsake; verify the item can be crafted and keepsakes remain unchanged. Place, remove and replace furniture; verify persistence.
 6. Verify sound toggle, reduced-motion CSS, all four viewport layouts, offline manifests and runtime/docs byte identity.
