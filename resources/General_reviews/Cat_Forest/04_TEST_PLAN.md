@@ -153,7 +153,7 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 
 ## Task 494 — interaction-level acceptance additions
 
-1. Tap the visible fishing hotspot to cast; confirm rod movement and bobber anticipation. At the bite, tap once to set the hook, then make two more pulls 300–700 ms apart; confirm the three-step reel feedback and exactly one fish. An immediate repeat must be ignored; a pause over 2.2 seconds restarts reel progress without losing the hooked fish.
+1. Tap the visible fishing hotspot to cast; confirm rod movement and bobber anticipation. At the bite, tap once to set the hook, then complete three timed reel pulls 300–700 ms apart; confirm the three-step reel feedback and exactly one fish. An immediate repeat must be ignored; a pause over 2.2 seconds restarts reel progress without losing the hooked fish.
 2. Miss the bite; confirm no resource is lost and a new cast is available. After a catch, confirm the fish is visibly represented inside the bucket.
 3. Tap the visible wood hotspot with approximately 300–700 ms between swings. Three valid swings should produce exactly one log in the visible chopped-log pile. Too-fast repeats must not advance the rhythm; a pause longer than 1.65 seconds resets progress without penalty.
 4. Open the home with two met cats; confirm both appear as full-body illustrated sprites. Also verify tabby, black-cat and lion variants render when those cats are met. Advance the deterministic clock and verify their rendered positions change. Tap a cat with furniture present and verify it walks toward the relevant item.
@@ -166,5 +166,10 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 These automated checks are necessary but do not replace human screenshot review, real tablet interaction or child playtesting.
 
 10. Verify the fishing rod's line visibly reaches the bobber at phone/tablet portrait and landscape sizes; ensure the line remains readable during casting and reeling.
+13. Verify the fishing line is a curved local SVG path that remains connected to the float through cast, bite, reel and catch states; no remote asset is required.
+14. With three discovered cats, verify they are distributed across the room rather than clustered at one edge. With six cats, verify all sprites remain visible, separated and hit-testable at phone/tablet portrait and landscape sizes.
+15. With all six furniture types placed, advance the deterministic clock and verify each cat approaches its assigned item, then performs the appropriate rest, climb, play, watch, curious or cozy idle response before roaming again.
+16. Verify the larger furniture scale and six anchor positions do not clip, cover the exit, obscure the room controls or overlap one another at all four screenshot viewports.
+17. Verify the longer 32-step melody advances after the first gesture, stays local/offline, and stops when sound is muted or the page is hidden.
 11. Verify each wood swing shows the axe overlay, the overlay clears after the impact animation, and reduced-motion mode keeps the cue static without hiding it.
 12. Enter the home with six discovered cats; verify all six local full-body sprites remain separated, inside the room and hit-testable in portrait and landscape. Confirm fewer than six cats do not use the compact crowded layout.
