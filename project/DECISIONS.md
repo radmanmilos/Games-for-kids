@@ -243,3 +243,11 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 - Audio is local synthesized Web Audio using existing shared buses. Music starts only after the first gesture and can be muted; no new runtime dependency or remote media.
 
 - Release packaging for task 493: bump the PWA app version from 4.0.13 to 4.0.14 so the service-worker registration URL changes and installed/offline users receive the new Cat Forest runtime and assets. game/manifest.json is the single source of truth; docs/manifest.json and README release badge are synchronized. (2026-12-22.)
+
+## Cat Forest quality rebuild — implementation decisions (2026-12-23)
+
+- Home furniture uses predictable, visible wood-only recipe costs. Existing garden-decoration recipes retain their separate wood + keepsake requirements; keepsakes are not a random gate for home furnishing.
+- Fishing uses a bite → hook-set → three paced reel pulls → catch loop. Too-fast repeats are ignored; a long pause restarts reel progress without losing a hooked fish. Missing the bite is harmless.
+- Home cats use the matching local full-body cat art at readable scale, with gentle idle/walk/play motion and five orientation-specific furniture anchors. Placed furniture provides the cat activity rather than acting as decoration only.
+- The pond storage visual is a fish bucket with visible catches; woodland storage is a chopped-log pile. Parent reset clears transient reel state and visuals.
+- The extended Chromium/WebKit matrix is enabled for the Cat Forest quality PR and scoped to `/pages/cat_forest.html` across the five project viewports. Screenshot capture is not treated as human visual approval; physical tablet and child playtesting remain separate owner acceptance gates.
