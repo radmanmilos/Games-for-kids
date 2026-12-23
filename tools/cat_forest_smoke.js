@@ -132,12 +132,16 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const fishPhase = await settle(h, 'window.__catForestLife.state().fishing.phase', { until: v => v === 'bite' });
   check('task 493: the fishing rod reaches a visible bite window after casting', fishPhase === 'bite', String(fishPhase));
   const fishCatch = await h.evalv(`(() => {
-    const hk = window.__catForest, life = window.__catForestLife;
-    document.getElementById('cf-fishing-spot').click();
-    return { phase: life.state().fishing.phase, fish: hk.state().fishCount, musicUnlocked: life.state().musicUnlocked };
+    const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-fishing-spot');
+    spot.click(); const reelsAtHook = life.state().fishing.reels;
+    spot.click(); const tooFast = life.state().fishing.reels;
+    hk.step(360); spot.click(); hk.step(360); spot.click();
+    return { phase: life.state().fishing.phase, fish: hk.state().fishCount, musicUnlocked: life.state().musicUnlocked,
+      reelsAtHook, tooFast, reels: life.state().fishing.reels };
   })()`);
-  check('task 493: reeling during the bite window catches and stores exactly one fish',
-    fishCatch.phase === 'caught' && fishCatch.fish === 1 && fishCatch.musicUnlocked === true, JSON.stringify(fishCatch));
+  check('task 494: a bite starts a three-pull reel; paced pulls catch one fish and frantic repeats are ignored',
+    fishCatch.phase === 'caught' && fishCatch.fish === 1 && fishCatch.musicUnlocked === true
+      && fishCatch.reelsAtHook === 1 && fishCatch.tooFast === 1 && fishCatch.reels === 3, JSON.stringify(fishCatch));
 
   await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
