@@ -592,6 +592,18 @@
     }
   }
 
+  function resetFishingUI() {
+    if (!ui.bobber || !ui.reelPips || !ui.rod) return;
+    ui.bobber.className = 'cf-life-fishing-bobber';
+    ui.bobber.setAttribute('data-e', '🫧');
+    ui.reelPips.classList.remove('active');
+    var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
+    for (var i = 0; i < pips.length; i++) pips[i].classList.remove('done');
+    ui.rod.classList.remove('reeling', 'casting');
+    var spot = document.getElementById('cf-fishing-spot');
+    if (spot) { spot.classList.remove('cf-life-bite', 'cf-life-cast'); spot.dataset.e = '🎣'; spot.setAttribute('aria-label', 'Забаци удицу'); }
+  }
+
   function renderReelPips() {
     var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
     for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < fish.reels);
@@ -762,7 +774,7 @@
     hk.reset = function () {
       originalReset();
       life.houseCrafted = []; life.houseItems = []; life.selectedHomeItem = null;
-      life.home = false; life.sound = true; music.unlocked = false; music.step = 0; music.nextAt = 0; itemSeq = 0; fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
+      life.home = false; life.sound = true; music.unlocked = false; music.step = 0; music.nextAt = 0; itemSeq = 0; fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0 }; resetFishingUI();
       wood = { chops: 0, lastAt: 0, swingUntil: 0 }; catMoods = {}; catCycles = {};
       try { localStorage.removeItem(KEY); } catch (e) {}
       if (ui.home) ui.home.hidden = true;
@@ -854,6 +866,7 @@
         itemSeq = 0;
         music.unlocked = false; music.step = 0; music.nextAt = 0;
         fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0 };
+        resetFishingUI();
         wood = { chops: 0, lastAt: 0, swingUntil: 0 };
         catMoods = {}; catCycles = {};
         try { localStorage.removeItem(KEY); } catch (e) {}
