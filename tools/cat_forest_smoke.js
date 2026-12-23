@@ -130,9 +130,9 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-fishing-spot').click(); hk.step(3000); return true;
   })()`);
   const fishPhase = await settle(h, 'window.__catForestLife.state().fishing.phase', { until: v => v === 'bite' });
-  const rodLine = await h.evalv(`(() => { const rod = document.getElementById('cf-life-rod'); const line = getComputedStyle(rod, '::after'); return { width: parseFloat(line.width), visible: line.content !== 'none' && line.content !== 'normal', vector: !!(rod.querySelector('svg') && rod.querySelectorAll('svg path').length >= 3) }; })()`);
+  const rodLine = await h.evalv(`(() => { const rod = document.getElementById('cf-life-rod'); const line = getComputedStyle(rod, '::after'); const match=(line.transform||'').match(/matrix\\(([^)]+)\\)/); const parts=match?match[1].split(',').map(Number):[]; const lineAngle=parts.length>=2?Math.round(Math.atan2(parts[1],parts[0])*180/Math.PI):0; const bobber=document.getElementById('cf-life-bobber'); const svg=bobber&&bobber.querySelector('svg'); return { width: parseFloat(line.width), visible: line.content !== 'none' && line.content !== 'normal', vector: !!(rod.querySelector('svg') && rod.querySelectorAll('svg path').length >= 3), bobberSvgPaths:svg?svg.querySelectorAll('path').length:0, bobberHasRed:!!(svg&&svg.querySelector('path[fill=\\"#e56b5d\\"]')), lineAngle }; })()`);
   check('task 493: the fishing rod reaches a visible bite window after casting', fishPhase === 'bite', String(fishPhase));
-  check('task 494: custom vector rod and fishing line visibly connect to the bobber', rodLine.visible === true && rodLine.width >= 90 && rodLine.vector === true, JSON.stringify(rodLine));
+  check('task 494: angled fishing line meets a proper red-white float', rodLine.visible === true && rodLine.width >= 90 && rodLine.vector === true && rodLine.bobberSvgPaths >= 2 && rodLine.bobberHasRed && rodLine.lineAngle >= 24 && rodLine.lineAngle <= 30, JSON.stringify(rodLine));
   const fishCatch = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-fishing-spot');
     spot.click(); const reelsAtHook = life.state().fishing.reels;
@@ -197,14 +197,24 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const hk = window.__catForest, life = window.__catForestLife;
     hk.setMet(['maca', 'mica', 'puhko', 'senka', 'kralj', 'cveta']);
     life.enterHome();
-    const cats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat').length;
+    const catNodes = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')];
+    const cats = catNodes.length;
     const paintedCats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat img.art').length;
-    const crowded = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].some(x => x.classList.contains('crowded'));
+    const crowded = catNodes.some(x => x.classList.contains('crowded'));
     const before = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => x.style.left + '|' + x.style.top);
     hk.step(2400); life.stepHomeCats();
     const after = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => x.style.left + '|' + x.style.top);
     const roaming = life.state().homeCats;
-    const roamingOnFloor = roaming.every(x => x.targetY >= 70 && x.targetY <= 90);
+    const rects = catNodes.map(el => el.getBoundingClientRect());
+    const visibleCats = rects.filter(r => r.width > 0 && r.height > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight).length;
+    let overlapPairs = 0;
+    for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+      const w = Math.max(0, Math.min(rects[i].right, rects[j].right) - Math.max(rects[i].left, rects[j].left));
+      const h = Math.max(0, Math.min(rects[i].bottom, rects[j].bottom) - Math.max(rects[i].top, rects[j].top));
+      if (w * h > Math.min(rects[i].width * rects[i].height, rects[j].width * rects[j].height) * .08) overlapPairs++;
+    }
+    const uniqueTargets = new Set(roaming.map(x => Math.round(x.targetX) + ':' + Math.round(x.targetY))).size;
+    const roamingOnFloor = roaming.every(x => x.targetY >= 80 && x.targetY <= 90);
     const moved = after.some((position, index) => position !== before[index]);
     life.exitHome();
     hk.setMet(['puhko', 'senka', 'kralj']); life.enterHome();
@@ -233,7 +243,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-life-audio').click(); const muted = life.state().sound;
     document.getElementById('cf-life-audio').click(); const soundAfter = life.state().sound;
     life.exitHome();
-    return { open: state.homeOpen, cats, paintedCats, crowded, artCoverage, roaming, roamingOnFloor, moved, crafted, unavailableDisabled, recipeCost,
+    return { open: state.homeOpen, cats, paintedCats, crowded, artCoverage, roaming, roamingOnFloor, visibleCats, overlapPairs, uniqueTargets, moved, crafted, unavailableDisabled, recipeCost,
       placed: state.houseItems.some(x => x.id === 'home-bed' && x.anchor === 0), stored: state.houseCrafted.length,
       items: state.houseItems, wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved,
       catResponded: !!cat && catBefore !== catAfter, catTargetY, returned, soundBefore, muted, soundAfter };
@@ -244,7 +254,8 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('task 494: home cats visibly roam and respond to placed furniture',
     homeResult.open === true && homeResult.cats === 6 && homeResult.paintedCats === 6 && homeResult.crowded === true
       && homeResult.roaming.length === 6 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY))
-      && homeResult.roamingOnFloor === true && homeResult.catTargetY >= 70 && homeResult.catTargetY <= 90
+      && homeResult.roamingOnFloor === true && homeResult.visibleCats === 6 && homeResult.overlapPairs === 0 && homeResult.uniqueTargets === 6
+      && homeResult.catTargetY >= 80 && homeResult.catTargetY <= 90
       && homeResult.artCoverage === 3 && homeResult.moved === true && homeResult.placed === true && homeResult.catResponded === true
       && homeResult.stored === 0 && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
       && homeResult.saved && homeResult.returned === 1, JSON.stringify(homeResult));
