@@ -194,7 +194,7 @@ The owner approved these changes to make Cat Forest feel like a beautiful, playf
 
 The first owner play-test reported a major disappointment. The task-493 implementation was therefore not treated as a successful product outcome merely because its automated checks passed. Task 494 corrects the shallow interaction design and the mismatch between documented and actual player experience.
 
-- Fishing: the bite cue is given a more generous 2.45-second response window and clearer cast/bite anticipation. Verification must use the real screen hotspot, not only internal test hooks.
+- Fishing: after the bobber bite, the first tap sets the hook and starts a three-pull reel. Two more paced pulls (at least 240 ms apart, with a forgiving 2.2-second pause reset) land the fish; frantic repeats are ignored. The rod, bobber and three progress pips show the sequence. Missing the bite is harmless. Verification must use the real screen hotspot, not only internal test hooks.
 - Wood: three chops form a paced rhythm; a too-fast repeat is ignored gently and an abandoned sequence resets without penalty. The player receives visible swing progress.
 - Home: cats move between room positions and toward placed furniture, with idle/breathing and playful feedback. Portrait and landscape furniture anchors are authored separately.
 - Crafting: all six furniture recipes use transparent wood-only costs. Random keepsake availability no longer blocks the child's choice; keepsakes remain part of the original forest decoration system and are not consumed by home recipes.
