@@ -27,12 +27,12 @@
   var rafId = 0;
 
   var HOME_RECIPES = [
-    { id: 'home-bed', emoji: '🛏️', name: 'Мекани кревет', wood: 2, gift: '🌷', use: 'rest' },
-    { id: 'home-tree', emoji: '🌳', name: 'Мачје дрво', wood: 3, gift: '🍀', use: 'climb' },
-    { id: 'home-toys', emoji: '🧶', name: 'Корпа играчака', wood: 1, gift: '🦋', use: 'play' },
-    { id: 'home-window', emoji: '🪟', name: 'Прозорска клупица', wood: 2, gift: '🌸', use: 'watch' },
-    { id: 'home-shelf', emoji: '📚', name: 'Полица успомена', wood: 2, gift: '🍄', use: 'display' },
-    { id: 'home-lamp', emoji: '🪔', name: 'Топла лампа', wood: 1, gift: '🌸', use: 'glow' }
+    { id: 'home-bed', emoji: '🛏️', name: 'Мекани кревет', wood: 2, use: 'rest' },
+    { id: 'home-tree', emoji: '🌳', name: 'Мачје дрво', wood: 3, use: 'climb' },
+    { id: 'home-toys', emoji: '🧶', name: 'Корпа играчака', wood: 1, use: 'play' },
+    { id: 'home-window', emoji: '🪟', name: 'Прозорска клупица', wood: 2, use: 'watch' },
+    { id: 'home-shelf', emoji: '📚', name: 'Полица успомена', wood: 2, use: 'display' },
+    { id: 'home-lamp', emoji: '🪔', name: 'Топла лампа', wood: 1, use: 'glow' }
   ];
   var HOME_ANCHORS = [
     { x: 26, y: 76 }, { x: 50, y: 80 }, { x: 75, y: 76 },
@@ -145,6 +145,8 @@
       '#cf-life-rod{position:absolute;left:12%;top:49%;z-index:8;pointer-events:none;transform:rotate(-18deg);font-size:clamp(52px,9vmin,78px);filter:drop-shadow(0 5px 3px rgba(50,58,54,.2));display:none}',
       '#cf-life-rod:before{content:"🎣"}',
       '#app[data-scene="pond"] #cf-life-rod{display:block}',
+      '#cf-life-rod.casting{animation:cf-life-rod-cast .58s cubic-bezier(.2,.7,.2,1)}',
+      '@keyframes cf-life-rod-cast{0%{transform:rotate(-18deg) translateY(0)}42%{transform:rotate(12deg) translateY(-12px)}100%{transform:rotate(-18deg) translateY(0)}}',
       '#cf-life-bobber{left:50%;top:58%;font-size:clamp(28px,5.5vmin,46px)}',
       '#cf-life-bobber:after{content:"";position:absolute;left:50%;bottom:72%;height:clamp(36px,7vmin,64px);border-left:2px solid rgba(74,83,78,.58);transform:rotate(8deg);transform-origin:bottom}',
       '#cf-life-home{position:absolute;inset:0;z-index:24;overflow:hidden;background:#ead8bd}',
@@ -498,10 +500,12 @@
     ui.recipes.innerHTML = '';
     HOME_RECIPES.forEach(function (recipe) {
       var card = document.createElement('button');
+      var available = canCraft(recipe);
       card.type = 'button';
-      card.className = 'cf-life-recipe' + (canCraft(recipe) ? '' : ' unavailable');
-      card.setAttribute('aria-label', 'Направи: ' + recipe.name);
-      card.setAttribute('aria-disabled', canCraft(recipe) ? 'false' : 'true');
+      card.disabled = !available;
+      card.className = 'cf-life-recipe' + (available ? '' : ' unavailable');
+      card.setAttribute('aria-label', 'Направи: ' + recipe.name + '. Потребно дрва: ' + recipe.wood);
+      card.setAttribute('aria-disabled', available ? 'false' : 'true');
       var icon = document.createElement('span');
       icon.className = 'cf-life-recipe-icon';
       icon.textContent = recipe.emoji;
@@ -515,9 +519,6 @@
         log.textContent = '🪵';
         cost.appendChild(log);
       }
-      var gift = document.createElement('span');
-      gift.textContent = recipe.gift;
-      cost.appendChild(gift);
       card.appendChild(icon); card.appendChild(name); card.appendChild(cost);
       card.addEventListener('click', function () { craftHomeItem(recipe); });
       ui.recipes.appendChild(card);
@@ -570,6 +571,9 @@
     ui.bobber.setAttribute('data-e', '🫧');
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.add('cf-life-cast');
+    ui.rod.classList.remove('casting');
+    void ui.rod.offsetWidth;
+    ui.rod.classList.add('casting');
     spot.classList.remove('cf-life-bite');
     spot.dataset.e = '🎣';
     spot.setAttribute('aria-label', 'Чекај да риба загризе');
@@ -716,7 +720,7 @@
       if (target) sfx('tap');
     }, true);
     window.addEventListener('resize', function () {
-      if (life.home) setSceneArtForHome();
+      if (life.home) { setSceneArtForHome(); renderHome(); }
     });
     renderHomeCrafted();
     renderHomeRecipes();
