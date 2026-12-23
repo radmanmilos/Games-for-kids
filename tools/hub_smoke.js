@@ -516,7 +516,7 @@ const ALL_LIVE_ROUTES = allHubRoutes().filter(r => !RETIRED_ROUTES.some(d => d.r
   // parked dimmed by its reduce override; CF-12 card step 2, task 273).
   // Set equality is non-vacuous both ways: an unjustified `infinite` (even a dead
   // one hidden in a hidden section) OR a deleted justified loop turns this red.
-  const V21_ALLOWED = ['animalIdle', 'cf-drop', 'cf-life-bite', 'cf-life-bobber-reel', 'cf-life-cat-idle', 'cf-life-float', 'cf-life-reel', 'cf-life-rod-reel', 'i3d-hint-pulse', 'introBob', 'introDraw', 'softLight', 'superPulse', 'superRing'].sort().join(',');
+  const V21_ALLOWED = ['animalIdle', 'cf-drop', 'cf-life-bite', 'cf-life-bobber-reel', 'cf-life-cat-idle', 'cf-life-fish-tug', 'cf-life-float', 'cf-life-reel', 'cf-life-rod-reel', 'i3d-hint-pulse', 'introBob', 'introDraw', 'softLight', 'superPulse', 'superRing'].sort().join(',');
   const V21_KEYWORDS = new Set(['infinite','none','alternate','alternate-reverse','reverse',
     'forwards','backwards','both','running','paused','normal','ease','linear','ease-in',
     'ease-out','ease-in-out','step-start','step-end']);
