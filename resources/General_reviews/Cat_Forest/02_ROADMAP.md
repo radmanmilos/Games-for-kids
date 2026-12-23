@@ -82,7 +82,7 @@ This owner-approved follow-on is a new milestone beyond the original CF-00…CF-
 | Fishing | Rod, bobber, bite cue, timing window, reel/catch feedback | A correctly timed catch adds exactly one fish; an early/late tap loses nothing; timing is deterministic in smoke |
 | Wood | Cartoon axe, three-swing chopping sequence, visible log pile | Three swings add exactly one wood; no pressure/fail path |
 | Home | Enterable interior, portrait/landscape art, met cats, furniture anchors | Home opens/closes; only met cats appear; state persists |
-| Furniture | Six useful recipes, reversible storage/placement, cat responses | Correct wood/keepsake costs; placed items remain after reload; replace/remove returns items |
+| Furniture | Six useful home recipes, reversible storage/placement, cat responses | Visible wood-only home costs; placed items remain after reload; replace/remove returns items. Original garden-decor recipes retain their separate wood/keepsake costs. |
 | Audio | Activity-specific synthesized SFX, calm music, mute toggle | First-gesture unlock, all audio muted when toggled off, no audio/network dependency |
 | Quality | Six visual states, smoke, four-viewport screenshot review, offline and release checks | CI green; docs mirror and offline hashes valid; screenshots reviewed |
 
