@@ -538,6 +538,21 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       homeCatLayout.count===6 && homeCatLayout.inside===6 && homeCatLayout.overlaps===0 && homeCatLayout.hit===6,
       JSON.stringify(homeCatLayout));
 
+    const homeRecipeLayout = await hv.evalv(`(() => {
+      const hk=window.__catForest, life=window.__catForestLife;
+      hk.reset(); hk.setScene('workshop'); hk.setResources(0,6,[]); life.showHomeCrafting();
+      const panel=document.getElementById('cf-life-home-recipes');
+      const cards=panel?[...panel.querySelectorAll('.cf-life-recipe')]:[];
+      const p=panel&&panel.getBoundingClientRect(), rects=cards.map(n=>n.getBoundingClientRect());
+      const inside=!!p&&p.left>=0&&p.top>=0&&p.right<=innerWidth&&p.bottom<=innerHeight;
+      const visible=!!p&&rects.filter(r=>r.left>=p.left-1&&r.top>=p.top-1&&r.right<=p.right+1&&r.bottom<=p.bottom+1).length;
+      const scrollFits=!!panel&&panel.scrollHeight<=panel.clientHeight+1;
+      return {count:cards.length,inside,visible,scrollFits,clientHeight:panel&&panel.clientHeight,scrollHeight:panel&&panel.scrollHeight};
+    })()`);
+    check(`${vp.name}: all six home-furniture recipes fit without clipping or internal scrolling`,
+      homeRecipeLayout.count===6 && homeRecipeLayout.inside && homeRecipeLayout.visible===6 && homeRecipeLayout.scrollFits,
+      JSON.stringify(homeRecipeLayout));
+
     await hv.close();
   }
 
