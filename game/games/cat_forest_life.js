@@ -174,7 +174,7 @@
       '#cf-life-home-items{pointer-events:none;z-index:3}',
       '#cf-life-home-cats{z-index:4}',
       '#cf-life-home-anchors{z-index:5}',
-      '.cf-life-home-item{position:absolute;display:block;transform:translate(-50%,-50%);width:clamp(70px,8vw,104px);height:clamp(52px,6vw,76px);filter:drop-shadow(0 5px 4px rgba(67,47,35,.2))}',
+      '.cf-life-home-item{position:absolute;display:block;transform:translate(-50%,-50%);width:clamp(70px,8vw,104px);height:clamp(48px,5.5vw,68px);filter:drop-shadow(0 5px 4px rgba(67,47,35,.2))}',
       '.cf-life-home-item svg{width:100%;height:100%;overflow:visible}',
       '.cf-life-home-anchor{position:absolute;transform:translate(-50%,-50%);width:clamp(62px,8vmin,88px);height:clamp(62px,8vmin,88px);border:3px dashed rgba(115,137,96,.68);border-radius:22px;background:rgba(255,249,230,.2);font-size:clamp(24px,4vmin,38px);opacity:.0}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.9;background:rgba(255,249,230,.7)}',
@@ -245,11 +245,11 @@
       '.cf-life-chop-pip{width:clamp(25px,3.2vmin,38px);height:clamp(13px,1.7vmin,19px);transition:transform .14s ease,background .14s ease}',
       '.cf-life-chop-pip.done{transform:scale(1.12);background:#e8bf78}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.96;border-color:#678b63;box-shadow:0 0 0 5px rgba(231,239,208,.48)}',
-      '.cf-life-home-item{width:clamp(70px,8vw,104px);height:clamp(52px,6vw,76px)}',
+      '.cf-life-home-item{width:clamp(70px,8vw,104px);height:clamp(48px,5.5vw,68px)}',
       '.cf-life-home-cat{background:transparent;border:0;border-radius:0;width:clamp(90px,12vmin,132px);height:clamp(90px,12vmin,132px);font-size:clamp(64px,9vmin,88px);filter:drop-shadow(0 7px 5px rgba(72,53,40,.2));display:grid;place-items:center}',
       '.cf-life-home-cat .art{width:100%;height:100%;display:block;object-fit:contain}',
       '.cf-life-home-cat.crowded{width:clamp(64px,7vw,86px);height:clamp(64px,7vw,86px)}',
-      '@media(orientation:portrait){.cf-life-home-item{width:clamp(58px,15vw,104px);height:clamp(44px,9vw,72px)}.cf-life-home-cat.crowded{width:clamp(48px,12vw,76px);height:clamp(48px,12vw,76px)}}',
+      '@media(orientation:portrait){.cf-life-home-item{width:clamp(58px,15vw,104px);height:clamp(40px,7vw,64px)}.cf-life-home-cat.crowded{width:clamp(48px,12vw,76px);height:clamp(48px,12vw,76px)}}',
       '.cf-life-home-cat-acc{position:absolute;right:-.08em;top:-.12em;font-size:.48em;line-height:1;filter:drop-shadow(0 2px 2px rgba(72,53,40,.2))}',
       '#cf-life-home-tray{max-width:min(46vw,420px);min-height:70px;align-items:center}',
       '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
@@ -434,7 +434,7 @@
     var known = (hk.state().met || []).slice(0, 6);
     var positions = window.innerHeight > window.innerWidth
       ? [{ x: 10, y: 86 }, { x: 26, y: 88 }, { x: 42, y: 86 }, { x: 58, y: 88 }, { x: 74, y: 86 }, { x: 90, y: 88 }]
-      : [{ x: 10, y: 82 }, { x: 26, y: 84 }, { x: 42, y: 82 }, { x: 58, y: 84 }, { x: 74, y: 82 }, { x: 90, y: 84 }];
+      : [{ x: 10, y: 80 }, { x: 26, y: 82 }, { x: 42, y: 80 }, { x: 58, y: 82 }, { x: 74, y: 80 }, { x: 90, y: 82 }];
     homeCatMotion = {};
     for (var i = 0; i < known.length; i++) {
       var cat = hk.data.cats.filter(function (x) { return x.id === known[i]; })[0]; if (!cat) continue;
@@ -472,7 +472,7 @@
       var anchors = homeAnchors(), placed = life.houseItems.length ? life.houseItems[(motion.index + Math.floor(clock / 2400)) % life.houseItems.length] : null;
       if (placed && anchors[placed.anchor]) { motion.targetX = Math.min(92, Math.max(8, anchors[placed.anchor].x + (motion.index % 2 ? -4 : 4))); motion.targetY = Math.max(78, anchors[placed.anchor].y - 8); }
       else { var portrait = window.innerHeight > window.innerWidth;
-        var roam = portrait ? [{x:10,y:86},{x:26,y:88},{x:42,y:86},{x:58,y:88},{x:74,y:86},{x:90,y:88}] : [{x:10,y:82},{x:26,y:84},{x:42,y:82},{x:58,y:84},{x:74,y:82},{x:90,y:84}];
+        var roam = portrait ? [{x:10,y:86},{x:26,y:88},{x:42,y:86},{x:58,y:88},{x:74,y:86},{x:90,y:88}] : [{x:10,y:80},{x:26,y:82},{x:42,y:80},{x:58,y:82},{x:74,y:80},{x:90,y:82}];
         var point = roam[(motion.index + Math.floor(clock / 6000)) % roam.length]; motion.targetX = point.x; motion.targetY = point.y; }
       node.classList.add('walking'); node.style.left = motion.targetX + '%'; node.style.top = motion.targetY + '%'; motion.walkUntil = clock + 1150; motion.nextAt = clock + 2100 + motion.index * 320;
     }
