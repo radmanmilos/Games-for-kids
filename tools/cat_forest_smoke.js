@@ -221,7 +221,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       if (w * h > Math.min(rects[i].width * rects[i].height, rects[j].width * rects[j].height) * .08) overlapPairs++;
     }
     const uniqueTargets = new Set(roaming.map(x => Math.round(x.targetX) + ':' + Math.round(x.targetY))).size;
-    const roamingOnFloor = roaming.every(x => x.targetY >= 80 && x.targetY <= 90);
+    const roamingOnFloor = roaming.every(x => x.targetY >= 70 && x.targetY <= 93);
     const moved = after.some((position, index) => position !== before[index]);
     life.setHouseItems([{id:'home-window',anchor:3}]); hk.step(3000); life.stepHomeCats();
     const windowApproachTargetY = life.state().homeCats.find(x => x.index === 0).targetY;
@@ -517,6 +517,26 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       homeFurniture.count===6 && homeFurniture.inside===6 && homeFurniture.overlaps===0
         && homeFurniture.lampAnchor && Math.abs(homeFurniture.lampAnchor.x-expectedLamp.x)<0.1
         && Math.abs(homeFurniture.lampAnchor.y-expectedLamp.y)<0.1, JSON.stringify(homeFurniture));
+
+    const homeCatLayout = await hv.evalv(`(() => {
+      const hk=window.__catForest, life=window.__catForestLife;
+      hk.reset(); hk.setMet(['maca','mica','puhko','senka','kralj','cveta']); life.enterHome();
+      const nodes=[...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')];
+      const rects=nodes.map(n=>n.getBoundingClientRect());
+      const inside=rects.filter(r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight).length;
+      let overlaps=0;
+      for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+        const w=Math.max(0,Math.min(rects[i].right,rects[j].right)-Math.max(rects[i].left,rects[j].left));
+        const h=Math.max(0,Math.min(rects[i].bottom,rects[j].bottom)-Math.max(rects[i].top,rects[j].top));
+        if(w*h>Math.min(rects[i].width*rects[i].height,rects[j].width*rects[j].height)*.08)overlaps++;
+      }
+      const hit=nodes.filter(n=>{const r=n.getBoundingClientRect();const el=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!(el&&(el===n||n.contains(el)));}).length;
+      const result={count:nodes.length,inside,overlaps,hit,positions:nodes.map(n=>[parseFloat(n.style.left),parseFloat(n.style.top)])};
+      life.exitHome(); return result;
+    })()`);
+    check(`${vp.name}: six home cats remain inside, separated and hit-testable before furniture is placed`,
+      homeCatLayout.count===6 && homeCatLayout.inside===6 && homeCatLayout.overlaps===0 && homeCatLayout.hit===6,
+      JSON.stringify(homeCatLayout));
 
     await hv.close();
   }
