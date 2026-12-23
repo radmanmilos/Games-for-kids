@@ -251,7 +251,7 @@
       '.cf-life-home-cat.crowded{width:clamp(64px,7vw,86px);height:clamp(64px,7vw,86px)}',
       '@media(orientation:portrait){.cf-life-home-item{width:clamp(58px,15vw,104px);height:clamp(44px,9vw,72px)}.cf-life-home-cat.crowded{width:clamp(48px,12vw,76px);height:clamp(48px,12vw,76px)}}',
       '.cf-life-home-cat-acc{position:absolute;right:-.08em;top:-.12em;font-size:.48em;line-height:1;filter:drop-shadow(0 2px 2px rgba(72,53,40,.2))}',
-      '#cf-life-home-tray{max-width:min(88vw,760px);min-height:70px;align-items:center}',
+      '#cf-life-home-tray{max-width:min(46vw,420px);min-height:70px;align-items:center}',
       '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
       '.cf-life-recipe.unavailable{opacity:.66;filter:saturate(.72)}',
       '@media(orientation:portrait){#cf-life-home-tray{max-width:46vw;top:max(12px,env(safe-area-inset-top))}}',
