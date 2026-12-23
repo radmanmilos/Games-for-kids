@@ -171,5 +171,6 @@ These automated checks are necessary but do not replace human screenshot review,
 15. With all six furniture types placed, advance the deterministic clock and verify each cat approaches its assigned item, then performs the appropriate rest, climb, play, watch, curious or cozy idle response before roaming again.
 16. Verify the larger furniture scale and six anchor positions do not clip, cover the exit, obscure the room controls or overlap one another at all four screenshot viewports.
 17. Verify the longer 32-step melody advances after the first gesture, stays local/offline, and stops when sound is muted or the page is hidden.
+18. With six discovered cats and no furniture, verify portrait uses a staggered two-row floor layout and landscape uses a spaced row; all six cat targets must remain inside the room, separated and hit-testable at 320×568, 390×844, 844×390, 1024×800 and 1280×800. Verify idle roaming visibly moves without leaving the floor band.
 11. Verify each wood swing shows the axe overlay, the overlay clears after the impact animation, and reduced-motion mode keeps the cue static without hiding it.
 12. Enter the home with six discovered cats; verify all six local full-body sprites remain separated, inside the room and hit-testable in portrait and landscape. Confirm fewer than six cats do not use the compact crowded layout.
