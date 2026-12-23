@@ -18,7 +18,7 @@
     selectedHomeItem: null,
     sound: true
   };
-  var fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
+  var fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0 };
   var wood = { chops: 0, lastAt: 0, swingUntil: 0 };
   var music = { unlocked: false, nextAt: 0, step: 0 };
   var catMoods = {};
@@ -118,6 +118,7 @@
     if (kind === 'cast') { sweep(520, 920, 0.32, 0.11); playTone('sfx', 740, 0.12, 'sine', 0.08, 0.12); }
     else if (kind === 'bite') { playTone('sfx', 880, 0.12, 'triangle', 0.13); playTone('sfx', 1174, 0.16, 'sine', 0.11, 0.1); }
     else if (kind === 'catch') { [587, 740, 880, 1174].forEach(function (n, i) { playTone('sfx', n, 0.22, 'sine', 0.15, i * 0.09); }); }
+    else if (kind === 'reel') { playTone('sfx', 330 + fish.reels * 55, 0.08, 'triangle', 0.08); }
     else if (kind === 'chop') { playTone('sfx', 155, 0.09, 'triangle', 0.18); playTone('sfx', 310, 0.07, 'sine', 0.08, 0.04); }
     else if (kind === 'wood') { [330, 440, 587].forEach(function (n, i) { playTone('sfx', n, 0.16, 'triangle', 0.12, i * 0.08); }); }
     else if (kind === 'craft') { [523, 659, 784].forEach(function (n, i) { playTone('sfx', n, 0.2, 'sine', 0.13, i * 0.1); }); }
@@ -142,6 +143,14 @@
       '#cf-life-audio{position:absolute;top:clamp(12px,2.6vmin,28px);right:clamp(150px,22vmin,210px);z-index:22;width:clamp(52px,7vmin,66px);height:clamp(52px,7vmin,66px);border:2px solid rgba(111,91,68,.22);border-radius:50%;background:rgba(255,249,235,.94);box-shadow:0 4px 0 rgba(105,85,61,.16);font-size:clamp(25px,4vmin,36px);cursor:pointer}',
       '#cf-life-audio:before{content:attr(data-e)}',
       '#cf-life-bobber:before{content:attr(data-e)}',
+      '#cf-life-reel-pips{position:absolute;left:50%;top:calc(58% + clamp(38px,7vmin,58px));z-index:9;transform:translateX(-50%);display:none;gap:9px;padding:8px 12px;border-radius:22px;background:rgba(255,249,230,.88);box-shadow:0 3px 12px rgba(48,61,57,.16);pointer-events:none}',
+      '#cf-life-reel-pips.active{display:flex}',
+      '.cf-life-reel-pip{width:clamp(18px,2.5vmin,28px);height:clamp(18px,2.5vmin,28px);border:2px solid #a47b54;border-radius:50%;background:#ead8b8;box-shadow:inset 0 2px rgba(255,255,255,.5)}',
+      '.cf-life-reel-pip.done{background:#8cae78;border-color:#6e9564;box-shadow:0 0 10px rgba(149,196,123,.5)}',
+      '#cf-life-bobber.reeling{opacity:1;animation:cf-life-bobber-reel .32s ease-in-out infinite alternate}',
+      '@keyframes cf-life-bobber-reel{to{transform:translate(-50%,-78%) rotate(9deg) scale(1.12)}}',
+      '#cf-life-rod.reeling{animation:cf-life-rod-reel .34s ease-in-out infinite alternate}',
+      '@keyframes cf-life-rod-reel{to{transform:rotate(-9deg) translateY(-7px)}}',
       '#cf-life-rod{position:absolute;left:12%;top:49%;z-index:8;pointer-events:none;transform:rotate(-18deg);font-size:clamp(52px,9vmin,78px);filter:drop-shadow(0 5px 3px rgba(50,58,54,.2));display:none}',
       '#cf-life-rod:before{content:"🎣"}',
       '#app[data-scene="pond"] #cf-life-rod{display:block}',
@@ -256,6 +265,12 @@
     bobber.setAttribute('data-e', '🫧');
     stage.appendChild(bobber);
 
+    var reelPips = document.createElement('div');
+    reelPips.id = 'cf-life-reel-pips';
+    reelPips.setAttribute('aria-hidden', 'true');
+    for (var r = 0; r < 3; r++) { var reelPip = document.createElement('span'); reelPip.className = 'cf-life-reel-pip'; reelPips.appendChild(reelPip); }
+    stage.appendChild(reelPips);
+
     var pips = document.createElement('div');
     pips.id = 'cf-life-chop-pips';
     pips.setAttribute('aria-hidden', 'true');
@@ -293,6 +308,7 @@
     ui.door = door;
     ui.audio = audio;
     ui.bobber = bobber;
+    ui.reelPips = reelPips;
     ui.rod = rod;
     ui.pips = pips;
     ui.toggle = toggle;
@@ -562,8 +578,43 @@
     }
   }
 
+  function renderReelPips() {
+    var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
+    for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < fish.reels);
+    ui.reelPips.classList.toggle('active', fish.phase === 'reeling');
+  }
+
+  function startReeling() {
+    fish.phase = 'reeling';
+    fish.reels = 1;
+    fish.lastReelAt = now();
+    ui.bobber.className = 'cf-life-fishing-bobber reeling';
+    ui.bobber.setAttribute('data-e', '🐟');
+    ui.rod.classList.add('reeling');
+    var spot = document.getElementById('cf-fishing-spot');
+    spot.classList.remove('cf-life-bite');
+    spot.classList.add('cf-life-cast');
+    spot.dataset.e = '🎣';
+    spot.setAttribute('aria-label', 'Навијај ролну — још два пута');
+    renderReelPips();
+    sfx('reel');
+  }
+
+  function reelFish() {
+    var clock = now(), elapsed = clock - fish.lastReelAt;
+    if (elapsed < 240) return;
+    fish.reels = elapsed > 1550 ? 1 : fish.reels + 1;
+    fish.lastReelAt = clock;
+    renderReelPips();
+    if (fish.reels >= 3) { catchFish(); return; }
+    document.getElementById('cf-fishing-spot').setAttribute('aria-label', 'Навијај ролну — још ' + (3 - fish.reels) + ' пута');
+    sfx('reel');
+  }
+
   function startFishing() {
     if (fish.phase !== 'ready') return;
+    fish.reels = 0; fish.lastReelAt = 0; renderReelPips();
+    ui.rod.classList.remove('reeling');
     fish.phase = 'waiting';
     fish.cycle++;
     fish.biteAt = now() + 2100 + (fish.cycle % 3) * 420;
@@ -585,6 +636,9 @@
     if (s.fishCount < 24) hk.setResources(s.fishCount + 1, s.woodCount, s.keepsakes);
     fish.phase = 'caught';
     fish.resetAt = now() + 800;
+    fish.reels = 3;
+    ui.reelPips.classList.remove('active');
+    ui.rod.classList.remove('reeling');
     ui.bobber.className = 'cf-life-fishing-bobber';
     ui.bobber.setAttribute('data-e', '🐟');
     var spot = document.getElementById('cf-fishing-spot');
@@ -602,7 +656,9 @@
     if (fish.phase === 'ready') {
       startFishing();
     } else if (fish.phase === 'bite' && clock <= fish.biteUntil) {
-      catchFish();
+      startReeling();
+    } else if (fish.phase === 'reeling') {
+      reelFish();
     } else if (fish.phase === 'waiting') {
       playTone('sfx', 420, 0.07, 'sine', 0.05);
     }
@@ -636,11 +692,17 @@
     } else if (fish.phase === 'bite' && clock > fish.biteUntil) {
       fish.phase = 'ready';
       ui.bobber.className = 'cf-life-fishing-bobber';
+      ui.rod.classList.remove('reeling');
+      ui.reelPips.classList.remove('active');
+      fish.reels = 0; fish.lastReelAt = 0;
       spot.classList.remove('cf-life-bite', 'cf-life-cast');
       spot.dataset.e = '🎣';
       spot.setAttribute('aria-label', 'Забаци удицу');
     } else if (fish.phase === 'caught' && clock >= fish.resetAt) {
       fish.phase = 'ready';
+      ui.rod.classList.remove('reeling');
+      ui.reelPips.classList.remove('active');
+      fish.reels = 0; fish.lastReelAt = 0;
       spot.classList.remove('cf-life-bite', 'cf-life-cast');
       spot.dataset.e = '🎣';
       spot.setAttribute('aria-label', 'Забаци удицу');
@@ -728,7 +790,7 @@
     window.__catForestLife = {
       state: function () {
         return {
-          fishing: { phase: fish.phase, biteAt: fish.biteAt, biteUntil: fish.biteUntil },
+          fishing: { phase: fish.phase, biteAt: fish.biteAt, biteUntil: fish.biteUntil, reels: fish.reels },
           woodChops: wood.chops,
           woodLastAt: wood.lastAt,
           homeCats: Object.keys(homeCatMotion).map(function (id) { return { id: id, targetX: homeCatMotion[id].targetX, targetY: homeCatMotion[id].targetY, index: homeCatMotion[id].index }; }),
@@ -753,7 +815,7 @@
       place: placeHomeItem,
       remove: removeHomeItem,
       prepareFishBite: function () {
-        fish.phase = 'bite'; fish.biteUntil = now() + 2000;
+        fish.phase = 'bite'; fish.biteUntil = now() + 3500; fish.reels = 0; fish.lastReelAt = 0;
         ui.bobber.className = 'cf-life-fishing-bobber bite'; ui.bobber.setAttribute('data-e', '🐟');
         var spot = document.getElementById('cf-fishing-spot');
         spot.classList.add('cf-life-bite'); spot.dataset.e = '🐟';
@@ -777,7 +839,7 @@
         life = { houseCrafted: [], houseItems: [], selectedHomeItem: null, sound: true, home: false };
         itemSeq = 0;
         music.unlocked = false; music.step = 0; music.nextAt = 0;
-        fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0 };
+        fish = { phase: 'ready', biteAt: 0, biteUntil: 0, resetAt: 0, cycle: 0, reels: 0, lastReelAt: 0 };
         wood = { chops: 0, lastAt: 0, swingUntil: 0 };
         catMoods = {}; catCycles = {};
         try { localStorage.removeItem(KEY); } catch (e) {}
