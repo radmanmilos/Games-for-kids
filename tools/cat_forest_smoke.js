@@ -233,6 +233,10 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     const anchor = document.querySelector('#cf-life-home-anchors [data-anchor="0"]');
     if (anchor) anchor.click();
     const state = life.state(), afterCraft = hk.state();
+    const homeAnchorCount = document.querySelectorAll('#cf-life-home-anchors [data-anchor]').length;
+    const furnitureNode = document.querySelector('#cf-life-home-items .cf-life-home-item');
+    const furnitureBox = furnitureNode && furnitureNode.getBoundingClientRect();
+    const furnitureWidth = furnitureBox ? furnitureBox.width : 0;
     const saved = !!JSON.parse(localStorage.getItem('catForestLife') || 'null');
     const cat = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')[1];
     const catBefore = cat && cat.style.left; if (cat) cat.click(); const catAfter = cat && cat.style.left;
@@ -247,13 +251,14 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     return { open: state.homeOpen, cats, paintedCats, crowded, artCoverage, roaming, roamingOnFloor, visibleCats, overlapPairs, uniqueTargets, moved, crafted, unavailableDisabled, recipeCost,
       placed: state.houseItems.some(x => x.id === 'home-bed' && x.anchor === 0), stored: state.houseCrafted.length,
       items: state.houseItems, wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved,
-      catResponded: !!cat && catBefore !== catAfter, catTargetY, returned, soundBefore, muted, soundAfter };
+      homeAnchorCount, furnitureWidth, catResponded: !!cat && catBefore !== catAfter, catTargetY, returned, soundBefore, muted, soundAfter };
   })()`);
   check('task 494: visible recipe controls enforce wood-only costs and disabled state',
     homeResult.crafted === true && homeResult.unavailableDisabled === true && homeResult.recipeCost === '🪵🪵'
       && homeResult.wood === 3 && homeResult.keepsakes === 0, JSON.stringify(homeResult));
   check('task 494: home cats visibly roam and respond to placed furniture',
     homeResult.open === true && homeResult.cats === 6 && homeResult.paintedCats === 6 && homeResult.crowded === true
+      && homeResult.homeAnchorCount === 6 && homeResult.furnitureWidth >= 100
       && homeResult.roaming.length === 6 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY))
       && homeResult.roamingOnFloor === true && homeResult.visibleCats === 6 && homeResult.overlapPairs === 0 && homeResult.uniqueTargets === 6
       && homeResult.catTargetY >= 80 && homeResult.catTargetY <= 90
