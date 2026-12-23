@@ -1688,7 +1688,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     cf12Rm !== '' && cf12Miss.length === 0, cf12Miss.join(', ') || cf12Supp.length + ' overridden');
 
   const cf12Kept = ['cf-gift-in', 'cf-decor-in'].map(n => {
-    const m = cf12Html.match(new RegExp('@keyframes\\s+' + n + '\\s*\{[^\\n]*'));
+    const m = cf12Html.match(new RegExp('@keyframes\\s+' + n + '\\s*\\{[^\\n]*'));
     return !!m && !/transform|scale|translate|filter|position|left:|top:|margin/.test(m[0]);
   });
   check('the two kept entrance fades stay opacity-only (their reduce exemption)',
