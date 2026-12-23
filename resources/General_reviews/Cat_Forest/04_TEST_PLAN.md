@@ -153,7 +153,7 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 
 ## Task 494 — interaction-level acceptance additions
 
-1. Tap the visible fishing hotspot to cast; confirm bobber anticipation and bite state are visible. Tap the same hotspot during the bite window and confirm exactly one fish is added.
+1. Tap the visible fishing hotspot to cast; confirm rod movement and bobber anticipation. At the bite, tap once to set the hook, then make two more pulls 300–700 ms apart; confirm the three-step reel feedback and exactly one fish. An immediate repeat must be ignored; a pause over 2.2 seconds restarts reel progress without losing the hooked fish.
 2. Miss the bite; confirm no resource is lost and a new cast is available.
 3. Tap the visible wood hotspot with approximately 300–700 ms between swings. Three valid swings should produce exactly one log. Too-fast repeats must not advance the rhythm; a pause longer than 1.65 seconds resets progress without penalty.
 4. Open the home with two met cats; confirm both appear. Advance the deterministic clock and verify their target positions change. Tap a cat with furniture present and verify it moves toward the relevant item.
@@ -161,5 +161,6 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 6. Verify sound toggle, reduced-motion CSS, all four viewport layouts, offline manifests and runtime/docs byte identity.
 7. Exercise recipe cards as visible controls: insufficient wood disables the card; sufficient wood enables it; the displayed cost contains only the actual wood requirement and no keepsake symbol.
 8. Verify cat position changes in the rendered DOM after deterministic time advances, and that tapping a cat moves it toward placed furniture. Verify home furniture anchors are re-rendered after portrait/landscape rotation.
+9. Capture and review FISH_CAST, FISH_BITE and FISH_REEL at all four standard viewports; ensure the rod, bobber, reel progress and touch target remain legible and do not overlap.
 
 These automated checks are necessary but do not replace human screenshot review, real tablet interaction or child playtesting.
