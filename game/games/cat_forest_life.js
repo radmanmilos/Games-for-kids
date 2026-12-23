@@ -1033,8 +1033,11 @@
       place: placeHomeItem,
       remove: removeHomeItem,
       prepareFishBite: function () {
+        if (fish.phase === 'ready') startFishing();
         fish.phase = 'bite'; fish.biteUntil = now() + 3500; fish.reels = 0; fish.lastReelAt = 0; fish.nextTugAt = 0; fish.tugUntil = 0; fish.tugVisible = false;
         ui.bobber.className = 'cf-life-fishing-bobber bite';
+        ui.line.classList.remove('casting', 'reeling', 'caught'); ui.line.classList.add('active');
+        updateFishingLine();
         var spot = document.getElementById('cf-fishing-spot');
         spot.classList.add('cf-life-bite'); spot.dataset.e = '🐟';
         spot.setAttribute('aria-label', 'Риба је загризла — повуци удицу'); return true;
