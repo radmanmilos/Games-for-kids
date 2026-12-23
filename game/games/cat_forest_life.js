@@ -855,7 +855,8 @@
           houseCrafted: life.houseCrafted.map(function (x) { return x.id; }),
           houseItems: life.houseItems.map(function (x) { return { id: x.id, anchor: x.anchor }; }),
           sound: life.sound,
-          musicUnlocked: music.unlocked
+          musicUnlocked: music.unlocked,
+          musicStep: music.step
         };
       },
       enterHome: openHome,
