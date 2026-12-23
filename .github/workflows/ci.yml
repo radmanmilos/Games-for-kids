@@ -6,7 +6,7 @@ name: CI
 #   fast     : cheap read-only gates. Runs NO game smoke except the hub.
 #   smoke    : one matrix leg per smoke, fail-fast OFF.
 #   release  : offline E2E + deployment-artifact validation, after fast+smoke.
-#   extended : browser/device matrix — manual dispatch or weekly only.
+#   extended : browser/device matrix — manual/weekly, plus the Cat Forest quality PR.
 #   pages    : publishes docs/ to GitHub Pages — needs EVERY job above, so a
 #              red run can never go live (task 274; replaces the internal
 #              "pages build deployment" branch publisher, which fired on every
@@ -449,7 +449,7 @@ jobs:
   # ---------------------------------------------------------------------------
   extended:
     name: Extended (Chromium + WebKit device matrix)
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/cat-forest-quality-rebuild' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
