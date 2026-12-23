@@ -469,7 +469,19 @@ async function start({
        than no diagnostic at all. */
     if (attempt) await sleep(BOOT_RETRY_PAUSE_MS);
     chromeExitEvent = null;
-    const child = execFile(chromeBin, CHROME_FLAGS, { stdio: ['ignore', 'ignore', 'pipe'] });
+    /* Headless Chrome does not need a session bus. Some CI containers inherit
+       a malformed DBUS_SESSION_BUS_ADDRESS (for example, an address from a
+       parent runner namespace). GLib then reports "Unknown address type" and
+       Chrome can sit without opening its DevTools port. Keep the normal runner
+       environment, but strip session-bus variables from this child process. */
+    const chromeEnv = { ...process.env };
+    delete chromeEnv.DBUS_SESSION_BUS_ADDRESS;
+    delete chromeEnv.DBUS_STARTER_ADDRESS;
+    delete chromeEnv.DBUS_STARTER_BUS_TYPE;
+    const child = execFile(chromeBin, CHROME_FLAGS, {
+      stdio: ['ignore', 'ignore', 'pipe'],
+      env: chromeEnv,
+    });
     chromeProcess = child;
     let stderr = '';
     child.stderr.on('data', d => {
