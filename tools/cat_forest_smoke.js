@@ -144,6 +144,8 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('task 494: a bite starts a three-pull reel; paced pulls catch one fish and frantic repeats are ignored',
     fishCatch.phase === 'caught' && fishCatch.fish === 1 && fishCatch.musicUnlocked === true
       && fishCatch.reelsAtHook === 1 && fishCatch.tooFast === 1 && fishCatch.reels === 3, JSON.stringify(fishCatch));
+  const musicProgress = await h.evalv(`(() => { const hk=window.__catForest, life=window.__catForestLife; hk.step(1000); life.stepMechanics(); return life.state().musicStep; })()`);
+  check('task 494: the layered background score advances after the first interaction', musicProgress >= 1, `musicStep=${musicProgress}`);
 
   const reelReset = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
