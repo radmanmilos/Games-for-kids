@@ -122,7 +122,7 @@ The cat-visit timing guard remains important: a cat is in the `sitting` phase on
 
 The owner approved a substantial quality pass that expands the existing four-space village into a lived-in home experience.
 
-- **Fishing:** a rod-and-reel loop replaces one-tap collection. Cast, watch the bobber, and tap during a generous visible bite window. A missed window simply resets the attempt; no fish/resource is lost and there is no countdown or failure state.
+- **Fishing:** a rod-and-reel loop replaces one-tap collection. Cast, watch the bobber, set the hook at the bite, then complete three paced reel pulls shown by large progress pips. Too-fast repeats are ignored; a long pause restarts reel progress without losing the hooked fish. Missing the bite simply resets the attempt; no fish/resource is lost and there is no countdown or failure state.
 - **Wood:** the woodland uses a friendly axe interaction. Three satisfying swings chop and add one log to the visible woodpile. No dangerous or realistic injury depiction.
 - **Storage:** the pond basket is visually a fish bucket; the woodland basket reads as stacked chopped logs. Counts remain hidden.
 - **Home:** the village cottage door opens a separate illustrated interior. Cats already met outdoors can visit inside. The home has five furniture placement anchors and a reversible crafted-item tray.
