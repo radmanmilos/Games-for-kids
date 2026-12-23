@@ -103,6 +103,6 @@ four-viewport Screenshot_Review battery before the owner flips the registry's
 - Keep the child-facing loop immediate, forgiving and understandable without reading. Do not mistake a state counter for an activity.
 - Fishing feedback must show cast, bobber anticipation, bite, hook-set, three paced reel pulls and catch distinctly. Three large visual pips communicate progress; too-fast repeats are ignored, a long pause gently restarts reel progress, and missing the bite has no penalty.
 - Wood chopping has a forgiving pace window, visible three-step progress and an automatic reset if the child pauses. No speed score or countdown is shown.
-- The house should feel inhabited: cats move on their own and approach placed furniture, not teleport to it on tap. Layout anchors are adjusted for portrait and landscape artwork.
+- The house should feel inhabited: every met cat uses a full-body local illustration at readable scale (including tabby, black-cat, tiger, leopard and lion variants); cats move on their own and approach placed furniture, not teleport to it on tap. Layout anchors are adjusted for portrait and landscape artwork.
 - Furniture should be craftable from a visible, predictable wood requirement; a random gift must not block a recipe. Gifts remain decorative keepsakes in the forest.
 - Keep animation soft and suppress non-essential motion under reduced-motion settings.
