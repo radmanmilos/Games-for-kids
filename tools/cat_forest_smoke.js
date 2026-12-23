@@ -457,6 +457,35 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
       anchorFit.length===3 && anchorFit.every(a=>a.dx<=2 && a.dy<=2 && a.w>=72 && a.h>=72),
       JSON.stringify(anchorFit));
 
+    let homeReady = false;
+    for (let i = 0; i < 40 && !homeReady; i++) {
+      homeReady = await hv.evalv('!!window.__catForestLife');
+      if (!homeReady) await sleep(50);
+    }
+    if (!homeReady) { await hv.close(); throw new Error('Cat Forest life extension did not finish booting at ' + vp.name); }
+    const homeFurniture = await hv.evalv(`(() => {
+      const hk=window.__catForest, life=window.__catForestLife;
+      hk.reset(); life.reset(); hk.setMet(['maca','mica','puhko','senka','kralj','cveta']);
+      life.setHouseItems([
+        {id:'home-bed',anchor:0},{id:'home-tree',anchor:1},{id:'home-toys',anchor:2},
+        {id:'home-window',anchor:3},{id:'home-shelf',anchor:4},{id:'home-lamp',anchor:5}
+      ]);
+      life.enterHome();
+      const nodes=[...document.querySelectorAll('#cf-life-home-items .cf-life-home-item')];
+      const rects=nodes.map(n=>n.getBoundingClientRect());
+      const inside=rects.filter(r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight).length;
+      let overlaps=0;
+      for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+        const w=Math.max(0,Math.min(rects[i].right,rects[j].right)-Math.max(rects[i].left,rects[j].left));
+        const h=Math.max(0,Math.min(rects[i].bottom,rects[j].bottom)-Math.max(rects[i].top,rects[j].top));
+        if(w*h>Math.min(rects[i].width*rects[i].height,rects[j].width*rects[j].height)*.08)overlaps++;
+      }
+      const result={count:nodes.length,inside,overlaps,boxes:rects.map(r=>[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)])};
+      life.exitHome(); return result;
+    })()`);
+    check(`${vp.name}: six crafted furniture pieces stay visible and do not collide`,
+      homeFurniture.count===6 && homeFurniture.inside===6 && homeFurniture.overlaps===0, JSON.stringify(homeFurniture));
+
     await hv.close();
   }
 
