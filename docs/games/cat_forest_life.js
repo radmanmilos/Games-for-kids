@@ -40,10 +40,10 @@
     zvezda: 'cat-forest-black-cat', kralj: 'cat-forest-lion'
   };
   var HOME_ANCHORS = [
-    { x: 25, y: 77 }, { x: 70, y: 73 }, { x: 50, y: 82 }, { x: 50, y: 46 }, { x: 17, y: 48 }, { x: 87, y: 70 }
+    { x: 20, y: 78 }, { x: 72, y: 76 }, { x: 48, y: 84 }, { x: 50, y: 44 }, { x: 17, y: 48 }, { x: 89, y: 70 }
   ];
   var HOME_ANCHORS_PORTRAIT = [
-    { x: 28, y: 72 }, { x: 18, y: 84 }, { x: 50, y: 82 }, { x: 50, y: 35 }, { x: 23, y: 54 }, { x: 82, y: 84 }
+    { x: 18, y: 80 }, { x: 82, y: 80 }, { x: 50, y: 86 }, { x: 50, y: 36 }, { x: 16, y: 55 }, { x: 86, y: 69 }
   ];
   var homeCatMotion = {};
   var MUSIC_NOTES = [392, 494, 587, 659, 587, 494, 440, 523, 587, 659, 784, 659, 587, 523, 494, 392];
@@ -250,11 +250,11 @@
       '.cf-life-chop-pip{width:clamp(25px,3.2vmin,38px);height:clamp(13px,1.7vmin,19px);transition:transform .14s ease,background .14s ease}',
       '.cf-life-chop-pip.done{transform:scale(1.12);background:#e8bf78}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.96;border-color:#678b63;box-shadow:0 0 0 5px rgba(231,239,208,.48)}',
-      '.cf-life-home-item{width:clamp(100px,12vw,168px);height:clamp(75px,9vw,126px)}',
-      '.cf-life-home-cat{background:transparent;border:0;border-radius:0;width:clamp(90px,12vmin,132px);height:clamp(90px,12vmin,132px);font-size:clamp(64px,9vmin,88px);filter:drop-shadow(0 7px 5px rgba(72,53,40,.2));display:grid;place-items:center}',
+      '.cf-life-home-item{width:clamp(150px,18vw,220px);height:clamp(112px,13.5vw,165px)}',
+      '.cf-life-home-cat{background:transparent;border:0;border-radius:0;width:clamp(112px,14vmin,160px);height:clamp(112px,14vmin,160px);font-size:clamp(72px,10vmin,96px);filter:drop-shadow(0 7px 5px rgba(72,53,40,.2));display:grid;place-items:center}',
       '.cf-life-home-cat .art{width:100%;height:100%;display:block;object-fit:contain}',
-      '.cf-life-home-cat.crowded{width:clamp(64px,8vw,100px);height:clamp(64px,8vw,100px)}',
-      '@media(orientation:portrait){.cf-life-home-item{width:clamp(84px,18vw,132px);height:clamp(63px,13.5vw,100px)}.cf-life-home-cat.crowded{width:clamp(52px,13vw,92px);height:clamp(52px,13vw,92px)}}',
+      '.cf-life-home-cat.crowded{width:clamp(88px,10vmin,120px);height:clamp(88px,10vmin,120px)}',
+      '@media(orientation:portrait){.cf-life-home-item{width:clamp(108px,27vw,180px);height:clamp(81px,20.25vw,135px)}.cf-life-home-cat{width:clamp(78px,20vw,124px);height:clamp(78px,20vw,124px)}.cf-life-home-cat.crowded{width:clamp(68px,17vw,104px);height:clamp(68px,17vw,104px)}}',
       '.cf-life-home-cat-acc{position:absolute;right:-.08em;top:-.12em;font-size:.48em;line-height:1;filter:drop-shadow(0 2px 2px rgba(72,53,40,.2))}',
       '#cf-life-home-tray{max-width:min(46vw,420px);min-height:70px;align-items:center}',
       '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
@@ -437,9 +437,13 @@
   function renderHomeCats() {
     ui.homeCats.innerHTML = '';
     var known = (hk.state().met || []).slice(0, 6);
-    var positions = window.innerHeight > window.innerWidth
-      ? [{ x: 10, y: 86 }, { x: 26, y: 88 }, { x: 42, y: 86 }, { x: 58, y: 88 }, { x: 74, y: 86 }, { x: 90, y: 88 }]
-      : [{ x: 10, y: 80 }, { x: 26, y: 82 }, { x: 42, y: 80 }, { x: 58, y: 82 }, { x: 74, y: 80 }, { x: 90, y: 82 }];
+    var portrait = window.innerHeight > window.innerWidth;
+    var positions = [];
+    var count = known.length;
+    for (var p = 0; p < count; p++) {
+      var spread = count <= 1 ? 0.5 : p / (count - 1);
+      positions.push({ x: (portrait ? 16 : 15) + spread * (portrait ? 68 : 70), y: portrait ? 90 : 84 });
+    }
     homeCatMotion = {};
     for (var i = 0; i < known.length; i++) {
       var cat = hk.data.cats.filter(function (x) { return x.id === known[i]; })[0]; if (!cat) continue;
@@ -452,7 +456,7 @@
       } else { button.textContent = cat.emoji; }
       if (cat.acc) { var accessory = document.createElement('span'); accessory.className = 'cf-life-home-cat-acc'; accessory.textContent = cat.acc; button.appendChild(accessory); }
       button.setAttribute('aria-label', 'Поздрави мачку ' + cat.name); button.dataset.cat = cat.id; button.dataset.mood = catMoods[cat.id] || '';
-      homeCatMotion[cat.id] = { targetX: positions[i].x, targetY: positions[i].y, nextAt: now() + 900 + i * 650, walkUntil: 0, index: i };
+      homeCatMotion[cat.id] = { targetX: positions[i].x, targetY: positions[i].y, homeX: positions[i].x, homeY: positions[i].y, nextAt: now() + 900 + i * 650, walkUntil: 0, index: i };
       button.addEventListener('click', function () {
         var id = this.dataset.cat, available = life.houseItems.slice().sort(function (a, b) { return a.anchor - b.anchor; });
         var cycle = catCycles[id] || 0, item = available.length ? available[cycle % available.length] : null; catCycles[id] = cycle + 1;
@@ -476,9 +480,12 @@
       if (clock < motion.nextAt) continue;
       var anchors = homeAnchors(), placed = life.houseItems.slice().sort(function (a, b) { return a.anchor - b.anchor; })[motion.index] || null;
       if (placed && anchors[placed.anchor]) { motion.targetX = Math.min(92, Math.max(8, anchors[placed.anchor].x + (motion.index % 2 ? -4 : 4))); motion.targetY = Math.min(90, Math.max(48, anchors[placed.anchor].y + 8)); }
-      else { var portrait = window.innerHeight > window.innerWidth;
-        var roam = portrait ? [{x:10,y:86},{x:26,y:88},{x:42,y:86},{x:58,y:88},{x:74,y:86},{x:90,y:88}] : [{x:10,y:80},{x:26,y:82},{x:42,y:80},{x:58,y:82},{x:74,y:80},{x:90,y:82}];
-        var point = roam[motion.index % roam.length]; var phase = (Math.floor(clock / 1800) + motion.index) % 4; var driftX = [-2, 0, 2, 0][phase], driftY = [0, -1, 0, 1][phase]; motion.targetX = point.x + driftX; motion.targetY = point.y + driftY; }
+      else {
+        var phase = (Math.floor(clock / 1800) + motion.index) % 4;
+        var driftX = [-2, 0, 2, 0][phase], driftY = [0, -1, 0, 1][phase];
+        motion.targetX = motion.homeX + driftX;
+        motion.targetY = motion.homeY + driftY;
+      }
       node.classList.add('walking'); node.style.left = motion.targetX + '%'; node.style.top = motion.targetY + '%'; motion.walkUntil = clock + 1150; motion.nextAt = clock + 2100 + motion.index * 320;
     }
   }
