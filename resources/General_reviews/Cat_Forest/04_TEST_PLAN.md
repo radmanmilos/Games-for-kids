@@ -164,3 +164,7 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 9. Capture and review FISH_CAST, FISH_BITE and FISH_REEL at all four standard viewports; ensure the rod, bobber, reel progress and touch target remain legible and do not overlap.
 
 These automated checks are necessary but do not replace human screenshot review, real tablet interaction or child playtesting.
+
+10. Verify the fishing rod's line visibly reaches the bobber at phone/tablet portrait and landscape sizes; ensure the line remains readable during casting and reeling.
+11. Verify each wood swing shows the axe overlay, the overlay clears after the impact animation, and reduced-motion mode keeps the cue static without hiding it.
+12. Enter the home with six discovered cats; verify all six local full-body sprites remain separated, inside the room and hit-testable in portrait and landscape. Confirm fewer than six cats do not use the compact crowded layout.
