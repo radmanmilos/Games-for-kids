@@ -472,7 +472,7 @@
       var node = nodes[i], motion = homeCatMotion[node.dataset.cat]; if (!motion) continue;
       if (motion.walkUntil && clock >= motion.walkUntil) { node.classList.remove('walking'); motion.walkUntil = 0; }
       if (clock < motion.nextAt) continue;
-      var anchors = homeAnchors(), placed = life.houseItems[motion.index] || null;
+      var anchors = homeAnchors(), placed = life.houseItems.slice().sort(function (a, b) { return a.anchor - b.anchor; })[motion.index] || null;
       if (placed && anchors[placed.anchor]) { motion.targetX = Math.min(92, Math.max(8, anchors[placed.anchor].x + (motion.index % 2 ? -4 : 4))); motion.targetY = Math.min(90, Math.max(48, anchors[placed.anchor].y + 8)); }
       else { var portrait = window.innerHeight > window.innerWidth;
         var roam = portrait ? [{x:10,y:86},{x:26,y:88},{x:42,y:86},{x:58,y:88},{x:74,y:86},{x:90,y:88}] : [{x:10,y:80},{x:26,y:82},{x:42,y:80},{x:58,y:82},{x:74,y:80},{x:90,y:82}];
