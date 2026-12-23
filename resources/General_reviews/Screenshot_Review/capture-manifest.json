@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "3aacdf6eec497b388fd86caf8c675ca63c6c7d29",
+  "commitSha": "a6fba5385800db9be3d40cecbcf11670ff42e5da",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-22T15:44:43.799Z",
+  "generatedAt": "2026-12-23T23:08:32.764Z",
   "pageSet": [
     "cat_forest"
   ],
@@ -46,7 +46,7 @@
       "state": "DECOR",
       "width": 844,
       "height": 390,
-      "bytes": 226720
+      "bytes": 227018
     },
     {
       "file": "cat_forest__phone-landscape__DIARY.png",
@@ -55,7 +55,7 @@
       "state": "DIARY",
       "width": 844,
       "height": 390,
-      "bytes": 83422
+      "bytes": 83747
     },
     {
       "file": "cat_forest__phone-landscape__FISH_BITE.png",
@@ -64,7 +64,7 @@
       "state": "FISH_BITE",
       "width": 844,
       "height": 390,
-      "bytes": 219334
+      "bytes": 224282
     },
     {
       "file": "cat_forest__phone-landscape__FISH_CAST.png",
@@ -73,7 +73,43 @@
       "state": "FISH_CAST",
       "width": 844,
       "height": 390,
-      "bytes": 218994
+      "bytes": 222902
+    },
+    {
+      "file": "cat_forest__phone-landscape__FISH_LINE.png",
+      "page": "cat_forest",
+      "size": "phone-landscape",
+      "state": "FISH_LINE",
+      "width": 844,
+      "height": 390,
+      "bytes": 222901
+    },
+    {
+      "file": "cat_forest__phone-landscape__FISH_REEL.png",
+      "page": "cat_forest",
+      "size": "phone-landscape",
+      "state": "FISH_REEL",
+      "width": 844,
+      "height": 390,
+      "bytes": 227658
+    },
+    {
+      "file": "cat_forest__phone-landscape__HOME_CATS_ACTIVE.png",
+      "page": "cat_forest",
+      "size": "phone-landscape",
+      "state": "HOME_CATS_ACTIVE",
+      "width": 844,
+      "height": 390,
+      "bytes": 272549
+    },
+    {
+      "file": "cat_forest__phone-landscape__HOME_CATS_EMPTY.png",
+      "page": "cat_forest",
+      "size": "phone-landscape",
+      "state": "HOME_CATS_EMPTY",
+      "width": 844,
+      "height": 390,
+      "bytes": 242766
     },
     {
       "file": "cat_forest__phone-landscape__HOME_FURNISHED.png",
@@ -82,7 +118,7 @@
       "state": "HOME_FURNISHED",
       "width": 844,
       "height": 390,
-      "bytes": 211671
+      "bytes": 240990
     },
     {
       "file": "cat_forest__phone-landscape__HOME.png",
@@ -91,7 +127,7 @@
       "state": "HOME",
       "width": 844,
       "height": 390,
-      "bytes": 201233
+      "bytes": 215928
     },
     {
       "file": "cat_forest__phone-landscape__INIT.png",
@@ -100,7 +136,7 @@
       "state": "INIT",
       "width": 844,
       "height": 390,
-      "bytes": 220265
+      "bytes": 220563
     },
     {
       "file": "cat_forest__phone-landscape__PLAY.png",
@@ -109,7 +145,7 @@
       "state": "PLAY",
       "width": 844,
       "height": 390,
-      "bytes": 222200
+      "bytes": 222500
     },
     {
       "file": "cat_forest__phone-landscape__POND.png",
@@ -118,7 +154,7 @@
       "state": "POND",
       "width": 844,
       "height": 390,
-      "bytes": 218129
+      "bytes": 220922
     },
     {
       "file": "cat_forest__phone-landscape__WOOD_CHOP.png",
@@ -127,7 +163,16 @@
       "state": "WOOD_CHOP",
       "width": 844,
       "height": 390,
-      "bytes": 190073
+      "bytes": 191321
+    },
+    {
+      "file": "cat_forest__phone-landscape__WOOD_RHYTHM.png",
+      "page": "cat_forest",
+      "size": "phone-landscape",
+      "state": "WOOD_RHYTHM",
+      "width": 844,
+      "height": 390,
+      "bytes": 193611
     },
     {
       "file": "cat_forest__phone-landscape__WOODLAND.png",
@@ -136,7 +181,7 @@
       "state": "WOODLAND",
       "width": 844,
       "height": 390,
-      "bytes": 190296
+      "bytes": 191168
     },
     {
       "file": "cat_forest__phone-landscape__WORKSHOP_HOME.png",
@@ -145,7 +190,7 @@
       "state": "WORKSHOP_HOME",
       "width": 844,
       "height": 390,
-      "bytes": 200332
+      "bytes": 183713
     },
     {
       "file": "cat_forest__phone-landscape__WORKSHOP.png",
@@ -154,7 +199,7 @@
       "state": "WORKSHOP",
       "width": 844,
       "height": 390,
-      "bytes": 206823
+      "bytes": 207456
     },
     {
       "file": "cat_forest__phone-portrait__DECOR.png",
@@ -163,7 +208,7 @@
       "state": "DECOR",
       "width": 390,
       "height": 844,
-      "bytes": 218141
+      "bytes": 218902
     },
     {
       "file": "cat_forest__phone-portrait__DIARY.png",
@@ -181,7 +226,7 @@
       "state": "FISH_BITE",
       "width": 390,
       "height": 844,
-      "bytes": 213538
+      "bytes": 219453
     },
     {
       "file": "cat_forest__phone-portrait__FISH_CAST.png",
@@ -190,7 +235,43 @@
       "state": "FISH_CAST",
       "width": 390,
       "height": 844,
-      "bytes": 210273
+      "bytes": 216403
+    },
+    {
+      "file": "cat_forest__phone-portrait__FISH_LINE.png",
+      "page": "cat_forest",
+      "size": "phone-portrait",
+      "state": "FISH_LINE",
+      "width": 390,
+      "height": 844,
+      "bytes": 216403
+    },
+    {
+      "file": "cat_forest__phone-portrait__FISH_REEL.png",
+      "page": "cat_forest",
+      "size": "phone-portrait",
+      "state": "FISH_REEL",
+      "width": 390,
+      "height": 844,
+      "bytes": 225109
+    },
+    {
+      "file": "cat_forest__phone-portrait__HOME_CATS_ACTIVE.png",
+      "page": "cat_forest",
+      "size": "phone-portrait",
+      "state": "HOME_CATS_ACTIVE",
+      "width": 390,
+      "height": 844,
+      "bytes": 235233
+    },
+    {
+      "file": "cat_forest__phone-portrait__HOME_CATS_EMPTY.png",
+      "page": "cat_forest",
+      "size": "phone-portrait",
+      "state": "HOME_CATS_EMPTY",
+      "width": 390,
+      "height": 844,
+      "bytes": 212474
     },
     {
       "file": "cat_forest__phone-portrait__HOME_FURNISHED.png",
@@ -199,7 +280,7 @@
       "state": "HOME_FURNISHED",
       "width": 390,
       "height": 844,
-      "bytes": 200324
+      "bytes": 223458
     },
     {
       "file": "cat_forest__phone-portrait__HOME.png",
@@ -208,7 +289,7 @@
       "state": "HOME",
       "width": 390,
       "height": 844,
-      "bytes": 191132
+      "bytes": 202246
     },
     {
       "file": "cat_forest__phone-portrait__INIT.png",
@@ -217,7 +298,7 @@
       "state": "INIT",
       "width": 390,
       "height": 844,
-      "bytes": 213142
+      "bytes": 213885
     },
     {
       "file": "cat_forest__phone-portrait__PLAY.png",
@@ -226,7 +307,7 @@
       "state": "PLAY",
       "width": 390,
       "height": 844,
-      "bytes": 215225
+      "bytes": 215952
     },
     {
       "file": "cat_forest__phone-portrait__POND.png",
@@ -235,7 +316,7 @@
       "state": "POND",
       "width": 390,
       "height": 844,
-      "bytes": 210348
+      "bytes": 215407
     },
     {
       "file": "cat_forest__phone-portrait__WOOD_CHOP.png",
@@ -244,7 +325,16 @@
       "state": "WOOD_CHOP",
       "width": 390,
       "height": 844,
-      "bytes": 198722
+      "bytes": 200516
+    },
+    {
+      "file": "cat_forest__phone-portrait__WOOD_RHYTHM.png",
+      "page": "cat_forest",
+      "size": "phone-portrait",
+      "state": "WOOD_RHYTHM",
+      "width": 390,
+      "height": 844,
+      "bytes": 202574
     },
     {
       "file": "cat_forest__phone-portrait__WOODLAND.png",
@@ -253,7 +343,7 @@
       "state": "WOODLAND",
       "width": 390,
       "height": 844,
-      "bytes": 198895
+      "bytes": 199622
     },
     {
       "file": "cat_forest__phone-portrait__WORKSHOP_HOME.png",
@@ -262,7 +352,7 @@
       "state": "WORKSHOP_HOME",
       "width": 390,
       "height": 844,
-      "bytes": 205308
+      "bytes": 199112
     },
     {
       "file": "cat_forest__phone-portrait__WORKSHOP.png",
@@ -271,7 +361,7 @@
       "state": "WORKSHOP",
       "width": 390,
       "height": 844,
-      "bytes": 208439
+      "bytes": 208914
     },
     {
       "file": "cat_forest__tablet-landscape__DECOR.png",
@@ -280,7 +370,7 @@
       "state": "DECOR",
       "width": 1180,
       "height": 820,
-      "bytes": 551372
+      "bytes": 552098
     },
     {
       "file": "cat_forest__tablet-landscape__DIARY.png",
@@ -298,7 +388,7 @@
       "state": "FISH_BITE",
       "width": 1180,
       "height": 820,
-      "bytes": 515737
+      "bytes": 528481
     },
     {
       "file": "cat_forest__tablet-landscape__FISH_CAST.png",
@@ -307,7 +397,43 @@
       "state": "FISH_CAST",
       "width": 1180,
       "height": 820,
-      "bytes": 514859
+      "bytes": 526642
+    },
+    {
+      "file": "cat_forest__tablet-landscape__FISH_LINE.png",
+      "page": "cat_forest",
+      "size": "tablet-landscape",
+      "state": "FISH_LINE",
+      "width": 1180,
+      "height": 820,
+      "bytes": 526642
+    },
+    {
+      "file": "cat_forest__tablet-landscape__FISH_REEL.png",
+      "page": "cat_forest",
+      "size": "tablet-landscape",
+      "state": "FISH_REEL",
+      "width": 1180,
+      "height": 820,
+      "bytes": 535432
+    },
+    {
+      "file": "cat_forest__tablet-landscape__HOME_CATS_ACTIVE.png",
+      "page": "cat_forest",
+      "size": "tablet-landscape",
+      "state": "HOME_CATS_ACTIVE",
+      "width": 1180,
+      "height": 820,
+      "bytes": 600821
+    },
+    {
+      "file": "cat_forest__tablet-landscape__HOME_CATS_EMPTY.png",
+      "page": "cat_forest",
+      "size": "tablet-landscape",
+      "state": "HOME_CATS_EMPTY",
+      "width": 1180,
+      "height": 820,
+      "bytes": 556914
     },
     {
       "file": "cat_forest__tablet-landscape__HOME_FURNISHED.png",
@@ -316,7 +442,7 @@
       "state": "HOME_FURNISHED",
       "width": 1180,
       "height": 820,
-      "bytes": 492723
+      "bytes": 558308
     },
     {
       "file": "cat_forest__tablet-landscape__HOME.png",
@@ -325,7 +451,7 @@
       "state": "HOME",
       "width": 1180,
       "height": 820,
-      "bytes": 479249
+      "bytes": 520222
     },
     {
       "file": "cat_forest__tablet-landscape__INIT.png",
@@ -334,7 +460,7 @@
       "state": "INIT",
       "width": 1180,
       "height": 820,
-      "bytes": 543494
+      "bytes": 543422
     },
     {
       "file": "cat_forest__tablet-landscape__PLAY.png",
@@ -343,7 +469,7 @@
       "state": "PLAY",
       "width": 1180,
       "height": 820,
-      "bytes": 547673
+      "bytes": 547597
     },
     {
       "file": "cat_forest__tablet-landscape__POND.png",
@@ -352,7 +478,7 @@
       "state": "POND",
       "width": 1180,
       "height": 820,
-      "bytes": 511604
+      "bytes": 525333
     },
     {
       "file": "cat_forest__tablet-landscape__WOOD_CHOP.png",
@@ -361,7 +487,16 @@
       "state": "WOOD_CHOP",
       "width": 1180,
       "height": 820,
-      "bytes": 456465
+      "bytes": 457121
+    },
+    {
+      "file": "cat_forest__tablet-landscape__WOOD_RHYTHM.png",
+      "page": "cat_forest",
+      "size": "tablet-landscape",
+      "state": "WOOD_RHYTHM",
+      "width": 1180,
+      "height": 820,
+      "bytes": 461081
     },
     {
       "file": "cat_forest__tablet-landscape__WOODLAND.png",
@@ -370,7 +505,7 @@
       "state": "WOODLAND",
       "width": 1180,
       "height": 820,
-      "bytes": 456381
+      "bytes": 456193
     },
     {
       "file": "cat_forest__tablet-landscape__WORKSHOP_HOME.png",
@@ -379,7 +514,7 @@
       "state": "WORKSHOP_HOME",
       "width": 1180,
       "height": 820,
-      "bytes": 512322
+      "bytes": 490195
     },
     {
       "file": "cat_forest__tablet-landscape__WORKSHOP.png",
@@ -388,7 +523,7 @@
       "state": "WORKSHOP",
       "width": 1180,
       "height": 820,
-      "bytes": 523613
+      "bytes": 524603
     },
     {
       "file": "cat_forest__tablet-portrait__DECOR.png",
@@ -397,7 +532,7 @@
       "state": "DECOR",
       "width": 820,
       "height": 1180,
-      "bytes": 544179
+      "bytes": 545067
     },
     {
       "file": "cat_forest__tablet-portrait__DIARY.png",
@@ -415,7 +550,7 @@
       "state": "FISH_BITE",
       "width": 820,
       "height": 1180,
-      "bytes": 515380
+      "bytes": 523528
     },
     {
       "file": "cat_forest__tablet-portrait__FISH_CAST.png",
@@ -424,7 +559,43 @@
       "state": "FISH_CAST",
       "width": 820,
       "height": 1180,
-      "bytes": 512089
+      "bytes": 519353
+    },
+    {
+      "file": "cat_forest__tablet-portrait__FISH_LINE.png",
+      "page": "cat_forest",
+      "size": "tablet-portrait",
+      "state": "FISH_LINE",
+      "width": 820,
+      "height": 1180,
+      "bytes": 519353
+    },
+    {
+      "file": "cat_forest__tablet-portrait__FISH_REEL.png",
+      "page": "cat_forest",
+      "size": "tablet-portrait",
+      "state": "FISH_REEL",
+      "width": 820,
+      "height": 1180,
+      "bytes": 529800
+    },
+    {
+      "file": "cat_forest__tablet-portrait__HOME_CATS_ACTIVE.png",
+      "page": "cat_forest",
+      "size": "tablet-portrait",
+      "state": "HOME_CATS_ACTIVE",
+      "width": 820,
+      "height": 1180,
+      "bytes": 574876
+    },
+    {
+      "file": "cat_forest__tablet-portrait__HOME_CATS_EMPTY.png",
+      "page": "cat_forest",
+      "size": "tablet-portrait",
+      "state": "HOME_CATS_EMPTY",
+      "width": 820,
+      "height": 1180,
+      "bytes": 543462
     },
     {
       "file": "cat_forest__tablet-portrait__HOME_FURNISHED.png",
@@ -433,7 +604,7 @@
       "state": "HOME_FURNISHED",
       "width": 820,
       "height": 1180,
-      "bytes": 510918
+      "bytes": 561920
     },
     {
       "file": "cat_forest__tablet-portrait__HOME.png",
@@ -442,7 +613,7 @@
       "state": "HOME",
       "width": 820,
       "height": 1180,
-      "bytes": 499832
+      "bytes": 532526
     },
     {
       "file": "cat_forest__tablet-portrait__INIT.png",
@@ -451,7 +622,7 @@
       "state": "INIT",
       "width": 820,
       "height": 1180,
-      "bytes": 536670
+      "bytes": 537495
     },
     {
       "file": "cat_forest__tablet-portrait__PLAY.png",
@@ -460,7 +631,7 @@
       "state": "PLAY",
       "width": 820,
       "height": 1180,
-      "bytes": 540770
+      "bytes": 541612
     },
     {
       "file": "cat_forest__tablet-portrait__POND.png",
@@ -469,7 +640,7 @@
       "state": "POND",
       "width": 820,
       "height": 1180,
-      "bytes": 509507
+      "bytes": 514465
     },
     {
       "file": "cat_forest__tablet-portrait__WOOD_CHOP.png",
@@ -478,7 +649,16 @@
       "state": "WOOD_CHOP",
       "width": 820,
       "height": 1180,
-      "bytes": 478036
+      "bytes": 478220
+    },
+    {
+      "file": "cat_forest__tablet-portrait__WOOD_RHYTHM.png",
+      "page": "cat_forest",
+      "size": "tablet-portrait",
+      "state": "WOOD_RHYTHM",
+      "width": 820,
+      "height": 1180,
+      "bytes": 482579
     },
     {
       "file": "cat_forest__tablet-portrait__WOODLAND.png",
@@ -487,7 +667,7 @@
       "state": "WOODLAND",
       "width": 820,
       "height": 1180,
-      "bytes": 477608
+      "bytes": 477330
     },
     {
       "file": "cat_forest__tablet-portrait__WORKSHOP_HOME.png",
@@ -496,7 +676,7 @@
       "state": "WORKSHOP_HOME",
       "width": 820,
       "height": 1180,
-      "bytes": 582892
+      "bytes": 567449
     },
     {
       "file": "cat_forest__tablet-portrait__WORKSHOP.png",
@@ -505,7 +685,7 @@
       "state": "WORKSHOP",
       "width": 820,
       "height": 1180,
-      "bytes": 583496
+      "bytes": 585019
     },
     {
       "file": "cat_forest_phone-landscape.png",
@@ -514,7 +694,7 @@
       "state": null,
       "width": 844,
       "height": 390,
-      "bytes": 220265
+      "bytes": 220563
     },
     {
       "file": "cat_forest_phone-portrait.png",
@@ -523,7 +703,7 @@
       "state": null,
       "width": 390,
       "height": 844,
-      "bytes": 213142
+      "bytes": 213885
     },
     {
       "file": "cat_forest_tablet-landscape.png",
@@ -532,7 +712,7 @@
       "state": null,
       "width": 1180,
       "height": 820,
-      "bytes": 543494
+      "bytes": 543422
     },
     {
       "file": "cat_forest_tablet-portrait.png",
@@ -541,7 +721,7 @@
       "state": null,
       "width": 820,
       "height": 1180,
-      "bytes": 536670
+      "bytes": 537495
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Преглед екрана (UI review)
 
-- Генерисано / Generated: 2026-12-22T15:44:43.799Z
+- Генерисано / Generated: 2026-12-23T23:08:32.764Z
 - Поново направи / Regenerate: `node tools/screenshot.js --review=Screenshot_Review`
 - Освежи само промењену страну / Refresh only a changed page: `node tools/screenshot.js --review=Screenshot_Review --pages=<id> --task=<id>`
 
@@ -40,62 +40,82 @@
 | `animals_phone-portrait.png` | Животиње | `/pages/animals.html` | 390×844 | портрет | — | 05.11.2026. 17:53:41 | 379 |
 | `animals_tablet-landscape.png` | Животиње | `/pages/animals.html` | 1180×820 | пејзаж | — | 05.11.2026. 17:53:41 | 379 |
 | `animals_tablet-portrait.png` | Животиње | `/pages/animals.html` | 820×1180 | портрет | — | 05.11.2026. 17:53:41 | 379 |
-| `cat_forest__phone-landscape__DECOR.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | DECOR | 22.12.2026. 15:44:00 | 467 |
-| `cat_forest__phone-landscape__DIARY.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | DIARY | 22.12.2026. 15:44:06 | 467 |
-| `cat_forest__phone-landscape__FISH_BITE.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | FISH_BITE | 22.12.2026. 15:44:18 | 493 |
-| `cat_forest__phone-landscape__FISH_CAST.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | FISH_CAST | 22.12.2026. 15:44:12 | 493 |
-| `cat_forest__phone-landscape__HOME.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | HOME | 22.12.2026. 15:44:37 | 493 |
-| `cat_forest__phone-landscape__HOME_FURNISHED.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | HOME_FURNISHED | 22.12.2026. 15:44:43 | 493 |
-| `cat_forest__phone-landscape__INIT.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | INIT | 22.12.2026. 15:43:29 | 467 |
-| `cat_forest__phone-landscape__PLAY.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | PLAY | 22.12.2026. 15:43:36 | 467 |
-| `cat_forest__phone-landscape__POND.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | POND | 22.12.2026. 15:43:42 | 467 |
-| `cat_forest__phone-landscape__WOODLAND.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | WOODLAND | 22.12.2026. 15:43:48 | 467 |
-| `cat_forest__phone-landscape__WOOD_CHOP.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | WOOD_CHOP | 22.12.2026. 15:44:25 | 493 |
-| `cat_forest__phone-landscape__WORKSHOP.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | WORKSHOP | 22.12.2026. 15:43:54 | 467 |
-| `cat_forest__phone-landscape__WORKSHOP_HOME.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | WORKSHOP_HOME | 22.12.2026. 15:44:31 | 493 |
-| `cat_forest__phone-portrait__DECOR.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | DECOR | 22.12.2026. 15:44:00 | 467 |
-| `cat_forest__phone-portrait__DIARY.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | DIARY | 22.12.2026. 15:44:06 | 467 |
-| `cat_forest__phone-portrait__FISH_BITE.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | FISH_BITE | 22.12.2026. 15:44:18 | 493 |
-| `cat_forest__phone-portrait__FISH_CAST.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | FISH_CAST | 22.12.2026. 15:44:12 | 493 |
-| `cat_forest__phone-portrait__HOME.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | HOME | 22.12.2026. 15:44:37 | 493 |
-| `cat_forest__phone-portrait__HOME_FURNISHED.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | HOME_FURNISHED | 22.12.2026. 15:44:43 | 493 |
-| `cat_forest__phone-portrait__INIT.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | INIT | 22.12.2026. 15:43:29 | 467 |
-| `cat_forest__phone-portrait__PLAY.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | PLAY | 22.12.2026. 15:43:36 | 467 |
-| `cat_forest__phone-portrait__POND.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | POND | 22.12.2026. 15:43:42 | 467 |
-| `cat_forest__phone-portrait__WOODLAND.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | WOODLAND | 22.12.2026. 15:43:48 | 467 |
-| `cat_forest__phone-portrait__WOOD_CHOP.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | WOOD_CHOP | 22.12.2026. 15:44:25 | 493 |
-| `cat_forest__phone-portrait__WORKSHOP.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | WORKSHOP | 22.12.2026. 15:43:54 | 467 |
-| `cat_forest__phone-portrait__WORKSHOP_HOME.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | WORKSHOP_HOME | 22.12.2026. 15:44:31 | 493 |
-| `cat_forest__tablet-landscape__DECOR.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | DECOR | 22.12.2026. 15:44:00 | 467 |
-| `cat_forest__tablet-landscape__DIARY.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | DIARY | 22.12.2026. 15:44:06 | 467 |
-| `cat_forest__tablet-landscape__FISH_BITE.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | FISH_BITE | 22.12.2026. 15:44:18 | 493 |
-| `cat_forest__tablet-landscape__FISH_CAST.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | FISH_CAST | 22.12.2026. 15:44:12 | 493 |
-| `cat_forest__tablet-landscape__HOME.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | HOME | 22.12.2026. 15:44:37 | 493 |
-| `cat_forest__tablet-landscape__HOME_FURNISHED.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | HOME_FURNISHED | 22.12.2026. 15:44:43 | 493 |
-| `cat_forest__tablet-landscape__INIT.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | INIT | 22.12.2026. 15:43:29 | 467 |
-| `cat_forest__tablet-landscape__PLAY.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | PLAY | 22.12.2026. 15:43:36 | 467 |
-| `cat_forest__tablet-landscape__POND.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | POND | 22.12.2026. 15:43:42 | 467 |
-| `cat_forest__tablet-landscape__WOODLAND.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | WOODLAND | 22.12.2026. 15:43:48 | 467 |
-| `cat_forest__tablet-landscape__WOOD_CHOP.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | WOOD_CHOP | 22.12.2026. 15:44:25 | 493 |
-| `cat_forest__tablet-landscape__WORKSHOP.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | WORKSHOP | 22.12.2026. 15:43:54 | 467 |
-| `cat_forest__tablet-landscape__WORKSHOP_HOME.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | WORKSHOP_HOME | 22.12.2026. 15:44:31 | 493 |
-| `cat_forest__tablet-portrait__DECOR.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | DECOR | 22.12.2026. 15:44:00 | 467 |
-| `cat_forest__tablet-portrait__DIARY.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | DIARY | 22.12.2026. 15:44:06 | 467 |
-| `cat_forest__tablet-portrait__FISH_BITE.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | FISH_BITE | 22.12.2026. 15:44:18 | 493 |
-| `cat_forest__tablet-portrait__FISH_CAST.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | FISH_CAST | 22.12.2026. 15:44:12 | 493 |
-| `cat_forest__tablet-portrait__HOME.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | HOME | 22.12.2026. 15:44:37 | 493 |
-| `cat_forest__tablet-portrait__HOME_FURNISHED.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | HOME_FURNISHED | 22.12.2026. 15:44:43 | 493 |
-| `cat_forest__tablet-portrait__INIT.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | INIT | 22.12.2026. 15:43:29 | 467 |
-| `cat_forest__tablet-portrait__PLAY.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | PLAY | 22.12.2026. 15:43:36 | 467 |
-| `cat_forest__tablet-portrait__POND.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | POND | 22.12.2026. 15:43:42 | 467 |
-| `cat_forest__tablet-portrait__WOODLAND.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | WOODLAND | 22.12.2026. 15:43:48 | 467 |
-| `cat_forest__tablet-portrait__WOOD_CHOP.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | WOOD_CHOP | 22.12.2026. 15:44:25 | 493 |
-| `cat_forest__tablet-portrait__WORKSHOP.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | WORKSHOP | 22.12.2026. 15:43:54 | 467 |
-| `cat_forest__tablet-portrait__WORKSHOP_HOME.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | WORKSHOP_HOME | 22.12.2026. 15:44:31 | 493 |
-| `cat_forest_phone-landscape.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | — | 22.12.2026. 15:43:23 | 467 |
-| `cat_forest_phone-portrait.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | — | 22.12.2026. 15:43:23 | 467 |
-| `cat_forest_tablet-landscape.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | — | 22.12.2026. 15:43:23 | 467 |
-| `cat_forest_tablet-portrait.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | — | 22.12.2026. 15:43:23 | 467 |
+| `cat_forest__phone-landscape__DECOR.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | DECOR | 23.12.2026. 23:07:26 | 467 |
+| `cat_forest__phone-landscape__DIARY.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | DIARY | 23.12.2026. 23:07:31 | 467 |
+| `cat_forest__phone-landscape__FISH_BITE.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | FISH_BITE | 23.12.2026. 23:07:43 | 493 |
+| `cat_forest__phone-landscape__FISH_CAST.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | FISH_CAST | 23.12.2026. 23:07:37 | 493 |
+| `cat_forest__phone-landscape__FISH_LINE.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | FISH_LINE | 23.12.2026. 23:08:10 | 494 |
+| `cat_forest__phone-landscape__FISH_REEL.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | FISH_REEL | 23.12.2026. 23:08:16 | 494 |
+| `cat_forest__phone-landscape__HOME.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | HOME | 23.12.2026. 23:07:59 | 493 |
+| `cat_forest__phone-landscape__HOME_CATS_ACTIVE.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | HOME_CATS_ACTIVE | 23.12.2026. 23:08:27 | 494 |
+| `cat_forest__phone-landscape__HOME_CATS_EMPTY.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | HOME_CATS_EMPTY | 23.12.2026. 23:08:32 | 494 |
+| `cat_forest__phone-landscape__HOME_FURNISHED.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | HOME_FURNISHED | 23.12.2026. 23:08:05 | 493 |
+| `cat_forest__phone-landscape__INIT.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | INIT | 23.12.2026. 23:06:59 | 467 |
+| `cat_forest__phone-landscape__PLAY.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | PLAY | 23.12.2026. 23:07:04 | 467 |
+| `cat_forest__phone-landscape__POND.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | POND | 23.12.2026. 23:07:10 | 467 |
+| `cat_forest__phone-landscape__WOODLAND.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | WOODLAND | 23.12.2026. 23:07:15 | 467 |
+| `cat_forest__phone-landscape__WOOD_CHOP.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | WOOD_CHOP | 23.12.2026. 23:07:48 | 493 |
+| `cat_forest__phone-landscape__WOOD_RHYTHM.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | WOOD_RHYTHM | 23.12.2026. 23:08:21 | 494 |
+| `cat_forest__phone-landscape__WORKSHOP.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | WORKSHOP | 23.12.2026. 23:07:21 | 467 |
+| `cat_forest__phone-landscape__WORKSHOP_HOME.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | WORKSHOP_HOME | 23.12.2026. 23:07:53 | 493 |
+| `cat_forest__phone-portrait__DECOR.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | DECOR | 23.12.2026. 23:07:26 | 467 |
+| `cat_forest__phone-portrait__DIARY.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | DIARY | 23.12.2026. 23:07:31 | 467 |
+| `cat_forest__phone-portrait__FISH_BITE.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | FISH_BITE | 23.12.2026. 23:07:43 | 493 |
+| `cat_forest__phone-portrait__FISH_CAST.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | FISH_CAST | 23.12.2026. 23:07:37 | 493 |
+| `cat_forest__phone-portrait__FISH_LINE.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | FISH_LINE | 23.12.2026. 23:08:10 | 494 |
+| `cat_forest__phone-portrait__FISH_REEL.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | FISH_REEL | 23.12.2026. 23:08:16 | 494 |
+| `cat_forest__phone-portrait__HOME.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | HOME | 23.12.2026. 23:07:59 | 493 |
+| `cat_forest__phone-portrait__HOME_CATS_ACTIVE.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | HOME_CATS_ACTIVE | 23.12.2026. 23:08:27 | 494 |
+| `cat_forest__phone-portrait__HOME_CATS_EMPTY.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | HOME_CATS_EMPTY | 23.12.2026. 23:08:32 | 494 |
+| `cat_forest__phone-portrait__HOME_FURNISHED.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | HOME_FURNISHED | 23.12.2026. 23:08:05 | 493 |
+| `cat_forest__phone-portrait__INIT.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | INIT | 23.12.2026. 23:06:59 | 467 |
+| `cat_forest__phone-portrait__PLAY.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | PLAY | 23.12.2026. 23:07:04 | 467 |
+| `cat_forest__phone-portrait__POND.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | POND | 23.12.2026. 23:07:10 | 467 |
+| `cat_forest__phone-portrait__WOODLAND.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | WOODLAND | 23.12.2026. 23:07:15 | 467 |
+| `cat_forest__phone-portrait__WOOD_CHOP.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | WOOD_CHOP | 23.12.2026. 23:07:48 | 493 |
+| `cat_forest__phone-portrait__WOOD_RHYTHM.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | WOOD_RHYTHM | 23.12.2026. 23:08:21 | 494 |
+| `cat_forest__phone-portrait__WORKSHOP.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | WORKSHOP | 23.12.2026. 23:07:21 | 467 |
+| `cat_forest__phone-portrait__WORKSHOP_HOME.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | WORKSHOP_HOME | 23.12.2026. 23:07:53 | 493 |
+| `cat_forest__tablet-landscape__DECOR.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | DECOR | 23.12.2026. 23:07:26 | 467 |
+| `cat_forest__tablet-landscape__DIARY.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | DIARY | 23.12.2026. 23:07:31 | 467 |
+| `cat_forest__tablet-landscape__FISH_BITE.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | FISH_BITE | 23.12.2026. 23:07:43 | 493 |
+| `cat_forest__tablet-landscape__FISH_CAST.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | FISH_CAST | 23.12.2026. 23:07:37 | 493 |
+| `cat_forest__tablet-landscape__FISH_LINE.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | FISH_LINE | 23.12.2026. 23:08:10 | 494 |
+| `cat_forest__tablet-landscape__FISH_REEL.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | FISH_REEL | 23.12.2026. 23:08:16 | 494 |
+| `cat_forest__tablet-landscape__HOME.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | HOME | 23.12.2026. 23:07:59 | 493 |
+| `cat_forest__tablet-landscape__HOME_CATS_ACTIVE.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | HOME_CATS_ACTIVE | 23.12.2026. 23:08:27 | 494 |
+| `cat_forest__tablet-landscape__HOME_CATS_EMPTY.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | HOME_CATS_EMPTY | 23.12.2026. 23:08:32 | 494 |
+| `cat_forest__tablet-landscape__HOME_FURNISHED.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | HOME_FURNISHED | 23.12.2026. 23:08:05 | 493 |
+| `cat_forest__tablet-landscape__INIT.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | INIT | 23.12.2026. 23:06:59 | 467 |
+| `cat_forest__tablet-landscape__PLAY.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | PLAY | 23.12.2026. 23:07:04 | 467 |
+| `cat_forest__tablet-landscape__POND.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | POND | 23.12.2026. 23:07:10 | 467 |
+| `cat_forest__tablet-landscape__WOODLAND.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | WOODLAND | 23.12.2026. 23:07:15 | 467 |
+| `cat_forest__tablet-landscape__WOOD_CHOP.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | WOOD_CHOP | 23.12.2026. 23:07:48 | 493 |
+| `cat_forest__tablet-landscape__WOOD_RHYTHM.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | WOOD_RHYTHM | 23.12.2026. 23:08:21 | 494 |
+| `cat_forest__tablet-landscape__WORKSHOP.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | WORKSHOP | 23.12.2026. 23:07:21 | 467 |
+| `cat_forest__tablet-landscape__WORKSHOP_HOME.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | WORKSHOP_HOME | 23.12.2026. 23:07:53 | 493 |
+| `cat_forest__tablet-portrait__DECOR.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | DECOR | 23.12.2026. 23:07:26 | 467 |
+| `cat_forest__tablet-portrait__DIARY.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | DIARY | 23.12.2026. 23:07:31 | 467 |
+| `cat_forest__tablet-portrait__FISH_BITE.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | FISH_BITE | 23.12.2026. 23:07:43 | 493 |
+| `cat_forest__tablet-portrait__FISH_CAST.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | FISH_CAST | 23.12.2026. 23:07:37 | 493 |
+| `cat_forest__tablet-portrait__FISH_LINE.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | FISH_LINE | 23.12.2026. 23:08:10 | 494 |
+| `cat_forest__tablet-portrait__FISH_REEL.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | FISH_REEL | 23.12.2026. 23:08:16 | 494 |
+| `cat_forest__tablet-portrait__HOME.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | HOME | 23.12.2026. 23:07:59 | 493 |
+| `cat_forest__tablet-portrait__HOME_CATS_ACTIVE.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | HOME_CATS_ACTIVE | 23.12.2026. 23:08:27 | 494 |
+| `cat_forest__tablet-portrait__HOME_CATS_EMPTY.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | HOME_CATS_EMPTY | 23.12.2026. 23:08:32 | 494 |
+| `cat_forest__tablet-portrait__HOME_FURNISHED.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | HOME_FURNISHED | 23.12.2026. 23:08:05 | 493 |
+| `cat_forest__tablet-portrait__INIT.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | INIT | 23.12.2026. 23:06:59 | 467 |
+| `cat_forest__tablet-portrait__PLAY.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | PLAY | 23.12.2026. 23:07:04 | 467 |
+| `cat_forest__tablet-portrait__POND.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | POND | 23.12.2026. 23:07:10 | 467 |
+| `cat_forest__tablet-portrait__WOODLAND.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | WOODLAND | 23.12.2026. 23:07:15 | 467 |
+| `cat_forest__tablet-portrait__WOOD_CHOP.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | WOOD_CHOP | 23.12.2026. 23:07:48 | 493 |
+| `cat_forest__tablet-portrait__WOOD_RHYTHM.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | WOOD_RHYTHM | 23.12.2026. 23:08:21 | 494 |
+| `cat_forest__tablet-portrait__WORKSHOP.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | WORKSHOP | 23.12.2026. 23:07:21 | 467 |
+| `cat_forest__tablet-portrait__WORKSHOP_HOME.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | WORKSHOP_HOME | 23.12.2026. 23:07:53 | 493 |
+| `cat_forest_phone-landscape.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | — | 23.12.2026. 23:06:53 | 467 |
+| `cat_forest_phone-portrait.png` | Мачја шума | `/pages/cat_forest.html` | 390×844 | портрет | — | 23.12.2026. 23:06:53 | 467 |
+| `cat_forest_tablet-landscape.png` | Мачја шума | `/pages/cat_forest.html` | 1180×820 | пејзаж | — | 23.12.2026. 23:06:53 | 467 |
+| `cat_forest_tablet-portrait.png` | Мачја шума | `/pages/cat_forest.html` | 820×1180 | портрет | — | 23.12.2026. 23:06:53 | 467 |
 | `classroom__phone-landscape__PLAY.png` | Учионица | `/pages/classroom.html` | 844×390 | пејзаж | PLAY | 06.11.2026. 11:57:44 | 385 |
 | `classroom__phone-portrait__PLAY.png` | Учионица | `/pages/classroom.html` | 390×844 | портрет | PLAY | 06.11.2026. 11:57:44 | 385 |
 | `classroom__tablet-landscape__PLAY.png` | Учионица | `/pages/classroom.html` | 1180×820 | пејзаж | PLAY | 06.11.2026. 11:57:44 | 385 |
