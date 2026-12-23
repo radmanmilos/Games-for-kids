@@ -46,8 +46,8 @@
     { x: 18, y: 80 }, { x: 82, y: 80 }, { x: 50, y: 86 }, { x: 50, y: 36 }, { x: 16, y: 55 }, { x: 86, y: 69 }
   ];
   var homeCatMotion = {};
-  var MUSIC_NOTES = [392, 494, 587, 659, 587, 494, 440, 523, 587, 659, 784, 659, 587, 523, 494, 392];
-  var MUSIC_CHORDS = [[196, 247, 294], [130.81, 164.81, 196], [146.83, 185, 220], [196, 247, 294]];
+  var MUSIC_NOTES = [392, 587, 494, 392, 440, 587, 494, 440, 392, 494, 587, 784, 659, 587, 494, 440, 392, 587, 659, 587, 494, 392, 440, 494, 587, 784, 659, 587, 494, 440, 392, 0];
+  var MUSIC_CHORDS = [[98, 196, 247, 294], [73.42, 146.83, 185, 220], [82.41, 164.81, 196, 246.94], [65.41, 130.81, 164.81, 196]];
 
   function readLife() {
     try {
@@ -875,18 +875,21 @@
     if (life.home) updateHomeCats();
     if (music.unlocked && life.sound && !document.hidden && clock >= music.nextAt) {
       var step = music.step % MUSIC_NOTES.length;
-      var note = MUSIC_NOTES[step], chord = MUSIC_CHORDS[Math.floor(step / 4) % MUSIC_CHORDS.length];
-      playTone('music', note, 0.72, 'sine', 0.052);
-      playTone('music', note * 2, 0.34, 'triangle', 0.014, 0.035);
-      if (step % 4 === 0) {
-        playTone('music', chord[0], 1.45, 'sine', 0.04);
-        playTone('music', chord[2], 0.85, 'triangle', 0.018, 0.06);
-      } else if (step % 4 === 2) {
-        playTone('music', chord[1], 0.85, 'sine', 0.022, 0.04);
+      var note = MUSIC_NOTES[step], chord = MUSIC_CHORDS[Math.floor(step / 8) % MUSIC_CHORDS.length];
+      if (note > 0) {
+        playTone('music', note, 0.58, 'sine', 0.038);
+        playTone('music', note * 2, 0.28, 'triangle', 0.009, 0.04);
       }
-      if (step === 7 || step === 15) playTone('music', note * 1.5, 0.45, 'sine', 0.014, 0.12);
+      if (step % 8 === 0) {
+        playTone('music', chord[0], 1.9, 'sine', 0.026);
+        playTone('music', chord[2], 1.05, 'triangle', 0.014, 0.05);
+        playTone('music', chord[3], 0.9, 'sine', 0.011, 0.12);
+      } else if (step % 4 === 2) {
+        playTone('music', chord[1], 0.52, 'sine', 0.012, 0.04);
+      }
+      if (step % 8 === 6 && note > 0) playTone('music', note * 1.5, 0.36, 'sine', 0.009, 0.1);
       music.step++;
-      music.nextAt = clock + 760;
+      music.nextAt = clock + 540;
     }
   }
 
