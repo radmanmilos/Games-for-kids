@@ -208,7 +208,9 @@
       '.cf-life-recipe{min-height:clamp(88px,13vmin,120px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px;border:2px solid rgba(139,111,77,.28);border-radius:18px;background:rgba(255,248,229,.96);color:#5f594b;box-shadow:0 5px 0 rgba(115,91,63,.14)}',
       '.cf-life-recipe.unavailable{opacity:.52}',
       '.cf-life-recipe.selected{border-color:#78936d;background:#e8edcf}',
-      '.cf-life-recipe-icon{font-size:clamp(28px,5vmin,42px);line-height:1}',
+      '.cf-life-recipe-icon{display:grid;place-items:center;width:clamp(56px,8vmin,76px);height:clamp(42px,6vmin,58px);flex:none}',
+      '.cf-life-recipe-icon svg,.cf-life-home-crafted svg{width:100%;height:100%;display:block}',
+      '.cf-life-home-crafted{display:grid;place-items:center;padding:4px}',
       '.cf-life-recipe-name{font-size:clamp(11px,1.55vmin,16px);font-weight:700;text-align:center}',
       '.cf-life-recipe-cost{display:flex;gap:4px;font-size:clamp(16px,2.3vmin,22px)}',
       '#cf-life-workshop-tray{position:absolute;z-index:16;left:50%;bottom:clamp(78px,10vmin,92px);transform:translateX(-50%);display:none;gap:6px;max-width:62vw;overflow-x:auto;padding:6px;border-radius:18px;background:rgba(255,248,229,.88)}',
@@ -586,6 +588,21 @@
     }
   }
 
+  function furnitureIcon(itemId, className) {
+    var svgNs = 'http:' + String.fromCharCode(47, 47) + 'www.w3.org/2000/svg';
+    var svg = document.createElementNS(svgNs, 'svg');
+    svg.setAttribute('viewBox', '0 0 160 120');
+    svg.setAttribute('class', className || 'cf-life-furniture-art');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    var use = document.createElementNS(svgNs, 'use');
+    use.setAttribute('href', '../assets/scenes/cat-forest-home-furniture.svg#' + String(itemId).replace(/^home-/, ''));
+    use.setAttribute('width', '160');
+    use.setAttribute('height', '120');
+    svg.appendChild(use);
+    return svg;
+  }
+
   function renderHomeTray(node) {
     if (!node) return;
     node.innerHTML = '';
@@ -593,7 +610,7 @@
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'cf-life-home-crafted' + (life.selectedHomeItem === item.uid ? ' selected' : '');
-      button.textContent = item.emoji;
+      button.appendChild(furnitureIcon(item.id, 'cf-life-crafted-art'));
       button.setAttribute('aria-label', 'Изабери ' + item.name);
       button.setAttribute('aria-pressed', life.selectedHomeItem === item.uid ? 'true' : 'false');
       button.addEventListener('click', function () {
@@ -673,7 +690,7 @@
       card.setAttribute('aria-disabled', available ? 'false' : 'true');
       var icon = document.createElement('span');
       icon.className = 'cf-life-recipe-icon';
-      icon.textContent = recipe.emoji;
+      icon.appendChild(furnitureIcon(recipe.id, 'cf-life-recipe-art'));
       var name = document.createElement('span');
       name.className = 'cf-life-recipe-name';
       name.textContent = recipe.name;
