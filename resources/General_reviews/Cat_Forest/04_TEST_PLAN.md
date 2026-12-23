@@ -159,5 +159,7 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 4. Open the home with two met cats; confirm both appear. Advance the deterministic clock and verify their target positions change. Tap a cat with furniture present and verify it moves toward the relevant item.
 5. Craft a furniture item with enough wood and no keepsake; verify the item can be crafted and keepsakes remain unchanged. Place, remove and replace furniture; verify persistence.
 6. Verify sound toggle, reduced-motion CSS, all four viewport layouts, offline manifests and runtime/docs byte identity.
+7. Exercise recipe cards as visible controls: insufficient wood disables the card; sufficient wood enables it; the displayed cost contains only the actual wood requirement and no keepsake symbol.
+8. Verify cat position changes in the rendered DOM after deterministic time advances, and that tapping a cat moves it toward placed furniture. Verify home furniture anchors are re-rendered after portrait/landscape rotation.
 
 These automated checks are necessary but do not replace human screenshot review, real tablet interaction or child playtesting.
