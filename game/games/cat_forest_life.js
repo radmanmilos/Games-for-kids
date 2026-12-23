@@ -638,7 +638,6 @@
     for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < fish.reels);
     ui.reelPips.classList.toggle('active', fish.phase === 'reeling');
     ui.reelPips.classList.toggle('cue', fish.phase === 'reeling' && fish.tugVisible);
-    ui.reelPips.classList.toggle('cue', fish.phase === 'reeling' && fish.tugVisible);
   }
 
   function startReeling() {
