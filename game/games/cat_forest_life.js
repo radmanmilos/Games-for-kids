@@ -450,7 +450,7 @@
         var recipe = item && HOME_RECIPES.filter(function (x) { return x.id === item.id; })[0];
         var mood = recipe && recipe.use === 'play' ? '🧶' : recipe && recipe.use === 'rest' ? '💤' : recipe && recipe.use === 'climb' ? '✨' : recipe && recipe.use === 'watch' ? '🐦' : recipe && recipe.use === 'display' ? '📚' : recipe && recipe.use === 'glow' ? '✨' : '❤️';
         var motion = homeCatMotion[id];
-        if (item && motion && homeAnchors()[item.anchor]) { var target = homeAnchors()[item.anchor]; motion.targetX = target.x; motion.targetY = Math.max(34, target.y - 9); motion.nextAt = now() + 2600; motion.walkUntil = now() + 1150; this.classList.add('walking'); this.style.left = motion.targetX + '%'; this.style.top = motion.targetY + '%'; }
+        if (item && motion && homeAnchors()[item.anchor]) { var target = homeAnchors()[item.anchor]; motion.targetX = target.x; motion.targetY = Math.max(70, target.y - 9); motion.nextAt = now() + 2600; motion.walkUntil = now() + 1150; this.classList.add('walking'); this.style.left = motion.targetX + '%'; this.style.top = motion.targetY + '%'; }
         catMoods[id] = mood; this.dataset.mood = mood; this.classList.remove('playing'); void this.offsetWidth; this.classList.add('playing');
         sfx('cat'); if (window.playAnimalSound) window.playAnimalSound('Cat');
       });
@@ -466,8 +466,8 @@
       if (motion.walkUntil && clock >= motion.walkUntil) { node.classList.remove('walking'); motion.walkUntil = 0; }
       if (clock < motion.nextAt) continue;
       var anchors = homeAnchors(), placed = life.houseItems.length ? life.houseItems[(motion.index + Math.floor(clock / 2400)) % life.houseItems.length] : null;
-      if (placed && anchors[placed.anchor]) { motion.targetX = anchors[placed.anchor].x + (motion.index % 2 ? -8 : 8); motion.targetY = anchors[placed.anchor].y - 12; }
-      else { var roam = [{x:24,y:70},{x:50,y:76},{x:76,y:68},{x:40,y:58},{x:64,y:58}], point = roam[(motion.index * 2 + Math.floor(clock / 2400)) % roam.length]; motion.targetX = point.x; motion.targetY = point.y; }
+      if (placed && anchors[placed.anchor]) { motion.targetX = anchors[placed.anchor].x + (motion.index % 2 ? -8 : 8); motion.targetY = Math.max(70, anchors[placed.anchor].y - 12); }
+      else { var roam = [{x:18,y:72},{x:38,y:78},{x:62,y:78},{x:82,y:72},{x:34,y:86},{x:66,y:86}], point = roam[(motion.index * 2 + Math.floor(clock / 2400)) % roam.length]; motion.targetX = point.x; motion.targetY = point.y; }
       node.classList.add('walking'); node.style.left = motion.targetX + '%'; node.style.top = motion.targetY + '%'; motion.walkUntil = clock + 1150; motion.nextAt = clock + 2100 + motion.index * 320;
     }
   }
