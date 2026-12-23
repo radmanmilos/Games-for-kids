@@ -270,9 +270,9 @@
       '.cf-life-chop-pip.done{transform:scale(1.12);background:#e8bf78}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.96;border-color:#678b63;box-shadow:0 0 0 5px rgba(231,239,208,.48)}',
       '.cf-life-home-item{width:clamp(150px,18vw,220px);height:clamp(112px,13.5vw,165px)}',
-      '.cf-life-home-cat{background:transparent;border:0;border-radius:0;width:clamp(112px,14vmin,160px);height:clamp(112px,14vmin,160px);font-size:clamp(72px,10vmin,96px);filter:drop-shadow(0 7px 5px rgba(72,53,40,.2));display:grid;place-items:center}',
+      '.cf-life-home-cat{background:transparent;border:0;border-radius:0;width:clamp(88px,12vmin,112px);height:clamp(88px,12vmin,112px);font-size:clamp(56px,8vmin,80px);filter:drop-shadow(0 7px 5px rgba(72,53,40,.2));display:grid;place-items:center}',
       '.cf-life-home-cat .art{width:100%;height:100%;display:block;object-fit:contain}',
-      '.cf-life-home-cat.crowded{width:clamp(88px,10vmin,120px);height:clamp(88px,10vmin,120px)}',
+      '.cf-life-home-cat.crowded{width:clamp(88px,12vmin,112px);height:clamp(88px,12vmin,112px)}',
       '@media(orientation:portrait){.cf-life-home-item{width:clamp(108px,27vw,180px);height:clamp(81px,20.25vw,135px)}.cf-life-home-cat{width:clamp(78px,20vw,124px);height:clamp(78px,20vw,124px)}.cf-life-home-cat.crowded{width:clamp(46px,12vw,68px);height:clamp(46px,12vw,68px)}}',
       '.cf-life-home-cat-acc{position:absolute;right:-.08em;top:-.12em;font-size:.48em;line-height:1;filter:drop-shadow(0 2px 2px rgba(72,53,40,.2))}',
       '.cf-life-home-cat[data-mood]:not([data-mood=""])::after{content:attr(data-mood);position:absolute;right:2%;top:-7%;min-width:clamp(26px,3.2vmin,38px);height:clamp(26px,3.2vmin,38px);display:grid;place-items:center;border-radius:50%;background:rgba(255,248,230,.96);border:2px solid rgba(184,145,100,.72);box-shadow:0 3px 8px rgba(72,53,40,.2);font-size:clamp(17px,2.3vmin,25px);line-height:1}',
@@ -503,8 +503,19 @@
     var positions = [];
     var count = known.length;
     for (var p = 0; p < count; p++) {
-      var spread = count <= 1 ? 0.5 : p / (count - 1);
-      positions.push({ x: (portrait ? 16 : 15) + spread * (portrait ? 68 : 70), y: portrait ? 90 : 84 });
+      if (portrait) {
+        var row = Math.floor(p / 3);
+        var rowStart = row * 3;
+        var rowCount = Math.min(3, count - rowStart);
+        var column = p - rowStart;
+        var rowXs = rowCount === 1 ? [50] : rowCount === 2 ? [32, 68] : [18, 50, 82];
+        positions.push({ x: rowXs[column], y: row === 0 ? 74 : 91 });
+      } else {
+        var spread = count <= 1 ? 0.5 : p / (count - 1);
+        var startX = count === 2 ? 30 : count === 3 ? 20 : 10;
+        var endX = count === 2 ? 70 : count === 3 ? 80 : 90;
+        positions.push({ x: count <= 1 ? 50 : startX + spread * (endX - startX), y: 82 });
+      }
     }
     homeCatMotion = {};
     for (var i = 0; i < known.length; i++) {
@@ -576,9 +587,9 @@
         motion.actionClass = '';
         node.dataset.mood = '';
         var phase = (Math.floor(clock / 1800) + motion.index) % 4;
-        var driftX = [-2, 0, 2, 0][phase], driftY = [0, -1, 0, 1][phase];
-        motion.targetX = motion.homeX + driftX;
-        motion.targetY = motion.homeY + driftY;
+        var driftX = [-4, 0, 4, 0][phase], driftY = [0, -3, 0, 3][phase];
+        motion.targetX = Math.min(86, Math.max(14, motion.homeX + driftX));
+        motion.targetY = Math.min(92, Math.max(71, motion.homeY + driftY));
         motion.nextAt = clock + 3600 + motion.index * 240;
       }
       node.classList.add('walking');
