@@ -192,3 +192,5 @@ The owner reported that the initial task-493 release was a major disappointment 
 - 2026-12-23 — Added a dedicated `HOME_CATS_EMPTY` screenshot state to the four-viewport Cat Forest visual battery so the six-cat/no-furniture arrangement is reviewed separately from the furnished-home state. The next CI artifact will verify the new layout and workshop recipe panel together.
 
 - 2026-12-23 — Final screenshot inspection showed the cat sprites were still undersized relative to the tablet home interior. Enlarged the rendered cat artwork by 1.3× at 700px+ viewports while keeping the touch targets stable, and extended the five-viewport smoke to assert all six artwork bounds and non-overlap as well as hit targets. The visual review must confirm the scale remains balanced.
+
+- 2026-12-23 — CodeQL flagged one useless escape in a dynamically constructed regular expression in the Cat Forest smoke test. Corrected the literal-brace escaping so the intended keyframes selector is explicit; rerun CodeQL and final CI before merge.
