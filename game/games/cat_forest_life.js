@@ -164,7 +164,7 @@
       '@keyframes cf-life-rod-cast{0%{transform:rotate(-18deg) translateY(0)}42%{transform:rotate(12deg) translateY(-12px)}100%{transform:rotate(-18deg) translateY(0)}}',
       '#cf-life-bobber{left:50%;top:58%;font-size:clamp(28px,5.5vmin,46px)}',
       '#cf-life-bobber:after{content:none}',
-      '#cf-life-rod:after{content:"";position:absolute;left:68%;top:58%;width:clamp(90px,36vw,500px);height:2px;background:linear-gradient(90deg,rgba(73,65,55,.85),rgba(73,65,55,.52));transform:rotate(4deg);transform-origin:left center;box-shadow:0 1px 1px rgba(255,255,255,.35)}',
+      '#cf-life-rod:after{content:"";position:absolute;left:82%;top:10%;width:clamp(84px,32vw,390px);height:2px;background:linear-gradient(90deg,rgba(73,65,55,.85),rgba(73,65,55,.52));transform:rotate(18deg);transform-origin:left center;box-shadow:0 1px 1px rgba(255,255,255,.35)}',
       '#cf-life-rod.reeling:after{transform:rotate(-2deg);height:2.5px;background:linear-gradient(90deg,rgba(73,65,55,.9),rgba(73,65,55,.28))}',
       '#cf-life-home{position:absolute;inset:0;z-index:24;overflow:hidden;background:#ead8bd}',
       '#cf-life-home[hidden]{display:none}',
