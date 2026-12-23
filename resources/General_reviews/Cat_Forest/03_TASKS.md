@@ -469,4 +469,8 @@ Merged in PR #39 to main as app 4.0.14 (`3aacdf6eec497b388fd86caf8c675ca63c6c7d2
 
 - [x] Add a visible rod-to-bobber fishing line and animated axe overlay with timed cleanup.
 - [x] Expand the home layout to show up to six discovered cats with compact responsive positioning.
+- [x] Replace generic reel pacing with three visible fish-tug timing windows; early taps are ignored and missed cues repeat without penalty.
+- [x] Clear duplicate fixed furniture from both room backgrounds, place six orientation-specific furniture anchors and increase crafted-item scale.
+- [x] Expand HOME_FURNISHED to show all six furniture types and assert six anchors plus a minimum rendered furniture width.
+- [x] Add smoke coverage for visible tug/bobber cue, early-tap rejection and missed-window recovery.
 - [ ] Verify the new line/axe/six-cat visual assertions on the current final branch head and inspect all 17 screenshot states at four viewports.
