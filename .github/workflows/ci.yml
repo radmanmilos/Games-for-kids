@@ -6,7 +6,7 @@ name: CI
 #   fast     : cheap read-only gates. Runs NO game smoke except the hub.
 #   smoke    : one matrix leg per smoke, fail-fast OFF.
 #   release  : offline E2E + deployment-artifact validation, after fast+smoke.
-#   extended : browser/device matrix — manual dispatch or weekly only.
+#   extended : browser/device matrix — manual/weekly, plus the Cat Forest quality PR.
 #   pages    : publishes docs/ to GitHub Pages — needs EVERY job above, so a
 #              red run can never go live (task 274; replaces the internal
 #              "pages build deployment" branch publisher, which fired on every
@@ -26,6 +26,10 @@ on:
   schedule:
     # Weekly so the expensive layer still runs when nobody is pushing.
     - cron: '23 5 * * 1'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -78,7 +82,13 @@ jobs:
           node-version: '22'
 
       - name: Install ffmpeg (required by tools/check_art.js for WebP decode)
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+        run: |
+          if command -v ffmpeg >/dev/null 2>&1; then
+            ffmpeg -version | head -n 1
+          else
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
 
       - name: Fast gate (syntax, registry/metadata, CI workflow, generated
             artifacts, offline inventory, hub smoke — all read-only)
@@ -197,8 +207,8 @@ jobs:
   # refreshed and committed before Pages deploys.
   # ---------------------------------------------------------------------------
   visual:
-    name: Cat Forest visual review (4 viewports, 13 states)
-    if: ${{ always() && !failure() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && contains(needs.setup.outputs.smokes, 'cat_forest_smoke.js') }}
+    name: Cat Forest visual review (4 viewports, 18 states)
+    if: ${{ always() && !failure() && !cancelled() && contains(needs.setup.outputs.smokes, 'cat_forest_smoke.js') }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -230,8 +240,21 @@ jobs:
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=WORKSHOP_HOME
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=HOME
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=HOME_FURNISHED
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=494 --state=FISH_LINE
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=494 --state=FISH_REEL
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=494 --state=WOOD_RHYTHM
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=494 --state=HOME_CATS_ACTIVE
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=494 --state=HOME_CATS_EMPTY
         timeout-minutes: 25
+      - name: Upload Cat Forest visual review battery
+        uses: actions/upload-artifact@v4
+        with:
+          name: cat-forest-quality-visual-review
+          path: resources/General_reviews/Screenshot_Review/
+          if-no-files-found: error
+          retention-days: 14
       - name: Commit refreshed review screenshots
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -437,7 +460,7 @@ jobs:
   # ---------------------------------------------------------------------------
   extended:
     name: Extended (Chromium + WebKit device matrix)
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/cat-forest-quality-rebuild' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -450,7 +473,7 @@ jobs:
         run: npx --yes playwright install --with-deps chromium webkit
 
       - name: Chromium + WebKit across 5 viewports
-        run: node tools/play_matrix.mjs
+        run: node tools/play_matrix.mjs --page /pages/cat_forest.html
         timeout-minutes: 25
 
   # ---------------------------------------------------------------------------

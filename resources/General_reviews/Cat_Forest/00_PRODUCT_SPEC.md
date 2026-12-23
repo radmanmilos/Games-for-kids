@@ -166,7 +166,7 @@ Currency/fish/coins/gems · shop/prices/"can't afford" · XP/levels/stars/rating
 The owner approved these changes to make Cat Forest feel like a beautiful, playful, lived-in woodland home while preserving the project's child-first rules.
 
 ### Fishing and gathering
-- Fishing is an actual rod-and-reel activity: cast, watch the bobber, and tap during a clear, generous bite window. The timing cue is visual and accessible; sound is additional feedback, never the only cue.
+- Fishing is an actual rod-and-reel activity: cast, watch the bobber, set the hook at the bite, then watch for three visible fish-tug cues and time a reel pull into each generous window. The bobber dips and the progress rail highlights the active cue. Early taps do not advance progress; a missed tug simply cycles to another cue without losing the hooked fish. The timing cue is visual and accessible; sound is additional feedback, never the only cue.
 - Missing a bite is harmless. The next attempt is available without losing fish, time, progress or resources. No visible countdown or failure state.
 - Wood gathering uses a friendly cartoon axe and a three-swing chopping rhythm. Three swings create one stored log; no injury, danger or frightening impact.
 - Fish are displayed in a bucket and chopped wood in a tidy pile. Resource quantities remain invisible.
@@ -174,7 +174,7 @@ The owner approved these changes to make Cat Forest feel like a beautiful, playf
 ### A home with a purpose
 - The cottage is enterable and has a dedicated interior scene with landscape and portrait compositions.
 - Cats already encountered in the village may appear inside. Tapping a cat invites it to interact with placed furniture.
-- The workshop offers a soft bed, cat tree, toy basket, window seat, keepsake shelf and warm lamp. Furniture is crafted from the existing wood + keepsake loop, stored until placed, and can be removed/replaced without loss.
+- The workshop offers a soft bed, cat tree, toy basket, window seat, keepsake shelf and warm lamp. Furniture is crafted from predictable wood-only costs, stored until placed, and can be removed/replaced without loss. Forest keepsakes remain decorative and are not consumed by home recipes.
 - Furniture changes play: cats move to the placed item and show a fitting rest, play, climb or window-watching response.
 
 ### Audio
@@ -188,3 +188,16 @@ The owner approved these changes to make Cat Forest feel like a beautiful, playf
 - Both home compositions and every changed gameplay state are captured in the four-viewport visual review.
 - Existing v3 Cat Forest saves remain readable; the new extension stores only its additive house/audio state separately and reset clears it.
 - No currencies, scores, visible counts, timers, fail states, pressure, ads, tracking, purchases or network dependencies.
+
+
+## 11. Task 494 — quality correction after first owner play-test (2026-12-22)
+
+The first owner play-test reported a major disappointment. The task-493 implementation was therefore not treated as a successful product outcome merely because its automated checks passed. Task 494 corrects the shallow interaction design and the mismatch between documented and actual player experience.
+
+- Fishing: after the bobber bite, the first tap sets the hook and starts a three-pull reel. Two more paced pulls (at least 240 ms apart, with a forgiving 2.2-second pause reset) land the fish; frantic repeats are ignored. The rod, bobber and three progress pips show the sequence. Missing the bite is harmless. Verification must use the real screen hotspot, not only internal test hooks.
+- Wood: three chops form a paced rhythm; a too-fast repeat is ignored gently and an abandoned sequence resets without penalty. The player receives visible swing progress.
+- Home: cats move between room positions and toward placed furniture, with idle/breathing and playful feedback. Portrait and landscape furniture anchors are authored separately (six positions in each orientation). The room background leaves the floor clear so crafted furniture visibly furnishes the home.
+- Crafting: all six furniture recipes use transparent wood-only costs. Random keepsake availability no longer blocks the child's choice; keepsakes remain part of the original forest decoration system and are not consumed by home recipes.
+- Audio: layered, soft local synthesized accompaniment; all audio remains optional and mute-controlled.
+
+No new currency, scores, timers, failure states, network dependencies or mandatory reading are introduced. Task 494 remains in progress until the actual screen interaction tests, offline checks and complete visual capture/review pass.

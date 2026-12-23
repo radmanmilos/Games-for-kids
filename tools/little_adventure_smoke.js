@@ -12,6 +12,16 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+const waitPuzzleReady = async h => {
+  let state = null;
+  for (let i = 0; i < 60; i++) {
+    state = JSON.parse(await h.evalv(`JSON.stringify((() => { const choices=Array.from(document.querySelectorAll('#i3d-puzzle-choices button')); return { sequence:document.querySelectorAll('#i3d-puzzle-sequence svg').length, enabled:choices.length===3&&choices.every(b=>!b.disabled) }; })())`));
+    if (state.sequence === 0 && state.enabled) return state;
+    await sleep(100);
+  }
+  return state;
+};
+
 /* TD §8 / TP §3.1: the page may never reach the network. The one legitimate
    occurrence of an absolute URL is the inline SVG xmlns in the favicon/back icon. */
 const ALLOWED_SVG_XMLNS = /http:\/\/www\.w3\.org\/2000\/svg/g;
@@ -199,7 +209,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     })()`);
     check(`EX: ${photoName} puzzle demonstrates an icon-only pattern with large accessible choices`,
       demo.hidden&&demo.labels&&demo.icons&&demo.targets&&demo.count===3&&demo.firstChoice===firstChoice&&demo.sequence===3&&demo.slots===3&&demo.disabled&&demo.replay&&demo.close&&demo.dialog,JSON.stringify(demo));
-    await sleep(2500);
+    await waitPuzzleReady(h);
     const ready = await h.evalv(`(function(){
       const choices=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
       return {sequence:document.querySelectorAll('#i3d-puzzle-sequence svg').length,enabled:choices.length===3&&choices.every(b=>!b.disabled)};
@@ -215,7 +225,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   })()`);
   check('EX: screenshot capture keeps the complete visual puzzle pattern visible',capturePuzzle.sequence===3&&capturePuzzle.static&&capturePuzzle.enabled,JSON.stringify(capturePuzzle));
   await h.evalv("delete window.__visualAdvance; window.__little_adventure.photo('puzzle-baker');");
-  await sleep(2500);
+  await waitPuzzleReady(h);
   const wrongPuzzle = await h.evalv(`(function(){
     const button=Array.from(document.querySelectorAll('#i3d-puzzle-choices button')).find(b=>b.dataset.symbolId==='red');
     if(button)button.click();
@@ -223,7 +233,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     return {progress:state.puzzleProgress.baker_colors||[],panel:document.getElementById('i3d-puzzle-panel').style.display,cue:!!button&&button.classList.contains('i3d-puzzle-wrong')};
   })()`);
   check('EX: wrong puzzle choice gives a gentle cue and restarts the visual demonstration',wrongPuzzle.progress.length===0&&wrongPuzzle.panel==='grid'&&wrongPuzzle.cue,JSON.stringify(wrongPuzzle));
-  await sleep(2500);
+  await waitPuzzleReady(h);
   const firstStep = await h.evalv(`(function(){
     const buttons=Array.from(document.querySelectorAll('#i3d-puzzle-choices button'));
     buttons.find(b=>b.dataset.symbolId==='blue').click();
@@ -237,7 +247,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     return {sequence:document.querySelectorAll('#i3d-puzzle-sequence svg').length,disabled:choices.every(b=>b.disabled)};
   })()`);
   check('EX: replay repeats the pattern and temporarily disables choices',replayStarted.sequence===3&&replayStarted.disabled,JSON.stringify(replayStarted));
-  await sleep(2500);
+  await waitPuzzleReady(h);
   const replayRestored = await h.evalv(`(function(){
     const buttons=Array.from(document.querySelectorAll('#i3d-puzzle-choices button')),state=window.__little_adventure.state().expansion;
     return {progress:(state.puzzleProgress.baker_colors||[]).length,filled:document.querySelectorAll('#i3d-puzzle-progress-slots .i3d-puzzle-progress-icon').length,picked:buttons.find(b=>b.dataset.symbolId==='blue').classList.contains('i3d-puzzle-picked'),enabled:buttons.every(b=>!b.disabled)};

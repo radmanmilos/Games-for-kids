@@ -29,27 +29,36 @@
 <ellipse cx="1285" cy="650" rx="62" ry="22" fill="#e6a45d" opacity=".65" filter="url(#soft)"/>
 <path d="M1280 650Q1230 610 1275 555Q1290 600 1305 570Q1340 630 1280 650Z" fill="#f0b85e"/>
 <path d="M1280 650Q1260 615 1280 590Q1295 620 1280 650Z" fill="#fff0b0"/>
-<!-- bookcase -->
-<rect x="115" y="260" width="300" height="440" rx="18" fill="#a87955" stroke="#80563f" stroke-width="15"/>
-<path d="M135 395H395M135 535H395" stroke="#704c39" stroke-width="16"/>
-<g stroke="#f1dfbf" stroke-width="7"><path d="M160 295V380M190 300V380M220 285V380M255 300V380M300 285V380M335 300V380"/><path d="M155 420V520M185 420V520M215 420V520M255 420V520M300 420V520M340 420V520"/></g>
-<g fill="#b9c18f"><path d="M155 285h34v96h-34z"/><path d="M270 285h24v96h-24z"/></g>
-<g fill="#d88d79"><path d="M205 425h27v95h-27z"/><path d="M315 420h30v100h-30z"/></g>
-<!-- cat bed and side table -->
-<ellipse cx="390" cy="770" rx="160" ry="65" fill="#5f483e" opacity=".18"/>
-<path d="M245 710Q390 640 540 710L520 820Q390 885 265 820Z" fill="#d6a17d" stroke="#a66e58" stroke-width="14"/>
-<path d="M280 740Q390 680 500 740L480 800Q390 850 300 800Z" fill="#f0d7ad"/>
-<rect x="1320" y="730" width="160" height="90" rx="18" fill="#a87955" stroke="#80563f" stroke-width="12"/>
-<path d="M1340 820V900M1460 820V900" stroke="#80563f" stroke-width="16"/>
-<path d="M1370 715Q1400 655 1430 715" fill="none" stroke="#6f8e69" stroke-width="18" stroke-linecap="round"/>
-<circle cx="1400" cy="670" r="28" fill="#d9a1a0"/>
-<!-- central rug -->
+<!-- Storybook details: warm wall gallery, a light garland and small home keepsakes. -->
+<g id="wall-gallery" stroke-linejoin="round">
+ <path d="M92 112Q390 48 650 112T1510 108" fill="none" stroke="#a98260" stroke-width="5" opacity=".62"/>
+ <g fill="#ffe6a8" stroke="#b98a5b" stroke-width="3">
+  <circle cx="120" cy="105" r="10"/><circle cx="220" cy="86" r="8"/><circle cx="330" cy="82" r="9"/>
+  <circle cx="440" cy="93" r="8"/><circle cx="550" cy="108" r="9"/><circle cx="1040" cy="105" r="8"/>
+  <circle cx="1150" cy="88" r="9"/><circle cx="1260" cy="84" r="8"/><circle cx="1370" cy="93" r="9"/><circle cx="1480" cy="105" r="8"/>
+ </g>
+ <g>
+  <rect x="130" y="220" width="170" height="210" rx="16" fill="#9b7050" stroke="#80563f" stroke-width="12"/>
+  <rect x="147" y="237" width="136" height="176" rx="8" fill="#d9e4d4"/>
+  <path d="M147 355Q180 310 212 350Q246 300 283 348V413H147Z" fill="#91ad8a"/>
+  <path d="M147 380Q190 344 220 383Q250 350 283 380V413H147Z" fill="#6f8f73"/>
+  <path d="M178 350Q190 300 206 350M206 350Q224 292 241 350" fill="none" stroke="#6b805e" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="210" cy="285" r="18" fill="#f3cf8e"/>
+  <rect x="350" y="255" width="150" height="170" rx="15" fill="#a77b59" stroke="#80563f" stroke-width="11"/>
+  <rect x="366" y="271" width="118" height="138" rx="7" fill="#f3e3c8"/>
+  <path d="M425 300Q390 330 405 365Q425 385 445 365Q460 330 425 300Z" fill="#d68c7c"/>
+  <path d="M425 318Q402 330 418 348Q432 354 438 340Z" fill="#f4d9ae"/>
+  <path d="M394 384Q425 365 456 384" fill="none" stroke="#829873" stroke-width="7" stroke-linecap="round"/>
+ </g>
+ <g fill="none" stroke="#9a7658" stroke-width="8" stroke-linecap="round">
+  <path d="M95 485Q130 460 165 485M485 490Q520 465 555 490M1010 500Q1045 475 1080 500"/>
+ </g>
+ <g fill="#d9a28a" opacity=".8"><path d="M95 485l-20 28h40z"/><path d="M165 485l-20 28h40z"/><path d="M485 490l-20 28h40z"/><path d="M555 490l-20 28h40z"/></g>
+</g>
+<!-- central rug: kept clear for child-crafted furniture -->
 <ellipse cx="820" cy="820" rx="320" ry="115" fill="url(#rug)" stroke="#f1d7b5" stroke-width="18"/>
 <ellipse cx="820" cy="820" rx="265" ry="82" fill="none" stroke="#f0d4b4" stroke-width="8" stroke-dasharray="8 18"/>
 <g fill="#f2d99f"><path d="M820 770l16 30 34 4-25 23 7 34-32-17-31 17 6-34-24-23 34-4z"/></g>
-<!-- plants, cushions, gentle warm lights -->
-<g><path d="M500 610h95l-12 115h-70z" fill="#c77f63" stroke="#a66d55" stroke-width="8"/><g fill="#78956e"><path d="M550 610Q485 530 500 470Q570 505 550 610Z"/><path d="M555 610Q570 505 645 480Q635 565 555 610Z"/><path d="M545 610Q520 520 555 450Q600 535 545 610Z"/></g></g>
-<g><path d="M1020 640h85l-12 95h-62z" fill="#d7b68d" stroke="#a67b58" stroke-width="8"/><g fill="#7e9870"><path d="M1060 640Q1000 570 1020 510Q1080 550 1060 640Z"/><path d="M1060 640Q1080 550 1140 530Q1125 600 1060 640Z"/></g></g>
 <ellipse cx="805" cy="520" rx="310" ry="210" fill="url(#warm)" opacity=".55"/>
 <g fill="#f4dca9" opacity=".8"><circle cx="470" cy="185" r="7"/><circle cx="1080" cy="230" r="6"/><circle cx="540" cy="330" r="5"/></g>
 <rect width="1600" height="1000" fill="#80634d" opacity=".09" filter="url(#grain)" pointer-events="none"/>

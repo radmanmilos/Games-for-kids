@@ -447,3 +447,30 @@ Each card is self-contained: an AI that reads `README.md`, this card and the fil
 ### CF-23 — Result (2026-12-22): DONE
 
 Merged in PR #39 to main as app 4.0.14 (`3aacdf6eec497b388fd86caf8c675ca63c6c7d29`). Main CI run 51097215755 passed Fast, all 42 smoke jobs, Offline E2E, accessibility, three negative-control guards, Cat Forest's 13-state/four-viewport screenshot capture and Pages deployment. CodeQL run 51099751900 passed on screenshot commit `dd083d94dc79570882b1b7e6aa282d0f8e182720`. Extended Chromium/WebKit matrix skipped. Human screenshot approval, physical tablet and real-child tests remain owner-run gates.
+
+
+## CF-24 — Task 494 quality correction
+
+- [x] Replace unconditional wood counter with a paced, forgiving three-swing rhythm and timeout reset.
+- [x] Replace tap-to-catch with a three-pull reel after the bite; add rod cast/reel, bobber catch pop and visible reel progress.
+- [x] Remove random keepsake gate from home furniture recipes; use predictable wood-only costs.
+- [x] Add deterministic autonomous cat movement and furniture approach behaviour.
+- [x] Render larger full-body local art for every met-cat identity, including tabby, black-cat, tiger, leopard and lion variants.
+- [x] Show caught fish inside a bucket and chopped logs as a visible stacked pile.
+- [x] Clear partial reel state and fishing visuals on parent reset.
+- [x] Author separate portrait room anchors and improve home/activity motion styling.
+- [x] Extend browser smoke to use visible fishing/chopping/recipe/anchor/cat controls; assert paced reel, too-fast repeat, visible wood-only cost, disabled recipe and actual cat DOM movement.
+- [ ] Verify the new smoke assertions pass on the current head and add any missing negative/edge-case coverage.
+- [x] Verify offline hash, runtime/docs mirror and mirrored page HTML.
+- [ ] Verify Fast CI and full Cat Forest smoke on the final head.
+- [ ] Capture the expanded 17-state battery at all four viewport classes; inspect the images and fix any overlap/readability issues found.
+- [ ] Update release records and merge only after all automated gates pass.
+- Owner physical-tablet/child playtesting remains a separate acceptance gate; it cannot be completed by CI.
+
+- [x] Add a visible rod-to-bobber fishing line and animated axe overlay with timed cleanup.
+- [x] Expand the home layout to show up to six discovered cats with compact responsive positioning.
+- [x] Replace generic reel pacing with three visible fish-tug timing windows; early taps are ignored and missed cues repeat without penalty.
+- [x] Clear duplicate fixed furniture from both room backgrounds, place six orientation-specific furniture anchors and increase crafted-item scale.
+- [x] Expand HOME_FURNISHED to show all six furniture types and assert six anchors plus a minimum rendered furniture width.
+- [x] Add smoke coverage for visible tug/bobber cue, early-tap rejection and missed-window recovery.
+- [ ] Verify the new line/axe/six-cat visual assertions on the current final branch head and inspect all 17 screenshot states at four viewports.

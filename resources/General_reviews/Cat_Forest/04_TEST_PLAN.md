@@ -126,11 +126,11 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 
 ## Task 493 regression cases
 
-1. Cast fishing rod; wait for bobber bite; tap during the visible window; exactly one fish is added to the fish bucket.
+1. Cast fishing rod; wait for the bobber bite; set the hook, then make two paced reel pulls; exactly one fish is added to the fish bucket.
 2. Tap before the bite and allow the bite window to pass; no fish is removed, no failure state appears, and another cast remains available.
 3. Verify the fishing phase is driven by the deterministic game clock and freezes when the page is hidden/paused.
 4. Tap the axe three times; exactly one wood is added to the visible pile. Repeat and verify no duplicate increments from one event.
-5. Verify the home-furniture recipes use the declared wood and keepsake exactly once; insufficient materials do not craft.
+5. Verify the home-furniture recipes use only their declared wood cost; no random keepsake is required and insufficient wood does not craft.
 6. Craft furniture, leave the workshop, enter the house, place it, reload, and verify it remains.
 7. Replace and remove placed furniture; the old item returns to storage and is never destroyed.
 8. Enter the house with known cats; only met cats appear. Tap a cat near each furniture type and verify the appropriate rest/play/climb/watch feedback.
@@ -149,3 +149,29 @@ Rules: change only `CF` constants/data/CSS from a round; anything bigger becomes
 - Visual capture: 13 named states at four viewport classes (phone portrait, phone landscape, tablet portrait, tablet landscape), 52 state images plus four baseline images; TOC, capture manifest and provenance refreshed.
 - CodeQL / Push on main: run 51099751900, success.
 - Extended Chromium/WebKit matrix: skipped by workflow configuration. No local run, human screenshot approval, physical Android-tablet test or real-child playtest is claimed.
+
+
+## Task 494 — interaction-level acceptance additions
+
+1. Tap the visible fishing hotspot to cast; confirm rod movement and bobber anticipation. At the bite, tap once to set the hook, then complete three timed reel pulls 300–700 ms apart; confirm the three-step reel feedback and exactly one fish. An immediate repeat must be ignored; a pause over 2.2 seconds restarts reel progress without losing the hooked fish.
+2. Miss the bite; confirm no resource is lost and a new cast is available. After a catch, confirm the fish is visibly represented inside the bucket.
+3. Tap the visible wood hotspot with approximately 300–700 ms between swings. Three valid swings should produce exactly one log in the visible chopped-log pile. Too-fast repeats must not advance the rhythm; a pause longer than 1.65 seconds resets progress without penalty.
+4. Open the home with two met cats; confirm both appear as full-body illustrated sprites. Also verify tabby, black-cat and lion variants render when those cats are met. Advance the deterministic clock and verify their rendered positions change. Tap a cat with furniture present and verify it walks toward the relevant item.
+5. Craft a furniture item with enough wood and no keepsake; verify the item can be crafted and keepsakes remain unchanged. Place, remove and replace furniture; verify persistence.
+6. Verify sound toggle, reduced-motion CSS, all four viewport layouts, offline manifests and runtime/docs byte identity.
+7. Exercise recipe cards as visible controls: insufficient wood disables the card; sufficient wood enables it; the displayed cost contains only the actual wood requirement and no keepsake symbol.
+8. Verify cat position changes in the rendered DOM after deterministic time advances, and that tapping a cat moves it toward placed furniture. Verify home furniture anchors are re-rendered after portrait/landscape rotation.
+9. Capture and review FISH_CAST, FISH_BITE and FISH_REEL at all four standard viewports; ensure the rod, bobber, reel progress and touch target remain legible and do not overlap.
+
+These automated checks are necessary but do not replace human screenshot review, real tablet interaction or child playtesting.
+
+10. Verify the fishing rod's line visibly reaches the bobber at phone/tablet portrait and landscape sizes; ensure the line remains readable during casting and reeling.
+13. Verify the fishing line is a curved local SVG path that remains connected to the float through cast, bite, reel and catch states; no remote asset is required.
+14. With three discovered cats, verify they are distributed across the room rather than clustered at one edge. With six cats, verify all sprites remain visible, separated and hit-testable at phone/tablet portrait and landscape sizes.
+15. With all six furniture types placed, advance the deterministic clock and verify each cat approaches its assigned item, then performs the appropriate rest, climb, play, watch, curious or cozy idle response before roaming again.
+16. Verify the larger furniture scale and six anchor positions do not clip, cover the exit, obscure the room controls or overlap one another at all four screenshot viewports.
+17. Verify the longer 32-step melody advances after the first gesture, stays local/offline, and stops when sound is muted or the page is hidden.
+18. With six discovered cats and no furniture, verify portrait uses a staggered two-row floor layout and landscape uses a spaced row; all six cat hit targets and rendered cat artworks must remain inside the room, separated and hit-testable at 320×568, 390×844, 844×390, 1024×800 and 1280×800; tablet-sized art must be more legible without overlap. Verify idle roaming visibly moves without leaving the floor band.
+19. Open the six-item home-furniture recipe panel at all five viewports; verify every card is fully visible, the panel stays inside the viewport and no recipe row is clipped or requires internal scrolling.
+11. Verify each wood swing shows the axe overlay, the overlay clears after the impact animation, and reduced-motion mode keeps the cue static without hiding it.
+12. Enter the home with six discovered cats; verify all six local full-body sprites remain separated, inside the room and hit-testable in portrait and landscape. Confirm fewer than six cats do not use the compact crowded layout.

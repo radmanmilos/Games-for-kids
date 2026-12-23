@@ -127,22 +127,47 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
     hk.reset(); life.reset(); hk.setResources(0, 0, []); hk.setScene('pond');
-    life.startFishing(); hk.step(3000); return true;
+    document.getElementById('cf-fishing-spot').click(); hk.step(3000); return true;
   })()`);
   const fishPhase = await settle(h, 'window.__catForestLife.state().fishing.phase', { until: v => v === 'bite' });
+  const rodLine = await h.evalv(`(() => { const rod = document.getElementById('cf-life-rod'); const line = document.getElementById('cf-life-line'); const path = line && line.querySelector('path'); const bobber=document.getElementById('cf-life-bobber'); const svg=bobber&&bobber.querySelector('svg'); const previousAnimation=bobber.style.animation; bobber.style.animation='none'; const stage=document.getElementById('cf-stage'), sr=stage.getBoundingClientRect(); const rp=rod.querySelector('svg').createSVGPoint(); rp.x=84;rp.y=12; const bp=svg.createSVGPoint();bp.x=24;bp.y=2; const rs=rp.matrixTransform(rod.querySelector('svg').getScreenCTM()), bs=bp.matrixTransform(svg.getScreenCTM()); const d=(path&&path.getAttribute('d')||'').match(/^M ([0-9.]+) ([0-9.]+) Q [0-9.]+ [0-9.]+ ([0-9.]+) ([0-9.]+)$/); const expected=[(rs.x-sr.left)/sr.width*1000,(rs.y-sr.top)/sr.height*1000,(bs.x-sr.left)/sr.width*1000,(bs.y-sr.top)/sr.height*1000]; const connected=!!d&&Math.max(Math.abs(+d[1]-expected[0]),Math.abs(+d[2]-expected[1]),Math.abs(+d[3]-expected[2]),Math.abs(+d[4]-expected[3]))<2; bobber.style.animation=previousAnimation; return { width: line ? line.getBoundingClientRect().width : 0, visible: !!(path && getComputedStyle(path).stroke !== 'none' && line.classList.contains('active')), vector: !!(rod.querySelector('svg') && rod.querySelectorAll('svg path').length >= 3), curved: !!(path && /^M .* Q /.test(path.getAttribute('d') || '')), connected, bobberSvgPaths:svg?svg.querySelectorAll('path').length:0, bobberHasRed:!!(svg&&svg.querySelector('path[fill=\\"#e56b5d\\"]')) , reducedMotion:document.getElementById('cf-life-style').textContent.includes('#cf-life-line.casting path{animation:none!important;stroke-dasharray:600 0}') }; })()`);
   check('task 493: the fishing rod reaches a visible bite window after casting', fishPhase === 'bite', String(fishPhase));
+  check('task 494: angled fishing line meets a proper red-white float', rodLine.visible === true && rodLine.width >= 90 && rodLine.vector === true && rodLine.curved === true && rodLine.connected === true && rodLine.bobberSvgPaths >= 2 && rodLine.bobberHasRed, JSON.stringify(rodLine));
+  check('task 494: reduced-motion CSS keeps fishing line static and visible', rodLine.reducedMotion === true);
   const fishCatch = await h.evalv(`(() => {
-    const hk = window.__catForest, life = window.__catForestLife;
-    life.tapFishing();
-    return { phase: life.state().fishing.phase, fish: hk.state().fishCount, musicUnlocked: life.state().musicUnlocked };
+    const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-fishing-spot');
+    spot.click(); const reelsAtHook = life.state().fishing.reels; const rod = document.getElementById('cf-life-rod'); const line = document.getElementById('cf-life-line'); const rodReeling = rod.classList.contains('reeling'); const lineTaut = line.classList.contains('reeling') && line.querySelector('path').getAttribute('d').includes('Q');
+    spot.click(); const tooEarly = life.state().fishing.reels;
+    hk.step(700); life.stepMechanics(); const firstCue = life.state().fishing.tugVisible; const cueVisual = document.getElementById('cf-life-reel-pips').classList.contains('cue') && !!document.querySelector('#cf-life-reel-pips .cf-life-reel-pip.cue') && document.getElementById('cf-life-bobber').classList.contains('tug'); spot.click(); const afterFirst = life.state().fishing.reels;
+    hk.step(700); life.stepMechanics(); const secondCue = life.state().fishing.tugVisible; spot.click();
+    hk.step(700); life.stepMechanics(); const thirdCue = life.state().fishing.tugVisible; spot.click();
+    return { phase: life.state().fishing.phase, fish: hk.state().fishCount, musicUnlocked: life.state().musicUnlocked,
+      reelsAtHook, tooEarly, firstCue, cueVisual, afterFirst, secondCue, thirdCue, reels: life.state().fishing.reels, lineTaut, rodReeling };
   })()`);
-  check('task 493: reeling during the bite window catches and stores exactly one fish',
-    fishCatch.phase === 'caught' && fishCatch.fish === 1 && fishCatch.musicUnlocked === true, JSON.stringify(fishCatch));
+  check('task 494: reeling keeps the line taut and attached to the float', fishCatch.rodReeling === true && fishCatch.lineTaut === true, JSON.stringify(fishCatch));
+  check('task 494: visible fish-tug cues gate three timed reel pulls; early taps are ignored and three good pulls catch one fish',
+    fishCatch.phase === 'caught' && fishCatch.fish === 1 && fishCatch.musicUnlocked === true
+      && fishCatch.reelsAtHook === 0 && fishCatch.tooEarly === 0 && fishCatch.firstCue && fishCatch.cueVisual && fishCatch.afterFirst === 1 && fishCatch.secondCue && fishCatch.thirdCue && fishCatch.reels === 3, JSON.stringify(fishCatch));
+  const tugResume = await h.evalv(`(() => { const hk=window.__catForest, life=window.__catForestLife, spot=document.getElementById('cf-fishing-spot'); hk.reset(); hk.setScene('pond'); life.prepareFishBite(); spot.click(); hk.step(3000); life.stepMechanics(); hk.step(600); life.stepMechanics(); return {phase:life.state().fishing.phase,tug:life.state().fishing.tugVisible,reels:life.state().fishing.reels}; })()`);
+  check('task 494: a missed tug simply schedules another readable cue', tugResume.phase === 'reeling' && tugResume.tug === true && tugResume.reels === 0, JSON.stringify(tugResume));
+
+  const musicProgress = await h.evalv(`(() => { const hk=window.__catForest, life=window.__catForestLife; hk.step(1000); life.stepMechanics(); return life.state().musicStep; })()`);
+  check('task 494: the layered background score advances after the first interaction', musicProgress >= 1, `musicStep=${musicProgress}`);
+
+  const reelReset = await h.evalv(`(() => {
+    const hk = window.__catForest, life = window.__catForestLife;
+    hk.reset();
+    return { phase: life.state().fishing.phase, active: document.getElementById('cf-life-reel-pips').classList.contains('active'),
+      rodReeling: document.getElementById('cf-life-rod').classList.contains('reeling'), spotClass: document.getElementById('cf-fishing-spot').className, musicStep: life.state().musicStep };
+  })()`);
+  check('task 494: parent reset clears a partial reel and restores the cast cue',
+    reelReset.phase === 'ready' && reelReset.active === false && reelReset.rodReeling === false && reelReset.musicStep === 0
+      && !reelReset.spotClass.includes('cf-life-bite') && !reelReset.spotClass.includes('cf-life-cast'), JSON.stringify(reelReset));
 
   await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
     hk.reset(); hk.setResources(2, 0, []); hk.setScene('pond');
-    life.startFishing(); hk.step(5000); return true;
+    document.getElementById('cf-fishing-spot').click(); hk.step(5000); return true;
   })()`);
   const missedPhase = await settle(h, 'window.__catForestLife.state().fishing.phase', { until: v => v === 'ready' });
   const missedFish = await h.evalv('window.__catForest.state().fishCount');
@@ -152,44 +177,149 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   const woodResult = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
     hk.setResources(0, 0, []); hk.setScene('woodland');
-    life.tapWood(); life.tapWood(); life.tapWood();
+    const spot = document.getElementById('cf-gather-spot');
+    spot.click(); hk.step(360); spot.click(); hk.step(360); spot.click();
     return { wood: hk.state().woodCount, chops: life.state().woodChops };
   })()`);
   check('task 493: three axe swings create one stored log without a fail state',
     woodResult.wood === 1 && woodResult.chops === 0, JSON.stringify(woodResult));
 
+  const woodRhythm = await h.evalv(`(() => {
+    const hk = window.__catForest, life = window.__catForestLife, spot = document.getElementById('cf-gather-spot');
+    hk.setResources(0, 0, []); life.prepareWood(1); spot.click(); const afterGood = life.state().woodChops;
+    spot.click(); const afterTooFast = life.state().woodChops; hk.step(360); spot.click();
+    const axe = spot.querySelector('.cf-life-axe'); const axeCue = !!(axe && axe.querySelector('svg path'));
+    const axeVisible = !!axe && getComputedStyle(axe).opacity === '1'; const swingActive = spot.classList.contains('cf-life-chopping');
+    hk.step(500); life.stepMechanics(); const swingCleared = !spot.classList.contains('cf-life-chopping');
+    const axeHidden = !!axe && getComputedStyle(axe).opacity === '0';
+    const wood = hk.state().woodCount; life.prepareWood(2); hk.step(1800); life.stepMechanics();
+    return { afterGood, afterTooFast, wood, reset: life.state().woodChops, axeCue, axeVisible, swingActive, swingCleared, axeHidden };
+  })()`);
+  check('task 494: chopping rewards a paced rhythm, ignores frantic repeats and gently resets after a pause',
+    woodRhythm.afterGood === 2 && woodRhythm.afterTooFast === 2 && woodRhythm.wood === 1 && woodRhythm.reset === 0, JSON.stringify(woodRhythm));
+  check('task 494: each chop shows a visible axe swing that clears after impact',
+    woodRhythm.axeCue === true && woodRhythm.axeVisible === true && woodRhythm.swingActive === true && woodRhythm.swingCleared === true && woodRhythm.axeHidden === true, JSON.stringify(woodRhythm));
+
   const homeResult = await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
-    hk.setMet(['maca', 'mica']);
+    hk.setMet(['maca', 'mica', 'puhko', 'senka', 'kralj', 'cveta']);
     life.enterHome();
-    const cats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat').length;
-    hk.setResources(0, 5, ['🌷']);
-    const crafted = life.craft('home-bed');
-    const placed = life.place(0);
-    const state = life.state();
-    const afterCraft = hk.state();
+    const catNodes = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')];
+    const cats = catNodes.length;
+    const paintedCats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat img.art').length;
+    const crowded = catNodes.some(x => x.classList.contains('crowded'));
+    const before = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => x.style.left + '|' + x.style.top);
+    hk.step(2400); life.stepHomeCats();
+    const after = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => x.style.left + '|' + x.style.top);
+    const roaming = life.state().homeCats;
+    const rects = catNodes.map(el => el.getBoundingClientRect());
+    const visibleCats = rects.filter(r => r.width > 0 && r.height > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight).length;
+    let overlapPairs = 0;
+    for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
+      const w = Math.max(0, Math.min(rects[i].right, rects[j].right) - Math.max(rects[i].left, rects[j].left));
+      const h = Math.max(0, Math.min(rects[i].bottom, rects[j].bottom) - Math.max(rects[i].top, rects[j].top));
+      if (w * h > Math.min(rects[i].width * rects[i].height, rects[j].width * rects[j].height) * .08) overlapPairs++;
+    }
+    const uniqueTargets = new Set(roaming.map(x => Math.round(x.targetX) + ':' + Math.round(x.targetY))).size;
+    const roamingOnFloor = roaming.every(x => x.targetY >= 70 && x.targetY <= 93);
+    const moved = after.some((position, index) => position !== before[index]);
+    life.setHouseItems([{id:'home-window',anchor:3}]); hk.step(3000); life.stepHomeCats();
+    const windowApproachTargetY = life.state().homeCats.find(x => x.index === 0).targetY;
+    life.exitHome();
+    hk.setMet(['maca', 'mica', 'cveta']); life.enterHome();
+    const threeCatXs = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => parseFloat(x.style.left));
+    life.exitHome();
+    hk.setMet(['puhko', 'senka', 'kralj']); life.enterHome();
+    const artCoverage = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat img.art').length;
+    life.exitHome();
+    hk.setScene('workshop'); hk.setResources(0, 0, []); life.showHomeCrafting();
+    const unavailableCard = [...document.querySelectorAll('#cf-life-home-recipes .cf-life-recipe')].find(x => x.getAttribute('aria-label').includes('Мекани кревет'));
+    const unavailableDisabled = !!unavailableCard && unavailableCard.disabled;
+    hk.setResources(0, 5, []); life.showHomeCrafting();
+    const recipeCard = [...document.querySelectorAll('#cf-life-home-recipes .cf-life-recipe')].find(x => x.getAttribute('aria-label').includes('Мекани кревет'));
+    const recipeCost = recipeCard ? recipeCard.querySelector('.cf-life-recipe-cost').textContent : '';
+    const crafted = !!recipeCard && !recipeCard.disabled;
+    const recipeSymbols = [...document.querySelectorAll('#cf-life-home-recipes .cf-life-recipe')].map(card => {
+      const use = card.querySelector('.cf-life-recipe-icon svg use');
+      return use ? use.getAttribute('href') : '';
+    });
+    if (recipeCard) recipeCard.click();
+    const craftedUse = document.querySelector('#cf-life-workshop-tray .cf-life-home-crafted svg use');
+    const craftedSymbol = craftedUse ? craftedUse.getAttribute('href') : '';
+    life.enterHome();
+    const anchor = document.querySelector('#cf-life-home-anchors [data-anchor="0"]');
+    const anchorRect = anchor && anchor.getBoundingClientRect(); const anchorTopHit = anchorRect && document.elementFromPoint(anchorRect.left + anchorRect.width / 2, anchorRect.top + anchorRect.height / 2);
+    const anchorHit = !!(anchor && anchorTopHit && (anchorTopHit === anchor || anchor.contains(anchorTopHit)));
+    if (anchor) anchor.click();
+    const state = life.state(), afterCraft = hk.state();
+    const homeAnchorCount = document.querySelectorAll('#cf-life-home-anchors [data-anchor]').length;
+    const furnitureNode = document.querySelector('#cf-life-home-items .cf-life-home-item');
+    const furnitureBox = furnitureNode && furnitureNode.getBoundingClientRect();
+    const furnitureWidth = furnitureBox ? furnitureBox.width : 0;
     const saved = !!JSON.parse(localStorage.getItem('catForestLife') || 'null');
-    const removed = life.remove(0);
+    const cat = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')[1];
+    const catRect = cat && cat.getBoundingClientRect(); const catTopHit = catRect && document.elementFromPoint(catRect.left + catRect.width / 2, catRect.top + catRect.height / 2);
+    const catHit = !!(cat && catTopHit && (catTopHit === cat || cat.contains(catTopHit)));
+    const catBefore = cat && cat.style.left; if (cat) cat.click(); const catAfter = cat && cat.style.left;
+    const catTargetY = parseFloat(cat && cat.style.top || '0');
+    hk.step(3000); life.stepHomeCats();
+    const autonomousFurnitureTargetY = life.state().homeCats.find(x => x.index === 0).targetY;
+    hk.step(1200); life.stepHomeCats();
+    const furnitureReactions = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat.playing, #cf-life-home-cats .cf-life-home-cat.resting, #cf-life-home-cats .cf-life-home-cat.climbing, #cf-life-home-cats .cf-life-home-cat.watching, #cf-life-home-cats .cf-life-home-cat.curious, #cf-life-home-cats .cf-life-home-cat.cozy').length;
+    const visibleMoodBubbles = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].filter(x => getComputedStyle(x, '::after').content !== 'none' && getComputedStyle(x, '::after').content !== 'normal').length;
+    const removeAnchor = document.querySelector('#cf-life-home-anchors [data-anchor="0"]');
+    if (removeAnchor) removeAnchor.click();
     const returned = life.state().houseCrafted.length;
     const soundBefore = life.state().sound;
-    document.getElementById('cf-life-audio').click();
-    const muted = life.state().sound;
-    document.getElementById('cf-life-audio').click();
-    const soundAfter = life.state().sound;
+    document.getElementById('cf-life-audio').click(); const muted = life.state().sound;
+    document.getElementById('cf-life-audio').click(); const soundAfter = life.state().sound;
     life.exitHome();
-    return { open: state.homeOpen, cats: cats, crafted: crafted, placed: placed,
-      stored: state.houseCrafted.length, items: state.houseItems,
-      wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved: saved,
-      removed: removed, returned: returned, soundBefore: soundBefore, muted: muted, soundAfter: soundAfter };
+    return { open: state.homeOpen, cats, paintedCats, crowded, artCoverage, roaming, roamingOnFloor, visibleCats, overlapPairs, uniqueTargets, moved, crafted, unavailableDisabled, recipeCost, recipeSymbols, craftedSymbol,
+      placed: state.houseItems.some(x => x.id === 'home-bed' && x.anchor === 0), stored: state.houseCrafted.length,
+      items: state.houseItems, wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved,
+      homeAnchorCount, furnitureWidth, anchorHit, catHit, catResponded: !!cat && catBefore !== catAfter, catTargetY, windowApproachTargetY, threeCatXs, autonomousFurnitureTargetY, furnitureReactions, visibleMoodBubbles, returned, soundBefore, muted, soundAfter };
   })()`);
-  check('task 493: the enterable home shows met cats and crafted furniture can be placed',
-    homeResult.open === true && homeResult.cats === 2 && homeResult.crafted === true
-      && homeResult.placed === true && homeResult.stored === 0
-      && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
-      && homeResult.wood === 3 && homeResult.keepsakes === 0 && homeResult.saved
-      && homeResult.removed && homeResult.returned === 1
-      && homeResult.soundBefore === true && homeResult.muted === false && homeResult.soundAfter === true,
-    JSON.stringify(homeResult));
+  check('task 494: visible recipe controls enforce wood-only costs and disabled state',
+    homeResult.crafted === true && homeResult.unavailableDisabled === true && homeResult.recipeCost === '🪵🪵'
+      && homeResult.wood === 3 && homeResult.keepsakes === 0, JSON.stringify(homeResult));
+  check('task 494: all six recipes and the crafted tray use matching illustrated furniture sprites',
+    homeResult.recipeSymbols.length === 6
+      && homeResult.recipeSymbols.every((href, index) => href.endsWith(['#bed', '#tree', '#toys', '#window', '#shelf', '#lamp'][index]))
+      && homeResult.craftedSymbol.endsWith('#bed'), JSON.stringify({ symbols: homeResult.recipeSymbols, crafted: homeResult.craftedSymbol }));
+  check('task 494: home cats visibly roam and respond to placed furniture',
+    homeResult.open === true && homeResult.cats === 6 && homeResult.paintedCats === 6 && homeResult.crowded === true
+      && homeResult.homeAnchorCount === 6 && homeResult.furnitureWidth >= 100 && homeResult.anchorHit === true
+      && homeResult.roaming.length === 6 && homeResult.roaming.every(x => Number.isFinite(x.targetX) && Number.isFinite(x.targetY))
+      && homeResult.roamingOnFloor === true && homeResult.visibleCats === 6 && homeResult.overlapPairs === 0 && homeResult.uniqueTargets === 6
+      && homeResult.catHit === true && homeResult.catTargetY >= 80 && homeResult.catTargetY <= 90
+      && homeResult.windowApproachTargetY === 54 && homeResult.threeCatXs.length === 3 && homeResult.threeCatXs[0] <= 20 && homeResult.threeCatXs[1] >= 45 && homeResult.threeCatXs[1] <= 55 && homeResult.threeCatXs[2] >= 80 && homeResult.autonomousFurnitureTargetY === 85 && homeResult.furnitureReactions >= 1 && homeResult.visibleMoodBubbles >= 1
+      && homeResult.artCoverage === 3 && homeResult.moved === true && homeResult.placed === true && homeResult.catResponded === true
+      && homeResult.stored === 0 && homeResult.items.some(x => x.id === 'home-bed' && x.anchor === 0)
+      && homeResult.saved && homeResult.returned === 1, JSON.stringify(homeResult));
+  check('task 493: sound toggle remains reversible',
+    homeResult.soundBefore === true && homeResult.muted === false && homeResult.soundAfter === true, JSON.stringify(homeResult));
+
+  const furnitureLayout = await h.evalv(`(() => {
+    const hk=window.__catForest, life=window.__catForestLife;
+    life.setHouseItems([
+      {id:'home-bed',anchor:0},{id:'home-tree',anchor:1},{id:'home-toys',anchor:2},
+      {id:'home-window',anchor:3},{id:'home-shelf',anchor:4},{id:'home-lamp',anchor:5}
+    ]);
+    life.enterHome();
+    const nodes=[...document.querySelectorAll('#cf-life-home-items .cf-life-home-item')];
+    const rects=nodes.map(n=>n.getBoundingClientRect());
+    const inside=rects.filter(r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight).length;
+    let overlaps=0;
+    for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+      const w=Math.max(0,Math.min(rects[i].right,rects[j].right)-Math.max(rects[i].left,rects[j].left));
+      const h=Math.max(0,Math.min(rects[i].bottom,rects[j].bottom)-Math.max(rects[i].top,rects[j].top));
+      if(w*h>Math.min(rects[i].width*rects[i].height,rects[j].width*rects[j].height)*.08)overlaps++;
+    }
+    const result={count:nodes.length,inside,overlaps,boxes:rects.map(r=>[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)])};
+    life.exitHome(); return result;
+  })()`);
+  check('task 494: all six crafted furniture pieces fit distinct visible room positions',
+    furnitureLayout.count===6 && furnitureLayout.inside===6 && furnitureLayout.overlaps===0, JSON.stringify(furnitureLayout));
 
   const root = path.join(__dirname, '..');
   const indexHtml = fs.readFileSync(path.join(root, 'game', 'index.html'), 'utf8');
@@ -352,6 +482,84 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     check(vp.name+': feeding bowls stay attached to illustrated porch anchors',
       anchorFit.length===3 && anchorFit.every(a=>a.dx<=2 && a.dy<=2 && a.w>=72 && a.h>=72),
       JSON.stringify(anchorFit));
+
+    let homeReady = false;
+    for (let i = 0; i < 40 && !homeReady; i++) {
+      homeReady = await hv.evalv('!!window.__catForestLife');
+      if (!homeReady) await sleep(50);
+    }
+    if (!homeReady) { await hv.close(); throw new Error('Cat Forest life extension did not finish booting at ' + vp.name); }
+    const homeFurniture = await hv.evalv(`(() => {
+      const hk=window.__catForest, life=window.__catForestLife;
+      hk.reset(); life.reset(); hk.setMet(['maca','mica','puhko','senka','kralj','cveta']);
+      life.setHouseItems([
+        {id:'home-bed',anchor:0},{id:'home-tree',anchor:1},{id:'home-toys',anchor:2},
+        {id:'home-window',anchor:3},{id:'home-shelf',anchor:4},{id:'home-lamp',anchor:5}
+      ]);
+      life.enterHome();
+      const nodes=[...document.querySelectorAll('#cf-life-home-items .cf-life-home-item')];
+      const rects=nodes.map(n=>n.getBoundingClientRect());
+      const inside=rects.filter(r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight).length;
+      let overlaps=0;
+      for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+        const w=Math.max(0,Math.min(rects[i].right,rects[j].right)-Math.max(rects[i].left,rects[j].left));
+        const h=Math.max(0,Math.min(rects[i].bottom,rects[j].bottom)-Math.max(rects[i].top,rects[j].top));
+        if(w*h>Math.min(rects[i].width*rects[i].height,rects[j].width*rects[j].height)*.08)overlaps++;
+      }
+      const lamp=nodes[5];
+      const result={count:nodes.length,inside,overlaps,portrait:innerHeight>innerWidth,
+        lampAnchor:lamp?{x:parseFloat(lamp.style.left),y:parseFloat(lamp.style.top)}:null,
+        boxes:rects.map(r=>[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)])};
+      life.exitHome(); return result;
+    })()`);
+    const expectedLamp=homeFurniture.portrait?{x:50,y:66}:{x:90,y:82};
+    check(`${vp.name}: six crafted furniture pieces stay visible, distinct and the lamp clears the fireplace`,
+      homeFurniture.count===6 && homeFurniture.inside===6 && homeFurniture.overlaps===0
+        && homeFurniture.lampAnchor && Math.abs(homeFurniture.lampAnchor.x-expectedLamp.x)<0.1
+        && Math.abs(homeFurniture.lampAnchor.y-expectedLamp.y)<0.1, JSON.stringify(homeFurniture));
+
+    const homeCatLayout = await hv.evalv(`(() => {
+      const hk=window.__catForest, life=window.__catForestLife;
+      hk.reset(); hk.setMet(['maca','mica','puhko','senka','kralj','cveta']); life.enterHome();
+      const nodes=[...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')];
+      const rects=nodes.map(n=>n.getBoundingClientRect());
+      const inside=rects.filter(r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight).length;
+      let overlaps=0;
+      for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+        const w=Math.max(0,Math.min(rects[i].right,rects[j].right)-Math.max(rects[i].left,rects[j].left));
+        const h=Math.max(0,Math.min(rects[i].bottom,rects[j].bottom)-Math.max(rects[i].top,rects[j].top));
+        if(w*h>Math.min(rects[i].width*rects[i].height,rects[j].width*rects[j].height)*.08)overlaps++;
+      }
+      const hit=nodes.filter(n=>{const r=n.getBoundingClientRect();const el=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!(el&&(el===n||n.contains(el)));}).length;
+      const artNodes=nodes.map(n=>n.querySelector('.art')).filter(Boolean), artRects=artNodes.map(n=>n.getBoundingClientRect());
+      const artInside=artRects.filter(r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight).length;
+      let artOverlaps=0;
+      for(let i=0;i<artRects.length;i++)for(let j=i+1;j<artRects.length;j++){
+        const w=Math.max(0,Math.min(artRects[i].right,artRects[j].right)-Math.max(artRects[i].left,artRects[j].left));
+        const h=Math.max(0,Math.min(artRects[i].bottom,artRects[j].bottom)-Math.max(artRects[i].top,artRects[j].top));
+        if(w*h>Math.min(artRects[i].width*artRects[i].height,artRects[j].width*artRects[j].height)*.08)artOverlaps++;
+      }
+      const result={count:nodes.length,inside,overlaps,hit,artCount:artNodes.length,artInside,artOverlaps,positions:nodes.map(n=>[parseFloat(n.style.left),parseFloat(n.style.top)])};
+      life.exitHome(); return result;
+    })()`);
+    check(`${vp.name}: six home cats and their enlarged art remain inside, separated and hit-testable before furniture is placed`,
+      homeCatLayout.count===6 && homeCatLayout.inside===6 && homeCatLayout.overlaps===0 && homeCatLayout.hit===6 && homeCatLayout.artCount===6 && homeCatLayout.artInside===6 && homeCatLayout.artOverlaps===0,
+      JSON.stringify(homeCatLayout));
+
+    const homeRecipeLayout = await hv.evalv(`(() => {
+      const hk=window.__catForest, life=window.__catForestLife;
+      hk.reset(); hk.setScene('workshop'); hk.setResources(0,6,[]); life.showHomeCrafting();
+      const panel=document.getElementById('cf-life-home-recipes');
+      const cards=panel?[...panel.querySelectorAll('.cf-life-recipe')]:[];
+      const p=panel&&panel.getBoundingClientRect(), rects=cards.map(n=>n.getBoundingClientRect());
+      const inside=!!p&&p.left>=0&&p.top>=0&&p.right<=innerWidth&&p.bottom<=innerHeight;
+      const visible=!!p&&rects.filter(r=>r.left>=p.left-1&&r.top>=p.top-1&&r.right<=p.right+1&&r.bottom<=p.bottom+1).length;
+      const scrollFits=!!panel&&panel.scrollHeight<=panel.clientHeight+1;
+      return {count:cards.length,inside,visible,scrollFits,clientHeight:panel&&panel.clientHeight,scrollHeight:panel&&panel.scrollHeight};
+    })()`);
+    check(`${vp.name}: all six home-furniture recipes fit without clipping or internal scrolling`,
+      homeRecipeLayout.count===6 && homeRecipeLayout.inside && homeRecipeLayout.visible===6 && homeRecipeLayout.scrollFits,
+      JSON.stringify(homeRecipeLayout));
 
     await hv.close();
   }
