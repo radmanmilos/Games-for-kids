@@ -48,7 +48,8 @@
     { x: 35, y: 82 }, { x: 82, y: 72 }
   ];
   var homeCatMotion = {};
-  var MUSIC_NOTES = [392, 494, 587, 659, 587, 494, 440, 523, 587, 494, 440, 392];
+  var MUSIC_NOTES = [392, 494, 587, 659, 587, 494, 440, 523, 587, 659, 784, 659, 587, 523, 494, 392];
+  var MUSIC_CHORDS = [[196, 247, 294], [130.81, 164.81, 196], [146.83, 185, 220], [196, 247, 294]];
 
   function readLife() {
     try {
@@ -758,11 +759,19 @@
     if (wood.chops && wood.lastAt && clock - wood.lastAt > 1650) { wood.chops = 0; var resetPips = ui.pips.querySelectorAll('.cf-life-chop-pip'); for (var p = 0; p < resetPips.length; p++) resetPips[p].classList.remove('done'); }
     if (life.home) updateHomeCats();
     if (music.unlocked && life.sound && !document.hidden && clock >= music.nextAt) {
-      var note = MUSIC_NOTES[music.step % MUSIC_NOTES.length];
-      playTone('music', note, 1.05, 'sine', 0.075); playTone('music', note * 1.5, 0.62, 'triangle', 0.026, 0.08);
-      if (music.step % 4 === 0) { playTone('music', note / 2, 1.35, 'sine', 0.052, 0.02); playTone('music', note * 1.25, 0.9, 'triangle', 0.022, 0.16); }
+      var step = music.step % MUSIC_NOTES.length;
+      var note = MUSIC_NOTES[step], chord = MUSIC_CHORDS[Math.floor(step / 4) % MUSIC_CHORDS.length];
+      playTone('music', note, 0.72, 'sine', 0.052);
+      playTone('music', note * 2, 0.34, 'triangle', 0.014, 0.035);
+      if (step % 4 === 0) {
+        playTone('music', chord[0], 1.45, 'sine', 0.04);
+        playTone('music', chord[2], 0.85, 'triangle', 0.018, 0.06);
+      } else if (step % 4 === 2) {
+        playTone('music', chord[1], 0.85, 'sine', 0.022, 0.04);
+      }
+      if (step === 7 || step === 15) playTone('music', note * 1.5, 0.45, 'sine', 0.014, 0.12);
       music.step++;
-      music.nextAt = clock + 820;
+      music.nextAt = clock + 760;
     }
   }
 
