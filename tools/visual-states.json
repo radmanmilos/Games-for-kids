@@ -47,6 +47,7 @@
     "HOME": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setMet(['maca','mica','cveta']); life.enterHome(); return life.state().homeOpen; })()",
     "HOME_FURNISHED": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setMet(['maca','mica','cveta']); life.setHouseItems([{id:'home-bed',emoji:'🛏️',name:'Мекани кревет',anchor:0},{id:'home-toys',emoji:'🧶',name:'Корпа играчака',anchor:2},{id:'home-lamp',emoji:'🪔',name:'Топла лампа',anchor:4}]); life.enterHome(); return life.state().houseItems.length === 3; })()",
     "FISH_LINE": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setScene('pond'); life.startFishing(); return life.state().fishing.phase === 'waiting'; })()",
+    "FISH_REEL": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setScene('pond'); life.prepareFishBite(); document.getElementById('cf-fishing-spot').click(); return life.state().fishing.phase === 'reeling'; })(),
     "WOOD_RHYTHM": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setScene('woodland'); life.prepareWood(2); return life.state().woodChops === 2; })()",
     "HOME_CATS_ACTIVE": "(() => { const hk=window.__catForest, life=window.__catForestLife; hk.reset(); life.reset(); hk.setMet(['maca','mica','cveta']); life.enterHome(); hk.step(2400); life.stepHomeCats(); return life.state().homeCats.length === 3; })()"
   },
