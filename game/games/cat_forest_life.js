@@ -877,7 +877,7 @@
       remove: removeHomeItem,
       prepareFishBite: function () {
         fish.phase = 'bite'; fish.biteUntil = now() + 3500; fish.reels = 0; fish.lastReelAt = 0;
-        ui.bobber.className = 'cf-life-fishing-bobber bite'; ui.bobber.setAttribute('data-e', '🐟');
+        ui.bobber.className = 'cf-life-fishing-bobber bite';
         var spot = document.getElementById('cf-fishing-spot');
         spot.classList.add('cf-life-bite'); spot.dataset.e = '🐟';
         spot.setAttribute('aria-label', 'Риба је загризла — повуци удицу'); return true;
