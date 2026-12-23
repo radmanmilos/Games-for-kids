@@ -174,7 +174,7 @@ The owner approved these changes to make Cat Forest feel like a beautiful, playf
 ### A home with a purpose
 - The cottage is enterable and has a dedicated interior scene with landscape and portrait compositions.
 - Cats already encountered in the village may appear inside. Tapping a cat invites it to interact with placed furniture.
-- The workshop offers a soft bed, cat tree, toy basket, window seat, keepsake shelf and warm lamp. Furniture is crafted from the existing wood + keepsake loop, stored until placed, and can be removed/replaced without loss.
+- The workshop offers a soft bed, cat tree, toy basket, window seat, keepsake shelf and warm lamp. Furniture is crafted from predictable wood-only costs, stored until placed, and can be removed/replaced without loss. Forest keepsakes remain decorative and are not consumed by home recipes.
 - Furniture changes play: cats move to the placed item and show a fitting rest, play, climb or window-watching response.
 
 ### Audio
