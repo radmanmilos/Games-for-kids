@@ -197,7 +197,7 @@ jobs:
   # refreshed and committed before Pages deploys.
   # ---------------------------------------------------------------------------
   visual:
-    name: Cat Forest visual review (4 viewports, 16 states)
+    name: Cat Forest visual review (4 viewports, 17 states)
     if: ${{ always() && !failure() && !cancelled() && contains(needs.setup.outputs.smokes, 'cat_forest_smoke.js') }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
@@ -231,6 +231,7 @@ jobs:
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=HOME
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=493 --state=HOME_FURNISHED
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=494 --state=FISH_LINE
+          node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=494 --state=FISH_REEL
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=494 --state=WOOD_RHYTHM
           node tools/screenshot.js --review=Screenshot_Review --pages=cat_forest --task=494 --state=HOME_CATS_ACTIVE
         timeout-minutes: 25
