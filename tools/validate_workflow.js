@@ -169,7 +169,7 @@ check('matrix helper uses a guarded placeholder for an empty selection', emptySe
 // 5. The expensive browser matrix must not run on every push.
 const extendedJob = jobs && jobs.extended ? jobs.extended.join('\n') : '';
 const extendedGated = /workflow_dispatch|schedule/.test(extendedJob);
-const extendedCatForestPr = /github.event.pull_request.head.ref == 'feature\\/cat-forest-quality-rebuild'/.test(extendedJob) && /github.event.pull_request.head.repo.full_name == github.repository/.test(extendedJob);
+const extendedCatForestPr = /github.event.pull_request.head.ref == 'feature\/cat-forest-quality-rebuild'/.test(extendedJob) && /github.event.pull_request.head.repo.full_name == github.repository/.test(extendedJob);
 check('extended browser matrix is manual/weekly plus the scoped Cat Forest quality PR', extendedGated && extendedCatForestPr,
   extendedGated && extendedCatForestPr ? 'manual/weekly and same-repository Cat Forest quality PR only' : 'missing the explicit Cat Forest PR scope or manual/weekly gate');
 const visualJob = jobs && jobs.visual ? jobs.visual.join('\n') : '';
