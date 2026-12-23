@@ -177,6 +177,7 @@
       '#cf-life-home-items{pointer-events:none;z-index:3}',
       '#cf-life-home-cats{z-index:4}',
       '#cf-life-home-anchors{z-index:2}',
+      '#cf-life-home[data-selecting="true"] #cf-life-home-anchors{z-index:6}',
       '.cf-life-home-item{position:absolute;display:block;transform:translate(-50%,-50%);width:clamp(100px,12vw,168px);height:clamp(75px,9vw,126px);filter:drop-shadow(0 5px 4px rgba(67,47,35,.2))}',
       '.cf-life-home-item svg{width:100%;height:100%;overflow:visible}',
       '.cf-life-home-anchor{position:absolute;transform:translate(-50%,-50%);width:clamp(62px,8vmin,88px);height:clamp(62px,8vmin,88px);border:3px dashed rgba(115,137,96,.68);border-radius:22px;background:rgba(255,249,230,.2);font-size:clamp(24px,4vmin,38px);opacity:.0}',
