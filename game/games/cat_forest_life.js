@@ -469,11 +469,11 @@
       var node = nodes[i], motion = homeCatMotion[node.dataset.cat]; if (!motion) continue;
       if (motion.walkUntil && clock >= motion.walkUntil) { node.classList.remove('walking'); motion.walkUntil = 0; }
       if (clock < motion.nextAt) continue;
-      var anchors = homeAnchors(), placed = life.houseItems.length ? life.houseItems[(motion.index + Math.floor(clock / 2400)) % life.houseItems.length] : null;
+      var anchors = homeAnchors(), placed = life.houseItems[motion.index] || null;
       if (placed && anchors[placed.anchor]) { motion.targetX = Math.min(92, Math.max(8, anchors[placed.anchor].x + (motion.index % 2 ? -4 : 4))); motion.targetY = Math.max(78, anchors[placed.anchor].y - 8); }
       else { var portrait = window.innerHeight > window.innerWidth;
         var roam = portrait ? [{x:10,y:86},{x:26,y:88},{x:42,y:86},{x:58,y:88},{x:74,y:86},{x:90,y:88}] : [{x:10,y:80},{x:26,y:82},{x:42,y:80},{x:58,y:82},{x:74,y:80},{x:90,y:82}];
-        var point = roam[(motion.index + Math.floor(clock / 6000)) % roam.length]; motion.targetX = point.x; motion.targetY = point.y; }
+        var point = roam[motion.index % roam.length]; var phase = (Math.floor(clock / 1800) + motion.index) % 4; var driftX = [-2, 0, 2, 0][phase], driftY = [0, -1, 0, 1][phase]; motion.targetX = point.x + driftX; motion.targetY = point.y + driftY; }
       node.classList.add('walking'); node.style.left = motion.targetX + '%'; node.style.top = motion.targetY + '%'; motion.walkUntil = clock + 1150; motion.nextAt = clock + 2100 + motion.index * 320;
     }
   }
