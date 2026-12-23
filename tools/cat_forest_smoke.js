@@ -531,11 +531,19 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
         if(w*h>Math.min(rects[i].width*rects[i].height,rects[j].width*rects[j].height)*.08)overlaps++;
       }
       const hit=nodes.filter(n=>{const r=n.getBoundingClientRect();const el=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!(el&&(el===n||n.contains(el)));}).length;
-      const result={count:nodes.length,inside,overlaps,hit,positions:nodes.map(n=>[parseFloat(n.style.left),parseFloat(n.style.top)])};
+      const artNodes=nodes.map(n=>n.querySelector('.art')).filter(Boolean), artRects=artNodes.map(n=>n.getBoundingClientRect());
+      const artInside=artRects.filter(r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight).length;
+      let artOverlaps=0;
+      for(let i=0;i<artRects.length;i++)for(let j=i+1;j<artRects.length;j++){
+        const w=Math.max(0,Math.min(artRects[i].right,artRects[j].right)-Math.max(artRects[i].left,artRects[j].left));
+        const h=Math.max(0,Math.min(artRects[i].bottom,artRects[j].bottom)-Math.max(artRects[i].top,artRects[j].top));
+        if(w*h>Math.min(artRects[i].width*artRects[i].height,artRects[j].width*artRects[j].height)*.08)artOverlaps++;
+      }
+      const result={count:nodes.length,inside,overlaps,hit,artCount:artNodes.length,artInside,artOverlaps,positions:nodes.map(n=>[parseFloat(n.style.left),parseFloat(n.style.top)])};
       life.exitHome(); return result;
     })()`);
-    check(`${vp.name}: six home cats remain inside, separated and hit-testable before furniture is placed`,
-      homeCatLayout.count===6 && homeCatLayout.inside===6 && homeCatLayout.overlaps===0 && homeCatLayout.hit===6,
+    check(`${vp.name}: six home cats and their enlarged art remain inside, separated and hit-testable before furniture is placed`,
+      homeCatLayout.count===6 && homeCatLayout.inside===6 && homeCatLayout.overlaps===0 && homeCatLayout.hit===6 && homeCatLayout.artCount===6 && homeCatLayout.artInside===6 && homeCatLayout.artOverlaps===0,
       JSON.stringify(homeCatLayout));
 
     const homeRecipeLayout = await hv.evalv(`(() => {
