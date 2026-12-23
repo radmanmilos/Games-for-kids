@@ -29,6 +29,32 @@
 <ellipse cx="1285" cy="650" rx="62" ry="22" fill="#e6a45d" opacity=".65" filter="url(#soft)"/>
 <path d="M1280 650Q1230 610 1275 555Q1290 600 1305 570Q1340 630 1280 650Z" fill="#f0b85e"/>
 <path d="M1280 650Q1260 615 1280 590Q1295 620 1280 650Z" fill="#fff0b0"/>
+<!-- Storybook details: warm wall gallery, a light garland and small home keepsakes. -->
+<g id="wall-gallery" stroke-linejoin="round">
+ <path d="M92 112Q390 48 650 112T1510 108" fill="none" stroke="#a98260" stroke-width="5" opacity=".62"/>
+ <g fill="#ffe6a8" stroke="#b98a5b" stroke-width="3">
+  <circle cx="120" cy="105" r="10"/><circle cx="220" cy="86" r="8"/><circle cx="330" cy="82" r="9"/>
+  <circle cx="440" cy="93" r="8"/><circle cx="550" cy="108" r="9"/><circle cx="1040" cy="105" r="8"/>
+  <circle cx="1150" cy="88" r="9"/><circle cx="1260" cy="84" r="8"/><circle cx="1370" cy="93" r="9"/><circle cx="1480" cy="105" r="8"/>
+ </g>
+ <g>
+  <rect x="130" y="220" width="170" height="210" rx="16" fill="#9b7050" stroke="#80563f" stroke-width="12"/>
+  <rect x="147" y="237" width="136" height="176" rx="8" fill="#d9e4d4"/>
+  <path d="M147 355Q180 310 212 350Q246 300 283 348V413H147Z" fill="#91ad8a"/>
+  <path d="M147 380Q190 344 220 383Q250 350 283 380V413H147Z" fill="#6f8f73"/>
+  <path d="M178 350Q190 300 206 350M206 350Q224 292 241 350" fill="none" stroke="#6b805e" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="210" cy="285" r="18" fill="#f3cf8e"/>
+  <rect x="350" y="255" width="150" height="170" rx="15" fill="#a77b59" stroke="#80563f" stroke-width="11"/>
+  <rect x="366" y="271" width="118" height="138" rx="7" fill="#f3e3c8"/>
+  <path d="M425 300Q390 330 405 365Q425 385 445 365Q460 330 425 300Z" fill="#d68c7c"/>
+  <path d="M425 318Q402 330 418 348Q432 354 438 340Z" fill="#f4d9ae"/>
+  <path d="M394 384Q425 365 456 384" fill="none" stroke="#829873" stroke-width="7" stroke-linecap="round"/>
+ </g>
+ <g fill="none" stroke="#9a7658" stroke-width="8" stroke-linecap="round">
+  <path d="M95 485Q130 460 165 485M485 490Q520 465 555 490M1010 500Q1045 475 1080 500"/>
+ </g>
+ <g fill="#d9a28a" opacity=".8"><path d="M95 485l-20 28h40z"/><path d="M165 485l-20 28h40z"/><path d="M485 490l-20 28h40z"/><path d="M555 490l-20 28h40z"/></g>
+</g>
 <!-- central rug: kept clear for child-crafted furniture -->
 <ellipse cx="820" cy="820" rx="320" ry="115" fill="url(#rug)" stroke="#f1d7b5" stroke-width="18"/>
 <ellipse cx="820" cy="820" rx="265" ry="82" fill="none" stroke="#f0d4b4" stroke-width="8" stroke-dasharray="8 18"/>
