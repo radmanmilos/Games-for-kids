@@ -161,7 +161,7 @@
       '#app[data-scene="pond"] #cf-life-rod{display:block}',
       '#cf-life-rod.casting{animation:cf-life-rod-cast .58s cubic-bezier(.2,.7,.2,1)}',
       '@keyframes cf-life-rod-cast{0%{transform:rotate(-18deg) translateY(0)}42%{transform:rotate(12deg) translateY(-12px)}100%{transform:rotate(-18deg) translateY(0)}}',
-      '#cf-life-bobber{left:50%;top:58%;font-size:clamp(28px,5.5vmin,46px)}',
+      '#cf-life-bobber{left:50%;top:58%;font-size:0}',
       '#cf-life-bobber:after{content:none}',
       '#cf-life-rod:after{content:"";position:absolute;left:82%;top:10%;width:clamp(84px,35vw,420px);height:2px;background:linear-gradient(90deg,rgba(248,255,249,.98),rgba(207,229,218,.88));transform:rotate(27deg);transform-origin:left center;box-shadow:0 1px 2px rgba(34,65,59,.28)}',
       '#cf-life-rod.reeling:after{transform:rotate(-2deg);height:2.5px;background:linear-gradient(90deg,rgba(248,255,249,.98),rgba(207,229,218,.72))}',
@@ -670,7 +670,7 @@
     fish.cycle++;
     fish.biteAt = now() + 2100 + (fish.cycle % 3) * 420;
     ui.bobber.className = 'cf-life-fishing-bobber waiting';
-    ui.bobber.setAttribute('data-e', '🫧');
+
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.add('cf-life-cast');
     ui.rod.classList.remove('casting');
@@ -691,7 +691,7 @@
     ui.reelPips.classList.remove('active');
     ui.rod.classList.remove('reeling');
     ui.bobber.className = 'cf-life-fishing-bobber caught';
-    ui.bobber.setAttribute('data-e', '🐟');
+
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.remove('cf-life-bite');
     spot.classList.add('cf-life-cast');
@@ -735,7 +735,7 @@
       fish.phase = 'bite';
       fish.biteUntil = fish.biteAt + 2450;
       ui.bobber.className = 'cf-life-fishing-bobber bite';
-      ui.bobber.setAttribute('data-e', '🐟');
+
       spot.classList.add('cf-life-bite');
       spot.dataset.e = '🐟';
       spot.setAttribute('aria-label', 'Риба је загризла — повуци удицу');
