@@ -195,6 +195,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     life.enterHome();
     const cats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat').length;
     const paintedCats = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat img.art').length;
+    const crowded = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].some(x => x.classList.contains('crowded'));
     const before = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => x.style.left + '|' + x.style.top);
     hk.step(2400); life.stepHomeCats();
     const after = [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].map(x => x.style.left + '|' + x.style.top);
@@ -226,7 +227,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     document.getElementById('cf-life-audio').click(); const muted = life.state().sound;
     document.getElementById('cf-life-audio').click(); const soundAfter = life.state().sound;
     life.exitHome();
-    return { open: state.homeOpen, cats, paintedCats, crowded: [...document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')].some(x => x.classList.contains('crowded')), artCoverage, roaming, moved, crafted, unavailableDisabled, recipeCost,
+    return { open: state.homeOpen, cats, paintedCats, crowded, artCoverage, roaming, moved, crafted, unavailableDisabled, recipeCost,
       placed: state.houseItems.some(x => x.id === 'home-bed' && x.anchor === 0), stored: state.houseCrafted.length,
       items: state.houseItems, wood: afterCraft.woodCount, keepsakes: afterCraft.keepsakes.length, saved,
       catResponded: !!cat && catBefore !== catAfter, returned, soundBefore, muted, soundAfter };
