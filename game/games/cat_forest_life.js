@@ -1036,6 +1036,7 @@
         if (fish.phase === 'ready') startFishing();
         fish.phase = 'bite'; fish.biteUntil = now() + 3500; fish.reels = 0; fish.lastReelAt = 0; fish.nextTugAt = 0; fish.tugUntil = 0; fish.tugVisible = false;
         ui.bobber.className = 'cf-life-fishing-bobber bite';
+        ui.rod.classList.remove('casting');
         ui.line.classList.remove('casting', 'reeling', 'caught'); ui.line.classList.add('active');
         updateFishingLine();
         var spot = document.getElementById('cf-fishing-spot');
