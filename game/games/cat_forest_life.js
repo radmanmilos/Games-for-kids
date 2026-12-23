@@ -34,6 +34,11 @@
     { id: 'home-shelf', emoji: '📚', name: 'Полица успомена', wood: 2, use: 'display' },
     { id: 'home-lamp', emoji: '🪔', name: 'Топла лампа', wood: 1, use: 'glow' }
   ];
+  var HOME_CAT_ART = {
+    maca: 'cat-forest-cat', puhko: 'cat-forest-tabby', mica: 'cat-forest-cat', sef: 'cat-forest-tabby',
+    cveta: 'cat-forest-cat', tigar: 'cat-forest-tiger', tacka: 'cat-forest-leopard', senka: 'cat-forest-black-cat',
+    zvezda: 'cat-forest-black-cat', kralj: 'cat-forest-lion'
+  };
   var HOME_ANCHORS = [
     { x: 26, y: 76 }, { x: 50, y: 80 }, { x: 75, y: 76 },
     { x: 38, y: 65 }, { x: 86, y: 78 }
@@ -231,13 +236,13 @@
       '.cf-life-chop-pip.done{transform:scale(1.12);background:#e8bf78}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.96;border-color:#678b63;box-shadow:0 0 0 5px rgba(231,239,208,.48)}',
       '.cf-life-home-item{width:clamp(112px,15vmin,176px);height:clamp(84px,11vmin,132px)}',
-      '.cf-life-home-cat{background:transparent;border:0;border-radius:0;width:clamp(76px,10vmin,104px);height:clamp(76px,10vmin,104px);font-size:clamp(52px,8vmin,72px);filter:drop-shadow(0 7px 5px rgba(72,53,40,.2))}',
-      '.cf-life-home-cat .art{width:1em;height:1em;display:block;object-fit:contain}',
+      '.cf-life-home-cat{background:transparent;border:0;border-radius:0;width:clamp(90px,12vmin,132px);height:clamp(90px,12vmin,132px);font-size:clamp(64px,9vmin,88px);filter:drop-shadow(0 7px 5px rgba(72,53,40,.2));display:grid;place-items:center}',
+      '.cf-life-home-cat .art{width:100%;height:100%;display:block;object-fit:contain}',
       '.cf-life-home-cat-acc{position:absolute;right:-.08em;top:-.12em;font-size:.48em;line-height:1;filter:drop-shadow(0 2px 2px rgba(72,53,40,.2))}',
       '#cf-life-home-tray{max-width:min(88vw,760px);min-height:70px;align-items:center}',
       '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
       '.cf-life-recipe.unavailable{opacity:.66;filter:saturate(.72)}',
-      '@media(orientation:portrait){.cf-life-home-item{width:clamp(96px,23vw,132px);height:clamp(76px,18vw,104px)}.cf-life-home-cat{width:clamp(72px,17vw,96px);height:clamp(72px,17vw,96px);font-size:clamp(48px,11vw,64px)}#cf-life-home-tray{max-width:94vw;bottom:max(12px,env(safe-area-inset-bottom))}}',
+      '@media(orientation:portrait){.cf-life-home-item{width:clamp(96px,23vw,132px);height:clamp(76px,18vw,104px)}.cf-life-home-cat{width:clamp(88px,23vw,118px);height:clamp(88px,23vw,118px);font-size:clamp(60px,14vw,84px)}#cf-life-home-tray{max-width:94vw;bottom:max(12px,env(safe-area-inset-bottom))}}',
       '@media(prefers-reduced-motion:reduce){.cf-life-home-cat,.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught,#cf-life-rod.casting,#cf-life-rod.reeling,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught{opacity:1}}'
     ].join('\n');
     document.head.appendChild(style);
@@ -404,15 +409,16 @@
   function renderHomeCats() {
     ui.homeCats.innerHTML = '';
     var known = (hk.state().met || []).slice(0, 3);
-    var positions = [{ x: 36, y: 68 }, { x: 58, y: 74 }, { x: 78, y: 65 }];
+    var positions = [{ x: 26, y: 68 }, { x: 50, y: 74 }, { x: 74, y: 66 }];
     homeCatMotion = {};
     for (var i = 0; i < known.length; i++) {
       var cat = hk.data.cats.filter(function (x) { return x.id === known[i]; })[0]; if (!cat) continue;
       var button = document.createElement('button'); button.type = 'button'; button.className = 'cf-life-home-cat';
       button.style.left = positions[i].x + '%'; button.style.top = positions[i].y + '%';
-      if (cat.art && window.Art && window.Art.stemUrl) {
+      var homeArt = cat.art || HOME_CAT_ART[cat.id];
+      if (homeArt && window.Art && window.Art.stemUrl) {
         var catImage = document.createElement('img'); catImage.className = 'art'; catImage.alt = ''; catImage.draggable = false;
-        catImage.src = window.Art.stemUrl(cat.art); button.appendChild(catImage);
+        catImage.src = window.Art.stemUrl(homeArt); button.appendChild(catImage);
       } else { button.textContent = cat.emoji; }
       if (cat.acc) { var accessory = document.createElement('span'); accessory.className = 'cf-life-home-cat-acc'; accessory.textContent = cat.acc; button.appendChild(accessory); }
       button.setAttribute('aria-label', 'Поздрави мачку ' + cat.name); button.dataset.cat = cat.id; button.dataset.mood = catMoods[cat.id] || '';
