@@ -625,7 +625,7 @@
   function resetFishingUI() {
     if (!ui.bobber || !ui.reelPips || !ui.rod) return;
     ui.bobber.className = 'cf-life-fishing-bobber';
-    ui.reelPips.classList.remove('active');
+    ui.reelPips.classList.remove('active', 'cue');
     var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
     for (var i = 0; i < pips.length; i++) pips[i].classList.remove('done');
     ui.rod.classList.remove('reeling', 'casting');
@@ -637,6 +637,7 @@
     var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
     for (var i = 0; i < pips.length; i++) pips[i].classList.toggle('done', i < fish.reels);
     ui.reelPips.classList.toggle('active', fish.phase === 'reeling');
+    ui.reelPips.classList.toggle('cue', fish.phase === 'reeling' && fish.tugVisible);
     ui.reelPips.classList.toggle('cue', fish.phase === 'reeling' && fish.tugVisible);
   }
 
@@ -767,8 +768,9 @@
     } else if (fish.phase === 'caught' && clock >= fish.resetAt) {
       fish.phase = 'ready';
       ui.rod.classList.remove('reeling');
-      ui.reelPips.classList.remove('active');
-      fish.reels = 0; fish.lastReelAt = 0;
+      ui.bobber.className = 'cf-life-fishing-bobber';
+      ui.reelPips.classList.remove('active', 'cue');
+      fish.reels = 0; fish.lastReelAt = 0; fish.nextTugAt = 0; fish.tugUntil = 0; fish.tugVisible = false;
       spot.classList.remove('cf-life-bite', 'cf-life-cast');
       spot.dataset.e = '🎣';
       spot.setAttribute('aria-label', 'Забаци удицу');
@@ -787,6 +789,9 @@
         fish.tugUntil = fish.nextTugAt + 1250;
         renderReelPips();
         spot.setAttribute('aria-label', 'Сачекај следећи потез рибе — још ' + (3 - fish.reels) + ' пута');
+      } else if (!fish.tugVisible && clock > fish.tugUntil) {
+        fish.nextTugAt = clock + 550;
+        fish.tugUntil = fish.nextTugAt + 1250;
       }
     }
     if (wood.swingUntil && clock >= wood.swingUntil) { var woodSpot = document.getElementById('cf-gather-spot'); if (woodSpot) woodSpot.classList.remove('cf-life-chopping'); wood.swingUntil = 0; }
