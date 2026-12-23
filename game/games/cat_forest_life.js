@@ -168,7 +168,9 @@
       '#cf-life-bobber{left:50%;top:58%;font-size:0}',
       '#cf-life-bobber:after{content:none}',
       '#cf-life-rod:after{content:none}',
-      '#cf-life-line{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:visible}',
+      '#cf-life-line{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;overflow:visible;opacity:0;transition:opacity .18s ease}',
+      '#cf-life-line.active{opacity:1}',
+      '#app:not([data-scene="pond"]) #cf-life-line{display:none}',
       '#cf-life-line path{fill:none;stroke:#f8fff7;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:none;filter:drop-shadow(0 1px 2px rgba(34,65,59,.42))}',
       '#cf-life-line.casting path{animation:cf-life-line-cast .62s ease-out}',
       '@keyframes cf-life-line-cast{0%{stroke-dasharray:0 600;opacity:.2}100%{stroke-dasharray:600 0;opacity:1}}',
@@ -282,6 +284,35 @@
     document.head.appendChild(style);
   }
 
+  function updateFishingLine() {
+    if (!ui.linePath || !ui.rod || !ui.bobber || !stage) return;
+    var stageRect = stage.getBoundingClientRect();
+    if (!stageRect.width || !stageRect.height) return;
+    var start = null, end = null;
+    try {
+      var rodSvg = ui.rod.querySelector('svg');
+      var rodPoint = rodSvg.createSVGPoint(); rodPoint.x = 84; rodPoint.y = 12;
+      var rodScreen = rodPoint.matrixTransform(rodSvg.getScreenCTM());
+      var bobberSvg = ui.bobber.querySelector('svg');
+      var bobberPoint = bobberSvg.createSVGPoint(); bobberPoint.x = 24; bobberPoint.y = 2;
+      var bobberScreen = bobberPoint.matrixTransform(bobberSvg.getScreenCTM());
+      start = { x: rodScreen.x, y: rodScreen.y };
+      end = { x: bobberScreen.x, y: bobberScreen.y };
+    } catch (e) { /* fall back to responsive element bounds */ }
+    if (!start || !end || !isFinite(start.x) || !isFinite(end.x)) {
+      var rodRect = ui.rod.getBoundingClientRect(), bobberRect = ui.bobber.getBoundingClientRect();
+      start = { x: rodRect.left + rodRect.width * .84, y: rodRect.top + rodRect.height * .1 };
+      end = { x: bobberRect.left + bobberRect.width * .5, y: bobberRect.top + bobberRect.height * (2 / 64) };
+    }
+    var x1 = (start.x - stageRect.left) / stageRect.width * 1000;
+    var y1 = (start.y - stageRect.top) / stageRect.height * 1000;
+    var x2 = (end.x - stageRect.left) / stageRect.width * 1000;
+    var y2 = (end.y - stageRect.top) / stageRect.height * 1000;
+    var cx = x1 + (x2 - x1) * .56;
+    var cy = Math.max(y1, y2) + Math.min(72, Math.max(20, Math.abs(x2 - x1) * .055));
+    ui.linePath.setAttribute('d', 'M ' + x1.toFixed(1) + ' ' + y1.toFixed(1) + ' Q ' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + x2.toFixed(1) + ' ' + y2.toFixed(1));
+  }
+
   function addUI() {
     if (document.getElementById('cf-life-home')) return;
     var door = document.createElement('button');
@@ -304,15 +335,13 @@
     rod.innerHTML = '<svg viewBox="0 0 100 120" focusable="false"><path d="M22 108Q38 52 84 12" fill="none" stroke="#704b38" stroke-width="11" stroke-linecap="round"/><path d="M22 108Q38 52 84 12" fill="none" stroke="#d7aa72" stroke-width="5" stroke-linecap="round"/><path d="M20 90L13 113Q24 122 36 112L33 92Z" fill="#9a6a4c" stroke="#704b38" stroke-width="4"/><circle cx="29" cy="87" r="13" fill="#d9b27d" stroke="#704b38" stroke-width="5"/><circle cx="29" cy="87" r="5" fill="#f5e4c4"/><path d="M30 74Q45 63 55 49" fill="none" stroke="#f2d7a6" stroke-width="3" stroke-linecap="round"/></svg>';
     stage.appendChild(rod);
 
-    stage.appendChild(rod);
-
     var lineSvg = document.createElementNS('http:' + String.fromCharCode(47, 47) + 'www.w3.org/2000/svg', 'svg');
     lineSvg.id = 'cf-life-line';
     lineSvg.setAttribute('viewBox', '0 0 1000 1000');
     lineSvg.setAttribute('preserveAspectRatio', 'none');
     lineSvg.setAttribute('aria-hidden', 'true');
     var linePath = document.createElementNS('http:' + String.fromCharCode(47, 47) + 'www.w3.org/2000/svg', 'path');
-    linePath.setAttribute('d', 'M 190 505 Q 340 540 500 510');
+    linePath.setAttribute('d', 'M 0 0 Q 0 0 0 0');
     lineSvg.appendChild(linePath);
     stage.appendChild(lineSvg);
 
@@ -378,6 +407,7 @@
     ui.reelPips = reelPips;
     ui.rod = rod;
     ui.line = lineSvg;
+    ui.linePath = linePath;
     ui.pips = pips;
     ui.toggle = toggle;
     ui.recipes = recipes;
@@ -388,6 +418,7 @@
     ui.homeCats = home.querySelector('#cf-life-home-cats');
     ui.homeAnchors = home.querySelector('#cf-life-home-anchors');
     ui.homeTray = home.querySelector('#cf-life-home-tray');
+    updateFishingLine();
     ui.homeExit = home.querySelector('#cf-life-home-exit');
   }
 
@@ -703,7 +734,8 @@
     var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
     for (var i = 0; i < pips.length; i++) pips[i].classList.remove('done', 'cue');
     ui.rod.classList.remove('reeling', 'casting');
-    if (ui.line) ui.line.classList.remove('casting', 'reeling', 'caught');
+    if (ui.line) ui.line.classList.remove('active', 'casting', 'reeling', 'caught');
+    updateFishingLine();
     var spot = document.getElementById('cf-fishing-spot');
     if (spot) { spot.classList.remove('cf-life-bite', 'cf-life-cast'); spot.dataset.e = '🎣'; spot.setAttribute('aria-label', 'Забаци удицу'); }
   }
@@ -724,7 +756,8 @@
     fish.tugVisible = false;
     ui.bobber.className = 'cf-life-fishing-bobber reeling';
     ui.rod.classList.add('reeling');
-    ui.line.classList.remove('casting', 'caught'); ui.line.classList.add('reeling');
+    ui.line.classList.remove('casting', 'caught'); ui.line.classList.add('active', 'reeling');
+    updateFishingLine();
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.remove('cf-life-bite');
     spot.classList.add('cf-life-cast');
@@ -766,7 +799,8 @@
     ui.rod.classList.remove('casting');
     void ui.rod.offsetWidth;
     ui.rod.classList.add('casting');
-    ui.line.classList.remove('reeling', 'caught'); ui.line.classList.add('casting');
+    ui.line.classList.remove('reeling', 'caught'); ui.line.classList.add('active', 'casting');
+    updateFishingLine();
     spot.classList.remove('cf-life-bite');
     spot.dataset.e = '🎣';
     spot.setAttribute('aria-label', 'Чекај да риба загризе');
@@ -782,7 +816,8 @@
     fish.tugVisible = false;
     ui.reelPips.classList.remove('active', 'cue');
     ui.rod.classList.remove('reeling');
-    ui.line.classList.remove('reeling'); ui.line.classList.add('caught');
+    ui.line.classList.remove('reeling'); ui.line.classList.add('active', 'caught');
+    updateFishingLine();
     ui.bobber.className = 'cf-life-fishing-bobber caught';
 
     var spot = document.getElementById('cf-fishing-spot');
@@ -828,6 +863,7 @@
       fish.phase = 'bite';
       fish.biteUntil = fish.biteAt + 2450;
       ui.bobber.className = 'cf-life-fishing-bobber bite';
+      updateFishingLine();
 
       spot.classList.add('cf-life-bite');
       spot.dataset.e = '🐟';
@@ -836,6 +872,7 @@
     } else if (fish.phase === 'bite' && clock > fish.biteUntil) {
       fish.phase = 'ready';
       ui.bobber.className = 'cf-life-fishing-bobber';
+      ui.line.classList.remove('active', 'casting', 'reeling', 'caught');
       ui.rod.classList.remove('reeling');
       ui.reelPips.classList.remove('active');
       fish.reels = 0; fish.lastReelAt = 0; fish.nextTugAt = 0; fish.tugUntil = 0; fish.tugVisible = false;
@@ -846,6 +883,7 @@
       fish.phase = 'ready';
       ui.rod.classList.remove('reeling');
       ui.bobber.className = 'cf-life-fishing-bobber';
+      ui.line.classList.remove('active', 'casting', 'reeling', 'caught');
       ui.reelPips.classList.remove('active', 'cue');
       fish.reels = 0; fish.lastReelAt = 0; fish.nextTugAt = 0; fish.tugUntil = 0; fish.tugVisible = false;
       spot.classList.remove('cf-life-bite', 'cf-life-cast');
@@ -856,12 +894,14 @@
       if (!fish.tugVisible && clock >= fish.nextTugAt && clock <= fish.tugUntil) {
         fish.tugVisible = true;
         ui.bobber.classList.add('tug');
+        updateFishingLine();
         renderReelPips();
         spot.setAttribute('aria-label', 'Риба повлачи — навијај сада');
         sfx('bite');
       } else if (fish.tugVisible && clock > fish.tugUntil) {
         fish.tugVisible = false;
         ui.bobber.classList.remove('tug');
+        updateFishingLine();
         fish.nextTugAt = clock + 550;
         fish.tugUntil = fish.nextTugAt + 1250;
         renderReelPips();
@@ -958,6 +998,7 @@
       if (target) sfx('tap');
     }, true);
     window.addEventListener('resize', function () {
+      updateFishingLine();
       if (life.home) { setSceneArtForHome(); renderHome(); }
     });
     renderHomeCrafted();
