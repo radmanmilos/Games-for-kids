@@ -40,12 +40,10 @@
     zvezda: 'cat-forest-black-cat', kralj: 'cat-forest-lion'
   };
   var HOME_ANCHORS = [
-    { x: 26, y: 76 }, { x: 50, y: 80 }, { x: 75, y: 76 },
-    { x: 38, y: 65 }, { x: 86, y: 78 }
+    { x: 12, y: 92 }, { x: 31, y: 92 }, { x: 50, y: 92 }, { x: 69, y: 92 }, { x: 88, y: 92 }
   ];
   var HOME_ANCHORS_PORTRAIT = [
-    { x: 26, y: 70 }, { x: 50, y: 82 }, { x: 75, y: 72 },
-    { x: 35, y: 82 }, { x: 82, y: 72 }
+    { x: 12, y: 94 }, { x: 31, y: 94 }, { x: 50, y: 94 }, { x: 69, y: 94 }, { x: 88, y: 94 }
   ];
   var homeCatMotion = {};
   var MUSIC_NOTES = [392, 494, 587, 659, 587, 494, 440, 523, 587, 659, 784, 659, 587, 523, 494, 392];
@@ -157,7 +155,7 @@
       '@keyframes cf-life-bobber-reel{to{transform:translate(-50%,-78%) rotate(9deg) scale(1.12)}}',
       '#cf-life-rod.reeling{animation:cf-life-rod-reel .34s ease-in-out infinite alternate}',
       '@keyframes cf-life-rod-reel{to{transform:rotate(-9deg) translateY(-7px)}}',
-      '#cf-life-rod{position:absolute;left:12%;top:49%;z-index:8;pointer-events:none;transform:rotate(-18deg);width:clamp(58px,8vmin,78px);height:clamp(70px,11vmin,96px);filter:drop-shadow(0 5px 3px rgba(50,58,54,.2));display:none}',
+      '#cf-life-rod{position:absolute;left:12%;top:49%;z-index:8;pointer-events:none;transform:rotate(-18deg);width:clamp(70px,8vw,100px);height:clamp(88px,10vw,124px);filter:drop-shadow(0 5px 3px rgba(50,58,54,.2));display:none}',
       '#cf-life-rod:before{content:none}',
       '#cf-life-rod svg{width:100%;height:100%;display:block;overflow:visible}',
       '#app[data-scene="pond"] #cf-life-rod{display:block}',
@@ -165,8 +163,8 @@
       '@keyframes cf-life-rod-cast{0%{transform:rotate(-18deg) translateY(0)}42%{transform:rotate(12deg) translateY(-12px)}100%{transform:rotate(-18deg) translateY(0)}}',
       '#cf-life-bobber{left:50%;top:58%;font-size:clamp(28px,5.5vmin,46px)}',
       '#cf-life-bobber:after{content:none}',
-      '#cf-life-rod:after{content:"";position:absolute;left:82%;top:10%;width:clamp(84px,32vw,390px);height:2px;background:linear-gradient(90deg,rgba(73,65,55,.85),rgba(73,65,55,.52));transform:rotate(18deg);transform-origin:left center;box-shadow:0 1px 1px rgba(255,255,255,.35)}',
-      '#cf-life-rod.reeling:after{transform:rotate(-2deg);height:2.5px;background:linear-gradient(90deg,rgba(73,65,55,.9),rgba(73,65,55,.28))}',
+      '#cf-life-rod:after{content:"";position:absolute;left:82%;top:10%;width:clamp(84px,35vw,420px);height:2px;background:linear-gradient(90deg,rgba(248,255,249,.98),rgba(207,229,218,.88));transform:rotate(27deg);transform-origin:left center;box-shadow:0 1px 2px rgba(34,65,59,.28)}',
+      '#cf-life-rod.reeling:after{transform:rotate(-2deg);height:2.5px;background:linear-gradient(90deg,rgba(248,255,249,.98),rgba(207,229,218,.72))}',
       '#cf-life-home{position:absolute;inset:0;z-index:24;overflow:hidden;background:#ead8bd}',
       '#cf-life-home[hidden]{display:none}',
       '#cf-life-home-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}',
@@ -174,7 +172,9 @@
       '#cf-life-home-exit:before{content:"🏡"}',
       '#cf-life-home-cats,#cf-life-home-items,#cf-life-home-anchors{position:absolute;inset:0}',
       '#cf-life-home-items{pointer-events:none;z-index:3}',
-      '.cf-life-home-item{position:absolute;display:block;transform:translate(-50%,-50%);width:clamp(72px,10vmin,124px);height:clamp(60px,8vmin,104px);filter:drop-shadow(0 5px 4px rgba(67,47,35,.2))}',
+      '#cf-life-home-cats{z-index:4}',
+      '#cf-life-home-anchors{z-index:5}',
+      '.cf-life-home-item{position:absolute;display:block;transform:translate(-50%,-50%);width:clamp(70px,8vw,104px);height:clamp(52px,6vw,76px);filter:drop-shadow(0 5px 4px rgba(67,47,35,.2))}',
       '.cf-life-home-item svg{width:100%;height:100%;overflow:visible}',
       '.cf-life-home-anchor{position:absolute;transform:translate(-50%,-50%);width:clamp(62px,8vmin,88px);height:clamp(62px,8vmin,88px);border:3px dashed rgba(115,137,96,.68);border-radius:22px;background:rgba(255,249,230,.2);font-size:clamp(24px,4vmin,38px);opacity:.0}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.9;background:rgba(255,249,230,.7)}',
@@ -183,7 +183,7 @@
       '.cf-life-home-cat:after{content:attr(data-mood);position:absolute;right:-10px;top:-12px;font-size:.5em}',
       '.cf-life-home-cat.playing{animation:cf-life-hop .55s ease-in-out 2}',
       '@keyframes cf-life-hop{50%{transform:translate(-50%,-66%) rotate(-5deg)}}',
-      '#cf-life-home-tray{position:absolute;z-index:9;left:50%;bottom:clamp(14px,3vmin,30px);transform:translateX(-50%);display:flex;gap:8px;max-width:84vw;overflow-x:auto;padding:8px;border-radius:24px;background:rgba(255,247,226,.9);box-shadow:0 5px 18px rgba(62,48,38,.18)}',
+      '#cf-life-home-tray{position:absolute;z-index:9;right:clamp(12px,2.6vmin,28px);top:clamp(12px,2.6vmin,28px);left:auto;bottom:auto;transform:none;display:flex;gap:8px;max-width:min(46vw,420px);overflow-x:auto;padding:8px;border-radius:24px;background:rgba(255,247,226,.92);box-shadow:0 5px 18px rgba(62,48,38,.18)}',
       '#cf-life-home-tray:empty{display:none}',
       '.cf-life-home-crafted{width:clamp(50px,7vmin,68px);height:clamp(50px,7vmin,68px);border:2px solid #c8a77e;border-radius:16px;background:#fff8e9;font-size:clamp(28px,4.5vmin,40px)}',
       '.cf-life-home-crafted.selected{border-color:#668a68;background:#e3edcf;box-shadow:0 0 0 3px rgba(102,138,104,.25)}',
@@ -201,7 +201,9 @@
       '.cf-life-recipe-cost{display:flex;gap:4px;font-size:clamp(16px,2.3vmin,22px)}',
       '#cf-life-workshop-tray{position:absolute;z-index:16;left:50%;bottom:clamp(78px,10vmin,92px);transform:translateX(-50%);display:none;gap:6px;max-width:62vw;overflow-x:auto;padding:6px;border-radius:18px;background:rgba(255,248,229,.88)}',
       '#app[data-scene="workshop"][data-home-crafting="true"] #cf-life-workshop-tray:not(:empty){display:flex}',
-      '.cf-life-fishing-bobber{position:absolute;left:50%;top:51%;z-index:7;transform:translate(-50%,-50%);font-size:clamp(24px,5vmin,42px);pointer-events:none;opacity:0;filter:drop-shadow(0 4px 4px rgba(30,60,62,.25))}',
+      '.cf-life-fishing-bobber{position:absolute;left:50%;top:51%;z-index:7;transform:translate(-50%,-50%);width:clamp(32px,4vmin,46px);height:clamp(44px,5.5vmin,62px);font-size:0;line-height:0;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 4px rgba(30,60,62,.25))}',
+      '#cf-life-bobber:before{content:none}',
+      '#cf-life-bobber svg{width:100%;height:100%;display:block;overflow:visible}',
       '.cf-life-fishing-bobber.waiting{opacity:1;animation:cf-life-float 1.4s ease-in-out infinite}',
       '.cf-life-fishing-bobber.bite{opacity:1;animation:cf-life-bite .22s ease-in-out infinite alternate}',
       '@keyframes cf-life-float{50%{transform:translate(-50%,-65%)}}',
@@ -243,16 +245,17 @@
       '.cf-life-chop-pip{width:clamp(25px,3.2vmin,38px);height:clamp(13px,1.7vmin,19px);transition:transform .14s ease,background .14s ease}',
       '.cf-life-chop-pip.done{transform:scale(1.12);background:#e8bf78}',
       '#cf-life-home[data-selecting="true"] .cf-life-home-anchor{opacity:.96;border-color:#678b63;box-shadow:0 0 0 5px rgba(231,239,208,.48)}',
-      '.cf-life-home-item{width:clamp(112px,15vmin,176px);height:clamp(84px,11vmin,132px)}',
+      '.cf-life-home-item{width:clamp(70px,8vw,104px);height:clamp(52px,6vw,76px)}',
       '.cf-life-home-cat{background:transparent;border:0;border-radius:0;width:clamp(90px,12vmin,132px);height:clamp(90px,12vmin,132px);font-size:clamp(64px,9vmin,88px);filter:drop-shadow(0 7px 5px rgba(72,53,40,.2));display:grid;place-items:center}',
       '.cf-life-home-cat .art{width:100%;height:100%;display:block;object-fit:contain}',
-      '.cf-life-home-cat.crowded{width:clamp(56px,7.5vmin,82px);height:clamp(56px,7.5vmin,82px)}',
-      '@media(orientation:portrait){.cf-life-home-cat.crowded{width:clamp(52px,13vw,76px);height:clamp(52px,13vw,76px)}}',
+      '.cf-life-home-cat.crowded{width:clamp(64px,7vw,86px);height:clamp(64px,7vw,86px)}',
+      '@media(orientation:portrait){.cf-life-home-item{width:clamp(58px,15vw,104px);height:clamp(44px,9vw,72px)}.cf-life-home-cat.crowded{width:clamp(48px,12vw,76px);height:clamp(48px,12vw,76px)}}',
       '.cf-life-home-cat-acc{position:absolute;right:-.08em;top:-.12em;font-size:.48em;line-height:1;filter:drop-shadow(0 2px 2px rgba(72,53,40,.2))}',
       '#cf-life-home-tray{max-width:min(88vw,760px);min-height:70px;align-items:center}',
       '.cf-life-recipe{min-height:clamp(100px,15vmin,138px)}',
       '.cf-life-recipe.unavailable{opacity:.66;filter:saturate(.72)}',
-      '@media(orientation:portrait){.cf-life-home-item{width:clamp(96px,23vw,132px);height:clamp(76px,18vw,104px)}.cf-life-home-cat{width:clamp(88px,23vw,118px);height:clamp(88px,23vw,118px);font-size:clamp(60px,14vw,84px)}#cf-life-home-tray{max-width:94vw;bottom:max(12px,env(safe-area-inset-bottom))}}',
+      '@media(orientation:portrait){#cf-life-home-tray{max-width:46vw;top:max(12px,env(safe-area-inset-top))}}',
+      '@media(orientation:portrait){#cf-life-rod:after{width:clamp(84px,33vw,320px);transform:rotate(38deg)}#cf-life-rod.reeling:after{transform:rotate(12deg)}}',
       '@media(prefers-reduced-motion:reduce){.cf-life-home-cat,.cf-life-home-cat.playing,.cf-life-fishing-bobber,.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught,#cf-life-rod.casting,#cf-life-rod.reeling,#cf-gather-spot.cf-life-chopping,#cf-fishing-spot.cf-life-bite,#cf-fishing-spot.cf-life-cast{animation:none!important;transition:none!important}#cf-gather-spot.cf-life-chopping .cf-life-axe{animation:none!important;opacity:1}.cf-life-fishing-bobber.waiting,.cf-life-fishing-bobber.bite,.cf-life-fishing-bobber.caught{opacity:1}}'
     ].join('\n');
     document.head.appendChild(style);
@@ -293,7 +296,7 @@
     bobber.id = 'cf-life-bobber';
     bobber.className = 'cf-life-fishing-bobber';
     bobber.setAttribute('aria-hidden', 'true');
-    bobber.setAttribute('data-e', '🫧');
+    bobber.innerHTML = '<svg viewBox="0 0 48 64" focusable="false"><path d="M24 2V15" fill="none" stroke="#6d5948" stroke-width="4" stroke-linecap="round"/><path d="M24 12C13 12 7 20 7 32c0 14 7 24 17 24s17-10 17-24c0-12-6-20-17-20Z" fill="#f6f0df" stroke="#6d5948" stroke-width="3"/><path d="M24 12C13 12 7 20 7 32h34c0-12-6-20-17-20Z" fill="#e56b5d"/><path d="M8 31h32" stroke="#fff4e2" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="42" r="3" fill="#c9d8cf"/></svg>';
     stage.appendChild(bobber);
 
     var reelPips = document.createElement('div');
@@ -430,8 +433,8 @@
     ui.homeCats.innerHTML = '';
     var known = (hk.state().met || []).slice(0, 6);
     var positions = window.innerHeight > window.innerWidth
-      ? [{ x: 18, y: 76 }, { x: 50, y: 76 }, { x: 82, y: 76 }, { x: 18, y: 86 }, { x: 50, y: 86 }, { x: 82, y: 86 }]
-      : [{ x: 15, y: 76 }, { x: 38, y: 74 }, { x: 62, y: 74 }, { x: 85, y: 76 }, { x: 34, y: 86 }, { x: 66, y: 86 }];
+      ? [{ x: 10, y: 86 }, { x: 26, y: 88 }, { x: 42, y: 86 }, { x: 58, y: 88 }, { x: 74, y: 86 }, { x: 90, y: 88 }]
+      : [{ x: 10, y: 82 }, { x: 26, y: 84 }, { x: 42, y: 82 }, { x: 58, y: 84 }, { x: 74, y: 82 }, { x: 90, y: 84 }];
     homeCatMotion = {};
     for (var i = 0; i < known.length; i++) {
       var cat = hk.data.cats.filter(function (x) { return x.id === known[i]; })[0]; if (!cat) continue;
@@ -451,7 +454,7 @@
         var recipe = item && HOME_RECIPES.filter(function (x) { return x.id === item.id; })[0];
         var mood = recipe && recipe.use === 'play' ? '🧶' : recipe && recipe.use === 'rest' ? '💤' : recipe && recipe.use === 'climb' ? '✨' : recipe && recipe.use === 'watch' ? '🐦' : recipe && recipe.use === 'display' ? '📚' : recipe && recipe.use === 'glow' ? '✨' : '❤️';
         var motion = homeCatMotion[id];
-        if (item && motion && homeAnchors()[item.anchor]) { var target = homeAnchors()[item.anchor]; motion.targetX = target.x; motion.targetY = Math.max(70, target.y - 9); motion.nextAt = now() + 2600; motion.walkUntil = now() + 1150; this.classList.add('walking'); this.style.left = motion.targetX + '%'; this.style.top = motion.targetY + '%'; }
+        if (item && motion && homeAnchors()[item.anchor]) { var target = homeAnchors()[item.anchor]; motion.targetX = Math.min(92, Math.max(8, target.x + (motion.index % 2 ? -4 : 4))); motion.targetY = Math.max(78, target.y - 8); motion.nextAt = now() + 2600; motion.walkUntil = now() + 1150; this.classList.add('walking'); this.style.left = motion.targetX + '%'; this.style.top = motion.targetY + '%'; }
         catMoods[id] = mood; this.dataset.mood = mood; this.classList.remove('playing'); void this.offsetWidth; this.classList.add('playing');
         sfx('cat'); if (window.playAnimalSound) window.playAnimalSound('Cat');
       });
@@ -467,8 +470,10 @@
       if (motion.walkUntil && clock >= motion.walkUntil) { node.classList.remove('walking'); motion.walkUntil = 0; }
       if (clock < motion.nextAt) continue;
       var anchors = homeAnchors(), placed = life.houseItems.length ? life.houseItems[(motion.index + Math.floor(clock / 2400)) % life.houseItems.length] : null;
-      if (placed && anchors[placed.anchor]) { motion.targetX = anchors[placed.anchor].x + (motion.index % 2 ? -8 : 8); motion.targetY = Math.max(70, anchors[placed.anchor].y - 12); }
-      else { var roam = [{x:18,y:72},{x:38,y:78},{x:62,y:78},{x:82,y:72},{x:34,y:86},{x:66,y:86}], point = roam[(motion.index * 2 + Math.floor(clock / 2400)) % roam.length]; motion.targetX = point.x; motion.targetY = point.y; }
+      if (placed && anchors[placed.anchor]) { motion.targetX = Math.min(92, Math.max(8, anchors[placed.anchor].x + (motion.index % 2 ? -4 : 4))); motion.targetY = Math.max(78, anchors[placed.anchor].y - 8); }
+      else { var portrait = window.innerHeight > window.innerWidth;
+        var roam = portrait ? [{x:10,y:86},{x:26,y:88},{x:42,y:86},{x:58,y:88},{x:74,y:86},{x:90,y:88}] : [{x:10,y:82},{x:26,y:84},{x:42,y:82},{x:58,y:84},{x:74,y:82},{x:90,y:84}];
+        var point = roam[(motion.index + Math.floor(clock / 6000)) % roam.length]; motion.targetX = point.x; motion.targetY = point.y; }
       node.classList.add('walking'); node.style.left = motion.targetX + '%'; node.style.top = motion.targetY + '%'; motion.walkUntil = clock + 1150; motion.nextAt = clock + 2100 + motion.index * 320;
     }
   }
@@ -617,7 +622,6 @@
   function resetFishingUI() {
     if (!ui.bobber || !ui.reelPips || !ui.rod) return;
     ui.bobber.className = 'cf-life-fishing-bobber';
-    ui.bobber.setAttribute('data-e', '🫧');
     ui.reelPips.classList.remove('active');
     var pips = ui.reelPips.querySelectorAll('.cf-life-reel-pip');
     for (var i = 0; i < pips.length; i++) pips[i].classList.remove('done');
@@ -637,7 +641,6 @@
     fish.reels = 1;
     fish.lastReelAt = now();
     ui.bobber.className = 'cf-life-fishing-bobber reeling';
-    ui.bobber.setAttribute('data-e', '🐟');
     ui.rod.classList.add('reeling');
     var spot = document.getElementById('cf-fishing-spot');
     spot.classList.remove('cf-life-bite');
