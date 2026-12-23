@@ -207,7 +207,7 @@ jobs:
   # refreshed and committed before Pages deploys.
   # ---------------------------------------------------------------------------
   visual:
-    name: Cat Forest visual review (4 viewports, 17 states)
+    name: Cat Forest visual review (4 viewports, 18 states)
     if: ${{ always() && !failure() && !cancelled() && contains(needs.setup.outputs.smokes, 'cat_forest_smoke.js') }}
     needs: [setup, fast, smoke, release]
     runs-on: ubuntu-24.04
