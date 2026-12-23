@@ -143,6 +143,16 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     fishCatch.phase === 'caught' && fishCatch.fish === 1 && fishCatch.musicUnlocked === true
       && fishCatch.reelsAtHook === 1 && fishCatch.tooFast === 1 && fishCatch.reels === 3, JSON.stringify(fishCatch));
 
+  const reelReset = await h.evalv(`(() => {
+    const hk = window.__catForest, life = window.__catForestLife;
+    hk.reset();
+    return { phase: life.state().fishing.phase, active: document.getElementById('cf-life-reel-pips').classList.contains('active'),
+      rodReeling: document.getElementById('cf-life-rod').classList.contains('reeling'), spotClass: document.getElementById('cf-fishing-spot').className };
+  })()`);
+  check('task 494: parent reset clears a partial reel and restores the cast cue',
+    reelReset.phase === 'ready' && reelReset.active === false && reelReset.rodReeling === false
+      && !reelReset.spotClass.includes('cf-life-bite') && !reelReset.spotClass.includes('cf-life-cast'), JSON.stringify(reelReset));
+
   await h.evalv(`(() => {
     const hk = window.__catForest, life = window.__catForestLife;
     hk.reset(); hk.setResources(2, 0, []); hk.setScene('pond');
