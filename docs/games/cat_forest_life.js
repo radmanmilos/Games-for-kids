@@ -220,7 +220,7 @@
       '@media(max-width:640px){#cf-life-home-recipes{width:94vw;grid-template-columns:repeat(2,minmax(0,1fr));max-height:45%}#cf-life-workshop-tray{max-width:70vw}}',
       '@media(max-height:500px){#cf-life-home-recipes{top:46%;max-height:38%;width:82vw}#cf-life-workshop-tray{bottom:66px}}',
       '.cf-life-home-cat{transition:left 1.15s cubic-bezier(.2,.7,.25,1),top 1.15s cubic-bezier(.2,.7,.25,1),transform .35s ease;will-change:left,top,transform}',
-      '.cf-life-home-cat.walking{transition:left 1.15s cubic-bezier(.2,.7,.25,1),top 1.15s cubic-bezier(.2,.7,.25,1);animation:cf-life-cat-step .26s ease-in-out infinite alternate}',
+      '.cf-life-home-cat.walking{transition:left 1.15s cubic-bezier(.2,.7,.25,1),top 1.15s cubic-bezier(.2,.7,.25,1);animation:cf-life-cat-step .26s ease-in-out 4 alternate}',
       '.cf-life-home-cat.playing{animation:cf-life-hop .42s ease-in-out 3}',
       '.cf-life-home-cat{animation:cf-life-cat-idle 3s ease-in-out infinite}',
       '@keyframes cf-life-cat-idle{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.025)}}',
