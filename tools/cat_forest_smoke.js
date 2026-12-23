@@ -211,7 +211,7 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
     if (anchor) anchor.click();
     const state = life.state(), afterCraft = hk.state();
     const saved = !!JSON.parse(localStorage.getItem('catForestLife') || 'null');
-    const cat = document.querySelector('#cf-life-home-cats .cf-life-home-cat');
+    const cat = document.querySelectorAll('#cf-life-home-cats .cf-life-home-cat')[1];
     const catBefore = cat && cat.style.left; if (cat) cat.click(); const catAfter = cat && cat.style.left;
     const removeAnchor = document.querySelector('#cf-life-home-anchors [data-anchor="0"]');
     if (removeAnchor) removeAnchor.click();
