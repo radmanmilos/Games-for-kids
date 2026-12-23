@@ -417,12 +417,12 @@
     ui.homeCats.innerHTML = '';
     var known = (hk.state().met || []).slice(0, 6);
     var positions = window.innerHeight > window.innerWidth
-      ? [{ x: 18, y: 76 }, { x: 50, y: 76 }, { x: 82, y: 76 }, { x: 18, y: 91 }, { x: 50, y: 91 }, { x: 82, y: 91 }]
-      : [{ x: 15, y: 76 }, { x: 38, y: 74 }, { x: 62, y: 74 }, { x: 85, y: 76 }, { x: 34, y: 89 }, { x: 66, y: 89 }];
+      ? [{ x: 18, y: 76 }, { x: 50, y: 76 }, { x: 82, y: 76 }, { x: 18, y: 86 }, { x: 50, y: 86 }, { x: 82, y: 86 }]
+      : [{ x: 15, y: 76 }, { x: 38, y: 74 }, { x: 62, y: 74 }, { x: 85, y: 76 }, { x: 34, y: 86 }, { x: 66, y: 86 }];
     homeCatMotion = {};
     for (var i = 0; i < known.length; i++) {
       var cat = hk.data.cats.filter(function (x) { return x.id === known[i]; })[0]; if (!cat) continue;
-      var button = document.createElement('button'); button.type = 'button'; button.className = 'cf-life-home-cat' + (known.length > 4 ? ' crowded' : '');
+      var button = document.createElement('button'); button.type = 'button'; button.className = 'cf-life-home-cat' + (known.length > 3 ? ' crowded' : '');
       button.style.left = positions[i].x + '%'; button.style.top = positions[i].y + '%';
       var homeArt = cat.art || HOME_CAT_ART[cat.id];
       if (homeArt && window.Art && window.Art.stemUrl) {
