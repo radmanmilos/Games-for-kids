@@ -273,6 +273,28 @@ const backGeometry = async hh => JSON.parse(await hh.evalv(`JSON.stringify((() =
   check('task 493: sound toggle remains reversible',
     homeResult.soundBefore === true && homeResult.muted === false && homeResult.soundAfter === true, JSON.stringify(homeResult));
 
+  const furnitureLayout = await h.evalv(`(() => {
+    const hk=window.__catForest, life=window.__catForestLife;
+    life.setHouseItems([
+      {id:'home-bed',anchor:0},{id:'home-tree',anchor:1},{id:'home-toys',anchor:2},
+      {id:'home-window',anchor:3},{id:'home-shelf',anchor:4},{id:'home-lamp',anchor:5}
+    ]);
+    life.enterHome();
+    const nodes=[...document.querySelectorAll('#cf-life-home-items .cf-life-home-item')];
+    const rects=nodes.map(n=>n.getBoundingClientRect());
+    const inside=rects.filter(r=>r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight).length;
+    let overlaps=0;
+    for(let i=0;i<rects.length;i++)for(let j=i+1;j<rects.length;j++){
+      const w=Math.max(0,Math.min(rects[i].right,rects[j].right)-Math.max(rects[i].left,rects[j].left));
+      const h=Math.max(0,Math.min(rects[i].bottom,rects[j].bottom)-Math.max(rects[i].top,rects[j].top));
+      if(w*h>Math.min(rects[i].width*rects[i].height,rects[j].width*rects[j].height)*.08)overlaps++;
+    }
+    const result={count:nodes.length,inside,overlaps,boxes:rects.map(r=>[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)])};
+    life.exitHome(); return result;
+  })()`);
+  check('task 494: all six crafted furniture pieces fit distinct visible room positions',
+    furnitureLayout.count===6 && furnitureLayout.inside===6 && furnitureLayout.overlaps===0, JSON.stringify(furnitureLayout));
+
   const root = path.join(__dirname, '..');
   const indexHtml = fs.readFileSync(path.join(root, 'game', 'index.html'), 'utf8');
   check('hub button wired (data-go="game-cat-forest")', indexHtml.includes('data-go="game-cat-forest"'));
