@@ -13,7 +13,7 @@
   scenes.forEach((sc) => {
     const im = new Image();
     im.onload = () => { if (window.__puzzleRepaint) window.__puzzleRepaint(); };
-    im.src = '../assets/scenes/scene-' + sc.theme + '.png';
+    im.src = '../assets/scenes/scene-' + sc.theme + (sc.theme === 'savanna' ? '.webp' : '.png');
     sceneImgs[sc.theme] = im;
   });
   const GRIDS = [{rows:1,cols:2},{rows:2,cols:2},{rows:3,cols:3}];

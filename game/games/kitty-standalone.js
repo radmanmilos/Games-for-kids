@@ -527,13 +527,23 @@ let maxExploredX = 0;
 let worldLoaded = false;
 let sceneImg = null;
 let sceneSrc = null;
+// Logical (CSS-pixel) view size and the capped backing-store scale. All gameplay
+// and drawing code works in logical pixels; the canvas backs them at dpr so
+// sprites stay sharp on 2x tablets. devicePixelRatio is capped at 2.
+let viewW = 1, viewH = 1, dpr = 1;
 
 function resizeCanvas() {
-    const oldH = canvas.height;
-    canvas.width = canvas.clientWidth;
-    canvas.height = canvas.clientHeight;
-    if (!worldLoaded || Math.abs(canvas.height - oldH) < 2) return;
-    const dy = canvas.height - oldH;
+    const oldH = viewH;
+    const cssW = Math.max(1, canvas.clientWidth);
+    const cssH = Math.max(1, canvas.clientHeight);
+    dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, 2));
+    viewW = cssW;
+    viewH = cssH;
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!worldLoaded || Math.abs(cssH - oldH) < 2) return;
+    const dy = cssH - oldH;
     groundY += dy;
     platforms.forEach(p => { p.y += dy; });
     movingPlatforms.forEach(mp => { mp.y += dy; });
@@ -996,7 +1006,7 @@ function loadWorld() {
     maxExploredX = 0;
 
     player = {
-        x: Math.max(280, Math.min(w.grounds[0].x + w.grounds[0].w - 70, canvas.width * 0.3)),
+        x: Math.max(280, Math.min(w.grounds[0].x + w.grounds[0].w - 70, viewW * 0.3)),
         y: 100,
         width: 48,
         height: 48,
@@ -1015,7 +1025,7 @@ function loadWorld() {
 
     // play-test 3 (task 254 round): same landscape ground treatment as fastcat
     // — the band under the ground is narrowed so the scene sits lower.
-    const gY = canvas.height - 100;
+    const gY = viewH - 100;
     groundY = gY;
 
     platforms = w.grounds.map(g => ({ x: g.x, y: gY, width: g.w, height: 140, color: w.groundColor }))
@@ -1082,7 +1092,7 @@ function loadWorld() {
     // Select the active world's scene on every world load. Reuse one Image
     // object; changing its local src uses the browser cache and avoids
     // allocating images in the frame loop.
-    const nextSceneSrc = theme.scene ? '../assets/scenes/scene-' + theme.scene + '.png' : null;
+    const nextSceneSrc = theme.scene ? '../assets/scenes/scene-' + theme.scene + '.webp' : null;
     if (nextSceneSrc !== sceneSrc) {
         sceneSrc = nextSceneSrc;
         if (sceneSrc) {
@@ -1345,7 +1355,7 @@ function update() {
     }
 
     // Forgiving Toddler Teleport
-    if (!levelCompleted && player.y > canvas.height + 100) respawnKitty();
+    if (!levelCompleted && player.y > viewH + 100) respawnKitty();
 
     // Enemies briefly pop out of each pipe on a three-second cycle.
     const now = performance.now();
@@ -1417,7 +1427,7 @@ function update() {
     }
 
     // Camera follow
-    cameraX += (player.x - canvas.width / 3 - cameraX) * 0.1;
+    cameraX += (player.x - viewW / 3 - cameraX) * 0.1;
     cameraX = Math.max(0, cameraX);
 
     // Collectible Collection
@@ -1520,16 +1530,16 @@ function drawDecor(t) {
     if (theme.decor === 'snow') {
         ctx.fillStyle = '#ffffff';
         for (let i = 0; i < 22; i++) {
-            const x = ((i * 173 + t * 40) % (canvas.width + 40)) - 20 + Math.sin(t * 2 + i) * 8;
-            const y = ((i * 97 + t * 55) % (canvas.height + 40)) - 20;
+            const x = ((i * 173 + t * 40) % (viewW + 40)) - 20 + Math.sin(t * 2 + i) * 8;
+            const y = ((i * 97 + t * 55) % (viewH + 40)) - 20;
             ctx.beginPath();
             ctx.arc(x, y, 3, 0, Math.PI * 2);
             ctx.fill();
         }
     } else if (theme.decor === 'leaves') {
         for (let i = 0; i < 20; i++) {
-            const x = ((i * 191 + t * 45) % (canvas.width + 40)) - 20 + Math.sin(t * 1.5 + i * 2) * 12;
-            const y = ((i * 113 + t * 60) % (canvas.height + 40)) - 20;
+            const x = ((i * 191 + t * 45) % (viewW + 40)) - 20 + Math.sin(t * 1.5 + i * 2) * 12;
+            const y = ((i * 113 + t * 60) % (viewH + 40)) - 20;
             ctx.fillStyle = i % 3 === 0 ? '#cc5500' : '#d88000';
             ctx.beginPath();
             ctx.ellipse(x, y, 5, 3, Math.sin(t + i) * 0.8, 0, Math.PI * 2);
@@ -1537,8 +1547,8 @@ function drawDecor(t) {
         }
     } else if (theme.decor === 'petals') {
         for (let i = 0; i < 20; i++) {
-            const x = ((i * 149 + t * 35) % (canvas.width + 40)) - 20 + Math.sin(t * 1.8 + i * 3) * 15;
-            const y = ((i * 127 + t * 50) % (canvas.height + 40)) - 20;
+            const x = ((i * 149 + t * 35) % (viewW + 40)) - 20 + Math.sin(t * 1.8 + i * 3) * 15;
+            const y = ((i * 127 + t * 50) % (viewH + 40)) - 20;
             ctx.fillStyle = '#ffffff';
             ctx.beginPath();
             ctx.arc(x, y, 4, 0, Math.PI * 2);
@@ -1550,8 +1560,8 @@ function drawDecor(t) {
         }
     } else if (theme.decor === 'bubbles') {
         for (let i = 0; i < 16; i++) {
-            const x = ((i * 229 + t * 20) % (canvas.width + 40)) - 20;
-            const y = canvas.height - ((i * 137 + t * 40) % (canvas.height + 40)) + 20;
+            const x = ((i * 229 + t * 20) % (viewW + 40)) - 20;
+            const y = viewH - ((i * 137 + t * 40) % (viewH + 40)) + 20;
             ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
             ctx.beginPath();
             ctx.arc(x, y, 5 + (i % 3) * 3, 0, Math.PI * 2);
@@ -1620,7 +1630,7 @@ function drawPitHazards() {
     if (!hazard) return;
     const t = Date.now() / 1000;
     const gy = groundY;
-    const depth = canvas.height - gy;
+    const depth = viewH - gy;
     const grounds = theme.grounds.slice().sort((a, b) => a.x - b.x);
     for (let i = 0; i < grounds.length - 1; i++) {
         const gx = grounds[i].x + grounds[i].w;
@@ -1629,7 +1639,7 @@ function drawPitHazards() {
         const pw = gapEnd - gx;
         if (hazard === 'lava') {
             if (!pitStripPainted('lava', gx, gy, pw, depth)) {
-                const grad = ctx.createLinearGradient(0, gy, 0, canvas.height);
+                const grad = ctx.createLinearGradient(0, gy, 0, viewH);
                 grad.addColorStop(0, '#ff5f2e');
                 grad.addColorStop(0.5, '#ff7f1f');
                 grad.addColorStop(1, '#b33a00');
@@ -1641,14 +1651,14 @@ function drawPitHazards() {
             ctx.fillStyle = '#fff3c4';
             for (let k = 0; k < 6; k++) {
                 const bx = gx + ((k * 41 + t * 26) % (gapEnd - gx));
-                const by = canvas.height - 12 - ((k * 29 + t * 70) % (depth * 0.7));
+                const by = viewH - 12 - ((k * 29 + t * 70) % (depth * 0.7));
                 ctx.beginPath();
                 ctx.arc(bx, by, 3.5, 0, Math.PI * 2);
                 ctx.fill();
             }
         } else if (hazard === 'water') {
             if (!pitStripPainted('water', gx, gy, pw, depth)) {
-                const grad = ctx.createLinearGradient(0, gy, 0, canvas.height);
+                const grad = ctx.createLinearGradient(0, gy, 0, viewH);
                 grad.addColorStop(0, 'rgba(90,190,255,0.9)');
                 grad.addColorStop(1, 'rgba(15,80,160,0.95)');
                 ctx.fillStyle = grad;
@@ -1666,7 +1676,7 @@ function drawPitHazards() {
             ctx.textBaseline = 'middle';
             for (let k = 0; k < 2; k++) {
                 const fx = gx + 18 + ((k * 37 + t * 22) % Math.max(1, gapEnd - gx - 36));
-                const fy = canvas.height - 26 - ((k * 19 + Math.sin(t * 1.6 + k * 2.4) * 6) % (depth * 0.55));
+                const fy = viewH - 26 - ((k * 19 + Math.sin(t * 1.6 + k * 2.4) * 6) % (depth * 0.55));
                 if (window.Art && window.Art.draw) window.Art.draw(ctx, '🐟', fx, fy, 22);
                 else ctx.fillText('🐟', fx, fy);
             }
@@ -1675,7 +1685,7 @@ function drawPitHazards() {
             // dark trench + crisp procedural triangles are the fallback while it loads.
             const stripLoaded = pitStripPainted('spikes', gx, gy, pw, depth);
             if (!stripLoaded) {
-                const trench = ctx.createLinearGradient(0, gy, 0, canvas.height);
+                const trench = ctx.createLinearGradient(0, gy, 0, viewH);
                 trench.addColorStop(0, '#333a47');
                 trench.addColorStop(0.35, '#20242e');
                 trench.addColorStop(1, '#0e1016');
@@ -1685,9 +1695,9 @@ function drawPitHazards() {
                     const h = 58 + Math.sin(sx * 0.31 + gx) * 10;
                     const half = 13;
                     ctx.beginPath();
-                    ctx.moveTo(sx - half, canvas.height - 6);
-                    ctx.lineTo(sx, canvas.height - h);
-                    ctx.lineTo(sx + half, canvas.height - 6);
+                    ctx.moveTo(sx - half, viewH - 6);
+                    ctx.lineTo(sx, viewH - h);
+                    ctx.lineTo(sx + half, viewH - 6);
                     ctx.closePath();
                     ctx.fillStyle = '#eef3fa';
                     ctx.fill();
@@ -1699,7 +1709,7 @@ function drawPitHazards() {
             ctx.fillStyle = 'rgba(12,10,8,0.55)';
             ctx.fillRect(gx, gy, pw, 5);
             ctx.fillStyle = '#2a2f3a';
-            ctx.fillRect(gx, canvas.height - 8, pw, 8);
+            ctx.fillRect(gx, viewH - 8, pw, 8);
         }
     }
 }
@@ -1724,7 +1734,7 @@ const TERRAIN_STEMS = {
 const PIPE_STEMS = {
     'spring': 'pipe-03',
     'summer': 'pipe-03',
-    'autumn': 'pipe-04',
+    'autumn': 'pipe-02',
     'winter-explorer': 'pipe-06',
     'underground': 'pipe-02',
     'cave': 'pipe-01',
@@ -1741,17 +1751,20 @@ const MOVING_PLATFORM_STEM = 'platform-07'; // wooden bridge: reads as different
 function draw() {
     const t = Date.now() / 1000;
 
+    // Re-apply the backing-store scale every frame: a saved/restored transform in
+    // game code must never leave the next frame at 1:1.
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.save();
     ctx.translate(-cameraX, 0);
 
     // Scene background (Little Explorer redesign) — tiled horizontally, sky area only.
     // Falls back to the original procedural sky for worlds without a scene asset.
     if (sceneImg && sceneImg.complete && sceneImg.naturalWidth > 0) {
-        window.drawSceneCover(ctx, sceneImg, cameraX, canvas, groundY);
+        window.drawSceneCover(ctx, sceneImg, cameraX, { width: viewW, height: viewH }, groundY);
     } else {
         // Sky Background
         ctx.fillStyle = theme.bgSky;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillRect(0, 0, viewW, viewH);
 
         // Night Sky Stars
         if (theme.isNight) {
@@ -1766,7 +1779,7 @@ function draw() {
         ctx.fillStyle = theme.hillColor;
         for (let hx = 300; hx < 7200; hx += 800) {
             ctx.beginPath();
-            ctx.arc(hx, canvas.height, 280, Math.PI, 0);
+            ctx.arc(hx, viewH, 280, Math.PI, 0);
             ctx.fill();
         }
 
@@ -1921,15 +1934,15 @@ function drawCeiling() {
     ctx.fillStyle = theme.ceilingColor;
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.lineTo(canvas.width, 0);
-    for (let x = canvas.width; x >= 0; x -= 90) {
+    ctx.lineTo(viewW, 0);
+    for (let x = viewW; x >= 0; x -= 90) {
         const y = 62 + Math.sin(x * 0.05) * 16 + ((x / 90) % 2) * 12;
         ctx.lineTo(x, y);
     }
     ctx.closePath();
     ctx.fill();
 
-    for (let sx = 40; sx < canvas.width; sx += 170) {
+    for (let sx = 40; sx < viewW; sx += 170) {
         ctx.beginPath();
         ctx.moveTo(sx - 16, 72);
         ctx.lineTo(sx, 72 + 26 + (sx % 3) * 14);

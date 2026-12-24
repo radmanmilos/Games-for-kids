@@ -193,7 +193,7 @@ const JS = path.join(__dirname, '..', 'game', 'games', 'kitty-standalone.js');
   })()`);
   const sceneSelectionOk = Array.isArray(sceneSelection) && sceneSelection.length === 11 &&
     sceneSelection.every(row => row.scene &&
-      row.src === '../assets/scenes/scene-' + row.scene + '.png');
+      row.src === '../assets/scenes/scene-' + row.scene + '.webp');
   check('task429: loadWorld selects the matching scene image for all 11 worlds',
     sceneSelectionOk, JSON.stringify(sceneSelection || []));
 
@@ -219,16 +219,10 @@ const JS = path.join(__dirname, '..', 'game', 'games', 'kitty-standalone.js');
       return true;
     };
     try {
-      drawEnemy('mouse');
-      drawEnemy('bat');
-      drawEnemy('penguin');
-      drawWalker('snowman');
-      drawWalker('crab');
-      // task 458: all four seasons draw the same painted goal-house now (the
-      // Spring-only pilot was removed), so the goal must not depend on the theme.
-      for (const scene of ['spring', 'summer', 'autumn', 'winter-explorer']) {
-        theme = WORLDS.find(w => w.scene === scene);
-        drawGoal('house', { x: 0, y: 0, width: 220, height: 220 });
+      for (const t of ['mouse', 'mole', 'bat', 'piranha', 'snake', 'oni', 'penguin', 'scorpion']) drawEnemy(t);
+      for (const t of ['ladybug', 'bee', 'hedgehog', 'snowman', 'worm', 'spider', 'crab', 'meerkat', 'panda', 'seal', 'scarab']) drawWalker(t);
+      for (const t of ['house', 'mine', 'cave', 'submarine', 'hut', 'torii', 'igloo', 'pyramid']) {
+        drawGoal(t, { x: 0, y: 0, width: 220, height: 220 });
       }
     } finally {
       Art.imageStem = oldImageStem;
@@ -238,16 +232,33 @@ const JS = path.join(__dirname, '..', 'game', 'games', 'kitty-standalone.js');
     }
     return calls;
   })()`);
+  const walkerSizes = { snowman: 36, hedgehog: 36, panda: 36, seal: 36 };
   const expectedArtCalls = [
-    { stem: 'enemy-mouse', size: 40 }, { stem: 'enemy-bat', size: 40 }, { stem: 'enemy-penguin', size: 40 },
-    { stem: 'walker-snowman', size: 36 }, { stem: 'walker-crab', size: 32 },
-    { stem: 'goal-house', size: 220 }, { stem: 'goal-house', size: 220 },
-    { stem: 'goal-house', size: 220 }, { stem: 'goal-house', size: 220 }
+    ...['mouse', 'mole', 'bat', 'piranha', 'snake', 'oni', 'penguin', 'scorpion'].map(t => ({ stem: 'enemy-' + t, size: 40 })),
+    ...['ladybug', 'bee', 'hedgehog', 'snowman', 'worm', 'spider', 'crab', 'meerkat', 'panda', 'seal', 'scarab'].map(t => ({ stem: 'walker-' + t, size: walkerSizes[t] || 32 })),
+    ...['house', 'mine', 'cave', 'submarine', 'hut', 'torii', 'igloo', 'pyramid'].map(t => ({ stem: 'goal-' + t, size: 220 }))
   ];
   const artReuseOk = Array.isArray(artReuseCalls) && artReuseCalls.length === expectedArtCalls.length &&
     artReuseCalls.every((call, i) => call.stem === expectedArtCalls[i].stem && call.size === expectedArtCalls[i].size);
-  check('task429/458: explorer uses stem art for mouse, bat, penguin, snowman, crab and one goal-house for all four seasons',
+  check('task435: explorer uses stem art for all 8 enemies, 11 walkers, 8 goals and 4 season goals',
     artReuseOk, JSON.stringify(artReuseCalls || []));
+
+  // Every world's pipe/terrain stem must be one approved WebP in game/assets/art and
+  // must cover all 11 worlds. The rejected pipe-barrel (pipe-04) stays out of the game.
+  const worldStems = await h.evalv(`({ terrain: TERRAIN_STEMS, pipes: PIPE_STEMS, scenes: WORLDS.map(w => w.scene) })`);
+  const sceneKeys = ['spring', 'summer', 'autumn', 'winter-explorer', 'underground', 'cave', 'water', 'savanna', 'japan', 'northpole', 'egypt'];
+  const missingStems = [];
+  for (const key of sceneKeys) {
+    for (const [kind, map] of [['terrain', worldStems.terrain], ['pipe', worldStems.pipes]]) {
+      const stem = map[key];
+      if (!stem || !fs.existsSync(path.join(__dirname, '..', 'game', 'assets', 'art', stem + '.webp'))) missingStems.push(key + ':' + kind);
+    }
+  }
+  const pipeValues = Object.values(worldStems.pipes || {});
+  const pipesOk = missingStems.length === 0 && Object.keys(worldStems.pipes || {}).length === 11 &&
+    Object.keys(worldStems.terrain || {}).length === 11 && !pipeValues.includes('pipe-04');
+  check('task445: all 11 worlds map to approved terrain and pipe stems (rejected pipe-04 unused)',
+    pipesOk === true, JSON.stringify({ missingStems, pipes: worldStems.pipes }));
 
   // Rendering guards (task 430). The suite used to prove only "draw() does not throw", so a screen
   // full of white boxes, a squashed background and an overwritten icon all passed. Assert what is drawn.
@@ -1097,6 +1108,33 @@ const JS = path.join(__dirname, '..', 'game', 'games', 'kitty-standalone.js');
   })()`);
   const sj = JSON.parse(settle);
   check('resize: ground re-anchored to the new canvas height, kitty lands on it', rj.ch >= 1100 && rj.gy0 === rj.gyExpected && sj.onGround === true && sj.grounded === true, JSON.stringify({ rj, sj }));
+
+  // Task 501: devicePixelRatio canvas scaling. The backing store is CSS size x capped dpr
+  // (max 2), while gameplay/drawing stay in CSS pixels (ground = viewH - 100).
+  await h.c.send('Emulation.setDeviceMetricsOverride', { width: 1024, height: 800, deviceScaleFactor: 2, mobile: false });
+  await h.sleep(200);
+  await h.evalv(`window.dispatchEvent(new Event('resize'))`);
+  await h.sleep(150);
+  const dprCheck = await h.evalv(`(() => {
+    setPaused(true);
+    worldPos = 0; loadWorld();
+    draw();
+    const el = document.getElementById('canvas');
+    return {
+      dpr,
+      backing: el.width + 'x' + el.height,
+      css: el.clientWidth + 'x' + el.clientHeight,
+      expected: Math.round(el.clientWidth * 2) + 'x' + Math.round(el.clientHeight * 2),
+      width: el.width, height: el.height,
+      ground: groundY,
+      groundExpected: el.clientHeight - 100,
+      transform: ctx.getTransform().a
+    };
+  })()`);
+  check('task501: canvas backs at devicePixelRatio 2 with logical CSS-pixel layout',
+    dprCheck && dprCheck.dpr === 2 && dprCheck.backing === dprCheck.expected &&
+    Math.abs(dprCheck.ground - dprCheck.groundExpected) < 1 && dprCheck.transform === 2,
+    JSON.stringify(dprCheck));
 
   await h.close();
   process.exit(getFails() ? 1 : 0);

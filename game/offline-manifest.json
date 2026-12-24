@@ -236,28 +236,28 @@
     "size": 20334
   },
   "assets/art/enemy-bat.webp": {
-    "sha256": "d96f339e45530d7c5a2d8869d77c8540aaa26ab967269f296d9c2931f43f4cb2",
-    "size": 107700
+    "sha256": "de8ed4e9f37c4ff8cf119e7e1af094ca23a52d00594f267a662607a24181bc5a",
+    "size": 27664
   },
   "assets/art/enemy-mole.webp": {
-    "sha256": "1023bc82ba7da7c7b095c07ef7f8b11033e6b72ba32c125f9830904ee98b4f5c",
-    "size": 124132
+    "sha256": "490b6b305f257aa282369757431b5a879397aae4903b1c04f0ee84738be517a9",
+    "size": 21998
   },
   "assets/art/enemy-mouse.webp": {
-    "sha256": "e4c9cfc15da0dd967d777e869ed07dcc7bd60a7b5f7877f724ab81358f71b60b",
-    "size": 160444
+    "sha256": "71850d8ae8304b9ecd351dbaf2226bf1e7fc0d4267a8832323af1c75c231cab4",
+    "size": 39064
   },
   "assets/art/enemy-oni.webp": {
-    "sha256": "a3f632981c9a40099145b626407f02a47f77adf334d5d361cb3cdb2cf216bdd0",
-    "size": 67430
+    "sha256": "c02509c2736c72d8d74639161a202e84c340b9ee5a4aa6a6f2c1c4c5c205de6f",
+    "size": 51872
   },
   "assets/art/enemy-penguin.webp": {
     "sha256": "e88a9d157c627fbc7f524416db567d925d555d9ca8ba2b1f67f1e5da46be1a9b",
     "size": 24150
   },
   "assets/art/enemy-piranha.webp": {
-    "sha256": "a45829c83c29e9b5db1e0d058faa140bd5b3a6e53869af6b92a825b52ccf343a",
-    "size": 133644
+    "sha256": "b07f480eca9ac44677f3e88c2ad5a41f88acd58da5cbcaaa18a3053695a26e5b",
+    "size": 23258
   },
   "assets/art/enemy-scorpion.webp": {
     "sha256": "aabf53502129815e0ab53c7956bd4aba27ba5c459379b86dd3fdc1a76b3d92ee",
@@ -602,10 +602,6 @@
   "assets/art/pipe-03.webp": {
     "sha256": "0f87725178b4534f668df39985b1ce9cc138af379a73fd5930efdc44bdfa8c2b",
     "size": 26490
-  },
-  "assets/art/pipe-04.webp": {
-    "sha256": "6000ae161ffbabea3d5e551bcbabef2679822cc8568ec0cbc436cb40c7c9f5e0",
-    "size": 129292
   },
   "assets/art/pipe-05.webp": {
     "sha256": "7ecf17d0f949d062c63c8ae62af54f21f7abccef601d4e5801fa2fbd2a61fafd",
@@ -1699,13 +1695,13 @@
     "sha256": "afce2ff626933ff5d12f6a49bf7986afb94881c3ffd42031649cf997ba840576",
     "size": 19264
   },
-  "assets/scenes/scene-autumn.png": {
-    "sha256": "10b0702e7b550a34b90217ec57a43d0b04f683643041d61ef52648f92af3fc20",
-    "size": 2336057
+  "assets/scenes/scene-autumn.webp": {
+    "sha256": "d55e6ff0f9e707b745508a28ee68fa18ff76d12fdaf2b98809c231b76929c499",
+    "size": 125308
   },
-  "assets/scenes/scene-cave.png": {
-    "sha256": "b15da35e2a76bc4fdd5b46559e54b5f7f7c46ab45ef625479b07392e4d6ebc0b",
-    "size": 1145032
+  "assets/scenes/scene-cave.webp": {
+    "sha256": "318201599a2da4125fbcd711b970829b7a00bdbd67859e4e51c7fc60cdfee93d",
+    "size": 32720
   },
   "assets/scenes/scene-driving-city.webp": {
     "sha256": "792873f465c3be7af610140b0ff7c1c39cae21e32f35c659a00e764c434250e7",
@@ -1747,9 +1743,9 @@
     "sha256": "dbd3cf0b26ab857fb920fb7c2a5db4bdb37d9946d2ea91053036d275a0effac2",
     "size": 128628
   },
-  "assets/scenes/scene-egypt.png": {
-    "sha256": "ea5fc361c6970c02bd24078fdd13ec613939582c3252b7803ab2aedb6ab6eb99",
-    "size": 1047674
+  "assets/scenes/scene-egypt.webp": {
+    "sha256": "012c3b6403fbb856fa47a6cd8ec0ff28b8d9169ed361150ab6674cec803bb68f",
+    "size": 22590
   },
   "assets/scenes/scene-farm.png": {
     "sha256": "ca99d3747a8bfd0fcb83ffafd633a6e4a977019e21ca819c93567e3d114bbdaf",
@@ -1763,13 +1759,13 @@
     "sha256": "9376c1f73cb4e4faa40a72c92b9e553e90b64ce9d57540f724a4b76565f18d79",
     "size": 2401097
   },
-  "assets/scenes/scene-japan.png": {
-    "sha256": "7dd1c6a06997945807bb02ce0ac57cfa19d9c03b53fde22fc3b833ec5e3c0fdc",
-    "size": 740268
+  "assets/scenes/scene-japan.webp": {
+    "sha256": "3e74a15edd884b3562d91200ecca959007f0ea7d247e5d2591ebd7828ea5a267",
+    "size": 13928
   },
-  "assets/scenes/scene-northpole.png": {
-    "sha256": "a143525e04d324acfd01d074523445b359e602c0fa3f17534ef9c4368cedcc0c",
-    "size": 577362
+  "assets/scenes/scene-northpole.webp": {
+    "sha256": "54e693a42be965676ada40fd2406cac892ab4e23ae718d6d565b074bfe6efd03",
+    "size": 13540
   },
   "assets/scenes/scene-ocean-arctic.webp": {
     "sha256": "96e92d3165222384168ca90a975c05797731b46c9f4b646738e9e60009647006",
@@ -1815,9 +1811,9 @@
     "sha256": "562f34748b4b0f0031835c607eac8b682585a8139b86b57e2d32425289c27b08",
     "size": 2047270
   },
-  "assets/scenes/scene-savanna.png": {
-    "sha256": "2e4fdc8f67eb2489d8ca7ddbbdb6c8a76dedff60d76abb60539c9ba4f530288a",
-    "size": 751570
+  "assets/scenes/scene-savanna.webp": {
+    "sha256": "090b76ad67ff7dfa1a27adaba5af45cae5e527925ab11fdd922059ef63ce97c4",
+    "size": 18836
   },
   "assets/scenes/scene-sea.png": {
     "sha256": "709a34ab8fa0dd55d3e8c83a2f1f9b8cddfbe8cd6fb38d59bfc7e6ea19096388",
@@ -1827,25 +1823,25 @@
     "sha256": "badf45d39e785da7c6414724a595feea963259d960de2ad8883b073c657696c3",
     "size": 2632868
   },
-  "assets/scenes/scene-spring.png": {
-    "sha256": "2eda9fc90f4bbe880c09b73bf2b098b107b3fb149c9fa98ee06a93f847d1d104",
-    "size": 1454800
+  "assets/scenes/scene-spring.webp": {
+    "sha256": "70f95a4b4112cbd0868bc66e6dacad98e2de2229a811dbc69b154e6c03edb01f",
+    "size": 49752
   },
-  "assets/scenes/scene-summer.png": {
-    "sha256": "bcea1ceee65995a81ad6e61ffb02a326f3c033437037357dbb138bae15a83c11",
-    "size": 1650600
+  "assets/scenes/scene-summer.webp": {
+    "sha256": "1b961244526365a9ed480c5041de50a998ed5fbce4998463f735a4ae363ebe10",
+    "size": 47972
   },
-  "assets/scenes/scene-underground.png": {
-    "sha256": "a013a402cd70bad8417c968917739eea440c586f3999ac12aacb2f143b2b8edd",
-    "size": 1106991
+  "assets/scenes/scene-underground.webp": {
+    "sha256": "b68f674f21c0c8c0946675149b965bdebbb2316add086c207a040916b5504244",
+    "size": 30728
   },
-  "assets/scenes/scene-water.png": {
-    "sha256": "04b66ef592dc29f18750fa9683e18c3aa1e98ff585dfa8c71baec9b229b95f14",
-    "size": 801475
+  "assets/scenes/scene-water.webp": {
+    "sha256": "aede73d24d17c9ef4f17b0ba394a7d63452821e6a3d17066ee27818cbf9ad318",
+    "size": 16326
   },
-  "assets/scenes/scene-winter-explorer.png": {
-    "sha256": "6a06828caa91d1a3b96666c23f71958e2ac018df55f5ca586ce85fb71d0a4aec",
-    "size": 1224500
+  "assets/scenes/scene-winter-explorer.webp": {
+    "sha256": "42ada01aa0617b04629f740c8893813876c8010a74b3bbbd83b23187a962f895",
+    "size": 39202
   },
   "assets/scenes/scene-winter.png": {
     "sha256": "82eec1a5e16138c19067edf0a778307fbc57fd42552977cf3df5e6d9f3f1d0e6",
@@ -1988,8 +1984,8 @@
     "size": 6920
   },
   "games/animal_puzzle.js": {
-    "sha256": "163e7275c4923069b53b1049a9feabfa0604c9c76947d118e7462386ebeb7dd7",
-    "size": 33157
+    "sha256": "28088247de4092fb76e50b1c48604f6e79702f2843376851edfdf6ffd05b6789",
+    "size": 33194
   },
   "games/animals.js": {
     "sha256": "4d4953829d2d4cbf9068c4caa10927f178ece95616c62b79d1db0dbba4d3ff7a",
@@ -2036,8 +2032,8 @@
     "size": 5268
   },
   "games/kitty-standalone.js": {
-    "sha256": "4c3823d1e2130f784469efeba90c6f24136d9250e34e0fc380d3c7c11ca5c122",
-    "size": 115276
+    "sha256": "22f0083a80324253a139cc1a027003d6796ffc4f4b6d78c029a3dae994eacb53",
+    "size": 115756
   },
   "games/little_adventure-anim.js": {
     "sha256": "a7a47a5b74083702cea90d888113ce45e080f2b7b210f9f75e2bb7b16b5ee77a",
@@ -2152,16 +2148,16 @@
     "size": 22242
   },
   "index.html": {
-    "sha256": "24e24ca76acba8ce9096f541a6d98b3b176e4530aaf1ef02a1454ea6127ebd7b",
-    "size": 32078
+    "sha256": "c4242c28c171d0cf03d959c36b1cedf4e72b8cce65a9997a8023ef427803815b",
+    "size": 32111
   },
   "manifest.json": {
-    "sha256": "5391b48b9a24919e98b0d97a4c95d1c60da227a2793f047e96e243584d665586",
+    "sha256": "425390c06fab52fdebfe798b0be600905ebb9fad21521c8d03e33040265696b1",
     "size": 622
   },
   "pages/animal_counting.html": {
-    "sha256": "9107c99164fb09338703016dfa3a0118e2bf0bce9bf4de891e61180b2fb41c28",
-    "size": 7042
+    "sha256": "0189779f4453b536ef6fd7b6bbf19bc42dd4e330c6a7dcc586a16cbbaa529193",
+    "size": 7067
   },
   "pages/animal_memory.html": {
     "sha256": "dd77dd08f202dab51cd9d44588101ae84f99d8f0871836e378869f06554ff7f2",
@@ -2188,8 +2184,8 @@
     "size": 11802
   },
   "pages/compare.html": {
-    "sha256": "2b6ead2998fe86d48e15e139a7df7c1f38e1b039977cf33a216e8ee15623ec1e",
-    "size": 5099
+    "sha256": "b848f8f7e74dd0eb90f70deb835ba31e1caa9130909b7f0a7d5ce407a0240cdc",
+    "size": 5122
   },
   "pages/dino.html": {
     "sha256": "b96f5d564496a2d469cd6bcc324bc0c9572d2d69c74a4328b584db74863e87f4",
@@ -2216,8 +2212,8 @@
     "size": 14608
   },
   "pages/maze.html": {
-    "sha256": "cce1a2901b48da8c0d5c871fa236bc8147ada986317f184be5fbcd19a01d95c2",
-    "size": 6506
+    "sha256": "fc405586991eb6c1d685a633b8764177f813c23fab136604a439ea4ad9dad781",
+    "size": 6535
   },
   "pages/ocean.html": {
     "sha256": "2e402206716fff54ee842b48331f897662ef662817c604f930a8d8769f905ef3",
@@ -2252,8 +2248,8 @@
     "size": 12141
   },
   "pages/sorting.html": {
-    "sha256": "5d11dcab560686bf05e95e00d8b7bc7bbeeeb46e904ec935d21d05a1453cccc4",
-    "size": 6754
+    "sha256": "b44d90d2e5b6ad5144dee16b7cdc751617b06221c1a471b258cb31afe782df59",
+    "size": 6787
   },
   "pages/space.html": {
     "sha256": "42573601dda604baf1cf419481630d05e051aadd97a651fdfc1f95dc4286de1b",
@@ -2316,8 +2312,8 @@
     "size": 8543
   },
   "shared/scene-tiles.js": {
-    "sha256": "c070c85c14bb7eeaa8445cc5c4ca4f53502cbb077a27f9609fca6a164be3bf93",
-    "size": 4831
+    "sha256": "08f37e98304fe94897e8da4586b2c7a1f92a95c56dba82233d48b16779578144",
+    "size": 4998
   },
   "shared/speech.js": {
     "sha256": "2c40eee8e20449f9cbec2f0a77e08f6952a83e5e35eac2d9be9ae2dade24351c",
@@ -2352,8 +2348,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "77684c8409ca598059445750102eb6a83711d1b714d175924c0d0fb073c71a92",
-    "size": 19615
+    "sha256": "415f3284af36b71bc0c9100a139dee83872a02404cdcae9214b5f6f5ed620e76",
+    "size": 19597
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
