@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "a6fba5385800db9be3d40cecbcf11670ff42e5da",
+  "commitSha": "14beae4bf6222f938383e7526beb2260eb05328b",
   "browser": {
     "product": "Chrome/158.0.8127.0",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-23T23:08:32.764Z",
+  "generatedAt": "2026-12-24T10:16:59.461Z",
   "pageSet": [
     "cat_forest"
   ],
@@ -46,7 +46,7 @@
       "state": "DECOR",
       "width": 844,
       "height": 390,
-      "bytes": 227018
+      "bytes": 227019
     },
     {
       "file": "cat_forest__phone-landscape__DIARY.png",
@@ -82,7 +82,7 @@
       "state": "FISH_LINE",
       "width": 844,
       "height": 390,
-      "bytes": 222901
+      "bytes": 222902
     },
     {
       "file": "cat_forest__phone-landscape__FISH_REEL.png",
@@ -91,7 +91,7 @@
       "state": "FISH_REEL",
       "width": 844,
       "height": 390,
-      "bytes": 227658
+      "bytes": 227669
     },
     {
       "file": "cat_forest__phone-landscape__HOME_CATS_ACTIVE.png",
@@ -145,7 +145,7 @@
       "state": "PLAY",
       "width": 844,
       "height": 390,
-      "bytes": 222500
+      "bytes": 222513
     },
     {
       "file": "cat_forest__phone-landscape__POND.png",
@@ -307,7 +307,7 @@
       "state": "PLAY",
       "width": 390,
       "height": 844,
-      "bytes": 215952
+      "bytes": 215951
     },
     {
       "file": "cat_forest__phone-portrait__POND.png",
@@ -370,7 +370,7 @@
       "state": "DECOR",
       "width": 1180,
       "height": 820,
-      "bytes": 552098
+      "bytes": 551601
     },
     {
       "file": "cat_forest__tablet-landscape__DIARY.png",
@@ -415,7 +415,7 @@
       "state": "FISH_REEL",
       "width": 1180,
       "height": 820,
-      "bytes": 535432
+      "bytes": 535462
     },
     {
       "file": "cat_forest__tablet-landscape__HOME_CATS_ACTIVE.png",
@@ -469,7 +469,7 @@
       "state": "PLAY",
       "width": 1180,
       "height": 820,
-      "bytes": 547597
+      "bytes": 547550
     },
     {
       "file": "cat_forest__tablet-landscape__POND.png",
@@ -532,7 +532,7 @@
       "state": "DECOR",
       "width": 820,
       "height": 1180,
-      "bytes": 545067
+      "bytes": 545054
     },
     {
       "file": "cat_forest__tablet-portrait__DIARY.png",
