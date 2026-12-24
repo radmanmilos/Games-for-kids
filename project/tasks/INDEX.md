@@ -1,6 +1,6 @@
 # Task index
 
-One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **494**.
+One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **496**.
 
 1 | DONE | 2026-07-31 | Integrate Paper Kitty into Petrin svet (2026-07-31, Codex) | tasks-001-099.md
 2 | DONE | 2026-07-31 | Share navigation system across mini-games (2026-07-31, Codex) | tasks-001-099.md
@@ -462,3 +462,15 @@ One line per task: `number | status | date | title | archive file`. Every finish
 415 | DONE | 2026-12-21 | Spring pilot gameplay screenshot review (2026-12-21, Freebuff/Buffy) — Captured and reviewed Explorer SPRING… | tasks-400-499.md
 492 | DONE | 2026-12-21 | Little Explorer in-game PLAY screenshot states for all 11 worlds (2026-12-21, Freebuff/Buffy) — Added… | tasks-400-499.md
 493 | DONE | 2026-12-22 | Cat Forest cozy-life expansion: fishing, woodcraft, furnished home and soundscape (2026-12-22, GitHub tools/ChatGPT/GPT-6) | tasks-400-499.md
+435 | DONE | 2026-11-08 | Gate 5: family rollout (pipes, enemies/walkers, goals) (2026-11-08, OpenCode/Nemotron-3.5-Super-VL) —… | tasks-400-499.md
+436 | DONE | 2026-11-08 | Gate 6: 11-world regression, screenshots, docs sync, commit (2026-11-08, OpenCode/Nemotron-3.5-Super-VL) —… | tasks-400-499.md
+444 | DONE | 2026-11-08 | Art reorganization Phase 3: generate missing terrain tiles for all 11 worlds via Cloudflare (2026-11-08,… | tasks-400-499.md
+445 | DONE | 2026-11-08 | Art reorganization Phase 3: generate missing pipes for remaining 10 worlds via Cloudflare (2026-11-08,… | tasks-400-499.md
+446 | DONE | 2026-11-08 | Art reorganization Phase 3: generate missing enemies (mouse, mole, bat, piranha, snake, oni, penguin,… | tasks-400-499.md
+447 | DONE | 2026-11-08 | Art reorganization Phase 3: generate missing walkers (ladybug, bee, hedgehog, snowman, worm, spider, crab,… | tasks-400-499.md
+448 | DONE | 2026-11-08 | Art reorganization Phase 3: generate missing goals (house, mine, cave, submarine, hut, torii, igloo, pyramid)… | tasks-400-499.md
+449 | DONE | 2026-11-08 | Art reorganization Phase 3: generate missing collectibles (strawberry, watermelon, apple, carrot, banana,… | tasks-400-499.md
+450 | DONE | 2026-11-08 | Art reorganization Phase 3: cut out + QA all new assets (asset_cutout.js → 512×512 WebP ≤60 KB, asset_qa.js… | tasks-400-499.md
+451 | DONE | 2026-11-08 | Art reorganization Phase 4: regenerate sw-cache-list.json + offline-manifest.json, sync docs/ mirror… | tasks-400-499.md
+452 | DONE | 2026-11-08 | Art reorganization Phase 5: run full validation (check_fast.js + check_release.js + game smokes) (2026-11-08,… | tasks-400-499.md
+495 | DONE | 2026-12-24 | Little Explorer WebP scenes + DPR canvas, full art verification, short-landscape WARN adjudication, extended… | tasks-400-499.md

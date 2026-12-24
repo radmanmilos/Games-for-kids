@@ -72,6 +72,8 @@
         return window.Art.drawStem(ctx, stem, left + side / 2, top + side / 2, side);
     }
 
+    // `canvas` is a logical-size object { width, height }; the Explorer passes its
+    // CSS-pixel view size so the cover is independent of the backing-store scale.
     function drawSceneCover(ctx, sceneImg, cameraX, canvas, groundY) {
         if (!sceneImg || !sceneImg.complete || !sceneImg.naturalWidth) return false;
         const scale = groundY / sceneImg.naturalHeight;

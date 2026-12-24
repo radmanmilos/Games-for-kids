@@ -456,25 +456,49 @@ jobs:
           fi
 
   # ---------------------------------------------------------------------------
-  # Job F — extended / manual. Expensive, so it never runs on every push.
+  # Job F — extended browser matrix. Never runs on push to main; runs on the
+  # weekly schedule, manual dispatch and every same-repository pull request so
+  # the engine coverage is proven before merge instead of skipped. Changed pages
+  # are selected from the PR diff; shared/style/data changes and non-PR runs
+  # cover the full page inventory.
   # ---------------------------------------------------------------------------
   extended:
     name: Extended (Chromium + WebKit device matrix)
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'pull_request' && github.event.pull_request.head.ref == 'feature/cat-forest-quality-rebuild' && github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
 
+      - name: Select pages from the pull-request diff
+        id: pages
+        if: github.event_name == 'pull_request'
+        run: |
+          changed=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}")
+          args=""
+          broad=0
+          if echo "$changed" | grep -Eq '^(game/index\.html|game/styles/|game/shared/|game/data/|game/games/|game/sw\.js|game/offline-manifest\.json)'; then broad=1; fi
+          if [ "$broad" = "0" ]; then
+            for f in $changed; do
+              case "$f" in
+                game/pages/*.html) id=$(basename "$f" .html); args="$args --page /pages/$id.html";;
+              esac
+            done
+          fi
+          echo "args=$args" >> "$GITHUB_OUTPUT"
+
       - name: Install Playwright browsers
         run: npx --yes playwright install --with-deps chromium webkit
 
       - name: Chromium + WebKit across 5 viewports
-        run: node tools/play_matrix.mjs --page /pages/cat_forest.html
-        timeout-minutes: 25
+        run: node tools/play_matrix.mjs ${{ steps.pages.outputs.args }}
+        timeout-minutes: 30
 
   # ---------------------------------------------------------------------------
    # Job G — pages. Publishing used to be GitHub's INTERNAL "pages build

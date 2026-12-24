@@ -42,6 +42,15 @@ const STAGE = {
 const PAGES = { hub: '/index.html' };
 for (const app of registryAll()) PAGES[app.id] = app.url;
 
+/* Human adjudication (2026-12-24): these surfaces are stage-led and wordless by
+   design (canvas/HUD games, card games, Cat Forest CF-17), so the "no header
+   text" WARN is correct-by-design and is recorded as an accepted exception
+   instead of a WARN. Every other check still runs on them. */
+const WORDLESS_BY_DESIGN = new Set([
+  'animals', 'phonics', 'shapes', 'matching_game', 'driving', 'ocean',
+  'dino', 'space', 'fastcat', 'cat_forest'
+]);
+
 /* Serialised into the page with toString() — self-contained on purpose, so it
    never depends on closures over the Node side. Returns a plain object. */
 function auditInPage(stageSelectors) {
@@ -299,6 +308,13 @@ function auditInPage(stageSelectors) {
         const measured = await h.evalv('(' + auditInPage.toString() + ')(' + JSON.stringify(STAGE[id] || []) + ')');
         if (measured && measured.__err) throw new Error(measured.__err);
         Object.assign(row, measured);
+        if (WORDLESS_BY_DESIGN.has(id) && Array.isArray(row.warns)) {
+          const accepted = row.warns.filter(w => w.startsWith('no header text visible'));
+          if (accepted.length) {
+            row.warns = row.warns.filter(w => !w.startsWith('no header text visible'));
+            row.notes = (row.notes || []).concat(['accepted: stage-led wordless screen by design (task 217 adjudication)']);
+          }
+        }
       } catch (e) {
         row.error = String(e && e.message || e);
       }
