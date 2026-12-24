@@ -30,3 +30,7 @@
 - `node tools/run_all.js spatial_smoke.js`
 - `node tools/check_fast.js`
 - Deterministic review states: `INIT`, `PLAY`.
+
+## All-games polish (task 496, 2026-12-24)
+- Tablet/desktop scene enlarged (max 540px) with larger answers; the short-landscape (844×390) size cap is unchanged so the feedback still clears the buttons.
+- Page uses the shared cozy garden backdrop (`body.playroom`).

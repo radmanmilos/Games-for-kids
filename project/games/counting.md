@@ -19,3 +19,7 @@ Educational goals:
 - Number recognition
 
 ---
+
+## All-games polish (task 496, 2026-12-24)
+- Counting card is now a compact paper tray (max 34rem) with larger rounded animal tiles (up to 128px), so small counts no longer float in a large empty card. Complies with the 64px choice floor and the 390×844 / 844×390 composition guards.
+- Page uses the shared cozy garden backdrop (`body.playroom`).

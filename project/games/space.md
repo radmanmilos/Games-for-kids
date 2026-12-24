@@ -29,3 +29,6 @@ Refactoring note (task 250, 2026-10-16): the shared adventure engine now clears 
 
 ## 2026-11-04 (OpenCode/Big Pickle)
 - Painted art wiring + baseline smoke greening (tasks 341-352). See commit dfe4155.
+
+## Painted world scenes (task 496, 2026-12-24)
+- All ten space worlds now draw a generated painted background (`game/assets/scenes/scene-space-*.webp`, 2048×592 WebP q85, ~2.3 MB total) through the shared adventure engine's tiled scene layer, with the original flat sky as fallback. The shared HiDPI canvas scaling from the Dino pilot applies here too.

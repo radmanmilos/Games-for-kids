@@ -35,3 +35,6 @@ Educational goals:
 
 ## 2026-11-06 (OpenCode/Big Pickle)
 - Task 385: the category tab rail now wraps inside `94vw` and its pills never break their labels, so all six tabs stay on screen at phone widths (previously the 492px rail was clipped in a 390px viewport). `classroom_smoke.js` guards the phone geometry.
+
+## All-games polish (task 496, 2026-12-24)
+- Page uses the shared cozy garden backdrop (`body.playroom`). No gameplay change.

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF3C4" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#FFF3C4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- soft sun, top right -->
+  <circle cx="1390" cy="150" r="190" fill="url(#sunGlow)" opacity=".7"/>
+  <circle cx="1390" cy="150" r="78" fill="#FFE59A" opacity=".55"/>
+  <!-- soft clouds, top left -->
+  <g fill="#FFFFFF" opacity=".78">
+    <ellipse cx="250" cy="120" rx="92" ry="30"/>
+    <ellipse cx="310" cy="104" rx="64" ry="26"/>
+    <ellipse cx="196" cy="110" rx="50" ry="22"/>
+    <ellipse cx="640" cy="196" rx="64" ry="20" opacity=".6"/>
+    <ellipse cx="686" cy="186" rx="42" ry="17" opacity=".6"/>
+  </g>
+  <!-- tiny distant birds -->
+  <g fill="none" stroke="#9FC4D8" stroke-width="3" stroke-linecap="round" opacity=".4">
+    <path d="M470 250 q12 -12 24 0 q12 -12 24 0"/>
+    <path d="M540 214 q9 -9 18 0 q9 -9 18 0"/>
+  </g>
+  <!-- rolling garden hills -->
+  <path d="M0 808 Q 220 706 470 774 T 940 762 T 1390 780 T 1600 750 L 1600 1000 L 0 1000 Z" fill="#E9F3DF"/>
+  <path d="M0 868 Q 260 786 540 842 T 1070 836 T 1600 844 L 1600 1000 L 0 1000 Z" fill="#DCEDCC"/>
+  <path d="M0 922 Q 300 866 620 906 T 1240 902 T 1600 914 L 1600 1000 L 0 1000 Z" fill="#CFE6BE"/>
+  <!-- left corner sprig -->
+  <g opacity=".85">
+    <path d="M96 1000 C 86 930 104 878 148 838" fill="none" stroke="#8FBF7A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M120 906 C 88 888 78 860 86 836 C 112 848 126 874 126 900 Z" fill="#A9D396"/>
+    <path d="M126 900 C 152 884 164 858 158 834 C 132 844 118 870 118 896 Z" fill="#9BC988"/>
+    <path d="M142 858 C 124 838 122 812 132 792 C 150 808 156 834 150 854 Z" fill="#B6DA9F"/>
+    <circle cx="170" cy="826" r="13" fill="#FFFDF5"/>
+    <circle cx="170" cy="826" r="6" fill="#FFD86B"/>
+    <circle cx="112" cy="872" r="10" fill="#FFD3DE"/>
+    <circle cx="112" cy="872" r="4.5" fill="#FFD86B"/>
+  </g>
+  <!-- right corner sprig -->
+  <g opacity=".85">
+    <path d="M1508 1000 C 1518 934 1500 886 1458 848" fill="none" stroke="#8FBF7A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1484 914 C 1514 898 1526 870 1518 846 C 1492 858 1478 884 1478 910 Z" fill="#A9D396"/>
+    <path d="M1478 908 C 1452 894 1440 868 1446 844 C 1472 854 1486 880 1486 904 Z" fill="#9BC988"/>
+    <path d="M1462 868 C 1480 848 1482 822 1472 802 C 1454 818 1448 844 1454 864 Z" fill="#B6DA9F"/>
+    <circle cx="1432" cy="838" r="12" fill="#FFFDF5"/>
+    <circle cx="1432" cy="838" r="5.5" fill="#FFD86B"/>
+    <circle cx="1492" cy="884" r="10" fill="#D9E6FF"/>
+    <circle cx="1492" cy="884" r="4.5" fill="#FFD86B"/>
+  </g>
+  <!-- scattered meadow flowers along the near hill -->
+  <g opacity=".9">
+    <circle cx="360" cy="948" r="10" fill="#FFFDF5"/><circle cx="360" cy="948" r="4.5" fill="#FFD86B"/>
+    <circle cx="420" cy="968" r="8" fill="#FFD3DE"/><circle cx="420" cy="968" r="3.5" fill="#FFD86B"/>
+    <circle cx="760" cy="952" r="9" fill="#FFFDF5"/><circle cx="760" cy="952" r="4" fill="#FFD86B"/>
+    <circle cx="1120" cy="950" r="10" fill="#D9E6FF"/><circle cx="1120" cy="950" r="4.5" fill="#FFD86B"/>
+    <circle cx="1200" cy="972" r="8" fill="#FFFDF5"/><circle cx="1200" cy="972" r="3.5" fill="#FFD86B"/>
+    <circle cx="900" cy="982" r="7" fill="#FFD3DE"/><circle cx="900" cy="982" r="3" fill="#FFD86B"/>
+  </g>
+  <!-- light grass tufts -->
+  <g fill="none" stroke="#A9CF95" stroke-width="4" stroke-linecap="round" opacity=".8">
+    <path d="M560 990 q6 -18 2 -30 M572 990 q2 -16 12 -26"/>
+    <path d="M1010 986 q-6 -16 -2 -28 M998 986 q-2 -14 -12 -24"/>
+    <path d="M1320 992 q6 -18 2 -30 M1332 992 q2 -16 12 -26"/>
+  </g>
+</svg>

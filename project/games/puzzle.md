@@ -21,3 +21,6 @@ Educational goals:
 - Hand-eye coordination
 
 ---
+
+## All-games polish (task 496, 2026-12-24)
+- Page uses the shared cozy garden backdrop (`body.playroom`). No gameplay change.

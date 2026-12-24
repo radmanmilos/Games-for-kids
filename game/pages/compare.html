@@ -21,7 +21,7 @@
   .compare-groups{display:flex;gap:3vmin;justify-content:center;align-items:stretch;width:100%;}
   .cmp-group{min-width:31vmin;min-height:33vmin;padding:2vmin;border:3px solid rgba(74,63,107,.12);border-radius:var(--radius-md);background:#fff;box-shadow:0 1.6vmin 0 rgba(0,0,0,.06);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:1.4vmin;cursor:pointer;transition:transform .12s ease;}
   .cmp-group:active{transform:translateY(3px);}
-  .cmp-item{font-size:9vmin;line-height:1;pointer-events:none;}
+  .cmp-item{font-size:10vmin;line-height:1;pointer-events:none;}
   .compare-answers{display:flex;gap:3vmin;}
   .compare-answers[hidden]{display:none;}
   /* task 255: answer buttons take the bubble chrome (components.css); the
@@ -40,15 +40,15 @@
     #compare-prompt{font-size:4.2vmin;}
   }
   @media (min-width:800px) and (min-height:600px){
-    #compare-prompt{font-size:44px}
-    .cmp-item{font-size:56px}
-    .cmp-group{min-width:220px;min-height:230px}
-    .cmp-answer{min-width:190px;min-height:84px;font-size:32px}
-    #compare-feedback{font-size:30px}
+    #compare-prompt{font-size:52px}
+    .cmp-item{font-size:72px}
+    .cmp-group{min-width:300px;min-height:310px;padding:28px;gap:12px;border-radius:28px}
+    .cmp-answer{min-width:240px;min-height:96px;font-size:38px}
+    #compare-feedback{font-size:32px}
   }
 </style>
 </head>
-<body>
+<body class="playroom">
 <div id="app">
   <button class="back-btn ps-back" id="compare-back" aria-label="Назад"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
   <div id="compare-prompt" class="learn-instruction">Где има више?</div>

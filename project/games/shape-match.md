@@ -23,3 +23,6 @@ Educational goals:
 ---
 
 Refactoring note (task 250, 2026-10-16): tier 3 uses four explicit horizontal positions. Drag cancellation and lost pointer capture restore a piece to its neutral visual state; the Shapes smoke checks both on-stage geometry and cancellation cleanup.
+
+## All-games polish (task 496, 2026-12-24)
+- Page uses the shared cozy garden backdrop (`body.playroom`). No gameplay change.

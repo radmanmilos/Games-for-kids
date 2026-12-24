@@ -3,15 +3,15 @@
 Updated: 2026-12-24
 Repository: radmanmilos/Games-for-kids
 
-## Current work — all-games production polish (task 496, IN PROGRESS)
+## Current work — all-games production polish (task 496, DONE, release 4.0.19)
 
-- Branch `feature/all-games-polish` (pushed). Owner asked for all games to be polished to studio quality in one PR, with Dino raised to Little Explorer level and new art from the existing Cloudflare pipeline.
-- **Dino pilot is done** (commit `7a9a7b76`):
-  - 10 generated WebP background scenes (`scene-dino-*.webp`, 2048×592, ~2 MB total).
-  - 4 new painted terrain caps (`terrain-dino-jungle/volcano/swamp/island`) plus reused approved Explorer caps for other biomes; painted pipes; `enemy-raptor`; `goal-temple`.
-  - Shared adventure engine (`adventure.js`) now supports painted ground/pipe/enemy/gate art and capped HiDPI canvas scaling (`devicePixelRatio`, max 2). This also applies to Ocean, Space and Driving.
-  - `dino_smoke.js` checks the art files and wiring. Local checks: dino_smoke 51/0, adventure/ocean/space/driving smokes all pass, `check_fast` 10/10. Dino review screenshots refreshed (task 496, 4 viewports).
-- **Remaining for task 496:** audit and polish the other games (learning, creative, arcade, Cat Forest, Water Sort, Little Adventure), refresh their screenshots, add art where missing, bump version, run full checks and CI, open one PR and merge.
+- Branch `feature/all-games-polish` holds the complete polish pass, merged to `main` as one PR after green CI.
+- **Dino pilot:** 10 generated WebP scenes (`scene-dino-*.webp`, 2048×592), 4 painted terrain caps, pipes, `enemy-raptor`, `goal-temple`, HiDPI canvas scaling in `adventure.js` (shared by Ocean, Space, Driving).
+- **Shared learning backdrop:** opt-in `body.playroom` in `components.css` + local `game/assets/ui/learning-garden.svg`, applied to animals, animal_counting, animal_memory, animal_puzzle, classroom, compare, sorting, phonics, sequencing, rhythm, spatial, maze, tracing, piano, coloring, matching_game, shapes.
+- **Layout polish:** Animal Counting compact card with bigger tiles; Compare, Spatial and Maze larger tablet/desktop stages (short-landscape caps kept); Parent page hub-matched soft gradient + title divider.
+- **Painted scenes:** Space gained 10 generated `scene-space-*.webp` scenes (2048×592 WebP q85); Fastcat reuses the approved `scene-dino-*.webp` panoramas for its nine non-ceiling levels.
+- **Gates passed locally:** `check_fast` 10/10; `check_release` green (all 44 smokes, ~2065 checks); `short_landscape_audit` 0 FAIL / 0 WARN; review screenshots refreshed for every changed page (task 496); offline manifests rebuilt and `docs/` synced; version 4.0.19.
+- **Not rebuilt (already good or owner-accepted):** Water Sort, Cat Forest, Little Adventure, Racing 3D, Explorer, Driving, Ocean, Dino gameplay, Candy/Matching, Shapes.
 
 ## Last shipped release — 4.0.18 (task 495, PR #41)
 

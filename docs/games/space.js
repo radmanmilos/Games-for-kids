@@ -74,7 +74,7 @@
     // Obstacles with vx/minX/maxX patrol back and forth (UFOs, comets, aliens).
     const LEVELS = [
         {
-            name: 'Звездано небо', collectible: '🌟', goal: 'finish', music: 'stars', decor: 'stars',
+            name: 'Звездано небо', collectible: '🌟', goal: 'finish', music: 'stars', decor: 'stars', scene: 'space-stars',
             bgSky: '#101a3a', bgPage: '#101a3a', isNight: true, noClouds: true, noHills: true,
             obstacles: [
                 { x: 650, dy: 210, w: 80, h: 70, type: 'meteor' },
@@ -94,7 +94,7 @@
             goalX: 6100, goalW: 240, goalDy: 70, goalH: 340
         },
         {
-            name: 'Месечева стаза', collectible: '🌙', goal: 'finish', music: 'moon', decor: 'moon',
+            name: 'Месечева стаза', collectible: '🌙', goal: 'finish', music: 'moon', decor: 'moon', scene: 'space-moon',
             bgSky: '#16214a', bgPage: '#16214a', isNight: true, noClouds: true, noHills: true,
             obstacles: [
                 { x: 650, dy: 110, w: 90, h: 70, type: 'asteroid', color: '#8a94a8' },
@@ -114,7 +114,7 @@
             goalX: 6150, goalW: 240, goalDy: 70, goalH: 340
         },
         {
-            name: 'Црвена планета', collectible: '🔭', goal: 'finish', music: 'mars', decor: 'mars',
+            name: 'Црвена планета', collectible: '🔭', goal: 'finish', music: 'mars', decor: 'mars', scene: 'space-mars',
             bgSky: '#7a3b2a', bgPage: '#7a3b2a', isNight: false, noClouds: true, noHills: true,
             obstacles: [
                 { x: 600, dy: 90, w: 90, h: 70, type: 'asteroid', color: '#b5534a' },
@@ -136,7 +136,7 @@
             goalX: 6300, goalW: 240, goalDy: 70, goalH: 340
         },
         {
-            name: 'Астероидни појас', collectible: '💫', goal: 'finish', music: 'belt', decor: 'belt',
+            name: 'Астероидни појас', collectible: '💫', goal: 'finish', music: 'belt', decor: 'belt', scene: 'space-belt',
             bgSky: '#101830', bgPage: '#101830', isNight: true, noClouds: true, noHills: true,
             obstacles: [
                 { x: 650, dy: 80, w: 90, h: 70, type: 'asteroid' },
@@ -157,7 +157,7 @@
             goalX: 6650, goalW: 240, goalDy: 70, goalH: 340
         },
         {
-            name: 'Сатурнови прстенови', collectible: '🪐', goal: 'finish', music: 'rings', decor: 'rings',
+            name: 'Сатурнови прстенови', collectible: '🪐', goal: 'finish', music: 'rings', decor: 'rings', scene: 'space-rings',
             bgSky: '#2a2450', bgPage: '#2a2450', isNight: true, noClouds: true, noHills: true,
             obstacles: [
                 { x: 600, dy: 90, w: 130, h: 130, type: 'planet', color: '#d8a03f' },
@@ -177,7 +177,7 @@
             goalX: 6500, goalW: 240, goalDy: 70, goalH: 340
         },
         {
-            name: 'Јупитеров вихор', collectible: '🌀', goal: 'finish', music: 'giant', decor: 'giant',
+            name: 'Јупитеров вихор', collectible: '🌀', goal: 'finish', music: 'giant', decor: 'giant', scene: 'space-giant',
             bgSky: '#2a2020', bgPage: '#2a2020', isNight: false, noClouds: true, noHills: true,
             obstacles: [
                 { x: 600, dy: 240, w: 80, h: 80, type: 'hole' },
@@ -197,7 +197,7 @@
             goalX: 6500, goalW: 240, goalDy: 70, goalH: 340
         },
         {
-            name: 'Ледени месец', collectible: '🧊', goal: 'finish', music: 'ice', decor: 'ice',
+            name: 'Ледени месец', collectible: '🧊', goal: 'finish', music: 'ice', decor: 'ice', scene: 'space-ice',
             bgSky: '#1a3a5a', bgPage: '#1a3a5a', isNight: true, noClouds: true, noHills: true,
             obstacles: [
                 { x: 650, dy: 80, w: 90, h: 70, type: 'asteroid', color: '#bfe8ff' },
@@ -217,7 +217,7 @@
             goalX: 6600, goalW: 240, goalDy: 70, goalH: 340
         },
         {
-            name: 'Свемирска станица', collectible: '🛰', goal: 'finish', music: 'station', decor: 'station',
+            name: 'Свемирска станица', collectible: '🛰', goal: 'finish', music: 'station', decor: 'station', scene: 'space-station',
             bgSky: '#2a3a5a', bgPage: '#2a3a5a', isNight: true, noClouds: true, noHills: true,
             obstacles: [
                 { x: 600, dy: 260, w: 90, h: 70, type: 'sat', color: '#ffd0a0' },
@@ -237,7 +237,7 @@
             goalX: 6600, goalW: 240, goalDy: 70, goalH: 340
         },
         {
-            name: 'Галаксија', collectible: '🌌', goal: 'finish', music: 'galaxy', decor: 'galaxy',
+            name: 'Галаксија', collectible: '🌌', goal: 'finish', music: 'galaxy', decor: 'galaxy', scene: 'space-galaxy',
             bgSky: '#2a1a4a', bgPage: '#2a1a4a', isNight: true, noClouds: true, noHills: true,
             obstacles: [
                 { x: 650, dy: 70, w: 90, h: 70, type: 'asteroid', color: '#c0a0e0' },
@@ -257,7 +257,7 @@
             goalX: 6600, goalW: 240, goalDy: 70, goalH: 340
         },
         {
-            name: 'Дубоки свемир', collectible: '🌠', goal: 'finish', music: 'deep', decor: 'deep',
+            name: 'Дубоки свемир', collectible: '🌠', goal: 'finish', music: 'deep', decor: 'deep', scene: 'space-deep',
             bgSky: '#0a0e24', bgPage: '#0a0e24', isNight: true, noClouds: true, noHills: true,
             obstacles: [
                 { x: 650, dy: 220, w: 130, h: 70, type: 'comet', color: '#9fe0ff', vx: 2, minX: 500, maxX: 850 },

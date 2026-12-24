@@ -267,3 +267,12 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 - Owner approved polishing every game in one pull request, using the existing Cloudflare art pipeline for missing art, with Dino raised to Little Explorer quality. (Source: owner instruction, 2026-12-24.)
 - Dino art: 10 generated 2048×592 WebP scenes (`scene-dino-*`), 4 generated 512×512 alpha terrain caps (`terrain-dino-jungle/volcano/swamp/island`), 1 painted enemy (`enemy-raptor`) and 1 painted goal (`goal-temple`); other biomes reuse approved Explorer terrain and pipes. Collectibles use the shared art registry.
 - Shared adventure engine now supports painted ground, pipe, enemy and gate art and capped `devicePixelRatio` canvas scaling (max 2, logical CSS-pixel dimensions). This applies to Dino, Ocean, Space and Driving without changing their gameplay.
+
+## All-games production polish — completed pass (2026-12-24, task 496, release 4.0.19)
+
+- Shared learning backdrop: one local SVG garden horizon (`game/assets/ui/learning-garden.svg`) applied through the opt-in `body.playroom` rule in `components.css` (hub-matched soft gradients + hills + corner sprigs). Pages with their own full scenes (Water Sort, Cat Forest, Explorer, Dino, Ocean, Driving, Space, Fastcat, Little Adventure) do not opt in.
+- Layout polish on the thinner learning pages: Animal Counting's card is compact with bigger tiles; Compare and Spatial have larger tablet/desktop stages; Maze's board is larger on tablet/desktop with the short-landscape cap kept.
+- Space got ten generated painted world scenes (`scene-space-*.webp`, 2048×592 WebP q85) wired through the shared adventure scene layer.
+- Fastcat reuses the approved `scene-dino-*.webp` panoramas for its nine non-ceiling levels; the cave keeps its rock ceiling.
+- Parent surface got the hub-matched soft gradient and a small title divider; its logic is unchanged. All other learning/creative/arcade games were audited and kept as-is when already solid.
+- Learning-route text stays Serbian Cyrillic; no new runtime dependency or library was added.

@@ -30,3 +30,7 @@
 - `node tools/run_all.js maze_smoke.js`
 - `node tools/check_fast.js`
 - Deterministic review state: `INIT` (the first maze starts directly).
+
+## All-games polish (task 496, 2026-12-24)
+- Tablet/desktop board enlarged (max 600px); short landscape keeps the original 460px cap so the header, board and feedback still fit.
+- Page uses the shared cozy garden backdrop (`body.playroom`).

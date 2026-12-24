@@ -1,6 +1,6 @@
 # Преглед екрана (UI review)
 
-- Генерисано / Generated: 2026-12-24T10:50:49.163Z
+- Генерисано / Generated: 2026-12-24T12:37:41.865Z
 - Поново направи / Regenerate: `node tools/screenshot.js --review=Screenshot_Review`
 - Освежи само промењену страну / Refresh only a changed page: `node tools/screenshot.js --review=Screenshot_Review --pages=<id> --task=<id>`
 
@@ -12,34 +12,34 @@
 | `animal_counting__phone-portrait__PLAY.png` | Бројање | `/pages/animal_counting.html` | 390×844 | портрет | PLAY | 06.11.2026. 13:43:51 | 389 |
 | `animal_counting__tablet-landscape__PLAY.png` | Бројање | `/pages/animal_counting.html` | 1180×820 | пејзаж | PLAY | 06.11.2026. 13:43:51 | 389 |
 | `animal_counting__tablet-portrait__PLAY.png` | Бројање | `/pages/animal_counting.html` | 820×1180 | портрет | PLAY | 06.11.2026. 13:43:51 | 389 |
-| `animal_counting_phone-landscape.png` | Бројање | `/pages/animal_counting.html` | 844×390 | пејзаж | — | 06.11.2026. 13:43:50 | 389 |
-| `animal_counting_phone-portrait.png` | Бројање | `/pages/animal_counting.html` | 390×844 | портрет | — | 06.11.2026. 13:43:50 | 389 |
-| `animal_counting_tablet-landscape.png` | Бројање | `/pages/animal_counting.html` | 1180×820 | пејзаж | — | 06.11.2026. 13:43:50 | 389 |
-| `animal_counting_tablet-portrait.png` | Бројање | `/pages/animal_counting.html` | 820×1180 | портрет | — | 06.11.2026. 13:43:50 | 389 |
+| `animal_counting_phone-landscape.png` | Бројање | `/pages/animal_counting.html` | 844×390 | пејзаж | — | 24.12.2026. 13:32:56 | 496 |
+| `animal_counting_phone-portrait.png` | Бројање | `/pages/animal_counting.html` | 390×844 | портрет | — | 24.12.2026. 13:32:56 | 496 |
+| `animal_counting_tablet-landscape.png` | Бројање | `/pages/animal_counting.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:32:56 | 496 |
+| `animal_counting_tablet-portrait.png` | Бројање | `/pages/animal_counting.html` | 820×1180 | портрет | — | 24.12.2026. 13:32:56 | 496 |
 | `animal_memory__phone-landscape__PLAY.png` | Памтилица | `/pages/animal_memory.html` | 844×390 | пејзаж | PLAY | 05.11.2026. 19:52:24 | 379 |
 | `animal_memory__phone-portrait__PLAY.png` | Памтилица | `/pages/animal_memory.html` | 390×844 | портрет | PLAY | 05.11.2026. 19:52:24 | 379 |
 | `animal_memory__tablet-landscape__PLAY.png` | Памтилица | `/pages/animal_memory.html` | 1180×820 | пејзаж | PLAY | 05.11.2026. 19:52:24 | 379 |
 | `animal_memory__tablet-portrait__PLAY.png` | Памтилица | `/pages/animal_memory.html` | 820×1180 | портрет | PLAY | 05.11.2026. 19:52:24 | 379 |
-| `animal_memory_phone-landscape.png` | Памтилица | `/pages/animal_memory.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `animal_memory_phone-portrait.png` | Памтилица | `/pages/animal_memory.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `animal_memory_tablet-landscape.png` | Памтилица | `/pages/animal_memory.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `animal_memory_tablet-portrait.png` | Памтилица | `/pages/animal_memory.html` | 820×1180 | портрет | — | 05.11.2026. 18:53:41 | 379 |
+| `animal_memory_phone-landscape.png` | Памтилица | `/pages/animal_memory.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `animal_memory_phone-portrait.png` | Памтилица | `/pages/animal_memory.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `animal_memory_tablet-landscape.png` | Памтилица | `/pages/animal_memory.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `animal_memory_tablet-portrait.png` | Памтилица | `/pages/animal_memory.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `animal_puzzle__phone-landscape__PLAY.png` | Слагалице | `/pages/animal_puzzle.html` | 844×390 | пејзаж | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `animal_puzzle__phone-portrait__PLAY.png` | Слагалице | `/pages/animal_puzzle.html` | 390×844 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `animal_puzzle__tablet-landscape__PLAY.png` | Слагалице | `/pages/animal_puzzle.html` | 1180×820 | пејзаж | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `animal_puzzle__tablet-portrait__PLAY.png` | Слагалице | `/pages/animal_puzzle.html` | 820×1180 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
-| `animal_puzzle_phone-landscape.png` | Слагалице | `/pages/animal_puzzle.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `animal_puzzle_phone-portrait.png` | Слагалице | `/pages/animal_puzzle.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `animal_puzzle_tablet-landscape.png` | Слагалице | `/pages/animal_puzzle.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `animal_puzzle_tablet-portrait.png` | Слагалице | `/pages/animal_puzzle.html` | 820×1180 | портрет | — | 05.11.2026. 18:53:41 | 379 |
+| `animal_puzzle_phone-landscape.png` | Слагалице | `/pages/animal_puzzle.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `animal_puzzle_phone-portrait.png` | Слагалице | `/pages/animal_puzzle.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `animal_puzzle_tablet-landscape.png` | Слагалице | `/pages/animal_puzzle.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `animal_puzzle_tablet-portrait.png` | Слагалице | `/pages/animal_puzzle.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `animals__phone-landscape__PLAY.png` | Животиње | `/pages/animals.html` | 844×390 | пејзаж | PLAY | 05.11.2026. 19:52:24 | 379 |
 | `animals__phone-portrait__PLAY.png` | Животиње | `/pages/animals.html` | 390×844 | портрет | PLAY | 05.11.2026. 19:52:24 | 379 |
 | `animals__tablet-landscape__PLAY.png` | Животиње | `/pages/animals.html` | 1180×820 | пејзаж | PLAY | 05.11.2026. 19:52:24 | 379 |
 | `animals__tablet-portrait__PLAY.png` | Животиње | `/pages/animals.html` | 820×1180 | портрет | PLAY | 05.11.2026. 19:52:24 | 379 |
-| `animals_phone-landscape.png` | Животиње | `/pages/animals.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `animals_phone-portrait.png` | Животиње | `/pages/animals.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `animals_tablet-landscape.png` | Животиње | `/pages/animals.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `animals_tablet-portrait.png` | Животиње | `/pages/animals.html` | 820×1180 | портрет | — | 05.11.2026. 18:53:41 | 379 |
+| `animals_phone-landscape.png` | Животиње | `/pages/animals.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `animals_phone-portrait.png` | Животиње | `/pages/animals.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `animals_tablet-landscape.png` | Животиње | `/pages/animals.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `animals_tablet-portrait.png` | Животиње | `/pages/animals.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `cat_forest__phone-landscape__DECOR.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | DECOR | 24.12.2026. 00:07:26 | 467 |
 | `cat_forest__phone-landscape__DIARY.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | DIARY | 24.12.2026. 00:07:31 | 467 |
 | `cat_forest__phone-landscape__FISH_BITE.png` | Мачја шума | `/pages/cat_forest.html` | 844×390 | пејзаж | FISH_BITE | 24.12.2026. 00:07:43 | 493 |
@@ -120,26 +120,26 @@
 | `classroom__phone-portrait__PLAY.png` | Учионица | `/pages/classroom.html` | 390×844 | портрет | PLAY | 06.11.2026. 12:57:44 | 385 |
 | `classroom__tablet-landscape__PLAY.png` | Учионица | `/pages/classroom.html` | 1180×820 | пејзаж | PLAY | 06.11.2026. 12:57:44 | 385 |
 | `classroom__tablet-portrait__PLAY.png` | Учионица | `/pages/classroom.html` | 820×1180 | портрет | PLAY | 06.11.2026. 12:57:44 | 385 |
-| `classroom_phone-landscape.png` | Учионица | `/pages/classroom.html` | 844×390 | пејзаж | — | 06.11.2026. 12:57:30 | 385 |
-| `classroom_phone-portrait.png` | Учионица | `/pages/classroom.html` | 390×844 | портрет | — | 06.11.2026. 12:57:30 | 385 |
-| `classroom_tablet-landscape.png` | Учионица | `/pages/classroom.html` | 1180×820 | пејзаж | — | 06.11.2026. 12:57:30 | 385 |
-| `classroom_tablet-portrait.png` | Учионица | `/pages/classroom.html` | 820×1180 | портрет | — | 06.11.2026. 12:57:30 | 385 |
+| `classroom_phone-landscape.png` | Учионица | `/pages/classroom.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `classroom_phone-portrait.png` | Учионица | `/pages/classroom.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `classroom_tablet-landscape.png` | Учионица | `/pages/classroom.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `classroom_tablet-portrait.png` | Учионица | `/pages/classroom.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `coloring__phone-landscape__PLAY.png` | Бојење | `/pages/coloring.html` | 844×390 | пејзаж | PLAY | 06.11.2026. 13:12:35 | 387 |
 | `coloring__phone-portrait__PLAY.png` | Бојење | `/pages/coloring.html` | 390×844 | портрет | PLAY | 06.11.2026. 13:12:35 | 387 |
 | `coloring__tablet-landscape__PLAY.png` | Бојење | `/pages/coloring.html` | 1180×820 | пејзаж | PLAY | 06.11.2026. 13:12:35 | 387 |
 | `coloring__tablet-portrait__PLAY.png` | Бојење | `/pages/coloring.html` | 820×1180 | портрет | PLAY | 06.11.2026. 13:12:35 | 387 |
-| `coloring_phone-landscape.png` | Бојење | `/pages/coloring.html` | 844×390 | пејзаж | — | 06.11.2026. 13:12:31 | 387 |
-| `coloring_phone-portrait.png` | Бојење | `/pages/coloring.html` | 390×844 | портрет | — | 06.11.2026. 13:12:31 | 387 |
-| `coloring_tablet-landscape.png` | Бојење | `/pages/coloring.html` | 1180×820 | пејзаж | — | 06.11.2026. 13:12:31 | 387 |
-| `coloring_tablet-portrait.png` | Бојење | `/pages/coloring.html` | 820×1180 | портрет | — | 06.11.2026. 13:12:31 | 387 |
+| `coloring_phone-landscape.png` | Бојење | `/pages/coloring.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `coloring_phone-portrait.png` | Бојење | `/pages/coloring.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `coloring_tablet-landscape.png` | Бојење | `/pages/coloring.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `coloring_tablet-portrait.png` | Бојење | `/pages/coloring.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `compare__phone-landscape__PLAY.png` | Више или мање | `/pages/compare.html` | 844×390 | пејзаж | PLAY | 06.11.2026. 15:47:17 | 391 |
 | `compare__phone-portrait__PLAY.png` | Више или мање | `/pages/compare.html` | 390×844 | портрет | PLAY | 06.11.2026. 15:47:17 | 391 |
 | `compare__tablet-landscape__PLAY.png` | Више или мање | `/pages/compare.html` | 1180×820 | пејзаж | PLAY | 06.11.2026. 15:47:17 | 391 |
 | `compare__tablet-portrait__PLAY.png` | Више или мање | `/pages/compare.html` | 820×1180 | портрет | PLAY | 06.11.2026. 15:47:17 | 391 |
-| `compare_phone-landscape.png` | Више или мање | `/pages/compare.html` | 844×390 | пејзаж | — | 06.11.2026. 15:47:16 | 391 |
-| `compare_phone-portrait.png` | Више или мање | `/pages/compare.html` | 390×844 | портрет | — | 06.11.2026. 15:47:16 | 391 |
-| `compare_tablet-landscape.png` | Више или мање | `/pages/compare.html` | 1180×820 | пејзаж | — | 06.11.2026. 15:47:16 | 391 |
-| `compare_tablet-portrait.png` | Више или мање | `/pages/compare.html` | 820×1180 | портрет | — | 06.11.2026. 15:47:16 | 391 |
+| `compare_phone-landscape.png` | Више или мање | `/pages/compare.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `compare_phone-portrait.png` | Више или мање | `/pages/compare.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `compare_tablet-landscape.png` | Више или мање | `/pages/compare.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `compare_tablet-portrait.png` | Више или мање | `/pages/compare.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `dino_phone-landscape.png` | Дино | `/pages/dino.html` | 844×390 | пејзаж | — | 24.12.2026. 11:50:49 | 496 |
 | `dino_phone-portrait.png` | Дино | `/pages/dino.html` | 390×844 | портрет | — | 24.12.2026. 11:50:49 | 496 |
 | `dino_tablet-landscape.png` | Дино | `/pages/dino.html` | 1180×820 | пејзаж | — | 24.12.2026. 11:50:49 | 496 |
@@ -232,10 +232,10 @@
 | `explorer_phone-portrait.png` | Мала истраживачица | `/pages/explorer.html` | 390×844 | портрет | — | 17.11.2026. 14:20:06 | 461 |
 | `explorer_tablet-landscape.png` | Мала истраживачица | `/pages/explorer.html` | 1180×820 | пејзаж | — | 17.11.2026. 14:20:06 | 461 |
 | `explorer_tablet-portrait.png` | Мала истраживачица | `/pages/explorer.html` | 820×1180 | портрет | — | 17.11.2026. 14:20:06 | 461 |
-| `fastcat_phone-landscape.png` | Брзи мачак | `/pages/fastcat.html` | 844×390 | пејзаж | — | 17.11.2026. 14:20:06 | 461 |
-| `fastcat_phone-portrait.png` | Брзи мачак | `/pages/fastcat.html` | 390×844 | портрет | — | 17.11.2026. 14:20:06 | 461 |
-| `fastcat_tablet-landscape.png` | Брзи мачак | `/pages/fastcat.html` | 1180×820 | пејзаж | — | 17.11.2026. 14:20:06 | 461 |
-| `fastcat_tablet-portrait.png` | Брзи мачак | `/pages/fastcat.html` | 820×1180 | портрет | — | 17.11.2026. 14:20:06 | 461 |
+| `fastcat_phone-landscape.png` | Брзи мачак | `/pages/fastcat.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `fastcat_phone-portrait.png` | Брзи мачак | `/pages/fastcat.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `fastcat_tablet-landscape.png` | Брзи мачак | `/pages/fastcat.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `fastcat_tablet-portrait.png` | Брзи мачак | `/pages/fastcat.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `hub-games__phone-landscape__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 844×390 | пејзаж | WATER_SORT_TILE | 21.12.2026. 08:59:59 | 490 |
 | `hub-games__phone-portrait__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 390×844 | портрет | WATER_SORT_TILE | 21.12.2026. 08:59:59 | 490 |
 | `hub-games__tablet-landscape__WATER_SORT_TILE.png` | Игре — под-хаб | `/index.html` | 1180×820 | пејзаж | WATER_SORT_TILE | 21.12.2026. 08:59:59 | 490 |
@@ -348,38 +348,38 @@
 | `little_adventure_phone-portrait.png` | Мала авантура | `/pages/little_adventure.html` | 390×844 | портрет | — | 03.12.2026. 19:40:17 | 471 |
 | `little_adventure_tablet-landscape.png` | Мала авантура | `/pages/little_adventure.html` | 1180×820 | пејзаж | — | 03.12.2026. 19:40:17 | 471 |
 | `little_adventure_tablet-portrait.png` | Мала авантура | `/pages/little_adventure.html` | 820×1180 | портрет | — | 03.12.2026. 19:40:17 | 471 |
-| `matching_game_phone-landscape.png` | Слагалица бомбона | `/pages/matching_game.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `matching_game_phone-portrait.png` | Слагалица бомбона | `/pages/matching_game.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `matching_game_tablet-landscape.png` | Слагалица бомбона | `/pages/matching_game.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `matching_game_tablet-portrait.png` | Слагалица бомбона | `/pages/matching_game.html` | 820×1180 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `maze_phone-landscape.png` | Путања | `/pages/maze.html` | 844×390 | пејзаж | — | 05.11.2026. 21:02:59 | 380 |
-| `maze_phone-portrait.png` | Путања | `/pages/maze.html` | 390×844 | портрет | — | 05.11.2026. 21:02:59 | 380 |
-| `maze_tablet-landscape.png` | Путања | `/pages/maze.html` | 1180×820 | пејзаж | — | 05.11.2026. 21:02:59 | 380 |
-| `maze_tablet-portrait.png` | Путања | `/pages/maze.html` | 820×1180 | портрет | — | 05.11.2026. 21:02:59 | 380 |
+| `matching_game_phone-landscape.png` | Слагалица бомбона | `/pages/matching_game.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `matching_game_phone-portrait.png` | Слагалица бомбона | `/pages/matching_game.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `matching_game_tablet-landscape.png` | Слагалица бомбона | `/pages/matching_game.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `matching_game_tablet-portrait.png` | Слагалица бомбона | `/pages/matching_game.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `maze_phone-landscape.png` | Путања | `/pages/maze.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `maze_phone-portrait.png` | Путања | `/pages/maze.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `maze_tablet-landscape.png` | Путања | `/pages/maze.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `maze_tablet-portrait.png` | Путања | `/pages/maze.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `ocean_phone-landscape.png` | Океан | `/pages/ocean.html` | 844×390 | пејзаж | — | 23.11.2026. 18:41:02 | 453 |
 | `ocean_phone-portrait.png` | Океан | `/pages/ocean.html` | 390×844 | портрет | — | 23.11.2026. 18:41:02 | 453 |
 | `ocean_tablet-landscape.png` | Океан | `/pages/ocean.html` | 1180×820 | пејзаж | — | 23.11.2026. 18:41:02 | 453 |
 | `ocean_tablet-portrait.png` | Океан | `/pages/ocean.html` | 820×1180 | портрет | — | 23.11.2026. 18:41:02 | 453 |
-| `parent_phone-landscape.png` | За родитеље | `/pages/parent.html` | 844×390 | пејзаж | — | 05.11.2026. 21:02:59 | 380 |
-| `parent_phone-portrait.png` | За родитеље | `/pages/parent.html` | 390×844 | портрет | — | 05.11.2026. 21:02:59 | 380 |
-| `parent_tablet-landscape.png` | За родитеље | `/pages/parent.html` | 1180×820 | пејзаж | — | 05.11.2026. 21:02:59 | 380 |
-| `parent_tablet-portrait.png` | За родитеље | `/pages/parent.html` | 820×1180 | портрет | — | 05.11.2026. 21:02:59 | 380 |
+| `parent_phone-landscape.png` | За родитеље | `/pages/parent.html` | 844×390 | пејзаж | — | 24.12.2026. 13:37:41 | 496 |
+| `parent_phone-portrait.png` | За родитеље | `/pages/parent.html` | 390×844 | портрет | — | 24.12.2026. 13:37:41 | 496 |
+| `parent_tablet-landscape.png` | За родитеље | `/pages/parent.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:37:41 | 496 |
+| `parent_tablet-portrait.png` | За родитеље | `/pages/parent.html` | 820×1180 | портрет | — | 24.12.2026. 13:37:41 | 496 |
 | `phonics__phone-landscape__PLAY.png` | Слова и звуци | `/pages/phonics.html` | 844×390 | пејзаж | PLAY | 06.11.2026. 13:01:48 | 386 |
 | `phonics__phone-portrait__PLAY.png` | Слова и звуци | `/pages/phonics.html` | 390×844 | портрет | PLAY | 06.11.2026. 13:01:48 | 386 |
 | `phonics__tablet-landscape__PLAY.png` | Слова и звуци | `/pages/phonics.html` | 1180×820 | пејзаж | PLAY | 06.11.2026. 13:01:48 | 386 |
 | `phonics__tablet-portrait__PLAY.png` | Слова и звуци | `/pages/phonics.html` | 820×1180 | портрет | PLAY | 06.11.2026. 13:01:48 | 386 |
-| `phonics_phone-landscape.png` | Слова и звуци | `/pages/phonics.html` | 844×390 | пејзаж | — | 06.11.2026. 13:01:43 | 386 |
-| `phonics_phone-portrait.png` | Слова и звуци | `/pages/phonics.html` | 390×844 | портрет | — | 06.11.2026. 13:01:43 | 386 |
-| `phonics_tablet-landscape.png` | Слова и звуци | `/pages/phonics.html` | 1180×820 | пејзаж | — | 06.11.2026. 13:01:43 | 386 |
-| `phonics_tablet-portrait.png` | Слова и звуци | `/pages/phonics.html` | 820×1180 | портрет | — | 06.11.2026. 13:01:43 | 386 |
+| `phonics_phone-landscape.png` | Слова и звуци | `/pages/phonics.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `phonics_phone-portrait.png` | Слова и звуци | `/pages/phonics.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `phonics_tablet-landscape.png` | Слова и звуци | `/pages/phonics.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `phonics_tablet-portrait.png` | Слова и звуци | `/pages/phonics.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `piano__phone-landscape__PLAY.png` | Клавир | `/pages/piano.html` | 844×390 | пејзаж | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `piano__phone-portrait__PLAY.png` | Клавир | `/pages/piano.html` | 390×844 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `piano__tablet-landscape__PLAY.png` | Клавир | `/pages/piano.html` | 1180×820 | пејзаж | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `piano__tablet-portrait__PLAY.png` | Клавир | `/pages/piano.html` | 820×1180 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
-| `piano_phone-landscape.png` | Клавир | `/pages/piano.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `piano_phone-portrait.png` | Клавир | `/pages/piano.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `piano_tablet-landscape.png` | Клавир | `/pages/piano.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `piano_tablet-portrait.png` | Клавир | `/pages/piano.html` | 820×1180 | портрет | — | 05.11.2026. 18:53:41 | 379 |
+| `piano_phone-landscape.png` | Клавир | `/pages/piano.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `piano_phone-portrait.png` | Клавир | `/pages/piano.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `piano_tablet-landscape.png` | Клавир | `/pages/piano.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `piano_tablet-portrait.png` | Клавир | `/pages/piano.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `racing3d_phone-landscape.png` | Мала тркачица 3Д | `/pages/racing3d.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
 | `racing3d_phone-portrait.png` | Мала тркачица 3Д | `/pages/racing3d.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
 | `racing3d_tablet-landscape.png` | Мала тркачица 3Д | `/pages/racing3d.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
@@ -388,46 +388,46 @@
 | `rhythm__phone-portrait__PLAY.png` | Ритам | `/pages/rhythm.html` | 390×844 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `rhythm__tablet-landscape__PLAY.png` | Ритам | `/pages/rhythm.html` | 1180×820 | пејзаж | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `rhythm__tablet-portrait__PLAY.png` | Ритам | `/pages/rhythm.html` | 820×1180 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
-| `rhythm_phone-landscape.png` | Ритам | `/pages/rhythm.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `rhythm_phone-portrait.png` | Ритам | `/pages/rhythm.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `rhythm_tablet-landscape.png` | Ритам | `/pages/rhythm.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `rhythm_tablet-portrait.png` | Ритам | `/pages/rhythm.html` | 820×1180 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `sequencing_phone-landscape.png` | Редослед | `/pages/sequencing.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `sequencing_phone-portrait.png` | Редослед | `/pages/sequencing.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `sequencing_tablet-landscape.png` | Редослед | `/pages/sequencing.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `sequencing_tablet-portrait.png` | Редослед | `/pages/sequencing.html` | 820×1180 | портрет | — | 05.11.2026. 18:53:41 | 379 |
+| `rhythm_phone-landscape.png` | Ритам | `/pages/rhythm.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `rhythm_phone-portrait.png` | Ритам | `/pages/rhythm.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `rhythm_tablet-landscape.png` | Ритам | `/pages/rhythm.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `rhythm_tablet-portrait.png` | Ритам | `/pages/rhythm.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `sequencing_phone-landscape.png` | Редослед | `/pages/sequencing.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `sequencing_phone-portrait.png` | Редослед | `/pages/sequencing.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `sequencing_tablet-landscape.png` | Редослед | `/pages/sequencing.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `sequencing_tablet-portrait.png` | Редослед | `/pages/sequencing.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `shapes__phone-landscape__PLAY.png` | Облици | `/pages/shapes.html` | 844×390 | пејзаж | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `shapes__phone-portrait__PLAY.png` | Облици | `/pages/shapes.html` | 390×844 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `shapes__tablet-landscape__PLAY.png` | Облици | `/pages/shapes.html` | 1180×820 | пејзаж | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `shapes__tablet-portrait__PLAY.png` | Облици | `/pages/shapes.html` | 820×1180 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
-| `shapes_phone-landscape.png` | Облици | `/pages/shapes.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `shapes_phone-portrait.png` | Облици | `/pages/shapes.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `shapes_tablet-landscape.png` | Облици | `/pages/shapes.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `shapes_tablet-portrait.png` | Облици | `/pages/shapes.html` | 820×1180 | портрет | — | 05.11.2026. 18:53:41 | 379 |
+| `shapes_phone-landscape.png` | Облици | `/pages/shapes.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `shapes_phone-portrait.png` | Облици | `/pages/shapes.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `shapes_tablet-landscape.png` | Облици | `/pages/shapes.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `shapes_tablet-portrait.png` | Облици | `/pages/shapes.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `sorting__phone-landscape__PLAY.png` | Разврставање | `/pages/sorting.html` | 844×390 | пејзаж | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `sorting__phone-portrait__PLAY.png` | Разврставање | `/pages/sorting.html` | 390×844 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `sorting__tablet-landscape__PLAY.png` | Разврставање | `/pages/sorting.html` | 1180×820 | пејзаж | PLAY | 05.11.2026. 19:48:22 | 379 |
 | `sorting__tablet-portrait__PLAY.png` | Разврставање | `/pages/sorting.html` | 820×1180 | портрет | PLAY | 05.11.2026. 19:48:22 | 379 |
-| `sorting_phone-landscape.png` | Разврставање | `/pages/sorting.html` | 844×390 | пејзаж | — | 05.11.2026. 21:02:59 | 380 |
-| `sorting_phone-portrait.png` | Разврставање | `/pages/sorting.html` | 390×844 | портрет | — | 05.11.2026. 21:02:59 | 380 |
-| `sorting_tablet-landscape.png` | Разврставање | `/pages/sorting.html` | 1180×820 | пејзаж | — | 05.11.2026. 21:02:59 | 380 |
-| `sorting_tablet-portrait.png` | Разврставање | `/pages/sorting.html` | 820×1180 | портрет | — | 05.11.2026. 21:02:59 | 380 |
-| `space_phone-landscape.png` | Свемир | `/pages/space.html` | 844×390 | пејзаж | — | 05.11.2026. 21:02:59 | 380 |
-| `space_phone-portrait.png` | Свемир | `/pages/space.html` | 390×844 | портрет | — | 05.11.2026. 21:02:59 | 380 |
-| `space_tablet-landscape.png` | Свемир | `/pages/space.html` | 1180×820 | пејзаж | — | 05.11.2026. 21:02:59 | 380 |
-| `space_tablet-portrait.png` | Свемир | `/pages/space.html` | 820×1180 | портрет | — | 05.11.2026. 21:02:59 | 380 |
+| `sorting_phone-landscape.png` | Разврставање | `/pages/sorting.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `sorting_phone-portrait.png` | Разврставање | `/pages/sorting.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `sorting_tablet-landscape.png` | Разврставање | `/pages/sorting.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `sorting_tablet-portrait.png` | Разврставање | `/pages/sorting.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `space_phone-landscape.png` | Свемир | `/pages/space.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `space_phone-portrait.png` | Свемир | `/pages/space.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `space_tablet-landscape.png` | Свемир | `/pages/space.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `space_tablet-portrait.png` | Свемир | `/pages/space.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `spatial__phone-landscape__PLAY.png` | Простор | `/pages/spatial.html` | 844×390 | пејзаж | PLAY | 06.11.2026. 13:53:29 | 390 |
 | `spatial__phone-portrait__PLAY.png` | Простор | `/pages/spatial.html` | 390×844 | портрет | PLAY | 06.11.2026. 13:53:29 | 390 |
 | `spatial__tablet-landscape__PLAY.png` | Простор | `/pages/spatial.html` | 1180×820 | пејзаж | PLAY | 06.11.2026. 13:53:29 | 390 |
 | `spatial__tablet-portrait__PLAY.png` | Простор | `/pages/spatial.html` | 820×1180 | портрет | PLAY | 06.11.2026. 13:53:29 | 390 |
-| `spatial_phone-landscape.png` | Простор | `/pages/spatial.html` | 844×390 | пејзаж | — | 06.11.2026. 13:53:28 | 390 |
-| `spatial_phone-portrait.png` | Простор | `/pages/spatial.html` | 390×844 | портрет | — | 06.11.2026. 13:53:28 | 390 |
-| `spatial_tablet-landscape.png` | Простор | `/pages/spatial.html` | 1180×820 | пејзаж | — | 06.11.2026. 13:53:28 | 390 |
-| `spatial_tablet-portrait.png` | Простор | `/pages/spatial.html` | 820×1180 | портрет | — | 06.11.2026. 13:53:28 | 390 |
-| `tracing_phone-landscape.png` | Писање | `/pages/tracing.html` | 844×390 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `tracing_phone-portrait.png` | Писање | `/pages/tracing.html` | 390×844 | портрет | — | 05.11.2026. 18:53:41 | 379 |
-| `tracing_tablet-landscape.png` | Писање | `/pages/tracing.html` | 1180×820 | пејзаж | — | 05.11.2026. 18:53:41 | 379 |
-| `tracing_tablet-portrait.png` | Писање | `/pages/tracing.html` | 820×1180 | портрет | — | 05.11.2026. 18:53:41 | 379 |
+| `spatial_phone-landscape.png` | Простор | `/pages/spatial.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `spatial_phone-portrait.png` | Простор | `/pages/spatial.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `spatial_tablet-landscape.png` | Простор | `/pages/spatial.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `spatial_tablet-portrait.png` | Простор | `/pages/spatial.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `tracing_phone-landscape.png` | Писање | `/pages/tracing.html` | 844×390 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `tracing_phone-portrait.png` | Писање | `/pages/tracing.html` | 390×844 | портрет | — | 24.12.2026. 13:25:38 | 496 |
+| `tracing_tablet-landscape.png` | Писање | `/pages/tracing.html` | 1180×820 | пејзаж | — | 24.12.2026. 13:25:38 | 496 |
+| `tracing_tablet-portrait.png` | Писање | `/pages/tracing.html` | 820×1180 | портрет | — | 24.12.2026. 13:25:38 | 496 |
 | `water_sort__phone-landscape__BLOOM.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | BLOOM | 21.12.2026. 09:00:46 | 490 |
 | `water_sort__phone-landscape__BUTTERFLY.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | BUTTERFLY | 21.12.2026. 09:00:46 | 490 |
 | `water_sort__phone-landscape__GOAL_WIN.png` | Башта боја | `/pages/water_sort.html` | 844×390 | пејзаж | GOAL_WIN | 21.12.2026. 09:00:46 | 490 |

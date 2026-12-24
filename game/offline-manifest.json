@@ -1883,6 +1883,46 @@
     "sha256": "709a34ab8fa0dd55d3e8c83a2f1f9b8cddfbe8cd6fb38d59bfc7e6ea19096388",
     "size": 2148709
   },
+  "assets/scenes/scene-space-belt.webp": {
+    "sha256": "4b48c6e9062995d18827b33cf8f5e987f8aaccad75aa9ed5939483403a41d84d",
+    "size": 323294
+  },
+  "assets/scenes/scene-space-deep.webp": {
+    "sha256": "d5ed7feeb49b712b4dd98c02f8d582bc438d49d931df37bedefb3f7f3aa48e5f",
+    "size": 289606
+  },
+  "assets/scenes/scene-space-galaxy.webp": {
+    "sha256": "04dab6d1db4c8518a8e08ff9e96c5359f6db2db74ec460481127d4078bfb8e3f",
+    "size": 259070
+  },
+  "assets/scenes/scene-space-giant.webp": {
+    "sha256": "1027ca2aaec4943ba1f1fac2851878d8a4ca7f1b355a065c1e71acb87c4e4fcf",
+    "size": 153654
+  },
+  "assets/scenes/scene-space-ice.webp": {
+    "sha256": "4b8fec1a933c67a94203b250fb88b8875fdf80b931919cc3c62edbb172fa66fe",
+    "size": 155516
+  },
+  "assets/scenes/scene-space-mars.webp": {
+    "sha256": "12f91ccd87371a78fbf6ef6eaa1868e011cc42dbc0ffcfa9e0859f46ca2ec2c6",
+    "size": 221242
+  },
+  "assets/scenes/scene-space-moon.webp": {
+    "sha256": "e4949fc047eadc371165346d7fd7f7d762f687613f7f1995203773d561375ed3",
+    "size": 225890
+  },
+  "assets/scenes/scene-space-rings.webp": {
+    "sha256": "93841bbcf4cba6f634c20cac65ae1967d68c7042410725c9615612cc0173d1b3",
+    "size": 261754
+  },
+  "assets/scenes/scene-space-stars.webp": {
+    "sha256": "c547c5778b7545d285cbf32eeb99e21cbb30685648bd4be65ebc4400aeb6d26a",
+    "size": 336470
+  },
+  "assets/scenes/scene-space-station.webp": {
+    "sha256": "d0a2c141209ec603f6fd8fba3920bd28f99c0e53b10b2f3e617e664d0af46d5b",
+    "size": 262590
+  },
   "assets/scenes/scene-space.png": {
     "sha256": "badf45d39e785da7c6414724a595feea963259d960de2ad8883b073c657696c3",
     "size": 2632868
@@ -1958,6 +1998,10 @@
   "assets/scenes/sunset.png": {
     "sha256": "9e88c3bc0208b5e9c98312852c639f502aa9dd974dacd49f88141bc7ec642417",
     "size": 1546477
+  },
+  "assets/ui/learning-garden.svg": {
+    "sha256": "c7052008c2b50ea0e2d09c921ea5e889eb19097a494dc10ecc55e082c2f79919",
+    "size": 3832
   },
   "assets/ui/pits/pit-lava.webp": {
     "sha256": "05211e508ed685cf97b56ed1181804fc66acf9ebdaa6f850820fa6f1ee6f3d8f",
@@ -2088,8 +2132,8 @@
     "size": 20922
   },
   "games/fastcat.js": {
-    "sha256": "635e6b52c605841b3c52d41586a540f1b2a2054cdabaf2b6fbcc0773e8286532",
-    "size": 45539
+    "sha256": "33c64669c0e5f9bdcaa9b2fb2ca0c293d636ab51972b3c401fe0e3b2edf349eb",
+    "size": 47180
   },
   "games/kids_games.js": {
     "sha256": "722b72211553b4267bd7c657dd7210db5f53d462ca405315994b8fc3fa2e10d0",
@@ -2192,8 +2236,8 @@
     "size": 10625
   },
   "games/space.js": {
-    "sha256": "33e6880dab33ff7ccdc69b7d68921cbf08c226f334c1f15071a59903f1c7f8f0",
-    "size": 44026
+    "sha256": "4e23502612545383f6353cee9c91a8885ef47c5a75206a7d2b8131438ce7dea5",
+    "size": 44243
   },
   "games/spatial.js": {
     "sha256": "c6ba6d89058feb1371b7351212395573c19d4ab24f84bcc1861231927bd941fd",
@@ -2216,40 +2260,40 @@
     "size": 32111
   },
   "manifest.json": {
-    "sha256": "425390c06fab52fdebfe798b0be600905ebb9fad21521c8d03e33040265696b1",
+    "sha256": "0a2d5db17706b79913310975114936e3dac30a79c664f86a47c02ab4197b10d5",
     "size": 622
   },
   "pages/animal_counting.html": {
-    "sha256": "0189779f4453b536ef6fd7b6bbf19bc42dd4e330c6a7dcc586a16cbbaa529193",
-    "size": 7067
+    "sha256": "ca1ca17ae1167a1c2aa18577bb6970cb19c576e0218b1ae94f05f8b999eec52b",
+    "size": 7220
   },
   "pages/animal_memory.html": {
-    "sha256": "dd77dd08f202dab51cd9d44588101ae84f99d8f0871836e378869f06554ff7f2",
-    "size": 9349
+    "sha256": "04da9665ff97432360055ccfb970378a20132d8ee6932f019d9b24415cc1fd97",
+    "size": 9366
   },
   "pages/animal_puzzle.html": {
-    "sha256": "07ed81deb92aca038672e6182dca1f9161709eee6084ae10b3ac89bf6c1be4b6",
-    "size": 4904
+    "sha256": "a66cb774f3b3617fa5c1b699340fa3254b0df7880334e2492f1e55d5e665b725",
+    "size": 4921
   },
   "pages/animals.html": {
-    "sha256": "09302fedeb51a1f6553efa3f8111e2f7dc59f7c1c50d7091ab5d79fc7b24a3f3",
-    "size": 14607
+    "sha256": "e3f2bcb8314fae120c2742bddb3937a922be56c65012d7d4b0d2c27a91b5f372",
+    "size": 14624
   },
   "pages/cat_forest.html": {
     "sha256": "65548da2702e4be67014e0af0bc2ea691aa3762ec2e7e44f0846377681d52a1a",
     "size": 34759
   },
   "pages/classroom.html": {
-    "sha256": "7a9245cc1193d5c9a3ff7662399632a9cbb144269138954d2ee044cd913d2b16",
-    "size": 18772
+    "sha256": "09bcba0fa3c6a438b75a3655208f97fc2d2a34980e118923399499528b9202bd",
+    "size": 18789
   },
   "pages/coloring.html": {
-    "sha256": "31857c0867d3ad21ca624436f4aaa593efc9fc418f785ffe7afaa866dfaca9d5",
-    "size": 11802
+    "sha256": "2409bc36721cac6731935849b859994305242b611f7a22c086b10a367bc3ef4c",
+    "size": 11819
   },
   "pages/compare.html": {
-    "sha256": "b848f8f7e74dd0eb90f70deb835ba31e1caa9130909b7f0a7d5ce407a0240cdc",
-    "size": 5122
+    "sha256": "5c7956e263f5b5097774415f34e30fe33dfd730835088f5303ceab9cce9a3b15",
+    "size": 5181
   },
   "pages/dino.html": {
     "sha256": "cf846382a47f63aec09bd7970ee5449b9d8e541f1d1b3291ef80fee2b8c66109",
@@ -2272,60 +2316,60 @@
     "size": 16639
   },
   "pages/matching_game.html": {
-    "sha256": "7a73924813a6c965f45915665cc74ef9db993d377e3fb28d019b9385d3f4f49a",
-    "size": 14608
+    "sha256": "a595e8ab3ac0c83128e81ceab04f42c854fe5d1d7555f721984285662442e7ca",
+    "size": 14625
   },
   "pages/maze.html": {
-    "sha256": "fc405586991eb6c1d685a633b8764177f813c23fab136604a439ea4ad9dad781",
-    "size": 6535
+    "sha256": "7c89cea1d21baba99b67fa087029b55fcbe5a191851f3ee79bb98a00f58c365c",
+    "size": 6594
   },
   "pages/ocean.html": {
     "sha256": "2e402206716fff54ee842b48331f897662ef662817c604f930a8d8769f905ef3",
     "size": 5663
   },
   "pages/parent.html": {
-    "sha256": "4d63303107ed6aeb210ca6a8fd58ccfadee34b6a3e935e7368b4bdc1a5cf59c0",
-    "size": 30749
+    "sha256": "71732354587792ffebed1a74e0eaf848cbc100ee1cd2870bf348d9b72b530321",
+    "size": 31324
   },
   "pages/phonics.html": {
-    "sha256": "3fcafba05dde07cb57a0b3055f46ddab4b5c2cc6c4425a95e83a6dc98760f0a3",
-    "size": 7745
+    "sha256": "499b94a7e36206afb128e99c67ebc601fb191526aec0bbd038b7f4eef769521c",
+    "size": 7762
   },
   "pages/piano.html": {
-    "sha256": "86e3147dcbeaaf058f2c09abbc170dff290daec9bc24ff51c2add3365d1d88c3",
-    "size": 12549
+    "sha256": "15d7af57a73ba14d71b2783c860cd1c50c342f9bc338f94a35f6894d35c2d908",
+    "size": 12566
   },
   "pages/racing3d.html": {
     "sha256": "0fe74d59abb232482eadeb23d9b3c0afa4d743e0307d7dee9486f2a5cb673726",
     "size": 18090
   },
   "pages/rhythm.html": {
-    "sha256": "042985295958cf1632c0eed30f21f5a3bc9e52e8f06ff0d67a7eda74e8226dea",
-    "size": 8529
+    "sha256": "5eb3ae878dd5a95ce52f74ebdc0794b0cb029b2311cc46a5dca0c145cfc7d584",
+    "size": 8546
   },
   "pages/sequencing.html": {
-    "sha256": "77ffb8433ee158efd6e89026e02453031391d78f16bac079907b2f26c5fa2fac",
-    "size": 6252
+    "sha256": "81b1336377d4b299c259c633495e6528f94b87806c50f94b6b410a2df878d626",
+    "size": 6269
   },
   "pages/shapes.html": {
-    "sha256": "d6b5fe3f6616268db5e243737ceeb54e833042687dbe3d3af911fc52bc0cc5a4",
-    "size": 12141
+    "sha256": "e718a1d2daf6d07fc9f1da593982da665769e717eb8661847fdcae2cd7dffce4",
+    "size": 12158
   },
   "pages/sorting.html": {
-    "sha256": "b44d90d2e5b6ad5144dee16b7cdc751617b06221c1a471b258cb31afe782df59",
-    "size": 6787
+    "sha256": "67f4eebf9306e77e0e1db4aad848b860706422e7a0f4e5c652988441cb27848a",
+    "size": 6804
   },
   "pages/space.html": {
-    "sha256": "42573601dda604baf1cf419481630d05e051aadd97a651fdfc1f95dc4286de1b",
-    "size": 5485
+    "sha256": "d39f84327f86a0edcbd296d5de5697bc55bd5ebf4b5fc25ae3496e5ffd197647",
+    "size": 5613
   },
   "pages/spatial.html": {
-    "sha256": "aeba3f7e307e669850b7fc96106ddf010df2eb759eb5c087cc6b638a44346c59",
-    "size": 7423
+    "sha256": "bceca235d90f66be174904f2f4d674a2256be54c9d5d845ac0597f7d48905d73",
+    "size": 7440
   },
   "pages/tracing.html": {
-    "sha256": "a5050803fa1943569855da74b1192d8086356433196d31dba300af988666e362",
-    "size": 11040
+    "sha256": "c989cec9e542b3fb19a08ceb542bfc881be10f35cb195973343209cddd4d0702",
+    "size": 11057
   },
   "pages/water_sort.html": {
     "sha256": "4c99b8246bdfc655979501d7bd9548c1eb4323c9e395678c88aebe6675f9dfe1",
@@ -2392,8 +2436,8 @@
     "size": 2292
   },
   "styles/components.css": {
-    "sha256": "ec77bc923a8be9858b7aec853114248607c702b4b8c69a8c9041a9d4985d7ce1",
-    "size": 16296
+    "sha256": "e34a636120657599a7ca5bf70ea4f9dd7a2ab2d8927dfc931e1cc2ee4fbb938b",
+    "size": 17122
   },
   "styles/design-tokens.css": {
     "sha256": "736c0e5b0aa2ec7f1d0e32983e9aafca4e6c2e8af67a3ac2e5a7bf785bc54d5c",
@@ -2412,8 +2456,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "3a38d9935abfdd6c4641c764c950f5e0d6ad655d65451df2ce8af43acc94b661",
-    "size": 20240
+    "sha256": "74ea91413cb562eb6b1fe88c0cd90aed20df27e181137a94b50517751f18a3b6",
+    "size": 20692
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",
