@@ -261,3 +261,9 @@ The following child-facing glyphs keep their emoji rendering by explicit decisio
 - Short-landscape WARN adjudication at 844×390: the 5 real header-budget overflows (hub, animal_counting, compare, sorting, maze) were fixed in CSS; the 10 stage-led wordless screens (animals, phonics, shapes, matching_game, driving, ocean, dino, space, fastcat, cat_forest) are accepted as wordless by design in `tools/short_landscape_audit.js`. Result: 0 FAIL, 0 WARN across 30 surfaces.
 - The extended Chromium/WebKit matrix now runs on every same-repository pull request (manual dispatch and weekly schedule stay). On PRs the workflow selects changed `game/pages/*.html` files; changes to shared/style/data/game code or non-PR runs cover the full page inventory. `tools/validate_workflow.js` was updated to assert this contract.
 - Release packaging: app version 4.0.17 → **4.0.18** in `game/manifest.json`, `docs/manifest.json` and the README badge. Offline manifests and the docs mirror are synchronized.
+
+## All-games production polish — Dino pilot (2026-12-24, task 496)
+
+- Owner approved polishing every game in one pull request, using the existing Cloudflare art pipeline for missing art, with Dino raised to Little Explorer quality. (Source: owner instruction, 2026-12-24.)
+- Dino art: 10 generated 2048×592 WebP scenes (`scene-dino-*`), 4 generated 512×512 alpha terrain caps (`terrain-dino-jungle/volcano/swamp/island`), 1 painted enemy (`enemy-raptor`) and 1 painted goal (`goal-temple`); other biomes reuse approved Explorer terrain and pipes. Collectibles use the shared art registry.
+- Shared adventure engine now supports painted ground, pipe, enemy and gate art and capped `devicePixelRatio` canvas scaling (max 2, logical CSS-pixel dimensions). This applies to Dino, Ocean, Space and Driving without changing their gameplay.

@@ -259,6 +259,10 @@
     "sha256": "b07f480eca9ac44677f3e88c2ad5a41f88acd58da5cbcaaa18a3053695a26e5b",
     "size": 23258
   },
+  "assets/art/enemy-raptor.webp": {
+    "sha256": "d479aaeece58c31935ea531041cadfdca5c5255553d8858fb559e878ed630975",
+    "size": 14174
+  },
   "assets/art/enemy-scorpion.webp": {
     "sha256": "aabf53502129815e0ab53c7956bd4aba27ba5c459379b86dd3fdc1a76b3d92ee",
     "size": 8014
@@ -358,6 +362,10 @@
   "assets/art/goal-submarine.webp": {
     "sha256": "063ed001e94d7f3aab60c3fb7fef61b35f4df5a85704794c73f1441d5677b10a",
     "size": 9846
+  },
+  "assets/art/goal-temple.webp": {
+    "sha256": "4672edc3289c61267895d3eb3aaa9ca3c59bcb21ba2fdbe707e3baa0ea0a91c4",
+    "size": 22606
   },
   "assets/art/goal-torii.webp": {
     "sha256": "3eae4aa493cc459443f6139fe5bc16fc710ec811f7ad4f1722518631d6eeefb8",
@@ -770,6 +778,22 @@
   "assets/art/terrain-cave-top.webp": {
     "sha256": "e2bea9ba8b08aabd3ae597ec96a6ee5f030449a9b6523013cf4432eca55d653e",
     "size": 46920
+  },
+  "assets/art/terrain-dino-island.webp": {
+    "sha256": "b4fc8cedebad16024cdc4cfc044de703b229ac6fd7150c8261a8d39d72275beb",
+    "size": 15782
+  },
+  "assets/art/terrain-dino-jungle.webp": {
+    "sha256": "eb49571fcbc27d1da5f9fe98905da0b715ee531f564aab829b0889ca8880e8bf",
+    "size": 14010
+  },
+  "assets/art/terrain-dino-swamp.webp": {
+    "sha256": "23aecb16adb3d76740a31a4855fe24f67bb0af25f4538b5e1c1b4367504b1dc7",
+    "size": 20710
+  },
+  "assets/art/terrain-dino-volcano.webp": {
+    "sha256": "65ae02b1e63d76ef6f9ed353fc8e5be0071ef993d1a2123a6f718dfe3b6d012e",
+    "size": 13370
   },
   "assets/art/terrain-egypt-top.webp": {
     "sha256": "2ddec207186300e935dfe249574d1adea5a2d043f892040d26009eca50fbf8e5",
@@ -1703,6 +1727,46 @@
     "sha256": "318201599a2da4125fbcd711b970829b7a00bdbd67859e4e51c7fc60cdfee93d",
     "size": 32720
   },
+  "assets/scenes/scene-dino-cave.webp": {
+    "sha256": "9d58e2e0f7034c28fe831d5e601140565873f3ca62deab1b7b78a168a63aa88e",
+    "size": 330404
+  },
+  "assets/scenes/scene-dino-desert.webp": {
+    "sha256": "75ffe48ca91a935bb0532a191cd724534cc60d0daf7762fe41187d9dcabe21b2",
+    "size": 185458
+  },
+  "assets/scenes/scene-dino-ice.webp": {
+    "sha256": "70fc20eb8b049e8e783c16c079d3f32d8c3be54d89ad74546a3cae71d8704860",
+    "size": 228984
+  },
+  "assets/scenes/scene-dino-island.webp": {
+    "sha256": "9651a4012f5a5a990e9697d3f54fe61fea24e57bdfc5bb343d0c9dd730ebaf16",
+    "size": 246554
+  },
+  "assets/scenes/scene-dino-jungle.webp": {
+    "sha256": "b058bf50a84bd8a774c0df2626b1be5abb493653252d6fbd7c879ecb205d3904",
+    "size": 338432
+  },
+  "assets/scenes/scene-dino-lake.webp": {
+    "sha256": "7df10ae850aa5e9ead21a9b0d3280acfbd22d3abf91fe8cd326c4253ff726cce",
+    "size": 209714
+  },
+  "assets/scenes/scene-dino-night.webp": {
+    "sha256": "f02bae8abffc42c379ec383a21205dbaf58000c8fd22d4df82e725b0e936691f",
+    "size": 304258
+  },
+  "assets/scenes/scene-dino-swamp.webp": {
+    "sha256": "010f7a52035969f8dd39552b47443728bfb65fce88311cfedba813bb8eb6f4b3",
+    "size": 265092
+  },
+  "assets/scenes/scene-dino-valley.webp": {
+    "sha256": "fbc530f992a1ec92e124829e978601ab1e7ed4b63c24ef8ab1719d3bd3b88478",
+    "size": 285452
+  },
+  "assets/scenes/scene-dino-volcano.webp": {
+    "sha256": "e39b825f1678b6b5efbb0780751b4ac39004d4bcbb330213976bbeba66e1d5e0",
+    "size": 181490
+  },
   "assets/scenes/scene-driving-city.webp": {
     "sha256": "792873f465c3be7af610140b0ff7c1c39cae21e32f35c659a00e764c434250e7",
     "size": 146690
@@ -1972,8 +2036,8 @@
     "size": 15812
   },
   "games/adventure.js": {
-    "sha256": "cce6b334ae8f3c64161345e13e9aab1c52eb2a05ca7b83e924e786a669511c11",
-    "size": 75926
+    "sha256": "9467113ab0a9c4e068e71ceaf078adae333fbc700636fdda6afb24e6a7f62eab",
+    "size": 77401
   },
   "games/animal_counting.js": {
     "sha256": "67ad67f8edd689cb89ee5e2e99233318c375259a59fd7e93e1263602869267eb",
@@ -2016,8 +2080,8 @@
     "size": 6721
   },
   "games/dino.js": {
-    "sha256": "dadb80a73e6ef42642a9ca2de2f048856974ded36edd7f551d911bdc8bf00d22",
-    "size": 38114
+    "sha256": "96a811284588f977f775cfe35bbaf8d434347f32d8c7748849234db84322037d",
+    "size": 39442
   },
   "games/driving.js": {
     "sha256": "30fa4b83353950e070294219dd020e426d773dccd9779758a8ef6da9348134d9",
@@ -2188,8 +2252,8 @@
     "size": 5122
   },
   "pages/dino.html": {
-    "sha256": "b96f5d564496a2d469cd6bcc324bc0c9572d2d69c74a4328b584db74863e87f4",
-    "size": 5128
+    "sha256": "cf846382a47f63aec09bd7970ee5449b9d8e541f1d1b3291ef80fee2b8c66109",
+    "size": 5179
   },
   "pages/driving.html": {
     "sha256": "ceccc8a392eea7f11e77e64a59a40a579adfc520b828ded3ec7a5cdc6f18eec2",
@@ -2348,8 +2412,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "415f3284af36b71bc0c9100a139dee83872a02404cdcae9214b5f6f5ed620e76",
-    "size": 19597
+    "sha256": "3a38d9935abfdd6c4641c764c950f5e0d6ad655d65451df2ce8af43acc94b661",
+    "size": 20240
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",

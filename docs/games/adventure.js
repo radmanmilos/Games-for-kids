@@ -34,6 +34,8 @@
         const ctx = canvas.getContext('2d');
         const el = (id) => document.getElementById(id);
         const mode = cfg.mode || 'ground';
+        let viewW = 0, viewH = 0, dpr = 1;
+        const logicalCanvas = { get width() { return viewW; }, get height() { return viewH; } };
         const heroImage = cfg.heroImage ? new Image() : null;
         if (heroImage) heroImage.src = cfg.heroImage;
         const heroW = cfg.heroW || 48;
@@ -51,7 +53,7 @@
             let vb = null;
             try { if (heroImgStem && window.stemBox) vb = window.stemBox(heroImgStem, heroImage); } catch (e) { vb = null; }
             if (!vb || vb.w <= 0 || vb.h <= 0) return;
-            const band = Math.max(40, canvas.height * (1 - roadTop));
+            const band = Math.max(40, viewH * (1 - roadTop));
             const targetH = Math.round(band * (cfg.heroVisibleRatio || 0.30));
             const scale = Math.min(cfg.heroVisibleMax || 128, Math.max(cfg.heroVisibleMin || 64, targetH)) / vb.h;
             heroBox = {
@@ -97,7 +99,7 @@
             return { l: left + ix, t: top + iy, r: left + vw - ix, b: top + vh - iy };
         }
         const roadTop = cfg.roadTop || 0.20;
-        const roadTopY = () => canvas.height * roadTop;
+        const roadTopY = () => viewH * roadTop;
         const pickupPad = 26;
         const dyScale = (mode === 'drive') ? (cfg.dyScale || 1) : 1;
         const obstacleScale = cfg.obstacleScale || 1;
@@ -137,7 +139,7 @@
         function computePlayfield() {
             const c = el('adv-canvas');
             if (!c) return;
-            const H = c.height;
+            const H = viewH;
             const canvasRect = c.getBoundingClientRect();
             const rel = e => { const r = e.getBoundingClientRect(); return { t: r.top - canvasRect.top, b: r.bottom - canvasRect.top }; };
             const ov = [
@@ -152,14 +154,14 @@
                 top: hudBottom + gap,
                 bottom: Math.max(hudBottom + gap, ctlTop - gap),
                 left: gap,
-                right: Math.max(gap, c.width - gap)
+                right: Math.max(gap, viewW - gap)
             };
             pf.top = Math.max(0, Math.min(pf.top, H));
             pf.bottom = Math.max(pf.top + 1, Math.min(pf.bottom, H));
             pf.height = pf.bottom - pf.top;
             // 2B: road band — the drivable strip within the playfield.
             // Top is max(HUD bottom + gap, roadTopY). Bottom = pf.bottom.
-            const roadBandTop = canvas.height * (cfg.roadTop || 0.20);
+            const roadBandTop = viewH * (cfg.roadTop || 0.20);
             pf.roadBand = { top: Math.max(pf.top, roadBandTop), bottom: pf.bottom };
             u = Math.min(1, Math.max(U_MIN, pf.height / REF_PF_H));
             // 1C: compact HUD on short screens (canvas < 500px). The top chrome band
@@ -174,16 +176,20 @@
             // time from an obstacle entering the screen to reaching the hero stays
             // >= 2.0 s at every size. W/1024 is the reference frame; clamp to a sane
             // range so tiny phones do not crawl and tablets do not outrun the child.
-            scrollScale = Math.min(1, Math.max(0.6, canvas.width / 1024));
+            scrollScale = Math.min(1, Math.max(0.6, viewW / 1024));
         }
 
         function resizeCanvas() {
-            const oldH = canvas.height;
-            canvas.width = canvas.clientWidth;
-            canvas.height = canvas.clientHeight;
+            const oldH = viewH;
+            viewW = canvas.clientWidth;
+            viewH = canvas.clientHeight;
+            dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+            canvas.width = Math.round(viewW * dpr);
+            canvas.height = Math.round(viewH * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             computePlayfield();
-            if (!theme || Math.abs(canvas.height - oldH) < 2) return;
-            const dy = canvas.height - oldH;
+            if (!theme || Math.abs(viewH - oldH) < 2) return;
+            const dy = viewH - oldH;
             if (mode === 'ground') {
                 platforms.forEach(p => { p.y += dy; });
                 movingPlatforms.forEach(mp => { mp.y += dy; });
@@ -270,15 +276,15 @@
             if (w.bgPage) document.body.style.background = w.bgPage;
 
             const GROUND_H = 140;
-            const gy = canvas.height - GROUND_H;
+            const gy = viewH - GROUND_H;
 
             player = {
                 x: mode === 'ground'
-                    ? Math.max(280, Math.min(w.grounds[0].x + w.grounds[0].w - 70, canvas.width * 0.3))
-                    : Math.max(280, canvas.width * 0.3),
+                    ? Math.max(280, Math.min(w.grounds[0].x + w.grounds[0].w - 70, viewW * 0.3))
+                    : Math.max(280, viewW * 0.3),
                 y: mode === 'ground'
                     ? 100
-                    : (mode === 'fly' ? Math.round(canvas.height * 0.4) : canvas.height - heroH - 24),
+                    : (mode === 'fly' ? Math.round(viewH * 0.4) : viewH - heroH - 24),
                 width: heroW,
                 height: heroH,                vx: 0,
                 vy: 0,
@@ -287,7 +293,7 @@
                 grounded: false,
                 facingRight: true,
                 squish: 1,
-                offsetX: cfg.offsetStartX || (canvas.width * (cfg.offsetStartRatio || 0.3))
+                offsetX: cfg.offsetStartX || (viewW * (cfg.offsetStartRatio || 0.3))
             };
             // Drive mode: always size from the sprite's visible alpha box, not the
             // fixed heroW/heroH (which default to 48 when the asset is auto-sized).
@@ -354,7 +360,7 @@
             } else {
                 if (mode === 'fly') {
                     const maxDy = Math.max(70, ...(w.obstacles || []).map(o => o.dy || 0), ...(w.coins || []).map(c => c.dy || 0), w.goalDy || 210);
-                    flyDyScale = (canvas.height * 0.88) / maxDy;
+                    flyDyScale = (viewH * 0.88) / maxDy;
                 }
                 obstacles = (w.obstacles || []).map(o => {
                     const ow = Math.max(48, Math.round((o.w || 46) * obstacleScale * u));
@@ -504,7 +510,7 @@
             bumpCount++;
             if (mode === 'drive') {
                 cameraX = Math.max(0, cameraX - 160);
-                player.offsetX = Math.min(player.offsetX, canvas.width * 0.6);
+                player.offsetX = Math.min(player.offsetX, viewW * 0.6);
                 player.x = cameraX + player.offsetX;
                 lastHitAt = performance.now();
             } else if (mode === 'ground') {
@@ -716,7 +722,7 @@ obstacles.forEach(o => {
                 jumpBufferUntil = 0;
             }
 
-            if (!levelCompleted && player.y > canvas.height + 100) respawnPlayer();
+            if (!levelCompleted && player.y > viewH + 100) respawnPlayer();
 
             // Enemies pop out of pipes on a three-second cycle.
             const now = performance.now();
@@ -758,7 +764,7 @@ obstacles.forEach(o => {
             }
 
             // Camera follow
-            cameraX += (player.x - canvas.width / 3 - cameraX) * 0.1;
+            cameraX += (player.x - viewW / 3 - cameraX) * 0.1;
             cameraX = Math.max(0, cameraX);
 
             if (!levelCompleted) {
@@ -790,7 +796,7 @@ obstacles.forEach(o => {
             // The road keeps rolling forward until the car reaches the finish line.
             if (!levelCompleted) cameraX += (cfg.driveSpeed || 3.2) * scrollScale;
             player.x = cameraX + player.offsetX;
-            player.offsetX = Math.max(30, Math.min(canvas.width - player.width - 30, player.offsetX));
+            player.offsetX = Math.max(30, Math.min(viewW - player.width - 30, player.offsetX));
             // 2B: clamp car Y to the road band, not the full playfield.
             const rb = pf.roadBand;
             player.y = Math.max(rb.top, Math.min(rb.bottom - player.height, player.y));
@@ -819,7 +825,7 @@ obstacles.forEach(o => {
             player.x = Math.max(cameraX + 20, player.x);
             player.y = Math.max(pf.top, Math.min(pf.bottom - player.height, player.y));
 
-            cameraX += (player.x - canvas.width / 3 - cameraX) * 0.1;
+            cameraX += (player.x - viewW / 3 - cameraX) * 0.1;
             cameraX = Math.max(0, cameraX);
             player.x = Math.max(cameraX + 20, player.x);
         }
@@ -866,7 +872,7 @@ obstacles.forEach(o => {
         function bgXs(spacing, factor) {
             const arr = [];
             const start = Math.floor((cameraX * factor - 100) / spacing);
-            const end = Math.ceil((cameraX * factor + canvas.width + 100) / spacing);
+            const end = Math.ceil((cameraX * factor + viewW + 100) / spacing);
             for (let i = start; i <= end; i++) arr.push(i * spacing - cameraX * factor);
             return arr;
         }
@@ -1080,11 +1086,11 @@ obstacles.forEach(o => {
         function drawBeach(baseY) {
             // sea band + waves just above the road
             ctx.fillStyle = '#3f9bd0';
-            ctx.fillRect(0, baseY - 34, canvas.width, 34);
+            ctx.fillRect(0, baseY - 34, viewW, 34);
             ctx.strokeStyle = 'rgba(255,255,255,0.55)';
             ctx.lineWidth = 4;
             for (let i = 0; i < 7; i++) {
-                const wx = (i * 190 + cameraX * 0.3) % (canvas.width + 90) - 45;
+                const wx = (i * 190 + cameraX * 0.3) % (viewW + 90) - 45;
                 ctx.beginPath();
                 ctx.arc(wx, baseY - 26, 10, Math.PI, 0);
                 ctx.stroke();
@@ -1141,16 +1147,16 @@ obstacles.forEach(o => {
             if (kind === 'snow') {
                 ctx.fillStyle = '#ffffff';
                 for (let i = 0; i < 22; i++) {
-                    const x = ((i * 173 + t * 40) % (canvas.width + 40)) - 20 + Math.sin(t * 2 + i) * 8;
-                    const y = ((i * 97 + t * 55) % (canvas.height + 40)) - 20;
+                    const x = ((i * 173 + t * 40) % (viewW + 40)) - 20 + Math.sin(t * 2 + i) * 8;
+                    const y = ((i * 97 + t * 55) % (viewH + 40)) - 20;
                     ctx.beginPath();
                     ctx.arc(x, y, 3, 0, Math.PI * 2);
                     ctx.fill();
                 }
             } else if (kind === 'leaves') {
                 for (let i = 0; i < 20; i++) {
-                    const x = ((i * 191 + t * 45) % (canvas.width + 40)) - 20 + Math.sin(t * 1.5 + i * 2) * 12;
-                    const y = ((i * 113 + t * 60) % (canvas.height + 40)) - 20;
+                    const x = ((i * 191 + t * 45) % (viewW + 40)) - 20 + Math.sin(t * 1.5 + i * 2) * 12;
+                    const y = ((i * 113 + t * 60) % (viewH + 40)) - 20;
                     ctx.fillStyle = i % 3 === 0 ? '#cc5500' : '#d88000';
                     ctx.beginPath();
                     ctx.ellipse(x, y, 5, 3, Math.sin(t + i) * 0.8, 0, Math.PI * 2);
@@ -1158,8 +1164,8 @@ obstacles.forEach(o => {
                 }
             } else if (kind === 'bubbles') {
                 for (let i = 0; i < 16; i++) {
-                    const x = ((i * 229 + t * 20) % (canvas.width + 40)) - 20;
-                    const y = canvas.height - ((i * 137 + t * 40) % (canvas.height + 40)) + 20;
+                    const x = ((i * 229 + t * 20) % (viewW + 40)) - 20;
+                    const y = viewH - ((i * 137 + t * 40) % (viewH + 40)) + 20;
                     ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
                     ctx.beginPath();
                     ctx.arc(x, y, 5 + (i % 3) * 3, 0, Math.PI * 2);
@@ -1167,8 +1173,8 @@ obstacles.forEach(o => {
                 }
             } else if (kind === 'confetti') {
                 for (let i = 0; i < 24; i++) {
-                    const x = ((i * 149 + t * 55) % (canvas.width + 40)) - 20;
-                    const y = canvas.height - ((i * 97 + t * 60) % (canvas.height + 40)) + 20;
+                    const x = ((i * 149 + t * 55) % (viewW + 40)) - 20;
+                    const y = viewH - ((i * 97 + t * 60) % (viewH + 40)) + 20;
                     ctx.fillStyle = ['#FFD23F', '#FF6F91', '#67C971', '#4FC3F7'][i % 4];
                     ctx.save();
                     ctx.translate(x, y);
@@ -1183,7 +1189,7 @@ obstacles.forEach(o => {
             ctx.strokeStyle = 'rgba(255,255,255,0.85)';
             ctx.lineWidth = 3;
             for (let i = 0; i < 5; i++) {
-                const x = ((i * 211 + t * 60) % (canvas.width + 80)) - 40;
+                const x = ((i * 211 + t * 60) % (viewW + 80)) - 40;
                 const y = 40 + (i % 3) * 26 + Math.sin(t * 2 + i) * 6;
                 ctx.beginPath();
                 ctx.moveTo(x - 10, y);
@@ -1201,14 +1207,14 @@ obstacles.forEach(o => {
                     const spacing = ds.spacing || 260;
                     const factor = ds.factor || 0.4;
                     const xs = bgXs(spacing, factor);
-                    const h = ds.h || Math.round(canvas.height * 0.18);
+                    const h = ds.h || Math.round(viewH * 0.18);
                     const w = ds.w || Math.round(h * im.naturalWidth / im.naturalHeight);
-                    const y = (ds.y !== undefined) ? ds.y : (canvas.height - h - 40);
+                    const y = (ds.y !== undefined) ? ds.y : (viewH - h - 40);
                     xs.forEach(x => { ctx.drawImage(im, x, y, w, h); });
                 });
                 return;
             }
-            if (cfg.drawDecor) { cfg.drawDecor(ctx, t, cameraX, canvas, theme); return; }
+            if (cfg.drawDecor) { cfg.drawDecor(ctx, t, cameraX, logicalCanvas, theme); return; }
             const baseY = roadTopY();
             switch (theme.decor) {
                 case 'city': drawCity(baseY); break;
@@ -1226,12 +1232,13 @@ obstacles.forEach(o => {
         }
 
         function draw() {
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.fillStyle = theme.bgSky;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillRect(0, 0, viewW, viewH);
 
             const t = Date.now() / 1000;
 
-            if (mode === 'drive') window.AdventureModes.drawRoad(ctx, theme, 0, t, cameraX, canvas);
+            if (mode === 'drive') window.AdventureModes.drawRoad(ctx, theme, 0, t, cameraX, logicalCanvas);
 
             if (cfg.decorBehind) drawDecor(t);
 
@@ -1248,11 +1255,11 @@ obstacles.forEach(o => {
                 let __sim = window.__advSceneCache[__sceneStem];
                 if (!__sim) { __sim = new Image(); __sim.src = '../assets/scenes/scene-' + __sceneStem + '.webp'; __sim.style.display = 'none'; __sim.style.width = '1px'; __sim.style.height = '1px'; document.body.appendChild(__sim); window.__advSceneCache[__sceneStem] = __sim; }
                 if (__sim.complete && __sim.naturalWidth > 0) {
-                    const __skyH = canvas.height;
+                    const __skyH = viewH;
                     const __scale = __skyH / __sim.naturalHeight;
                     const __drawW = Math.ceil(__sim.naturalWidth * __scale);
                     const __first = Math.floor(cameraX / __drawW);
-                    for (let __i = __first; __i * __drawW < cameraX + canvas.width; __i++) {
+                    for (let __i = __first; __i * __drawW < cameraX + viewW; __i++) {
                         const __sx = __i * __drawW;
                         ctx.save();
                         if (__i % 2 !== 0) { ctx.translate(__sx + __drawW, 0); ctx.scale(-1, 1); }
@@ -1271,10 +1278,10 @@ obstacles.forEach(o => {
                 let __rim = window.__advRoadStripCache[__stem];
                 if (!__rim) { __rim = new Image(); __rim.src = '../assets/scenes/road-strip-' + __stem + '.webp'; __rim.style.display = 'none'; __rim.style.width = '1px'; __rim.style.height = '1px'; document.body.appendChild(__rim); window.__advRoadStripCache[__stem] = __rim; }
                 if (__rim && __rim.complete && __rim.naturalWidth > 0) {
-                    const __rh = (theme && theme.roadStripHeight) || cfg.roadStripHeight || canvas.height;
+                    const __rh = (theme && theme.roadStripHeight) || cfg.roadStripHeight || viewH;
                     const __rw = Math.max(16, Math.round(__rh * __rim.naturalWidth / __rim.naturalHeight));
                     const __firstR = Math.floor(cameraX / __rw);
-                    for (let __i = __firstR; __i * __rw < cameraX + canvas.width; __i++) {
+                    for (let __i = __firstR; __i * __rw < cameraX + viewW; __i++) {
                         const __sx = __i * __rw;
                         ctx.drawImage(__rim, __sx, 0, __rw, __rh);
                     }
@@ -1291,9 +1298,9 @@ obstacles.forEach(o => {
                     const __bh = (theme && theme.seabedHeight) || cfg.seabedHeight || 72;
                     const __bw = Math.max(16, Math.round(__bh * __bim.naturalWidth / __bim.naturalHeight));
                     const __firstB = Math.floor(cameraX / __bw);
-                    for (let __i = __firstB; __i * __bw < cameraX + canvas.width; __i++) {
+                    for (let __i = __firstB; __i * __bw < cameraX + viewW; __i++) {
                         const __sx = __i * __bw;
-                        ctx.drawImage(__bim, __sx, canvas.height - __bh, __bw, __bh);
+                        ctx.drawImage(__bim, __sx, viewH - __bh, __bw, __bh);
                     }
                 }
             }
@@ -1310,7 +1317,7 @@ obstacles.forEach(o => {
                 ctx.fillStyle = theme.hillColor;
                 for (let hx = 300; hx < 7200; hx += 800) {
                     ctx.beginPath();
-                    ctx.arc(hx, mode === 'drive' ? roadTopY() + 40 : canvas.height, 170, Math.PI, 0);
+                    ctx.arc(hx, mode === 'drive' ? roadTopY() + 40 : viewH, 170, Math.PI, 0);
                     ctx.fill();
                 }
             }
@@ -1327,8 +1334,9 @@ obstacles.forEach(o => {
             }
 
             if (mode === 'ground') {
-                window.AdventureModes.drawPitHazards(ctx, theme, t, canvas);
+                window.AdventureModes.drawPitHazards(ctx, theme, t, logicalCanvas);
                 platforms.forEach(p => {
+                    if (theme.terrainArt && window.tileStem && window.tileStem(ctx, theme.terrainArt, p.x, p.y, p.width, p.height)) return;
                     ctx.fillStyle = '#ffffff';
                     ctx.fillRect(p.x - 4, p.y - 4, p.width + 8, p.height + 8);
                     ctx.fillStyle = p.color;
@@ -1336,6 +1344,7 @@ obstacles.forEach(o => {
                     drawPaperStitchLine(p.x + 10, p.y + p.height / 2, p.x + p.width - 10, p.y + p.height / 2);
                 });
                 movingPlatforms.forEach(mp => {
+                    if (window.tileStem && window.tileStem(ctx, theme.platformArt || 'platform-07', mp.x, mp.y, mp.width, mp.height)) return;
                     ctx.fillStyle = '#ffffff';
                     ctx.fillRect(mp.x - 4, mp.y - 4, mp.width + 8, mp.height + 8);
                     ctx.fillStyle = mp.color;
@@ -1344,14 +1353,28 @@ obstacles.forEach(o => {
                 });
 
                 pipes.forEach(pipe => {
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillRect(pipe.x - 4, pipe.y - 4, pipe.width + 8, pipe.height + 8);
-                    ctx.fillStyle = theme.pipeColor;
-                    ctx.fillRect(pipe.x, pipe.y, pipe.width, pipe.height);
-                    ctx.fillRect(pipe.x - 6, pipe.y, pipe.width + 12, 24);
-                    ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
-                    ctx.fillRect(pipe.x + 6, pipe.y + 24, 8, pipe.height - 24);
-                    ctx.fillRect(pipe.x, pipe.y, 8, 24);
+                    let drewPipe = false;
+                    const pipeStem = theme.pipeArt;
+                    if (pipeStem && window.Art && window.Art.imageStem && window.stemBox) {
+                        const im = window.Art.imageStem(pipeStem);
+                        if (im && im.complete && im.naturalWidth > 0) {
+                            const box = window.stemBox(pipeStem, im);
+                            const dh = pipe.height + 4;
+                            const dw = Math.round(dh * box.w / box.h);
+                            ctx.drawImage(im, box.x, box.y, box.w, box.h, pipe.x + pipe.width / 2 - dw / 2, pipe.y - 4, dw, dh);
+                            drewPipe = true;
+                        }
+                    }
+                    if (!drewPipe) {
+                        ctx.fillStyle = '#ffffff';
+                        ctx.fillRect(pipe.x - 4, pipe.y - 4, pipe.width + 8, pipe.height + 8);
+                        ctx.fillStyle = theme.pipeColor;
+                        ctx.fillRect(pipe.x, pipe.y, pipe.width, pipe.height);
+                        ctx.fillRect(pipe.x - 6, pipe.y, pipe.width + 12, 24);
+                        ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+                        ctx.fillRect(pipe.x + 6, pipe.y + 24, 8, pipe.height - 24);
+                        ctx.fillRect(pipe.x, pipe.y, 8, 24);
+                    }
                 });
 
                 mice.forEach(mouse => {
@@ -1361,7 +1384,11 @@ obstacles.forEach(o => {
                     ctx.rect(mouse.x - 32, 0, 64, mouse.pipeY);
                     ctx.clip();
                     ctx.translate(mouse.x, mouse.y);
-                    window.AdventureModes.drawEnemy(ctx, theme.enemy);
+                    const enemyDrawn = theme.enemyArt && window.Art && window.Art.drawStem && window.Art.drawStem(ctx, theme.enemyArt, 0, 0, 56, '');
+                    if (!enemyDrawn) {
+                        if (cfg.drawEnemy) cfg.drawEnemy(ctx, theme.enemy);
+                        else window.AdventureModes.drawEnemy(ctx, theme.enemy);
+                    }
                     ctx.restore();
                 });
             } else {
@@ -1457,11 +1484,11 @@ obstacles.forEach(o => {
             if (mode === 'fly') {
                 // Altitude bands: subtle horizontal layers showing altitude
                 for (let i = 0; i < 3; i++) {
-                    const bandY = canvas.height * (0.25 + i * 0.25);
+                    const bandY = viewH * (0.25 + i * 0.25);
                     ctx.save();
                     ctx.globalAlpha = 0.08;
                     ctx.fillStyle = '#B8E8FF';
-                    ctx.fillRect(0, bandY, canvas.width, 2);
+                    ctx.fillRect(0, bandY, viewW, 2);
                     ctx.restore();
                 }
 
@@ -1550,7 +1577,7 @@ if (heroBox) {
                 ctx.strokeStyle = '#7CFC9A';
                 ctx.lineWidth = 2;
                 ctx.setLineDash([6, 6]);
-                ctx.strokeRect(pf ? pf.left : 0, pf ? pf.top : 0, pf ? pf.right - pf.left : canvas.width, pf ? pf.height : canvas.height);
+                ctx.strokeRect(pf ? pf.left : 0, pf ? pf.top : 0, pf ? pf.right - pf.left : viewW, pf ? pf.height : viewH);
                 ctx.setLineDash([]);
                 ctx.strokeStyle = '#FF6F91';
                 ctx.lineWidth = 3;

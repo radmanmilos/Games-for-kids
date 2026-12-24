@@ -13,6 +13,7 @@ Gameplay:
 - Collect the world's emoji (🌺🦜💧🌋💎🐸❄️🌵🌙🏝️) and reach the "ЦИЉ" stone-temple gate.
 - 10 themed worlds: Прашума, Тропска долина, Језеро, Вулкан, Пећина, Мочвара, Ледено доба, Пустиња, Ноћни свет, Острво диносауруса.
 - Every world has its own synthesized music theme with an ambient layer (jungle birds, lake waves, volcano rumble, cave drips, swamp crickets, ice bells, desert wind, night coos, island surf).
+- **Painted art and HiDPI (task 496, 2026-12-24):** each world draws a generated WebP background (`game/assets/scenes/scene-dino-*.webp`, 2048×592), painted terrain caps (`terrain-dino-jungle/volcano/swamp/island` plus reused Explorer caps for the other biomes), painted pipes, a friendly `enemy-raptor` popping from pipes and a `goal-temple` entrance. The shared adventure engine scales its canvas for `devicePixelRatio` (max 2) and supports painted ground, pipe, enemy and gate art.
 
 Educational goals:
 
