@@ -7,6 +7,7 @@ Columns: ID | Category | Smoke | Screenshot | Offline | Toddler | Guide doc | No
 - Guide doc reflects actual files in project/games/*.md (some guide filenames differ from their registry ID — see mapping below).
 - Verified with `node tools/run_all.js --game <name>` and `node tools/offline_smoke.mjs`.
 - Updated 2026-12-24 (task 495): all 11 missing guide docs are written (compare, sorting, phonics, sequencing, rhythm, spatial, maze, tracing, piano, racing3d, parent); the `water_sort` row (added later with task 488) is included.
+- Updated 2026-12-24 (task 496): all-games production polish pass — every row reviewed; learning pages share the `learning-garden` backdrop, Space gained painted world scenes, Fastcat reuses the painted Dino panoramas, and screenshots were refreshed for all changed pages. Smoke and guide-doc coverage stays complete.
 
 | ID | Category | Smoke | Screenshot | Offline | Toddler | Guide doc | Notes |
 |---|---|---|---|---|---|---|---|

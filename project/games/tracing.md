@@ -31,3 +31,6 @@
 - `node tools/run_all.js tracing_smoke.js`
 - `node tools/check_fast.js`
 - Deterministic review state: `INIT`.
+
+## All-games polish (task 496, 2026-12-24)
+- Page uses the shared cozy garden backdrop (`body.playroom`). No gameplay change.

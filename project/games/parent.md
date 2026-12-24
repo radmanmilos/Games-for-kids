@@ -38,3 +38,6 @@
 - `node tools/offline_smoke.mjs` (the offline E2E unlocks the gate at both parent visits)
 - `node tools/check_fast.js`
 - Deterministic review state: `INIT`.
+
+## All-games polish (task 496, 2026-12-24)
+- Adult surface keeps the calm single card and adds the hub-matched soft background gradient plus a small palette divider under the title. No action, gate or status logic changed.

@@ -32,7 +32,7 @@
        path never distorts between a phone and a desktop. */
     #maze-stage{
       position:relative;
-      width:min(88vmin,460px);
+      width:min(84vmin,600px);
       aspect-ratio:6/4;
       border-radius:4vmin;
       border:0.6vmin solid var(--maze-hedge);
@@ -83,11 +83,12 @@
     @media (max-height:560px){
     #app{gap:1.2vmin;padding:2vmin 3vmin 6vmin;}
     #maze-prompt{font-size:4.2vmin;}
+    #maze-stage{width:min(88vmin,460px);}
   }
   @media (min-width:800px) and (min-height:600px){#maze-prompt{font-size:36px}.maze-mark{font-size:34px}.maze-goal .maze-mark{font-size:40px}.maze-motif{font-size:20px}.maze-token{font-size:44px}#maze-feedback{font-size:28px}}
   </style>
 </head>
-<body>
+<body class="playroom">
   <div id="app">
     <button class="back-btn ps-back" id="maze-back" aria-label="Назад"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
     <div class="retry-btn-wrap">

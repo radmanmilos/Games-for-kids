@@ -347,6 +347,27 @@
         }
     ];
 
+    // Painted art per prehistoric world (task 496): generated WebP scene,
+    // painted terrain cap, themed pipe, friendly raptor enemy and stone-temple goal.
+    const DINO_ART = {
+        jungle: { scene: 'dino-jungle', terrainArt: 'terrain-dino-jungle', pipeArt: 'pipe-02' },
+        valley: { scene: 'dino-valley', terrainArt: 'terrain-spring-top', pipeArt: 'pipe-03' },
+        lake: { scene: 'dino-lake', terrainArt: 'terrain-water-top', pipeArt: 'pipe-08' },
+        volcano: { scene: 'dino-volcano', terrainArt: 'terrain-dino-volcano', pipeArt: 'pipe-01' },
+        cave: { scene: 'dino-cave', terrainArt: 'terrain-cave-top', pipeArt: 'pipe-01' },
+        swamp: { scene: 'dino-swamp', terrainArt: 'terrain-dino-swamp', pipeArt: 'pipe-02' },
+        ice: { scene: 'dino-ice', terrainArt: 'terrain-northpole-top', pipeArt: 'pipe-06' },
+        desert: { scene: 'dino-desert', terrainArt: 'terrain-egypt-top', pipeArt: 'pipe-05' },
+        night: { scene: 'dino-night', terrainArt: 'terrain-underground-top', pipeArt: 'pipe-08' },
+        island: { scene: 'dino-island', terrainArt: 'terrain-dino-island', pipeArt: 'pipe-05' }
+    };
+    LEVELS.forEach(l => {
+        const art = DINO_ART[l.music];
+        if (art) Object.assign(l, art);
+        l.enemyArt = 'enemy-raptor';
+        l.gateArt = 'goal-temple';
+    });
+
     // --- Prehistoric scenery (drawn on top, semi-transparent, screen space) ---
     function bxs(cameraX, spacing, factor, w) {
         const arr = [];

@@ -22,7 +22,12 @@
        fits, and because the auto margins are on the MAIN axis they resolve to
        zero when the card overflows (unlike row/cross-axis centring, which clips
        the top and leaves it unreachable even in a scroll container). */
-    #app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4vmin;}
+    #app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4vmin;
+      background:
+        radial-gradient(ellipse at 8% 12%,rgba(255,211,94,.16),transparent 32%),
+        radial-gradient(ellipse at 92% 14%,rgba(116,198,232,.15),transparent 34%),
+        radial-gradient(ellipse at 80% 94%,rgba(255,143,169,.12),transparent 30%),
+        linear-gradient(160deg,#fffaf1,#f8fbf3 55%,#f3f9ff);}
     .parent-card{margin:auto;}
     /* V19 (spec §37/§43): the parent surface is calm and grouped, never a
        developer dashboard. One soft-shadow card (no toy offset shadow) holds
@@ -32,6 +37,7 @@
        from the shared tokens (plum / cream / green / red) — nothing invented. */
     .parent-card{background:#fff;border-radius:var(--radius-lg);padding:5vmin;max-width:640px;width:100%;box-shadow:var(--shadow-card);}
     .parent-card h1{color:var(--plum);font-size:clamp(20px,4vmin,34px);margin:0 0 4vmin;text-align:center;}
+    .parent-card h1::after{content:"";display:block;width:74px;height:5px;border-radius:8px;margin:12px auto 0;background:linear-gradient(90deg,#ffb65d 0 25%,#7ecb91 25% 50%,#79c9ed 50% 75%,#ef91ad 75%);}
     .parent-section{background:var(--cream);border:1px solid rgba(74,63,107,.10);border-radius:var(--radius-md);padding:3.4vmin 4vmin;margin:0 0 3vmin;}
     .section-title{color:var(--plum);font-weight:700;font-size:clamp(14px,2.4vmin,18px);letter-spacing:.01em;margin:0 0 2.2vmin;}
     /* R12: the parent surface is where every technical fact lives — connection,
@@ -96,6 +102,7 @@
        without the parent having to scroll for the common case. */
     @media (max-height:420px){
       .parent-card h1{margin-bottom:2vmin;}
+      .parent-card h1::after{display:none;}
       .gate{padding:2vmin 3vmin;margin-bottom:1.6vmin;}
       .gate-q{font-size:clamp(20px,4.2vmin,32px);margin:0 0 1.4vmin;}
       .gate-choices{gap:1.4vmin;}

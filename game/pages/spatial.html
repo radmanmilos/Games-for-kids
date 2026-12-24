@@ -23,7 +23,7 @@
        thing in every viewport - the layout cannot reflow between phone and desktop. */
     #spatial-scene{
       position:relative;
-      width:min(86vmin,440px);
+      width:min(86vmin,540px);
       aspect-ratio:4/3;
       border-radius:4vmin;
       background:linear-gradient(#eaf6ff,#dff3e4);
@@ -70,7 +70,7 @@
     @keyframes spatial-shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.4vmin)}75%{transform:translateX(1.4vmin)}}
 
     #spatial-feedback{min-height:6vmin;font-size:4.4vmin;font-weight:700;color:var(--green);text-align:center}
-    @media (min-width:800px){#spatial-prompt{font-size:40px}.spatial-choice{font-size:34px;min-width:230px;min-height:104px}#spatial-feedback{font-size:28px}}
+    @media (min-width:800px){#spatial-prompt{font-size:46px}.spatial-choice{font-size:38px;min-width:270px;min-height:112px}#spatial-feedback{font-size:30px}}
     /* Task 390: on short landscapes the success/try-again feedback ran into the
        answer buttons. Shrink the fixed-ratio stage a little so the whole stage
        (prompt, scene, choices, feedback) fits the viewport and the feedback
@@ -82,7 +82,7 @@
     @media (prefers-reduced-motion: reduce){.spatial-choice{transition:none}.spatial-choice:active{transform:none}.spatial-choice.spatial-wrong{animation:none}}
   </style>
 </head>
-<body>
+<body class="playroom">
   <div id="app">
     <button class="back-btn ps-back" id="spatial-back" aria-label="Назад"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
     <div id="spatial-prompt" class="learn-instruction">Где је лопта?</div>

@@ -405,6 +405,22 @@
 .ps-btn--paper.ps-btn--secondary:active { box-shadow: 0 2px 0 #3E6E80, inset 0 3px 5px rgba(255, 255, 255, .45), inset 0 -4px 0 rgba(0, 0, 0, .08); }
 .ps-btn--paper[hidden] { display: none; }
 
+/* ------------------------------------------------- shared playroom backdrop */
+/* Opt-in cozy garden wash for the plain learning pages: the hub's soft warm
+   gradients plus one local illustrated horizon (assets/ui/learning-garden.svg).
+   Only the page behind the content changes; surfaces, cards and text keep
+   their own contrast. Pages with their own full scene simply omit the class. */
+body.playroom {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at 10% 12%, rgba(255, 211, 94, .16), transparent 32%),
+    radial-gradient(ellipse at 92% 16%, rgba(116, 198, 232, .14), transparent 34%),
+    url('../assets/ui/learning-garden.svg');
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: auto, auto, cover;
+  background-position: center, center, center bottom;
+}
+
 /* Art helper */
 .art { width:1em; height:1em; display:inline-block; vertical-align:-0.12em; object-fit:contain; pointer-events:none; }
 

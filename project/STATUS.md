@@ -3,37 +3,26 @@
 Updated: 2026-12-24
 Repository: radmanmilos/Games-for-kids
 
-## Little Explorer WebP scenes, DPR canvas, art and docs — release 4.0.18
+## Current work — all-games production polish (task 496, DONE, release 4.0.19)
 
-- Branch `feature/explorer-webp-dpr-art-docs` (task 495). App version bumped 4.0.17 → 4.0.18 in `game/manifest.json`, `docs/manifest.json` and the README badge.
-- WebP scenes: 11 Explorer scene PNGs replaced with WebP q85 (12,836,329 B → 410,902 B). `loadWorld()` and `animal_puzzle.js` load `.webp`.
-- HiDPI canvas: backing store = CSS size × `devicePixelRatio` (max 2), logical `viewW`/`viewH` globals, pre-scaled 2D context. Sprites are no longer upscaled on 2× tablets.
-- Art verification (tasks 435, 444–452 closed): full `ART_REGISTRY` rollout confirmed; rejected `pipe-04` deleted, autumn uses `pipe-02`; 5 enemy sprites over 60 KB re-encoded (all <60 KB).
-- Short-landscape audit at 844×390: fixed header budget on hub, animal_counting, compare, sorting and maze; 10 stage-led wordless screens accepted by design. Result: 0 FAIL, 0 WARN across 30 surfaces.
-- Extended CI matrix now runs on same-repository pull requests, selects changed pages from the diff and covers the full inventory for shared/game changes or manual/weekly runs.
-- Added the 11 missing game guides and refreshed GAME_MATRIX.md, ASSET_BUDGET.md and little-explorer.md.
-- Offline manifests regenerated (590 cache entries / 589 hashed entries); docs mirror synced (591 files) and byte-identical.
+- Branch `feature/all-games-polish` holds the complete polish pass, merged to `main` as one PR after green CI.
+- **Dino pilot:** 10 generated WebP scenes (`scene-dino-*.webp`, 2048×592), 4 painted terrain caps, pipes, `enemy-raptor`, `goal-temple`, HiDPI canvas scaling in `adventure.js` (shared by Ocean, Space, Driving).
+- **Shared learning backdrop:** opt-in `body.playroom` in `components.css` + local `game/assets/ui/learning-garden.svg`, applied to animals, animal_counting, animal_memory, animal_puzzle, classroom, compare, sorting, phonics, sequencing, rhythm, spatial, maze, tracing, piano, coloring, matching_game, shapes.
+- **Layout polish:** Animal Counting compact card with bigger tiles; Compare, Spatial and Maze larger tablet/desktop stages (short-landscape caps kept); Parent page hub-matched soft gradient + title divider.
+- **Painted scenes:** Space gained 10 generated `scene-space-*.webp` scenes (2048×592 WebP q85); Fastcat reuses the approved `scene-dino-*.webp` panoramas for its nine non-ceiling levels.
+- **Gates passed locally:** `check_fast` 10/10; `check_release` green (all 44 smokes, ~2065 checks); `short_landscape_audit` 0 FAIL / 0 WARN; review screenshots refreshed for every changed page (task 496); offline manifests rebuilt and `docs/` synced; version 4.0.19.
+- **Not rebuilt (already good or owner-accepted):** Water Sort, Cat Forest, Little Adventure, Racing 3D, Explorer, Driving, Ocean, Dino gameplay, Candy/Matching, Shapes.
 
-### Checks run
+## Last shipped release — 4.0.18 (task 495, PR #41)
 
-- `node tools/kitty_smoke.js`: 57 pass, 0 fail (includes DPR=2 test and art mapping test).
-- `node tools/run_all.js puzzle_smoke.js --concurrency 1`: 25 pass, 0 fail.
-- `node tools/play_matrix.mjs --page /pages/explorer.html`: 10 pass, 0 fail, 0 skipped (Chromium + WebKit, 5 viewports).
-- `node tools/short_landscape_audit.js`: 0 FAIL, 0 WARN.
-- `node tools/validate_workflow.js`: 37/37.
-- `node tools/check_fast.js`: see PR CI (`fast` job); PR CI must be green before merge.
+- Merged as `14beae4b`. Explorer scenes are WebP, canvas scales by dpr, `pipe-04` removed, 5 enemies re-encoded, short-landscape audit 0 FAIL / 0 WARN, extended Chromium/WebKit matrix runs on PRs, 11 game guides added.
+- Main CI passed: https://github.com/radmanmilos/Games-for-kids/actions/runs/51561829922
 
-### Remaining owner checks
+## Remaining owner checks
 
-- Physical Android-tablet measurement and touch testing for Explorer and other games (task 398, 473).
-- Human visual review of screenshots; Explorer goal/enemy states and contact sheets remain open in task 437.
+- Physical Android-tablet measurement and touch testing (task 398, 473).
+- Human visual review of screenshots; Explorer goal/enemy states and contact sheets (task 437).
 - Real-child playtesting (tasks 392, 396, 467).
-
-## Other verified project state
-
-- Cat Forest quality rebuild (task 494) is on main as release 4.0.17 (`a6fba538`, refreshed review battery `9ab6522b`); owner device/child acceptance remains open.
-- Task 490 (Башта боја): merged in PR #38 as app version 4.0.13.
-- Task 488 (Башта боја expansion): merged in PR #36 as release 4.0.11.
-- Little Adventure owner acceptance was confirmed on 2026-12-22; tasks 453 and 478–483 are closed.
+- Cat Forest quality rebuild (task 494) is on main as 4.0.17; owner device/child acceptance remains open.
 
 See `project/tasks/ACTIVE.md`.

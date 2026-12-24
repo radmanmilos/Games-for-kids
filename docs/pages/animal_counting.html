@@ -20,7 +20,7 @@ body{font-family:Fredoka, sans-serif;background:var(--cream);margin:0;height:100
 .candy-score{position:absolute;top:2vmin;right:4vmin;z-index:30;background:var(--plum);color:#fff;font-size:4vmin;font-weight:700;padding:1.2vmin 3.4vmin;border-radius:999px;box-shadow:0 1vmin 0 rgba(0,0,0,.2)}
 </style>
 </head>
-<body>
+<body class="playroom">
 <div id="app"></div>
 <script src="../data/serbian.js"></script>
   <script src="../data/art-registry.js"></script>
@@ -44,16 +44,17 @@ body{font-family:Fredoka, sans-serif;background:var(--cream);margin:0;height:100
   .count-title{margin:0;font-size:clamp(20px,5.6vmin,32px)}
   .count-info{color:var(--plum-soft);font-weight:600;font-size:clamp(14px,3.6vmin,20px)}
   /* the counting stage: full width, tiles wrap inside it, roomy and centered */
-  .count-scene{box-sizing:border-box;width:100%;min-height:clamp(110px,26vmin,220px);
+  .count-scene{box-sizing:border-box;width:min(100%,34rem);min-height:clamp(120px,22vmin,190px);
     display:flex;flex-wrap:wrap;align-content:center;justify-content:center;
-    gap:clamp(6px,1.6vmin,12px);padding:clamp(8px,2vmin,16px);border-radius:16px;
-    background:#FFF9F0;box-shadow:0 2vmin 4vmin rgba(0,0,0,.08)}
+    gap:clamp(8px,1.8vmin,14px);padding:clamp(10px,2.4vmin,20px);border-radius:22px;
+    background:#FFFDF8;border:3px solid rgba(74,63,107,.10);
+    box-shadow:0 1.6vmin 0 rgba(74,63,107,.08), 0 2.4vmin 4vmin rgba(74,63,107,.10)}
   /* animal tile visuals follow matching_game color patterns — larger so even a
      small count commands the stage; never shrinks below a comfortable size */
   .count-scene .count-tile{display:flex;align-items:center;justify-content:center;
-    width:clamp(60px,16vmin,104px);height:clamp(60px,16vmin,104px);border-radius:12px;
-    background:linear-gradient(#fff,#fff);box-shadow:0 1.2vmin 0 rgba(0,0,0,.06);
-    font-size:clamp(30px,9vmin,64px);cursor:pointer;transition:transform .15s ease}
+    width:clamp(76px,19vmin,128px);height:clamp(76px,19vmin,128px);border-radius:18px;
+    background:linear-gradient(#fff,#fff);box-shadow:0 1.2vmin 0 rgba(0,0,0,.08);
+    font-size:clamp(38px,10.5vmin,78px);cursor:pointer;transition:transform .15s ease}
   .count-scene .count-tile.counted{transform:scale(0.85);opacity:0.6;box-shadow:0 0 0 3px var(--green)}
   .count-scene .count-tile[data-animal="Dog"]{background:radial-gradient(circle at 35% 30%, #FFF3B0, #FFD23F 55%, #FFB800);}
   .count-scene .count-tile[data-animal="Cat"]{background:radial-gradient(circle at 35% 30%, #FFB6D0,#FF7FA8);}
@@ -87,8 +88,8 @@ body{font-family:Fredoka, sans-serif;background:var(--cream);margin:0;height:100
     .count-stage-wrap{padding:clamp(2.4rem,10vmin,3rem) 3vmin 1.4vmin;gap:clamp(3px,0.9vmin,8px)}
     .count-title{font-size:clamp(16px,4.4vmin,22px)}
     .count-info{font-size:clamp(12px,3vmin,16px)}
-    .count-scene{min-height:0;padding:clamp(6px,1.4vmin,10px)}
-    .count-scene .count-tile{width:clamp(52px,13vmin,72px);height:clamp(52px,13vmin,72px);font-size:clamp(26px,7vmin,40px)}
+    .count-scene{min-height:0;padding:clamp(6px,1.4vmin,10px);border-radius:16px}
+    .count-scene .count-tile{width:clamp(52px,13vmin,72px);height:clamp(52px,13vmin,72px);border-radius:12px;font-size:clamp(26px,7vmin,40px)}
     .count-choice{min-width:64px;min-height:64px;font-size:clamp(20px,4.6vmin,26px)}
     .count-result{font-size:clamp(14px,3.6vmin,20px)}
   }

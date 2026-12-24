@@ -31,3 +31,7 @@
 - `node tools/run_all.js compare_smoke.js`
 - `node tools/check_fast.js`
 - Deterministic review states: `INIT`, `PLAY` in `tools/visual-states.json`.
+
+## All-games polish (task 496, 2026-12-24)
+- Tablet/desktop composition enlarged (300px group cards, 72px items, 240×96 answers) so the two groups fill the stage instead of floating small in the centre; phone layout and the 2-miss hint flow are unchanged.
+- Page uses the shared cozy garden backdrop (`body.playroom`).

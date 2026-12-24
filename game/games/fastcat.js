@@ -123,13 +123,13 @@
   // music loop (see MUSIC below), and a distinct seed (254 + 101*i) so every
   // course is its own deterministic layout of the same 7-type deck.
   const LEVELS = [
-    { name: 'Прашума', emoji: '🌺', music: 'fcJungle',
+    { name: 'Прашума', emoji: '🌺', music: 'fcJungle', scene: 'dino-jungle',
       sky: ['#3E9B6B', '#C8F0C0'], hill: '#2E8B57', ground: '#6B4A2B', grass: '#2F9E44' },
-    { name: 'Тропска долина', emoji: '🦜', music: 'fcValley',
+    { name: 'Тропска долина', emoji: '🦜', music: 'fcValley', scene: 'dino-valley',
       sky: ['#59B7F4', '#D6F3FF'], hill: '#7BC86C', ground: '#C98B5E', grass: '#5FBF57' },
-    { name: 'Језеро', emoji: '💧', music: 'fcLake',
+    { name: 'Језеро', emoji: '💧', music: 'fcLake', scene: 'dino-lake',
       sky: ['#5CAFE8', '#D9F1FF'], hill: '#58A8D8', ground: '#8A7550', grass: '#4FA8C8' },
-    { name: 'Вулкан', emoji: '🌋', music: 'fcVolcano',
+    { name: 'Вулкан', emoji: '🌋', music: 'fcVolcano', scene: 'dino-volcano',
       sky: ['#5A3A55', '#E8926A'], hill: '#6E4550', ground: '#4E3A3A', grass: '#B0563A' },
     { name: 'Пећина', emoji: '💎', music: 'fcCave',
       // play-test 8: warm torch-lit rock — it used to be navy like Ноћни свет
@@ -137,15 +137,15 @@
       // CEILING: draw() paints lv.ceil as a jagged band instead of sky+clouds.
       sky: ['#4A3428', '#93643C'], hill: '#5A4332', ground: '#463A31', grass: '#C8A45E',
       ceiling: true, ceil: '#241A16' },
-    { name: 'Мочвара', emoji: '🐸', music: 'fcSwamp',
+    { name: 'Мочвара', emoji: '🐸', music: 'fcSwamp', scene: 'dino-swamp',
       sky: ['#7BA05B', '#D5E8B8'], hill: '#5C7A4A', ground: '#5A4A38', grass: '#6E8F3E' },
-    { name: 'Ледено доба', emoji: '❄️', music: 'fcIce',
+    { name: 'Ледено доба', emoji: '❄️', music: 'fcIce', scene: 'dino-ice',
       sky: ['#9CC8F0', '#EAF6FF'], hill: '#B8D8F0', ground: '#C8D8E8', grass: '#E8F4FC' },
-    { name: 'Пустиња', emoji: '🌵', music: 'fcDesert',
+    { name: 'Пустиња', emoji: '🌵', music: 'fcDesert', scene: 'dino-desert',
       sky: ['#F4C77A', '#FCE8C0'], hill: '#E0A860', ground: '#D8A868', grass: '#C89050' },
-    { name: 'Ноћни свет', emoji: '🌙', music: 'fcNight',
+    { name: 'Ноћни свет', emoji: '🌙', music: 'fcNight', scene: 'dino-night',
       sky: ['#1E2445', '#3E4878'], hill: '#2A3260', ground: '#33305A', grass: '#4A5290' },
-    { name: 'Острво', emoji: '🏝️', music: 'fcIsland',
+    { name: 'Острво', emoji: '🏝️', music: 'fcIsland', scene: 'dino-island',
       sky: ['#4FB8E8', '#CFF2EE'], hill: '#58C8A8', ground: '#E8D0A0', grass: '#48B890' }
   ];
   let levelIdx = 0;
@@ -655,6 +655,25 @@
     return list.length ? list[Math.floor(player.animTime / 22) % list.length] : undefined;
   }
 
+  // Painted scene backgrounds: each non-ceiling level reuses the approved
+  // painted world panorama from the shared scenes folder (the same ten worlds
+  // as the Dino adventure), tiled at true aspect and mirrored every second
+  // tile for a seamless side-scroll. Falls back to the themed sky + hills
+  // while the image loads or if it cannot load.
+  const sceneCache = {};
+  function sceneImage(stem) {
+    if (!stem) return null;
+    let img = sceneCache[stem];
+    if (!img) {
+      img = new Image();
+      img.src = '../assets/scenes/scene-' + stem + '.webp';
+      img.style.display = 'none'; img.style.width = '1px'; img.style.height = '1px';
+      document.body.appendChild(img);
+      sceneCache[stem] = img;
+    }
+    return (img.complete && img.naturalWidth > 0) ? img : null;
+  }
+
   function draw() {
     const w = canvas.width, h = canvas.height;
     const lv = LEVELS[levelIdx];
@@ -663,6 +682,21 @@
     sky.addColorStop(0, lv.sky[0]);
     sky.addColorStop(1, lv.sky[1]);
     ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
+
+    const scene = lv.ceiling ? null : sceneImage(lv.scene);
+    if (scene) {
+      const tileW = Math.ceil(scene.naturalWidth * (h / scene.naturalHeight));
+      const scroll = camX * 0.25;
+      const first = Math.floor(scroll / tileW);
+      for (let i = first; i * tileW < scroll + w; i++) {
+        const sx = i * tileW - scroll;
+        ctx.save();
+        if (i % 2 !== 0) { ctx.translate(sx + tileW, 0); ctx.scale(-1, 1); }
+        else { ctx.translate(sx, 0); }
+        ctx.drawImage(scene, 0, 0, tileW, h);
+        ctx.restore();
+      }
+    }
 
     if (lv.ceiling) {
       // play-test 8: caves hang a ROCK CEILING — a jagged stalactite band on
@@ -679,7 +713,7 @@
       ctx.lineTo(-8, -8);
       ctx.closePath();
       ctx.fill();
-    } else {
+    } else if (!scene) {
       // clouds (slow parallax)
       ctx.fillStyle = 'rgba(255,255,255,.85)';
       for (let i = 0; i < 6; i++) {
@@ -693,13 +727,15 @@
       }
     }
 
-    // far hills (parallax, themed)
-    ctx.fillStyle = lv.hill;
-    for (let i = 0; i < 8; i++) {
-      const hx = ((i * 613 - camX * 0.35) % (w + 500) + w + 500) % (w + 500) - 250;
-      ctx.beginPath();
-      ctx.ellipse(hx, baseY + 10, 190, 95, 0, Math.PI, 0);
-      ctx.fill();
+    // far hills (parallax, themed) — skipped when a painted scene fills the sky
+    if (!scene) {
+      ctx.fillStyle = lv.hill;
+      for (let i = 0; i < 8; i++) {
+        const hx = ((i * 613 - camX * 0.35) % (w + 500) + w + 500) % (w + 500) - 250;
+        ctx.beginPath();
+        ctx.ellipse(hx, baseY + 10, 190, 95, 0, Math.PI, 0);
+        ctx.fill();
+      }
     }
 
     // terrain (heightmap)

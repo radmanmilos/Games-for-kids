@@ -22,3 +22,6 @@ Educational goals:
 
 ## 2026-11-04 (OpenCode/Big Pickle)
 - Painted art wiring + baseline smoke greening (tasks 341-352). See commit dfe4155.
+
+## All-games polish (task 496, 2026-12-24)
+- Page uses the shared cozy garden backdrop (`body.playroom`). No gameplay change.

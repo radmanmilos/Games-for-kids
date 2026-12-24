@@ -24,3 +24,6 @@ Educational goals:
 ---
 
 Refactoring note (task 250, 2026-10-16): an interrupted tile drag cancels the preview, clears transient drag classes/transforms on both tiles, and releases pointer ownership without committing a swap. The Candy smoke includes a pointer-cancellation regression check.
+
+## All-games polish (task 496, 2026-12-24)
+- Page uses the shared cozy garden backdrop (`body.playroom`). No gameplay change.
