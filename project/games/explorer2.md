@@ -23,15 +23,15 @@ Story-driven 2.5D canvas platformer for young children. Offline, Serbian Cyrilli
 ## Feel numbers (`game/games/explorer2-config.js`)
 
 - Jump 944 start speed, rise gravity 2623, fall 4721 (1.8x), apex hover, jump cut, 0.1 s coyote time, 0.12 s jump buffer.
-- Gaps in the levels stay under 160 world units and steps under 60, so one jump always clears them.
+- Gaps in the levels stay under 170 world units and steps under 150 (one jump is about 170 high), so one jump clears them. Floating slabs use the same budget.
 
 ## Files
 
 - `explorer2-config.js` — data only: physics, camera, 14 levels, story cards, mini-game variants.
 - `explorer2-core.js` — fixed-tick loop, physics, lights, enemies, guardians, checkpoints, level flow, save.
-- `explorer2-render.js` — parallax from one painted scene, terrain, lights, enemies, guardian, paper hero, lantern veil for dark scenes.
+- `explorer2-render.js` — parallax from one painted scene anchored on the ground line, per-world ground art, slabs and moving platforms, lights, hearts, enemies, guardian, explorer hero, lantern veil for dark scenes.
 - `explorer2-ui.js` — HUD, story and level cards, mini-game, speech, input.
-- `tools/explorer2_smoke.js` — 48 headless checks (`node tools/explorer2_smoke.js`).
+- `tools/explorer2_smoke.js` — 54 headless checks (`node tools/explorer2_smoke.js`).
 
 ## Save
 
@@ -39,4 +39,12 @@ Story-driven 2.5D canvas platformer for young children. Offline, Serbian Cyrilli
 
 ## Art
 
-All scenery reuses the approved painted Dino panoramas (`game/assets/scenes/scene-dino-*.webp`). The hub tile uses the approved `star` cut-out. No new image assets.
+All scenery reuses the approved painted Dino panoramas (`game/assets/scenes/scene-dino-*.webp`). The hub tile uses the approved `star` cut-out. No new image assets; the hero, enemies and guardian are drawn on the canvas.
+
+Polish round (task 499, 2026-12-25):
+
+- **Scenery alignment:** every parallax layer is anchored so the painting's own floor sits on the level's ground line (`groundTop`). Holes show a dark earth gradient (`drawPitDepth`), not the page colour.
+- **Ground per world:** `E.GROUND[world]` gives each scene its own body colours, lip, accent and cap shape (`grass`, `rock`, `snow`, `sand`, `mud`, `ash`) plus a pattern (tuft, pebble, crack, sparkle, dune, ember, shell, puddle).
+- **Verticality:** levels climb through tiers at y 760, 620 and 600/610 with floating slabs (`led`) and up to two moving platforms (`mv`: 'x' patrol or 'y' lift) per level. The hero is carried by a moving platform she stands on.
+- **Heart pickups:** one per level, on a high slab; touching it restores one heart up to the maximum and is counted in `heartsTaken`.
+- **New art:** the explorer has boots, a belted coat, a trailing scarf, a satchel, a face with eyes, blush and a smile, and a lantern with a halo (drawn 1.32x the hitbox). Walkers are beetles with six legs and antennae, hoppers are spotted frogs with blinking eyes, flyers are moths with four wings and dust spots, and the guardian is a floating cloaked spirit with a wavy hem, a glowing crystal crown and heart pips.

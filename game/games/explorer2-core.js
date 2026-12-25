@@ -12,9 +12,9 @@
   var S = null;
 
   var SIZE = {
-    walker: { w: 44, h: 40 },
-    hopper: { w: 42, h: 38 },
-    flyer: { w: 46, h: 34 }
+    walker: { w: 50, h: 46 },
+    hopper: { w: 48, h: 44 },
+    flyer: { w: 54, h: 40 }
   };
 
   function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
@@ -73,7 +73,7 @@
       vx: 0, vy: 0, grounded: false, face: 1, lane: 0,
       groundTick: NEVER, pressTick: NEVER, jumpTick: NEVER,
       airJumps: 0, invuln: 0,
-      distance: 0, squash: 1, landing: 0, prevBottom: E.WORLD.groundTop
+      distance: 0, squash: 1, landing: 0, prevBottom: E.WORLD.groundTop, platform: null
     };
   }
 
@@ -92,6 +92,14 @@
           dir: i % 2 ? -1 : 1,
           alive: true, phase: i * 21, vx: e.kind === 'walker' ? 62 : 0, vy: 0
         };
+      }),
+      platforms: level.platforms.map(function (r) {
+        var o = { x: r.x, y: r.y, w: r.w, h: r.h, bx: r.x, by: r.y, dx: 0, dy: 0 };
+        if (r.mv) o.mv = { axis: r.mv.axis, dist: r.mv.dist, speed: r.mv.speed, phase: r.mv.phase || 0 };
+        return o;
+      }),
+      pickups: (level.hearts || []).map(function (h) {
+        return { x: h.x, y: h.y, taken: false, bob: h.x * 0.01 };
       }),
       hazards: (level.hazards || []).map(function (h) { return { x: h.x, y: h.y, w: h.w, h: h.h }; }),
       bosses: (level.bosses || []).map(function (b) {
@@ -112,12 +120,15 @@
       skills: prog.skills,
       maxHearts: E.maxHearts(prog.skills),
       hearts: E.maxHearts(prog.skills),
+      platforms: ents.platforms,
+      pickups: ents.pickups,
       lights: ents.lights,
       enemies: ents.enemies,
       hazards: ents.hazards,
       bosses: ents.bosses,
       lightsTaken: 0,
       lightsTotal: ents.lights.length,
+      heartsTaken: 0,
       deaths: 0,
       finished: false,
       booted: false,
@@ -192,6 +203,7 @@
     p.invuln = E.PHYS.invulnTicks;
     p.groundTick = NEVER;
     p.pressTick = NEVER;
+    p.platform = null;
     recentreCamera();
   }
 
@@ -216,8 +228,23 @@
 
   /* ---- Physics ---------------------------------------------------------- */
 
+  /* Moving platforms: patrol or lift, then carry whoever stands on them. */
+  function updateMovers() {
+    var p = S.player, i, r, off;
+    for (i = 0; i < S.platforms.length; i++) {
+      r = S.platforms[i];
+      if (!r.mv) continue;
+      off = Math.sin(S.tick * 0.016 * r.mv.speed + r.mv.phase) * r.mv.dist;
+      r.dx = (r.mv.axis === 'y' ? r.bx : r.bx + off) - r.x;
+      r.dy = (r.mv.axis === 'y' ? r.by + off : r.by) - r.y;
+      r.x += r.dx;
+      r.y += r.dy;
+      if (p.platform === r) { p.x += r.dx; p.y += r.dy; }
+    }
+  }
+
   function moveAndCollide(p) {
-    var plats = S.level.platforms;
+    var plats = S.platforms;
     var i, r;
 
     p.x += p.vx * TICK;
@@ -233,6 +260,7 @@
     p.prevBottom = prevBottom;
     p.y += p.vy * TICK;
     p.grounded = false;
+    p.platform = null;
     for (i = 0; i < plats.length; i++) {
       r = plats[i];
       if (!overlap(p, r)) continue;
@@ -240,6 +268,7 @@
         p.y = r.y - p.h;
         p.vy = 0;
         p.grounded = true;
+        p.platform = r;
       } else if (p.vy < 0) {
         p.y = r.y + r.h;
         p.vy = 0;
@@ -330,11 +359,29 @@
         l.x += dx * 0.14;
         l.y += dy * 0.14;
       }
-      if (dist < 46) {
+      if (dist < 52) {
         l.taken = true;
         S.lightsTaken++;
         if (window.popSound) window.popSound();
         sfx(1046, 0.1, 'sine', 0.14);
+      }
+    }
+  }
+
+  /* Heart pickups: one hidden high up per level, restores one heart. */
+  function updatePickups() {
+    var p = S.player, i, o, cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+    for (i = 0; i < S.pickups.length; i++) {
+      o = S.pickups[i];
+      if (o.taken) continue;
+      var dx = cx - o.x, dy = cy - o.y;
+      if (dx * dx + dy * dy > 60 * 60) continue;
+      o.taken = true;
+      S.heartsTaken++;
+      if (S.hearts < S.maxHearts) {
+        S.hearts++;
+        sfx(784, 0.12, 'sine', 0.16);
+        sfx(1046, 0.1, 'sine', 0.12);
       }
     }
   }
@@ -452,6 +499,7 @@
     p.vy = Math.min(p.vy + g * TICK, ph.maxFall);
 
     p.distance += Math.abs(p.vx) * TICK;
+    updateMovers();
     moveAndCollide(p);
 
     if (p.grounded) {
@@ -466,6 +514,7 @@
     updateEnemies();
     updateBosses();
     updateLights();
+    updatePickups();
     updateHazards();
     updateProgress();
     updateCamera();
@@ -562,6 +611,10 @@
         airJumps: p.airJumps,
         hearts: S.hearts,
         maxHearts: S.maxHearts,
+        heartsTaken: S.heartsTaken,
+        heartsTotal: S.pickups.length,
+        onMover: !!p.platform && !!p.platform.mv,
+        movers: S.platforms.filter(function (r) { return !!r.mv; }).map(function (r) { return { x: r.x, y: r.y, axis: r.mv.axis }; }),
         lightsTaken: S.lightsTaken,
         lightsTotal: S.lightsTotal,
         stars: S.progress.stars,

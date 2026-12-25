@@ -63,13 +63,30 @@ window.EXPLORER2 = window.EXPLORER2 || {};
   E.DARK_SCENES = { cave: 0.42, night: 0.34, volcano: 0.20 };
 
   /* Three depth layers from one painting (scale + blur + haze) plus a dark
-     foreground silhouette that moves faster than the world. */
+     foreground silhouette that moves faster than the world. Every layer is
+     anchored so its painted floor sits ON the play ground line: the picture is
+     never hidden behind the ground band, and the horizon lines up per level. */
   E.PARALLAX = [
-    { id: 'far', factor: 0.18, scale: 1.45, alpha: 0.45, blur: 5, dy: -80, tint: 'rgba(255,246,222,0.30)' },
-    { id: 'mid', factor: 0.45, scale: 1.28, alpha: 0.72, blur: 2, dy: -40, tint: 'rgba(255,246,222,0.12)' },
-    { id: 'near', factor: 0.75, scale: 1.12, alpha: 1, blur: 0, dy: 0, tint: null },
-    { id: 'front', factor: 1.25, scale: 1, alpha: 1, blur: 0, dy: 0, tint: null, foreground: true }
+    { id: 'far', factor: 0.18, scale: 1.34, alpha: 0.5, blur: 5, lift: 0.03, tint: 'rgba(255,246,222,0.32)' },
+    { id: 'mid', factor: 0.45, scale: 1.18, alpha: 0.8, blur: 2, lift: 0.015, tint: 'rgba(255,246,222,0.12)' },
+    { id: 'near', factor: 0.75, scale: 1, alpha: 1, blur: 0, lift: 0, tint: null },
+    { id: 'front', factor: 1.25, scale: 1, alpha: 1, blur: 0, lift: 0, tint: null, foreground: true }
   ];
+
+  /* Ground art per level, so the floor belongs to the painting above it.
+     edge picks the cap shape; the rest are colours of one shared routine. */
+  E.GROUND = {
+    jungle: { edge: 'grass', lip: '#6aa84f', lipTop: '#a8d97e', body: ['#7b5a3c', '#4b3626'], speck: 'rgba(0,0,0,0.12)', accent: '#8fd06a', pattern: 'tuft' },
+    valley: { edge: 'grass', lip: '#7cb45a', lipTop: '#b6e08a', body: ['#846448', '#523c2a'], speck: 'rgba(0,0,0,0.11)', accent: '#f0d27a', pattern: 'tuft' },
+    lake: { edge: 'rock', lip: '#8d9a86', lipTop: '#c3cfb8', body: ['#6c6f63', '#42463d'], speck: 'rgba(255,255,255,0.10)', accent: '#9fd8e8', pattern: 'pebble' },
+    swamp: { edge: 'mud', lip: '#5f7a48', lipTop: '#84a065', body: ['#5c4d33', '#382f22'], speck: 'rgba(150,200,120,0.14)', accent: '#7fb069', pattern: 'puddle' },
+    cave: { edge: 'rock', lip: '#77808f', lipTop: '#aeb8c6', body: ['#5a6272', '#343a48'], speck: 'rgba(190,220,255,0.12)', accent: '#9fe6d8', pattern: 'crack' },
+    night: { edge: 'grass', lip: '#3f6a52', lipTop: '#6d9c7c', body: ['#3f4a44', '#242c2a'], speck: 'rgba(255,240,170,0.10)', accent: '#ffe07a', pattern: 'tuft' },
+    ice: { edge: 'snow', lip: '#dff1fb', lipTop: '#ffffff', body: ['#a7c9dd', '#6d8fa8'], speck: 'rgba(255,255,255,0.35)', accent: '#bfe9ff', pattern: 'sparkle' },
+    desert: { edge: 'sand', lip: '#e8c887', lipTop: '#f7e0ad', body: ['#c79b5e', '#966b3c'], speck: 'rgba(120,80,40,0.14)', accent: '#f6d79a', pattern: 'dune' },
+    volcano: { edge: 'ash', lip: '#6b4a44', lipTop: '#9c6d5e', body: ['#4a3532', '#241a1a'], speck: 'rgba(255,150,80,0.20)', accent: '#ff8b52', pattern: 'ember' },
+    island: { edge: 'sand', lip: '#eccd8d', lipTop: '#fbe6b6', body: ['#cda768', '#9b7742'], speck: 'rgba(255,255,255,0.16)', accent: '#fff1c8', pattern: 'shell' }
+  };
 
   E.CHAPTERS = [
     { id: 1, name: 'Прашума' },
@@ -103,48 +120,59 @@ window.EXPLORER2 = window.EXPLORER2 || {};
     { id: 'chase', chapter: 4, title: 'Ватрена лампица', rule: 'Додирни велику лампицу више пута.', mode: 'chase', speed: 230, count: 1, goal: 8, size: 66 }
   ];
 
-  /* A platform always reaches the world floor, so the dirt band stays thin and
-     the painted scenery keeps most of the screen. */
+  /* A ground column always reaches the world floor, so the dirt band stays thin
+     and the painted scenery keeps most of the screen. */
   function pl(x, y, w) { return { x: x, y: y, w: w, h: E.WORLD.h - y }; }
+  /* A floating slab: you can walk under it and the sky stays open. */
+  function led(x, y, w) { return { x: x, y: y, w: w, h: 22 }; }
+  /* A slab that slides: axis 'x' patrols, axis 'y' is a lift. dist in px. */
+  function mv(x, y, w, axis, dist, speed, phase) {
+    return { x: x, y: y, w: w, h: 22, mv: { axis: axis || 'x', dist: dist || 110, speed: speed || 0.9, phase: phase || 0 } };
+  }
   function orbs(xs, y) { var out = [], i; for (i = 0; i < xs.length; i++) out.push({ x: xs[i], y: y }); return out; }
   function foe(kind, x, range, y) { return { kind: kind, x: x, x0: x, range: range, y: y }; }
   function thorn(x, w) { return { x: x, y: E.WORLD.groundTop - 26, w: w || 88, h: 26 }; }
+  function heart(x, y) { return { x: x, y: y }; }
 
-  /* 14 levels. Gaps stay under 160 px and steps under 60 px so every jump a
-     young child makes with one button lands. Boss levels close with an arena. */
+  /* 14 levels. Walk gaps stay under 170 px and steps under 150 px (one jump is
+     about 170 px high), so one button still lands every jump. Each level climbs:
+     ground at 760, low slabs at 640, mid at 540, high at 450. Moving platforms
+     bridge the wide gaps and lifts reach the high lights. Hearts sit up high. */
   E.LEVELS = [
     /* --- Chapter 1: Прашума ------------------------------------------------ */
     {
       id: 1, chapter: 1, world: 'jungle', name: 'Мали кораци', w: 3600,
       spawn: { x: 140 }, goalX: 3340, checkpointX: 1960,
-      platforms: [pl(0, 760, 900), pl(980, 760, 540), pl(1600, 720, 260, 340), pl(1960, 760, 1640)],
-      lights: orbs([420, 560, 1040, 1240, 1680], 700).concat(orbs([1720], 660)).concat(orbs([2100, 2300, 2500, 2700], 700)),
-      enemies: [], hazards: []
+      platforms: [pl(0, 760, 760), pl(920, 760, 640), led(1560, 620, 240), pl(1700, 760, 700), led(2140, 610, 220), pl(2400, 760, 1200)],
+      lights: orbs([380, 560, 980, 1160], 700).concat(orbs([1600, 1720], 560)).concat(orbs([1860, 2040], 700)).concat(orbs([2180], 550)).concat(orbs([2520, 2740], 700)),
+      enemies: [foe('walker', 2000, 120)], hazards: [],
+      hearts: [heart(1660, 550)]
     },
     {
       id: 2, chapter: 1, world: 'valley', name: 'Скок преко потока', w: 3900,
       spawn: { x: 140 }, goalX: 3660, checkpointX: 1920,
-      platforms: [pl(0, 760, 860), pl(930, 760, 610), pl(1610, 712, 240, 340), pl(1920, 760, 680), pl(2670, 760, 1230)],
-      lights: orbs([300, 520, 1000, 1200], 700).concat(orbs([1660], 650)).concat(orbs([2000, 2200, 2400], 700)).concat(orbs([2900, 3120, 3340], 700)),
+      platforms: [pl(0, 760, 860), pl(930, 760, 610), led(1180, 610, 210), mv(1580, 700, 130, 'x', 90, 0.8), pl(1920, 760, 680), led(2320, 600, 200), pl(2670, 760, 1230)],
+      lights: orbs([300, 520, 1000, 1220], 700).concat(orbs([1200, 1300], 540)).concat(orbs([1600, 1720], 640)).concat(orbs([2000, 2200], 700)).concat(orbs([2360], 540)).concat(orbs([2900, 3120, 3340], 700)),
       enemies: [foe('walker', 2080, 130), foe('hopper', 2820, 110)],
-      hazards: []
+      hazards: [],
+      hearts: [heart(2420, 530)]
     },
     {
       id: 3, chapter: 1, world: 'lake', name: 'Стазе крај језера', w: 4100,
       spawn: { x: 140 }, goalX: 3860, checkpointX: 2160,
-      platforms: [pl(0, 760, 700), pl(790, 760, 430), pl(1290, 700, 220, 340), pl(1560, 760, 520), pl(2150, 760, 700), pl(2920, 716, 220, 340), pl(3210, 760, 890)],
-      lights: orbs([230, 430, 850, 1050], 700).concat(orbs([1330], 640)).concat(orbs([1640, 1860], 700)).concat(orbs([2250, 2450], 700)).concat(orbs([2960], 656)).concat(orbs([3300, 3520], 700)),
-      enemies: [foe('walker', 1700, 120), foe('walker', 2350, 150), foe('flyer', 2600, 140, 600)],
+      platforms: [pl(0, 760, 700), pl(790, 760, 430), led(1290, 630, 220), pl(1560, 760, 520), mv(2150, 680, 130, 'y', 110, 0.7), pl(2360, 760, 490), led(2920, 600, 220), pl(3210, 760, 890)],
+      lights: orbs([230, 430, 850, 1050], 700).concat(orbs([1320, 1440], 560)).concat(orbs([1640, 1860], 700)).concat(orbs([2150], 590)).concat(orbs([2450, 2620], 700)).concat(orbs([2960], 540)).concat(orbs([3300, 3520], 700)),
+      enemies: [foe('walker', 1700, 120), foe('walker', 2600, 130), foe('flyer', 3050, 130, 520)],
       hazards: [thorn(3570, 90)],
-      hazardsSafe: true
+      hearts: [heart(3020, 520)]
     },
     {
       id: 4, chapter: 1, world: 'swamp', name: 'Чувар мочваре', w: 4000, boss: true,
       spawn: { x: 140 }, goalX: 3840, checkpointX: 1520,
-      platforms: [pl(0, 760, 700), pl(770, 760, 610), pl(1450, 760, 2550)],
-      lights: orbs([320, 520, 900, 1100], 700).concat(orbs([1700, 1900, 2100], 700)),
-      enemies: [foe('walker', 1760, 130)],
-      hazards: [],
+      platforms: [pl(0, 760, 700), pl(770, 760, 610), led(1200, 630, 240), pl(1450, 760, 2550)],
+      lights: orbs([320, 520, 900, 1100], 700).concat(orbs([1230, 1360], 560)).concat(orbs([1700, 1900, 2100], 700)),
+      enemies: [foe('walker', 1760, 130)], hazards: [],
+      hearts: [heart(1300, 560)],
       bosses: [{ x: 3100, y: 640, w: 120, h: 120, hp: 3, range: 380 }]
     },
 
@@ -152,34 +180,37 @@ window.EXPLORER2 = window.EXPLORER2 || {};
     {
       id: 5, chapter: 2, world: 'cave', name: 'Улаз у пећину', w: 3800,
       spawn: { x: 140 }, goalX: 3560, checkpointX: 1660,
-      platforms: [pl(0, 760, 760), pl(830, 760, 480), pl(1390, 716, 200, 340), pl(1660, 760, 560), pl(2290, 700, 200, 340), pl(2550, 760, 1250)],
-      lights: orbs([260, 460], 700).concat(orbs([900, 1100], 700)).concat(orbs([1440], 656)).concat(orbs([1740, 1940], 700)).concat(orbs([2340], 640)).concat(orbs([2700, 2920], 700)),
+      platforms: [pl(0, 760, 760), pl(830, 760, 480), led(1390, 620, 210), pl(1660, 760, 560), mv(2260, 620, 160, 'y', 70, 0.6), pl(2550, 760, 1250)],
+      lights: orbs([260, 460], 700).concat(orbs([900, 1100], 700)).concat(orbs([1420, 1540], 550)).concat(orbs([1740, 1940], 700)).concat(orbs([2320], 540)).concat(orbs([2700, 2920], 700)),
       enemies: [foe('hopper', 1760, 120), foe('walker', 2800, 160)],
-      hazards: [thorn(3150, 90)]
+      hazards: [thorn(3150, 90)],
+      hearts: [heart(2400, 530)]
     },
     {
       id: 6, chapter: 2, world: 'night', name: 'Светло у мраку', w: 4000,
       spawn: { x: 140 }, goalX: 3760, checkpointX: 2200,
-      platforms: [pl(0, 760, 700), pl(780, 760, 520), pl(1370, 704, 240, 340), pl(1690, 760, 640), pl(2400, 760, 460), pl(2930, 716, 220, 340), pl(3230, 760, 770)],
-      lights: orbs([240, 440], 700).concat(orbs([860, 1060], 700)).concat(orbs([1420], 644)).concat(orbs([1760, 1960, 2160], 700)).concat(orbs([2460, 2660], 700)).concat(orbs([2980], 656)).concat(orbs([3340, 3560], 700)),
-      enemies: [foe('flyer', 1900, 150, 590), foe('hopper', 2520, 100), foe('flyer', 3000, 120, 620)],
-      hazards: [thorn(3600, 90)]
+      platforms: [pl(0, 760, 700), pl(780, 760, 520), led(1370, 620, 240), pl(1690, 760, 640), mv(2400, 690, 130, 'x', 120, 0.75), pl(2600, 760, 260), led(2930, 590, 220), pl(3230, 760, 770)],
+      lights: orbs([240, 440], 700).concat(orbs([860, 1060], 700)).concat(orbs([1400, 1520], 550)).concat(orbs([1760, 1960, 2160], 700)).concat(orbs([2400], 610)).concat(orbs([2680], 700)).concat(orbs([2970], 530)).concat(orbs([3340, 3560], 700)),
+      enemies: [foe('flyer', 1900, 150, 560), foe('hopper', 2700, 100), foe('flyer', 3100, 120, 520)],
+      hazards: [thorn(3600, 90)],
+      hearts: [heart(3030, 520)]
     },
     {
       id: 7, chapter: 2, world: 'cave', name: 'Камене полце', w: 4200,
       spawn: { x: 140 }, goalX: 3960, checkpointX: 2060,
-      platforms: [pl(0, 760, 680), pl(770, 760, 380), pl(1210, 700, 200, 340), pl(1470, 760, 480), pl(2020, 760, 520), pl(2620, 704, 200, 340), pl(2890, 760, 560), pl(3520, 760, 680)],
-      lights: orbs([220, 420], 700).concat(orbs([820, 1000], 700)).concat(orbs([1260], 640)).concat(orbs([1540, 1740], 700)).concat(orbs([2100, 2300], 700)).concat(orbs([2670], 644)).concat(orbs([2960, 3160, 3360], 700)).concat(orbs([3600, 3800], 700)),
-      enemies: [foe('walker', 2120, 140), foe('hopper', 3000, 120), foe('flyer', 3300, 160, 600)],
-      hazards: [thorn(2500, 88)]
+      platforms: [pl(0, 760, 680), pl(770, 760, 380), led(1210, 620, 210), pl(1470, 760, 480), pl(2020, 760, 520), led(2620, 610, 210), mv(2900, 700, 130, 'y', 120, 0.65), pl(3080, 760, 400), pl(3520, 760, 680)],
+      lights: orbs([220, 420], 700).concat(orbs([820, 1000], 700)).concat(orbs([1250, 1370], 550)).concat(orbs([1540, 1740], 700)).concat(orbs([2100, 2300], 700)).concat(orbs([2660], 540)).concat(orbs([2900], 600)).concat(orbs([3140, 3320], 700)).concat(orbs([3600, 3800], 700)),
+      enemies: [foe('walker', 2120, 140), foe('hopper', 3200, 120), foe('flyer', 3400, 140, 530)],
+      hazards: [thorn(2500, 88)],
+      hearts: [heart(2700, 540)]
     },
     {
       id: 8, chapter: 2, world: 'cave', name: 'Чувар пећине', w: 4000, boss: true,
       spawn: { x: 140 }, goalX: 3860, checkpointX: 1480,
-      platforms: [pl(0, 760, 700), pl(770, 760, 640), pl(1430, 760, 2570)],
-      lights: orbs([300, 500, 900, 1100], 700).concat(orbs([1700, 1900], 700)),
-      enemies: [foe('hopper', 1720, 120)],
-      hazards: [],
+      platforms: [pl(0, 760, 700), pl(770, 760, 640), led(1150, 620, 220), pl(1430, 760, 2570)],
+      lights: orbs([300, 500, 900, 1100], 700).concat(orbs([1180, 1300], 550)).concat(orbs([1700, 1900], 700)),
+      enemies: [foe('hopper', 1720, 120)], hazards: [],
+      hearts: [heart(1260, 550)],
       bosses: [{ x: 3120, y: 630, w: 130, h: 130, hp: 3, range: 400 }]
     },
 
@@ -187,26 +218,28 @@ window.EXPLORER2 = window.EXPLORER2 || {};
     {
       id: 9, chapter: 3, world: 'ice', name: 'Први лед', w: 3900,
       spawn: { x: 140 }, goalX: 3660, checkpointX: 1840,
-      platforms: [pl(0, 760, 780), pl(870, 760, 460), pl(1400, 708, 220, 340), pl(1680, 760, 520), pl(2260, 760, 440), pl(2760, 716, 220, 340), pl(3050, 760, 850)],
-      lights: orbs([260, 480], 700).concat(orbs([930, 1130], 700)).concat(orbs([1450], 648)).concat(orbs([1750, 1950], 700)).concat(orbs([2320, 2520], 700)).concat(orbs([2810], 656)).concat(orbs([3150, 3350], 700)),
+      platforms: [pl(0, 760, 780), pl(870, 760, 460), led(1400, 620, 220), pl(1680, 760, 520), pl(2260, 760, 440), mv(2720, 620, 160, 'x', 80, 0.7), pl(3050, 760, 850)],
+      lights: orbs([260, 480], 700).concat(orbs([930, 1130], 700)).concat(orbs([1440, 1560], 550)).concat(orbs([1750, 1950], 700)).concat(orbs([2320, 2520], 700)).concat(orbs([2800], 530)).concat(orbs([3150, 3350], 700)),
       enemies: [foe('walker', 1850, 130), foe('hopper', 2400, 110)],
-      hazards: [thorn(3460, 90)]
+      hazards: [thorn(3460, 90)],
+      hearts: [heart(2870, 530)]
     },
     {
       id: 10, chapter: 3, world: 'ice', name: 'Ледени мост', w: 4200,
       spawn: { x: 140 }, goalX: 3960, checkpointX: 2120,
-      platforms: [pl(0, 760, 680), pl(780, 760, 520), pl(1370, 700, 200, 340), pl(1630, 760, 480), pl(2180, 760, 560), pl(2810, 708, 200, 340), pl(3080, 760, 520), pl(3670, 760, 530)],
-      lights: orbs([240, 420], 700).concat(orbs([860, 1060], 700)).concat(orbs([1420], 640)).concat(orbs([1700, 1900], 700)).concat(orbs([2250, 2450], 700)).concat(orbs([2860], 648)).concat(orbs([3140, 3340], 700)).concat(orbs([3740, 3920], 700)),
-      enemies: [foe('flyer', 2000, 150, 610), foe('walker', 3250, 140), foe('hopper', 3800, 100)],
-      hazards: [thorn(2660, 88)]
+      platforms: [pl(0, 760, 680), pl(780, 760, 520), mv(1370, 690, 130, 'x', 100, 0.8), pl(1630, 760, 480), pl(2180, 760, 560), led(2810, 610, 210), mv(3050, 690, 130, 'y', 100, 0.7), pl(3300, 760, 900)],
+      lights: orbs([240, 420], 700).concat(orbs([860, 1060], 700)).concat(orbs([1370], 610)).concat(orbs([1700, 1900], 700)).concat(orbs([2250, 2450], 700)).concat(orbs([2850], 540)).concat(orbs([3050], 600)).concat(orbs([3400, 3600], 700)),
+      enemies: [foe('flyer', 2000, 150, 550), foe('walker', 3450, 140), foe('hopper', 3800, 100)],
+      hazards: [thorn(2660, 88)],
+      hearts: [heart(2900, 540)]
     },
     {
       id: 11, chapter: 3, world: 'ice', name: 'Чувар леда', w: 4000, boss: true,
       spawn: { x: 140 }, goalX: 3860, checkpointX: 1500,
-      platforms: [pl(0, 760, 720), pl(790, 760, 620), pl(1450, 760, 2550)],
-      lights: orbs([300, 520, 920, 1120], 700).concat(orbs([1750, 1950], 700)),
-      enemies: [foe('flyer', 1800, 140, 590)],
-      hazards: [],
+      platforms: [pl(0, 760, 720), pl(790, 760, 620), led(1180, 620, 220), pl(1450, 760, 2550)],
+      lights: orbs([300, 520, 920, 1120], 700).concat(orbs([1210, 1340], 550)).concat(orbs([1750, 1950], 700)),
+      enemies: [foe('flyer', 1800, 140, 560)], hazards: [],
+      hearts: [heart(1290, 550)],
       bosses: [{ x: 3140, y: 630, w: 130, h: 130, hp: 3, range: 400 }]
     },
 
@@ -214,26 +247,28 @@ window.EXPLORER2 = window.EXPLORER2 || {};
     {
       id: 12, chapter: 4, world: 'desert', name: 'Топли песак', w: 4000,
       spawn: { x: 140 }, goalX: 3760, checkpointX: 1960,
-      platforms: [pl(0, 760, 700), pl(780, 760, 500), pl(1350, 704, 220, 340), pl(1630, 760, 520), pl(2220, 760, 480), pl(2770, 712, 220, 340), pl(3060, 760, 940)],
-      lights: orbs([240, 460], 700).concat(orbs([840, 1040], 700)).concat(orbs([1400], 644)).concat(orbs([1700, 1900], 700)).concat(orbs([2300, 2500], 700)).concat(orbs([2820], 652)).concat(orbs([3150, 3350], 700)),
-      enemies: [foe('walker', 1800, 140), foe('flyer', 2400, 150, 600)],
-      hazards: [thorn(3550, 90)]
+      platforms: [pl(0, 760, 700), pl(780, 760, 500), led(1350, 620, 220), pl(1630, 760, 520), mv(2220, 690, 130, 'x', 110, 0.7), pl(2480, 760, 580), led(2770, 600, 220), pl(3060, 760, 940)],
+      lights: orbs([240, 460], 700).concat(orbs([840, 1040], 700)).concat(orbs([1390, 1510], 550)).concat(orbs([1700, 1900], 700)).concat(orbs([2220], 610)).concat(orbs([2560, 2740], 700)).concat(orbs([2810], 530)).concat(orbs([3150, 3350], 700)),
+      enemies: [foe('walker', 1800, 140), foe('flyer', 2600, 140, 540)],
+      hazards: [thorn(3550, 90)],
+      hearts: [heart(2880, 530)]
     },
     {
       id: 13, chapter: 4, world: 'volcano', name: 'Дим и пепео', w: 4200,
       spawn: { x: 140 }, goalX: 3960, checkpointX: 2140,
-      platforms: [pl(0, 760, 660), pl(760, 760, 500), pl(1330, 700, 200, 340), pl(1590, 760, 480), pl(2140, 760, 540), pl(2750, 700, 200, 340), pl(3020, 760, 520), pl(3610, 760, 590)],
-      lights: orbs([220, 400], 700).concat(orbs([820, 1020], 700)).concat(orbs([1380], 640)).concat(orbs([1660, 1860], 700)).concat(orbs([2200, 2400], 700)).concat(orbs([2800], 640)).concat(orbs([3080, 3280], 700)).concat(orbs([3680, 3900], 700)),
-      enemies: [foe('hopper', 1700, 120), foe('flyer', 2300, 160, 600), foe('walker', 3200, 150)],
-      hazards: [thorn(2520, 88), thorn(3450, 88)]
+      platforms: [pl(0, 760, 660), pl(760, 760, 500), led(1330, 620, 210), pl(1590, 760, 480), pl(2140, 760, 540), led(2750, 600, 210), mv(3020, 690, 130, 'y', 120, 0.75), pl(3250, 760, 290), pl(3610, 760, 590)],
+      lights: orbs([220, 400], 700).concat(orbs([820, 1020], 700)).concat(orbs([1370, 1490], 550)).concat(orbs([1660, 1860], 700)).concat(orbs([2200, 2400], 700)).concat(orbs([2790], 530)).concat(orbs([3020], 600)).concat(orbs([3300, 3500], 700)).concat(orbs([3680, 3900], 700)),
+      enemies: [foe('hopper', 1700, 120), foe('flyer', 2300, 150, 550), foe('walker', 3350, 130)],
+      hazards: [thorn(2520, 88), thorn(3750, 88)],
+      hearts: [heart(2860, 530)]
     },
     {
       id: 14, chapter: 4, world: 'volcano', name: 'Чувар ватре', w: 4200, boss: true, final: true,
       spawn: { x: 140 }, goalX: 4060, checkpointX: 1560,
-      platforms: [pl(0, 760, 760), pl(830, 760, 620), pl(1510, 760, 2690)],
-      lights: orbs([300, 520, 960, 1160], 700).concat(orbs([1750, 1950, 2150], 700)),
-      enemies: [foe('flyer', 1850, 140, 590)],
-      hazards: [],
+      platforms: [pl(0, 760, 760), pl(830, 760, 620), led(1180, 620, 230), pl(1510, 760, 2690), mv(2560, 640, 160, 'x', 110, 0.8)],
+      lights: orbs([300, 520, 960, 1160], 700).concat(orbs([1210, 1340], 550)).concat(orbs([1750, 1950, 2150], 700)),
+      enemies: [foe('flyer', 1850, 140, 560)], hazards: [],
+      hearts: [heart(1290, 550)],
       bosses: [{ x: 3260, y: 620, w: 140, h: 140, hp: 3, range: 420 }]
     }
   ];

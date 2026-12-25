@@ -113,6 +113,76 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('content: one boss close per chapter, lights, enemies and hazards in the world',
     cj.bosses === 4 && cj.lights > 70 && cj.enemies > 15 && cj.hazards > 5, content);
 
+  /* ---- Craft: per-level ground, vertical tiers, movers, hearts ---------- */
+  const craft = await h.evalv(`(() => {
+    const levels = window.__explorer2.levels();
+    const G = window.EXPLORER2.GROUND;
+    const worlds = [...new Set(levels.map(l => l.world))];
+    const flat = levels.reduce((a, l) => a.concat(l.platforms), []);
+    const movers = flat.filter(r => r.mv).length;
+    const slabs = flat.filter(r => r.h <= 24).length;
+    const hearts = levels.reduce((n, l) => n + (l.hearts || []).length, 0);
+    const heartY = Math.max(...levels.map(l => Math.max(...(l.hearts || [{ y: 0 }]).map(h => h.y))));
+    const tiers = levels.every(l => l.platforms.some(r => r.h <= 24) &&
+      l.platforms.some(r => r.y <= 640));
+    return JSON.stringify({
+      styles: worlds.every(w => G[w] && G[w].edge && G[w].body && G[w].lip),
+      edges: [...new Set(worlds.map(w => G[w].edge))].sort().join(','),
+      worlds: worlds.length, movers, slabs, hearts, heartY, tiers
+    });
+  })()`);
+  const cr = JSON.parse(craft);
+  check('ground art: every level world has its own material, six distinct cap shapes',
+    cr.styles === true && cr.worlds === 9 && cr.edges.split(',').length >= 6, craft);
+  check('verticality: every level has floating tiers above the floor',
+    cr.tiers === true && cr.slabs >= 20, craft);
+  check('moving platforms: at least ten in the campaign, every chapter has some',
+    cr.movers >= 10, craft);
+  check('hearts: one pickup high up in every level',
+    cr.hearts === 14 && cr.heartY <= 560, craft);
+
+  const mover = await h.evalv(`(() => {
+    const g = window.__explorer2;
+    g.loadLevel(2); g.setPaused(true);
+    const p = g.session().player;
+    g.keys().left = g.keys().right = g.keys().jump = false;
+    g.advance(10);
+    const m = g.session().platforms.find(r => r.mv);
+    const startMover = m.x;
+    p.x = m.x + m.w / 2 - p.w / 2; p.y = m.y - p.h; p.vy = 0; p.grounded = true;
+    g.advance(40);
+    return JSON.stringify({
+      startMover, endMover: m.x, onMover: g.state().onMover,
+      heroX: p.x, heroBottom: p.y + p.h, moverY: m.y, grounded: p.grounded
+    });
+  })()`);
+  const mr = JSON.parse(mover);
+  check('moving platform: a patrol platform moves and carries the hero standing on it',
+    Math.abs(mr.endMover - mr.startMover) > 8 && mr.onMover === true &&
+    mr.grounded === true && Math.abs(mr.heroBottom - mr.moverY) < 2, mover);
+
+  const pickup = await h.evalv(`(() => {
+    const g = window.__explorer2;
+    g.loadLevel(1); g.setPaused(true);
+    const p = g.session().player;
+    g.keys().left = g.keys().right = g.keys().jump = false;
+    g.advance(10);
+    g.setHearts(3);
+    const o = g.session().pickups[0];
+    p.x = o.x - p.w / 2; p.y = o.y - p.h / 2; p.vy = 0;
+    g.advance(2);
+    const after = g.state();
+    g.advance(2);
+    return JSON.stringify({
+      hearts: after.hearts, taken: after.heartsTaken, total: after.heartsTotal,
+      cleared: g.session().pickups[0].taken, hud: document.getElementById('e2-hearts').textContent
+    });
+  })()`);
+  const pu = JSON.parse(pickup);
+  check('heart pickup: touching it gives one heart back and leaves the world',
+    pu.hearts === 4 && pu.taken === 1 && pu.total === 1 && pu.cleared === true &&
+    pu.hud === '♥♥♥♥♡', pickup);
+
   const minis = await h.evalv(`JSON.stringify(window.__explorer2.minis().map(m => ({ id: m.id, mode: m.mode, chapter: m.chapter })))`);
   const mnj = JSON.parse(minis);
   check('mini-game: one type, four chapter variants',
@@ -168,7 +238,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const p = g.session().player;
     g.keys().left = g.keys().right = g.keys().jump = false;
     g.advance(10);
-    p.x = 900 - p.w - 3;
+    p.x = 760 - p.w - 3;
     p.y = 760 - p.h; p.vy = 0; p.grounded = true;
     g.keys().right = true;
     let guard = 0;

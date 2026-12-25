@@ -3,21 +3,25 @@
 Updated: 2026-12-25
 Repository: radmanmilos/Games-for-kids
 
-## Current work — Дино retired (task 498, release 4.2.1)
+## Current work — Мала истраживачица 2 polish round 1 (task 499, release 4.2.2)
 
-- The Дино game is removed: page, game script, smoke, doc, hero sprites and its 7 private painted art files; registry entry, hub button, Serbian title, offline E2E spec and review screenshots are gone too.
-- **Kept on purpose:** `game/assets/scenes/scene-dino-*.webp` (explorer2 and fastcat draw them), the shared adventure engine (drive/fly modes) and its CSS.
-- **Gates:** `check_fast` 10/10, `hub_smoke`, `adventure_smoke`, `short_landscape_audit`, `offline_smoke.mjs` (27 game buttons) and both registry guards green; offline inventories and `docs/` rebuilt.
-- Branch `feature/explorer2-p1` deleted (was already gone on the remote); the old `task291` stash dropped. No stashes and no extra branches remain.
+- **Scenery:** every parallax layer is anchored so the painted floor sits on the level's ground line; holes show a dark earth gradient instead of the page colour.
+- **Ground per world:** `E.GROUND` gives each of the nine level worlds its own body colours, lip and cap shape (grass, rock, snow, sand, mud, ash) plus a floor pattern.
+- **Verticality:** all 14 levels rebuilt with floating tiers (700/620/600) and 11 moving platforms (patrol and lift); the hero is carried while she stands on one.
+- **Hearts:** one pickup per level, high up; restores one heart.
+- **Art:** redrawn hero (boots, belted coat, scarf, satchel, face, lantern, 1.32x the hitbox), beetle walker, frog hopper, moth flyer, floating guardian with heart pips; plank slabs with metal end caps.
+- **Gates:** `explorer2_smoke` 54/0, `check_fast` 10/10, `offline_smoke.mjs`, `short_landscape_audit` green; offline manifests, `docs/` and the explorer2 review battery (16 screenshots) rebuilt. Log: `tools/.cache/task499-validation.md`.
 
-## Previous release — Мала истраживачица 2 (task 497, 4.2.0)
+## Previous work
 
-- 14 levels, four chapters, story cards, four mini-game variants, three skills, save `explorer2.save.v1`; merged to `main` (`02672a54`) and published.
+- Task 498: the Дино game was retired (page, script, smoke, doc, art and hub tile removed); shared painted scenes kept for explorer2 and fastcat. Version 4.2.1.
+- Task 497: Мала истраживачица 2 shipped (14 levels, four chapters, story, mini-games, save).
 
 ## Remaining owner checks
 
-- Push this task to `main` to publish (nothing is pushed yet).
-- Physical Android-tablet and real-child playtest of Мала истраживачица 2 (touch pads, jump feel, level pacing) — checklist given in chat.
+- Push to `main` to publish (nothing is pushed since task 497).
+- Android-tablet playtest of 4.2.2: jump onto the floating slabs, ride both kinds of moving platform, pick up a heart, and check the new hero and enemies read well at arm's length.
+- Human look at `resources/General_reviews/Screenshot_Review/explorer2__*` (INIT/PLAY/BOSS/MINI x 4 viewports).
 - Older open items: tasks 391, 392, 396, 398, 437, 467, 473, 488, 490, 494.
 
 See `project/tasks/ACTIVE.md`.
