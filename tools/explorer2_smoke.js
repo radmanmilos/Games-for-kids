@@ -366,7 +366,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const p = g.session().player;
     g.keys().left = g.keys().right = g.keys().jump = false;
     g.advance(20);
-    p.x = 2400; g.advance(3);
+    p.x = 2410; g.advance(3);
     const cp = g.state().checkpointX;
     p.y = 3000; p.vy = 0;
     g.advance(10);

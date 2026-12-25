@@ -3,25 +3,19 @@
 Updated: 2026-12-25
 Repository: radmanmilos/Games-for-kids
 
-## Current work — Мала истраживачица 2 polish round 1 (task 499, release 4.2.2)
+## Current work — Мала истраживачица 2 reachability audit (task 500, release 4.2.3)
 
-- **Scenery:** every parallax layer is anchored so the painted floor sits on the level's ground line; holes show a dark earth gradient instead of the page colour.
-- **Ground per world:** `E.GROUND` gives each of the nine level worlds its own body colours, lip and cap shape (grass, rock, snow, sand, mud, ash) plus a floor pattern.
-- **Verticality:** all 14 levels rebuilt with floating tiers (700/620/600) and 11 moving platforms (patrol and lift); the hero is carried while she stands on one.
-- **Hearts:** one pickup per level, high up; restores one heart.
-- **Art:** redrawn hero (boots, belted coat, scarf, satchel, face, lantern, 1.32x the hitbox), beetle walker, frog hopper, moth flyer, floating guardian with heart pips; plank slabs with metal end caps.
-- **Gates:** `explorer2_smoke` 54/0, `check_fast` 10/10, `offline_smoke.mjs`, `short_landscape_audit` green; offline manifests, `docs/` and the explorer2 review battery (16 screenshots) rebuilt. Log: `tools/.cache/task499-validation.md`.
+- **Reachability:** new `tools/explorer2_reach.js` proves every level can be finished: real-engine jump probes for every platform, collectible reach graph, checkpoint safety. All 59 checks pass.
+- **Level fixes:** ground extensions (L1, L3, L5, L6, L7, L9, L13), slab heights standardised to 130 (was 140-160), pit widths reduced to 120, lift positions adjusted for boarding.
+- **Gates:** `explorer2_smoke` 54/0, `check_fast` 10/10, `offline_smoke.mjs`, `short_landscape_audit` green; offline manifests and `docs/` rebuilt. Log: `tools/.cache/task500-validation.md`.
+- **Version:** 4.2.3 (bumped from 4.2.2).
 
 ## Previous work
 
-- Task 498: the Дино game was retired (page, script, smoke, doc, art and hub tile removed); shared painted scenes kept for explorer2 and fastcat. Version 4.2.1.
-- Task 497: Мала истраживачица 2 shipped (14 levels, four chapters, story, mini-games, save).
+- Task 499: Мала истраживачица 2 polish round 1 (per-world ground, parallax, hearts, moving platforms, redrawn art). Version 4.2.2.
+- Task 498: the Дино game was retired. Version 4.2.1.
 
 ## Remaining owner checks
 
-- Push to `main` to publish (nothing is pushed since task 497).
-- Android-tablet playtest of 4.2.2: jump onto the floating slabs, ride both kinds of moving platform, pick up a heart, and check the new hero and enemies read well at arm's length.
-- Human look at `resources/General_reviews/Screenshot_Review/explorer2__*` (INIT/PLAY/BOSS/MINI x 4 viewports).
-- Older open items: tasks 391, 392, 396, 398, 437, 467, 473, 488, 490, 494.
-
-See `project/tasks/ACTIVE.md`.
+- Tablet play-test of all 14 levels.
+- Real-child acceptance test.
