@@ -593,6 +593,27 @@ const APPS = [
         { label: 'a legal water pour to change the board while offline' });
     },
   },
+  {
+    id: 'explorer2', back: '#explorer2-back',
+    /* The platformer proves itself offline by running: hold the right pad and the
+     * hero's world position must grow. A fresh profile opens the story card first,
+     * so close it with a real tap before the run (the same gesture a child uses). */
+    ready: `!!window.__explorer2 && document.querySelectorAll('#e2-controls [data-act]').length===3`,
+    act: async h => {
+      const storyOpen = await h.evalv(`!!document.getElementById('e2-story') && !document.getElementById('e2-story').hidden`);
+      if (storyOpen) {
+        const card = await h.tap('#e2-story-next');
+        if (!card.ok) return { ok: false, why: 'story card tap: ' + card.why };
+      }
+      const startX = await h.evalv(`window.__explorer2.state().x`);
+      const pad = await h.press('#e2-controls [data-act="right"]');
+      if (!pad.ok) return { ok: false, why: 'right pad press: ' + pad.why };
+      const moved = await h.waitFor(`window.__explorer2.state().x > ${Number(startX) + 20}`,
+        { timeout: 5000, label: 'the hero to run while offline' });
+      await h.release('#e2-controls [data-act="right"]');
+      return moved;
+    },
+  },
 
 ];
 
