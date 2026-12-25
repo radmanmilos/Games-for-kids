@@ -1,6 +1,6 @@
 # Task index
 
-One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **497**.
+One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **498**.
 
 1 | DONE | 2026-07-31 | Integrate Paper Kitty into Petrin svet (2026-07-31, Codex) | tasks-001-099.md
 2 | DONE | 2026-07-31 | Share navigation system across mini-games (2026-07-31, Codex) | tasks-001-099.md
@@ -475,3 +475,4 @@ One line per task: `number | status | date | title | archive file`. Every finish
 452 | DONE | 2026-11-08 | Art reorganization Phase 5: run full validation (check_fast.js + check_release.js + game smokes) (2026-11-08,… | tasks-400-499.md
 495 | DONE | 2026-12-24 | Little Explorer WebP scenes + DPR canvas, full art verification, short-landscape WARN adjudication, extended… | tasks-400-499.md
 496 | DONE | 2026-12-24 | Production polish for all games (2026-12-24, Freebuff/Buffy) — Dino pilot (10 generated WebP scenes,… | tasks-400-499.md
+497 | DONE | 2026-12-25 | Little Explorer 2: story-driven 2.5D platformer (2026-12-25, Freebuff/Buffy) — Owner asked for the whole game… | tasks-400-499.md

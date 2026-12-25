@@ -1,6 +1,6 @@
 # Short-landscape audit — 844×390 (spec §11)
 
-Generated: 2026-12-24 12:37 UTC · `node tools/short_landscape_audit.js`
+Generated: 2026-12-25 10:42 UTC · `node tools/short_landscape_audit.js`
 
 Every surface (hub + every registry app) measured at **844×390** against the
 Master Visual/UX plan §11 checklist: header budget 56–72 px, board-first,
@@ -43,9 +43,10 @@ adjudication. The tool exits 1 while any FAIL remains.**
 | `cat_forest` | (none) | 66 | OK | 0 | 0 |
 | `little_adventure` | Мала авантура | 72 | OK | 0 | 0 |
 | `water_sort` | Башта боја | 68 | OK | 0 | 0 |
+| `explorer2` | Мала истраживачица 2 | 69 | OK | 0 | 0 |
 | `parent` | 🔒 За родитеље | 72 | OK | 0 | 0 |
 
-**Summary:** 29 surfaces · 29 OK · 0 WARN · 0 FAIL · 0 error · 0 individual failures.
+**Summary:** 30 surfaces · 30 OK · 0 WARN · 0 FAIL · 0 error · 0 individual failures.
 
 ## Notes
 
@@ -76,4 +77,5 @@ adjudication. The tool exits 1 while any FAIL remains.**
 - `cat_forest`: modal: none open in the default state · accepted: stage-led wordless screen by design (task 217 adjudication)
 - `little_adventure`: modal: none open in the default state
 - `water_sort`: modal: none open in the default state
+- `explorer2`: modal: none open in the default state
 - `parent`: modal: none open in the default state

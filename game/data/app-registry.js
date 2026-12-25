@@ -92,6 +92,8 @@ window.APP_REGISTRY = [
     route: 'game-little_adventure', hubOrder: 13, hubGroup: 'games', back: 'i3d-back', start: 'startlittle_adventure' },
   { id: 'water_sort', path: 'pages/water_sort.html', category: 'games', title: window.SERBIAN.titles.water_sort, smoke: 'water_sort_smoke', screenshot: true, offline: true, toddler: false,
     route: 'game-water-sort', hubOrder: 14, hubGroup: 'games', back: 'water-sort-back', start: 'startWaterSort' },
+  { id: 'explorer2', path: 'pages/explorer2.html', category: 'games', title: window.SERBIAN.titles.explorer2, smoke: 'explorer2_smoke', screenshot: true, offline: true, toddler: false,
+    route: 'game-explorer2', hubOrder: 15, hubGroup: 'games', back: 'explorer2-back', start: 'startExplorer2' },
   { id: 'parent', path: 'pages/parent.html', category: 'parent', title: window.SERBIAN.titles.parent, smoke: null, screenshot: false, offline: true, toddler: false,
     route: 'game-parent', hubOrder: null, hubGroup: null, back: 'back-btn', start: null }
 ];

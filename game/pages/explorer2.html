@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <link rel="manifest" href="../manifest.json">
+  <meta name="theme-color" content="#4A3F6B">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Мала истраживачица 2: Изгубљена светла</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏮</text></svg>">
+  <link rel="stylesheet" href="../styles/viewport.css">
+  <link rel="stylesheet" href="../styles/design-tokens.css">
+  <link rel="stylesheet" href="../styles/shell.css">
+  <link rel="stylesheet" href="../shared/accessibility.css">
+  <link rel="stylesheet" href="../styles/components.css">
+  <style>
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;}
+    html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;background:#2f4a34;font-family:'Fredoka',sans-serif;}
+    #e2-app{position:fixed;inset:0;overflow:hidden;--e2-header-h:max(64px,13vmin);}
+    #e2-canvas{display:block;width:100%;height:100%;}
+
+    /* Header band: absolute overlay so the full-bleed canvas keeps its space.
+       The back bubble sits in the corner padding; the title is centred. */
+    .ps-header{position:absolute;z-index:10;top:0;left:0;right:0;
+      display:flex;align-items:center;justify-content:center;gap:2vmin;
+      padding:calc(env(safe-area-inset-top) + 1.2vmin) 16vmin 0;pointer-events:none;}
+    .ps-header>*{pointer-events:auto;}
+    .ps-header .ps-back{position:absolute;left:calc(2vmin + env(safe-area-inset-left));
+      top:calc(env(safe-area-inset-top) + 1.2vmin);}
+    #e2-title{margin:0;min-height:var(--e2-header-h);line-height:var(--e2-header-h);
+      font:600 clamp(14px,3vmin,24px)/var(--e2-header-h) 'Fredoka',sans-serif;
+      color:#fff8ed;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+      text-shadow:0 1px 6px rgba(0,0,0,.45);}
+    #e2-pause{position:absolute;right:calc(2vmin + env(safe-area-inset-right));
+      top:calc(env(safe-area-inset-top) + 1.2vmin);width:44px;height:44px;border:none;border-radius:50%;
+      background:rgba(255,248,237,.92);color:#4a3f6b;font-size:20px;line-height:1;cursor:pointer;
+      box-shadow:0 3px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;}
+
+    /* HUD row: chapter, level, lights and hearts never overlap the shared header. */
+    #e2-hud{position:absolute;z-index:8;left:0;right:0;top:calc(var(--e2-header-h) + env(safe-area-inset-top) + 8px);
+      display:flex;align-items:center;justify-content:center;gap:1.2vmin;flex-wrap:wrap;
+      padding:0 2vmin;pointer-events:none;}
+    #e2-hud .e2-chip{padding:.45em .9em;font:600 clamp(12px,2.2vmin,18px)/1.2 'Fredoka',sans-serif;color:#3d2f4f;}
+    #e2-hearts{color:#d9553f;letter-spacing:.14em;font-size:clamp(15px,3vmin,22px);line-height:1.1;}
+    #e2-lights{color:#b2770d;}
+
+    #e2-controls{position:absolute;z-index:9;left:0;right:0;bottom:calc(2vmin + env(safe-area-inset-bottom));
+      display:flex;align-items:flex-end;justify-content:space-between;padding:0 calc(2vmin + env(safe-area-inset-left));pointer-events:none;}
+    #e2-controls .e2-pad{display:flex;gap:2vmin;}
+    #e2-controls [data-act]{pointer-events:auto;width:min(96px,16vmin);height:min(96px,16vmin);min-width:64px;min-height:64px;}
+    #e2-controls [data-act="jump"]{width:min(110px,18vmin);height:min(110px,18vmin);min-width:68px;min-height:68px;}
+    #e2-controls [data-act].is-down{transform:scale(.96);}
+
+    /* Cards: story, level done, pause and the mini-game share one paper look. */
+    /* Cards sit below the header band so the back button stays on top and the
+       child can always leave a story card. */
+    .e2-overlay{position:absolute;z-index:20;display:flex;align-items:center;justify-content:center;
+      top:calc(var(--e2-header-h) + env(safe-area-inset-top));left:0;right:0;
+      bottom:calc(2vmin + env(safe-area-inset-bottom));padding:2vmin;background:rgba(35,28,54,.55);}
+    .e2-overlay[hidden]{display:none;}
+    .e2-card{max-width:min(560px,92vw);max-height:86vh;overflow:auto;text-align:center;
+      background:#fff8ed;color:#3d2f4f;border-radius:26px;padding:clamp(16px,3vmin,28px) clamp(18px,3.4vmin,32px);
+      box-shadow:0 8px 0 rgba(0,0,0,.15), 0 18px 40px rgba(0,0,0,.3);}
+    .e2-card h2{margin:0 0 .35em;font-size:clamp(20px,3.6vmin,30px);line-height:1.15;color:#4a3f6b;}
+    .e2-card p{margin:0 0 1em;font-size:clamp(15px,2.6vmin,20px);line-height:1.4;}
+    .e2-card .e2-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+    .e2-btn{appearance:none;border:none;cursor:pointer;font-family:'Fredoka',sans-serif;font-weight:600;
+      font-size:clamp(16px,2.6vmin,22px);padding:.55em 1.5em;border-radius:999px;background:#ffd75e;color:#3b2b2b;
+      box-shadow:0 5px 0 #d9a93a;min-height:48px;}
+    .e2-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a93a;}
+    .e2-btn--soft{background:#e9e2f4;color:#4a3f6b;box-shadow:0 5px 0 #c8bddb;}
+
+    /* Mini-game: tap the glowing lights inside the stage. */
+    #e2-mini .e2-card{width:min(620px,94vw);}
+    #e2-mini-stage{position:relative;width:100%;height:min(300px,42vh);min-height:180px;margin:0 auto .8em;
+      border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3f4a7a,#232a4d 70%);
+      box-shadow:inset 0 0 30px rgba(0,0,0,.35);touch-action:none;}
+    .e2-orb{position:absolute;left:0;top:0;border:none;padding:0;cursor:pointer;border-radius:50%;
+      background:radial-gradient(circle at 35% 32%,#fffbe8,#ffd75e 48%,#f2a51e 100%);
+      box-shadow:0 0 18px 4px rgba(255,215,94,.65);touch-action:none;}
+    .e2-orb--bounce{background:radial-gradient(circle at 35% 32%,#eafff6,#79e0c4 48%,#2fa98c 100%);box-shadow:0 0 18px 4px rgba(121,224,196,.6);}
+    .e2-orb--fall{background:radial-gradient(circle at 35% 32%,#ffffff,#bfe6ff 48%,#6fbfe8 100%);box-shadow:0 0 18px 4px rgba(191,230,255,.7);}
+    .e2-orb--chase{background:radial-gradient(circle at 35% 32%,#fff3d6,#ff9d4d 48%,#e2562c 100%);box-shadow:0 0 22px 6px rgba(255,140,60,.7);}
+    .e2-orb:active{transform:scale(.92);}
+
+    @media (orientation:portrait){
+      #e2-app{--e2-header-h:max(64px,10vmin);}
+    }
+    @media (max-height:430px){
+      .e2-card{padding:10px 16px;border-radius:18px;}
+      .e2-card h2{font-size:18px;margin-bottom:.2em;}
+      .e2-card p{font-size:14px;margin-bottom:.6em;}
+      #e2-mini-stage{height:min(190px,40vh);min-height:130px;}
+    }
+  </style>
+</head>
+<body>
+  <div id="e2-app">
+    <canvas id="e2-canvas" aria-label="Игра: Мала истраживачица 2"></canvas>
+
+    <div class="ps-header">
+      <button class="ps-back" id="explorer2-back" aria-label="Назад"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></button>
+      <h1 id="e2-title">Мала истраживачица 2</h1>
+      <button id="e2-pause" aria-label="Пауза">⏸</button>
+    </div>
+
+    <div id="e2-hud">
+      <div class="e2-chip ps-paper ps-pill--paper" id="e2-world">Прашума</div>
+      <div class="e2-chip ps-paper ps-pill--paper" id="e2-level">1. Мали кораци</div>
+      <div class="e2-chip ps-paper ps-pill--paper" id="e2-lights">✨ 0/8</div>
+      <div class="e2-chip ps-paper ps-pill--paper" id="e2-hearts" aria-label="Срца">♥♥♥♥♥</div>
+    </div>
+
+    <div id="e2-controls">
+      <div class="e2-pad">
+        <div class="ps-btn ps-btn--control ps-btn--paper ps-btn--secondary" data-act="left" role="button" tabindex="0" aria-label="Лево"><span class="ps-tri ps-tri--left" aria-hidden="true"></span></div>
+        <div class="ps-btn ps-btn--control ps-btn--paper ps-btn--secondary" data-act="right" role="button" tabindex="0" aria-label="Десно"><span class="ps-tri ps-tri--right" aria-hidden="true"></span></div>
+      </div>
+      <div class="ps-btn ps-btn--control ps-btn--paper" data-act="jump" role="button" tabindex="0" aria-label="Скок"><span class="ps-tri" aria-hidden="true"></span></div>
+    </div>
+
+    <div class="e2-overlay" id="e2-story" hidden>
+      <div class="e2-card">
+        <h2 id="e2-story-title">Изгубљена светла</h2>
+        <p id="e2-story-text"></p>
+        <div class="e2-row"><button class="e2-btn" id="e2-story-next" type="button">Даље</button></div>
+      </div>
+    </div>
+
+    <div class="e2-overlay" id="e2-done" hidden>
+      <div class="e2-card">
+        <h2 id="e2-done-title">Браво!</h2>
+        <p id="e2-done-text"></p>
+        <div class="e2-row">
+          <button class="e2-btn" id="e2-done-next" type="button">Даље</button>
+          <button class="e2-btn e2-btn--soft" id="e2-done-again" type="button">Опет</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="e2-overlay" id="e2-mini" hidden>
+      <div class="e2-card">
+        <h2 id="e2-mini-title">Ухвати лампице</h2>
+        <p id="e2-mini-rule">Додирни лампицу да је ухватиш.</p>
+        <div id="e2-mini-stage"></div>
+        <p id="e2-mini-count">0 / 8</p>
+      </div>
+    </div>
+
+    <div class="e2-overlay" id="e2-pause-card" hidden>
+      <div class="e2-card">
+        <h2>Пауза</h2>
+        <p>Мала истраживачица се одмара.</p>
+        <div class="e2-row">
+          <button class="e2-btn" id="e2-pause-resume" type="button">Настави</button>
+          <button class="e2-btn e2-btn--soft" id="e2-pause-restart" type="button">Испочетка</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../data/serbian.js"></script>
+  <script src="../shared/audio.js"></script>
+  <script src="../shared/speech.js"></script>
+  <script src="../games/explorer2-config.js"></script>
+  <script src="../games/explorer2-core.js"></script>
+  <script src="../games/explorer2-render.js"></script>
+  <script src="../games/explorer2-ui.js"></script>
+  <script src="../data/app-registry.js"></script>
+  <script src="../shared/main.js"></script>
+</body>
+</html>

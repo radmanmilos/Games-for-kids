@@ -2060,16 +2060,16 @@
     "size": 64676
   },
   "data/app-registry.js": {
-    "sha256": "695261abf4b2db5a88680056f8fcabdc591ab0838bd518c24e8b8672febcbb6f",
-    "size": 10555
+    "sha256": "d10d5336120da4acc2ec62a20425e993ba6d5f339a0a1b8db8dde8126574fbca",
+    "size": 10853
   },
   "data/art-registry.js": {
     "sha256": "b746be54ac05a725e6efe8087afbc7b0e23ab33e81e6df874cb6adad7e5ce494",
     "size": 4544
   },
   "data/serbian.js": {
-    "sha256": "14e65d2a24c88031899ba9d1b9b56175e4ce4a75fdb0b25881e72ebc031adf46",
-    "size": 8918
+    "sha256": "01f1816b214e9404699a16df821fa7ae2be556c49dbb2c81b25ad6a3c61a7f1a",
+    "size": 8976
   },
   "games/adventure-modes.js": {
     "sha256": "611e50478c9581a00e58578697973a54e5abc2205ae88eee33ff2f6989e6ce70",
@@ -2130,6 +2130,22 @@
   "games/driving.js": {
     "sha256": "30fa4b83353950e070294219dd020e426d773dccd9779758a8ef6da9348134d9",
     "size": 20922
+  },
+  "games/explorer2-config.js": {
+    "sha256": "c1e550cb6177f12bdf1a4a68527e37377dc365a402d670164a11b3f97d99cc61",
+    "size": 15447
+  },
+  "games/explorer2-core.js": {
+    "sha256": "b0e65d02c567b1cb34e1a548630afdb77a801b4bdf07e16a00f72d685cf56fe4",
+    "size": 20403
+  },
+  "games/explorer2-render.js": {
+    "sha256": "6f837a935f04600f287e18f9e7549d0f4bb247a9ede4000509b5e78abc7351ba",
+    "size": 18063
+  },
+  "games/explorer2-ui.js": {
+    "sha256": "67bcd43cbdb0c833f9fe77068c20a8ff1d48deddb62dae376c696992e1dd0b2c",
+    "size": 13890
   },
   "games/fastcat.js": {
     "sha256": "33c64669c0e5f9bdcaa9b2fb2ca0c293d636ab51972b3c401fe0e3b2edf349eb",
@@ -2256,12 +2272,12 @@
     "size": 22242
   },
   "index.html": {
-    "sha256": "c4242c28c171d0cf03d959c36b1cedf4e72b8cce65a9997a8023ef427803815b",
-    "size": 32111
+    "sha256": "ebac1446880514d0079116a35889e71fa1adb5e75e62ada43d3757730dbd6273",
+    "size": 32281
   },
   "manifest.json": {
-    "sha256": "0a2d5db17706b79913310975114936e3dac30a79c664f86a47c02ab4197b10d5",
-    "size": 622
+    "sha256": "3c9f933bab31f9ac0e2367399bf28ad88a813652eeb49b8727f26c392b506352",
+    "size": 621
   },
   "pages/animal_counting.html": {
     "sha256": "ca1ca17ae1167a1c2aa18577bb6970cb19c576e0218b1ae94f05f8b999eec52b",
@@ -2306,6 +2322,10 @@
   "pages/explorer.html": {
     "sha256": "33381f16f836d4120f3ed475a3e57ecf112cf1388c32d90e1d69318ca3cf67c8",
     "size": 11890
+  },
+  "pages/explorer2.html": {
+    "sha256": "7feef7d49166249eac9b223cf0f2e42d4e431fc9767d3d903184b2fbacd4ced7",
+    "size": 10255
   },
   "pages/fastcat.html": {
     "sha256": "cbe8f2dfe0d90e95c6cf96cef6dfaebd97a9f01237ea705a66d150a6c0a4d01d",
@@ -2456,8 +2476,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "74ea91413cb562eb6b1fe88c0cd90aed20df27e181137a94b50517751f18a3b6",
-    "size": 20692
+    "sha256": "23705af42669c9f4b8785ff20405fa16cb305171b9edbb4e563b5a3afdecc9bb",
+    "size": 20836
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",

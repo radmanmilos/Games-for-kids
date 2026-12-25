@@ -105,6 +105,12 @@
     "NORTHPOLE": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'northpole'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'northpole' && player.grounded; })()",
     "EGYPT": "(() => { const idx = WORLDS.findIndex(w => w.scene === 'egypt'); if (idx < 0 || typeof loadWorld !== 'function') return false; worldOrder = WORLDS.map((_, i) => i); worldPos = idx; loadWorld(); player.y = groundY - player.height; player.vy = 0; player.grounded = true; return theme.scene === 'egypt' && player.grounded; })()"
   },
+  "explorer2": {
+    "INIT": "true",
+    "PLAY": "(() => { const g=window.__explorer2; if(!g) return false; g.setPaused(true); const story=document.getElementById('e2-story-next'); if(story && !document.getElementById('e2-story').hidden) story.click(); g.loadLevel(2); g.keys().right=true; g.advance(110); g.keys().right=false; g.advance(20); g.render(); return g.state().grounded===true && g.state().overlay===''; })()",
+    "BOSS": "(() => { const g=window.__explorer2; if(!g) return false; g.setPaused(true); const story=document.getElementById('e2-story-next'); if(story && !document.getElementById('e2-story').hidden) story.click(); g.loadLevel(4); g.teleport(2700, 700); g.advance(4); g.render(); return g.state().bossesAlive===1; })()",
+    "MINI": "(() => { const g=window.__explorer2; if(!g) return false; g.setPaused(true); g.loadLevel(4); const s=g.session(); s.bosses.forEach(b=>{ b.alive=false; b.hp=0; }); s.player.x=s.level.goalX; g.advance(3); document.getElementById('e2-done-next').click(); document.getElementById('e2-story-next').click(); return g.state().overlay==='mini' && document.querySelectorAll('#e2-mini-stage .e2-orb').length===3; })()"
+  },
   "matching_game": {
     "INIT": "true"
   },

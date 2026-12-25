@@ -218,6 +218,7 @@
       space: 'Свемир',
       racing3d: 'Мала тркачица 3Д',
       explorer: 'Мала истраживачица',
+      explorer2: 'Мала истраживачица 2',
       fastcat: 'Брзи мачак',
       little_adventure: 'Мала авантура',
       water_sort: 'Башта боја',
