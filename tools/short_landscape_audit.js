@@ -48,7 +48,7 @@ for (const app of registryAll()) PAGES[app.id] = app.url;
    instead of a WARN. Every other check still runs on them. */
 const WORDLESS_BY_DESIGN = new Set([
   'animals', 'phonics', 'shapes', 'matching_game', 'driving', 'ocean',
-  'dino', 'space', 'fastcat', 'cat_forest'
+  'space', 'fastcat', 'cat_forest'
 ]);
 
 /* Serialised into the page with toString() — self-contained on purpose, so it

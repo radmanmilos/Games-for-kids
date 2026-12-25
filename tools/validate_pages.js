@@ -97,7 +97,6 @@ const V22_CONTROLS = {
   'rhythm.html': ['repeat-btn'],
   'matching_game.html': ['candyHintBtn'],
   'classroom.html': ['classroomAutoplay'],
-  'dino.html': ['adv-worlds-btn', 'adv-music-btn', 'adv-modal-btn'],
   'driving.html': ['adv-worlds-btn', 'adv-music-btn', 'adv-modal-btn'],
   'ocean.html': ['adv-worlds-btn', 'adv-music-btn', 'adv-modal-btn'],
   'space.html': ['adv-worlds-btn', 'adv-music-btn', 'adv-modal-btn'],

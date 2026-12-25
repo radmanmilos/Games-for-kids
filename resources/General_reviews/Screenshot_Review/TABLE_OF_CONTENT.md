@@ -140,10 +140,6 @@
 | `compare_phone-portrait.png` | Више или мање | `/pages/compare.html` | 390×844 | портрет | — | 24.12.2026. 12:52:37 | 496 |
 | `compare_tablet-landscape.png` | Више или мање | `/pages/compare.html` | 1180×820 | пејзаж | — | 24.12.2026. 12:52:37 | 496 |
 | `compare_tablet-portrait.png` | Више или мање | `/pages/compare.html` | 820×1180 | портрет | — | 24.12.2026. 12:52:37 | 496 |
-| `dino_phone-landscape.png` | Дино | `/pages/dino.html` | 844×390 | пејзаж | — | 24.12.2026. 10:50:49 | 496 |
-| `dino_phone-portrait.png` | Дино | `/pages/dino.html` | 390×844 | портрет | — | 24.12.2026. 10:50:49 | 496 |
-| `dino_tablet-landscape.png` | Дино | `/pages/dino.html` | 1180×820 | пејзаж | — | 24.12.2026. 10:50:49 | 496 |
-| `dino_tablet-portrait.png` | Дино | `/pages/dino.html` | 820×1180 | портрет | — | 24.12.2026. 10:50:49 | 496 |
 | `driving__phone-landscape__WORLD_1.png` | Возила | `/pages/driving.html` | 844×390 | пејзаж | WORLD_1 | 23.11.2026. 17:40:03 | 453 |
 | `driving__phone-landscape__WORLD_2.png` | Возила | `/pages/driving.html` | 844×390 | пејзаж | WORLD_2 | 23.11.2026. 17:40:09 | 453 |
 | `driving__phone-landscape__WORLD_3.png` | Возила | `/pages/driving.html` | 844×390 | пејзаж | WORLD_3 | 23.11.2026. 17:40:15 | 453 |

@@ -55,13 +55,13 @@ const CASES = [
       + "    route: 'game-ocean', hubOrder: 12, hubGroup: 'games', back: 'ocean-back', start: 'startOcean' },\n"),
     'duplicate id'],
   ['duplicate route',
-    () => regOrig.replace(/\{ id: 'dino',[\s\S]*?\},/,
-      oceanEntry.replace("id: 'ocean'", "id: 'dino'").replace("path: 'pages/ocean.html'", "path: 'pages/dino.html'")),
+    () => regOrig.replace(/\{ id: 'space',[\s\S]*?\},/,
+      oceanEntry.replace("id: 'ocean'", "id: 'space'").replace("path: 'pages/ocean.html'", "path: 'pages/space.html'")),
     'duplicate route'],
-  // dino=4 -> 3, which collides with ocean=3 in the same 'games' group. Writing
+  // space=5 -> 3, which collides with ocean=3 in the same 'games' group. Writing
   // ocean's OWN value instead would be a no-op mutation and would pass vacuously.
   ['duplicate hubOrder inside a group',
-    () => regOrig.replace(/(id: 'dino',[\s\S]*?hubOrder: )\d+/, '$13'),
+    () => regOrig.replace(/(id: 'space',[\s\S]*?hubOrder: )\d+/, '$13'),
     'duplicate hubOrder'],
   ['route with no hub button in index.html',
     () => regOrig.replace(/(id: 'ocean',[\s\S]*?route: ')[a-z0-9-]+/, '$1made-up-route'),

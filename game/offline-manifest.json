@@ -7,10 +7,6 @@
     "sha256": "54add05f3b8ae1d2b6d9dc2bc10a1cedcbf0b8aeb11717202b3924cf1d1fd229",
     "size": 36018
   },
-  "assets/art/animal-dinosaur.webp": {
-    "sha256": "7693a8dea0b8a4c21ef342cd5315281211e9e02823198546d07ee9299e93ee8d",
-    "size": 21898
-  },
   "assets/art/animal-dolphin.webp": {
     "sha256": "a3323f871a49ceaa1411073e87ed598a4284ffad55808fa7e469978f1778397a",
     "size": 24404
@@ -259,10 +255,6 @@
     "sha256": "b07f480eca9ac44677f3e88c2ad5a41f88acd58da5cbcaaa18a3053695a26e5b",
     "size": 23258
   },
-  "assets/art/enemy-raptor.webp": {
-    "sha256": "d479aaeece58c31935ea531041cadfdca5c5255553d8858fb559e878ed630975",
-    "size": 14174
-  },
   "assets/art/enemy-scorpion.webp": {
     "sha256": "aabf53502129815e0ab53c7956bd4aba27ba5c459379b86dd3fdc1a76b3d92ee",
     "size": 8014
@@ -362,10 +354,6 @@
   "assets/art/goal-submarine.webp": {
     "sha256": "063ed001e94d7f3aab60c3fb7fef61b35f4df5a85704794c73f1441d5677b10a",
     "size": 9846
-  },
-  "assets/art/goal-temple.webp": {
-    "sha256": "4672edc3289c61267895d3eb3aaa9ca3c59bcb21ba2fdbe707e3baa0ea0a91c4",
-    "size": 22606
   },
   "assets/art/goal-torii.webp": {
     "sha256": "3eae4aa493cc459443f6139fe5bc16fc710ec811f7ad4f1722518631d6eeefb8",
@@ -778,22 +766,6 @@
   "assets/art/terrain-cave-top.webp": {
     "sha256": "e2bea9ba8b08aabd3ae597ec96a6ee5f030449a9b6523013cf4432eca55d653e",
     "size": 46920
-  },
-  "assets/art/terrain-dino-island.webp": {
-    "sha256": "b4fc8cedebad16024cdc4cfc044de703b229ac6fd7150c8261a8d39d72275beb",
-    "size": 15782
-  },
-  "assets/art/terrain-dino-jungle.webp": {
-    "sha256": "eb49571fcbc27d1da5f9fe98905da0b715ee531f564aab829b0889ca8880e8bf",
-    "size": 14010
-  },
-  "assets/art/terrain-dino-swamp.webp": {
-    "sha256": "23aecb16adb3d76740a31a4855fe24f67bb0af25f4538b5e1c1b4367504b1dc7",
-    "size": 20710
-  },
-  "assets/art/terrain-dino-volcano.webp": {
-    "sha256": "65ae02b1e63d76ef6f9ed353fc8e5be0071ef993d1a2123a6f718dfe3b6d012e",
-    "size": 13370
   },
   "assets/art/terrain-egypt-top.webp": {
     "sha256": "2ddec207186300e935dfe249574d1adea5a2d043f892040d26009eca50fbf8e5",
@@ -1567,14 +1539,6 @@
     "sha256": "5b83b292b2d99a16df2c89b9280c00c4122585f4bdc5fc33a67219fffcef17be",
     "size": 557
   },
-  "assets/images/dino/brontosaurus.png": {
-    "sha256": "523279a33b2171037c20a1228aded840928124a359f342e08d0eaba02315e67f",
-    "size": 424821
-  },
-  "assets/images/dino/tiranosaurus-rex.png": {
-    "sha256": "878e0b341772b0001918c70eb6a317e99d5e939622a16a120d7338367f888e98",
-    "size": 619312
-  },
   "assets/images/driving-car.png": {
     "sha256": "e01106f9d7d7e730e6df2937e9072a838b8de961cfcf64a800d8076db26eeaf9",
     "size": 729411
@@ -2060,16 +2024,16 @@
     "size": 64676
   },
   "data/app-registry.js": {
-    "sha256": "d10d5336120da4acc2ec62a20425e993ba6d5f339a0a1b8db8dde8126574fbca",
-    "size": 10853
+    "sha256": "299ca61ae61e815547f743c5f72a7126ec2c62e85b8077188f6a4281ed991806",
+    "size": 10591
   },
   "data/art-registry.js": {
-    "sha256": "b746be54ac05a725e6efe8087afbc7b0e23ab33e81e6df874cb6adad7e5ce494",
-    "size": 4544
+    "sha256": "0fc97698ab6396e4b778cacdf9878c68260f772aac8138c27b9f524dc0585a9a",
+    "size": 4515
   },
   "data/serbian.js": {
-    "sha256": "01f1816b214e9404699a16df821fa7ae2be556c49dbb2c81b25ad6a3c61a7f1a",
-    "size": 8976
+    "sha256": "090d0127031a8039523f690e0fbc5bdd97c9cbbaead4d778400ceacc99e257af",
+    "size": 8952
   },
   "games/adventure-modes.js": {
     "sha256": "611e50478c9581a00e58578697973a54e5abc2205ae88eee33ff2f6989e6ce70",
@@ -2122,10 +2086,6 @@
   "games/compare.js": {
     "sha256": "8ab972aec8acdd240a6a71abf4973a9b186bf8d6edb4d552f73ef5aa2a52bfbc",
     "size": 6721
-  },
-  "games/dino.js": {
-    "sha256": "96a811284588f977f775cfe35bbaf8d434347f32d8c7748849234db84322037d",
-    "size": 39442
   },
   "games/driving.js": {
     "sha256": "30fa4b83353950e070294219dd020e426d773dccd9779758a8ef6da9348134d9",
@@ -2272,11 +2232,11 @@
     "size": 22242
   },
   "index.html": {
-    "sha256": "ebac1446880514d0079116a35889e71fa1adb5e75e62ada43d3757730dbd6273",
-    "size": 32281
+    "sha256": "7881a573819a38ce86ce64d64b1fbcddb7a8a10fe77f40e2bc935beb438af507",
+    "size": 32128
   },
   "manifest.json": {
-    "sha256": "3c9f933bab31f9ac0e2367399bf28ad88a813652eeb49b8727f26c392b506352",
+    "sha256": "360caa317b72fae659983db5f5560a4045be4df8a0b8679285c704abff04703f",
     "size": 621
   },
   "pages/animal_counting.html": {
@@ -2310,10 +2270,6 @@
   "pages/compare.html": {
     "sha256": "5c7956e263f5b5097774415f34e30fe33dfd730835088f5303ceab9cce9a3b15",
     "size": 5181
-  },
-  "pages/dino.html": {
-    "sha256": "cf846382a47f63aec09bd7970ee5449b9d8e541f1d1b3291ef80fee2b8c66109",
-    "size": 5179
   },
   "pages/driving.html": {
     "sha256": "ceccc8a392eea7f11e77e64a59a40a579adfc520b828ded3ec7a5cdc6f18eec2",
@@ -2476,8 +2432,8 @@
     "size": 1046
   },
   "sw-cache-list.json": {
-    "sha256": "23705af42669c9f4b8785ff20405fa16cb305171b9edbb4e563b5a3afdecc9bb",
-    "size": 20836
+    "sha256": "c6048a41123bd6b42a8c5d5b7e6d68808e7598f3e9c57807b3260817a1661e3a",
+    "size": 20442
   },
   "sw.js": {
     "sha256": "515475c345e9c8cecbea720342c53481b728727786da24290a8f4f5e92ba4c05",

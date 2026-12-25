@@ -23,7 +23,6 @@ Generated from live `game/data/app-registry.js` (authoritative). 26 registry ent
 | matching_game | pages/matching_game.html | yes | candy_smoke | yes | true | true | true | games |
 | driving | pages/driving.html | yes | driving_smoke | yes | true | true | false | games |
 | ocean | pages/ocean.html | yes | ocean_smoke | yes | true | true | false | games |
-| dino | pages/dino.html | yes | dino_smoke | yes | true | true | false | games |
 | space | pages/space.html | yes | space_smoke | yes | true | true | false | games |
 | racing3d | pages/racing3d.html | yes | racing3d_smoke | yes | true | true | false | games |
 | explorer | pages/explorer.html | yes | kitty_smoke | yes | true | true | false | games |
@@ -51,7 +50,6 @@ None.
 - tools/coloring_smoke.js
 - tools/compare_smoke.js
 - tools/counting_smoke.js
-- tools/dino_smoke.js
 - tools/driving_smoke.js
 - tools/fastcat_smoke.js
 - tools/hub_smoke.js

@@ -30,7 +30,6 @@ Columns: ID | Category | Smoke | Screenshot | Offline | Toddler | Guide doc | No
 | matching_game | games | candy_smoke | true | true | true | yes | candy-match.md |
 | driving | games | driving_smoke | true | true | false | yes | driving.md |
 | ocean | games | ocean_smoke | true | true | false | yes | ocean.md |
-| dino | games | dino_smoke | true | true | false | yes | dino.md |
 | space | games | space_smoke | true | true | false | yes | space.md |
 | racing3d | games | racing3d_smoke | true | true | false | yes | racing3d.md |
 | explorer | games | kitty_smoke | true | true | false | yes | little-explorer.md |
@@ -49,7 +48,6 @@ Columns: ID | Category | Smoke | Screenshot | Offline | Toddler | Guide doc | No
 - project/games/coloring.md
 - project/games/compare.md
 - project/games/counting.md → animal_counting
-- project/games/dino.md
 - project/games/driving.md
 - project/games/fastcat.md
 - project/games/little-explorer.md → explorer

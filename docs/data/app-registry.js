@@ -76,8 +76,6 @@ window.APP_REGISTRY = [
     route: 'game-driving', hubOrder: 2, hubGroup: 'games', back: 'driving-back', start: 'startDriving' },
   { id: 'ocean', path: 'pages/ocean.html', category: 'games', title: window.SERBIAN.titles.ocean, smoke: 'ocean_smoke', screenshot: true, offline: true, toddler: false,
     route: 'game-ocean', hubOrder: 3, hubGroup: 'games', back: 'ocean-back', start: 'startOcean' },
-  { id: 'dino', path: 'pages/dino.html', category: 'games', title: window.SERBIAN.titles.dino, smoke: 'dino_smoke', screenshot: true, offline: true, toddler: false,
-    route: 'game-dino', hubOrder: 4, hubGroup: 'games', back: 'dino-back', start: 'startDino' },
   { id: 'space', path: 'pages/space.html', category: 'games', title: window.SERBIAN.titles.space, smoke: 'space_smoke', screenshot: true, offline: true, toddler: false,
     route: 'game-space', hubOrder: 5, hubGroup: 'games', back: 'space-back', start: 'startSpace' },
   { id: 'racing3d', path: 'pages/racing3d.html', category: 'games', title: window.SERBIAN.titles.racing3d, smoke: 'racing3d_smoke', screenshot: true, offline: true, toddler: false,

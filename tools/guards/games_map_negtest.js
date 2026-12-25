@@ -122,22 +122,22 @@ say(stale.length === 0, 'no registry entry points at a missing smoke file',
 
 /* Negative control: break the "which pages load this module" lookup and confirm a
    shared module silently loses coverage. This is the failure the guard is for. */
-const dinoPage = path.join(PAGES, 'dino.html');
-const dinoOrig = fs.readFileSync(dinoPage, 'utf8');
+const ctrlPage = path.join(PAGES, 'space.html');
+const ctrlOrig = fs.readFileSync(ctrlPage, 'utf8');
 let after = [];
 try {
-  fs.writeFileSync(dinoPage, dinoOrig.replace('games/adventure.js', 'games/adventure-DISABLED.js'));
+  fs.writeFileSync(ctrlPage, ctrlOrig.replace('games/adventure.js', 'games/adventure-DISABLED.js'));
   after = smokesForGameFile('adventure');
 } finally {
-  fs.writeFileSync(dinoPage, dinoOrig);
+  fs.writeFileSync(ctrlPage, ctrlOrig);
 }
-const lostSmoke = !after.includes('dino_smoke');
-say(lostSmoke, 'negative control: detaching dino.html from adventure.js loses dino_smoke',
+const lostSmoke = !after.includes('space_smoke');
+say(lostSmoke, 'negative control: detaching space.html from adventure.js loses space_smoke',
   lostSmoke ? '' : 'a broken module reference still reported full coverage - the guard cannot fail');
 
 /* Positive control: the real wiring must still cover the whole adventure set. */
 const adventure = smokesForGameFile('adventure');
-const want = ['adventure_smoke', 'driving_smoke', 'ocean_smoke', 'dino_smoke', 'space_smoke'];
+const want = ['adventure_smoke', 'driving_smoke', 'ocean_smoke', 'space_smoke'];
 const missing = want.filter(s => !adventure.includes(s));
 say(missing.length === 0, `positive control: adventure.js still maps to all ${want.length} smokes`,
   missing.length ? 'missing: ' + missing.join(', ') : 'got ' + adventure.join(', '));

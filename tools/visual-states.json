@@ -70,9 +70,6 @@
   "maze": {
     "INIT": "true"
   },
-  "dino": {
-    "INIT": "true"
-  },
   "driving": {
     "INIT": "true",
     "WORLD_1": "(() => { const a = window.__adv; if (!a) return false; for (let i = 0; i < 1; i++) a.nextLevel(); return true; })()",

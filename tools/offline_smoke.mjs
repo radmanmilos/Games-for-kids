@@ -333,20 +333,6 @@ const APPS = [
     act: adventureAct('right', '#adv-controls [data-adv="right"]'),
   },
   {
-    id: 'dino', back: '#dino-back',
-    ready: `!!window.__adv && !!document.querySelector('#adv-controls [data-adv="jump"]')`,
-    start: async h => {
-      const shown = await h.waitFor(`document.querySelectorAll('#adv-dino-grid .adv-dino-btn').length>0`,
-        { timeout: 8000, label: 'the dino chooser' });
-      if (!shown.ok) return shown;
-      const t = await h.tap('#adv-dino-grid .adv-dino-btn');
-      if (!t.ok) return { ok: false, why: 'dino button: ' + t.why };
-      return h.waitFor(`!document.getElementById('adv-dino-picker').classList.contains('show')`,
-        { label: 'the dino chooser to close' });
-    },
-    act: adventureAct('jump', '#adv-controls [data-adv="jump"]'),
-  },
-  {
     id: 'space', back: '#space-back',
     ready: `!!window.__adv && !!document.querySelector('#adv-controls [data-adv="up"]')`,
     act: adventureAct('up', '#adv-controls [data-adv="up"]'),

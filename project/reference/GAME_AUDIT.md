@@ -272,21 +272,6 @@ Registry source of truth: `game/data/app-registry.js` (26 surfaces: 25 child gam
 | Smoke coverage | verified | `ocean_smoke.js` 27 pass / 0 fail |
 | Notes | suspected | Not toddler; shared arcade HUD header 83px (WARN in task 382) |
 
-## 20. dino (games) — `pages/dino.html`, `dino_smoke.js`
-
-| Dimension | Status | Evidence |
-|---|---|---|
-| Lifecycle | verified | Boot ready, dino mechanics |
-| State | verified | Scene state tracked |
-| Input interruption | verified | Interaction input; no failure state |
-| Audio/speech | verified | Serbian labels via speech bus |
-| Learning clarity | verified | Dino concept; guide doc `dino.md` |
-| Touch targets | verified | Controls reachable at 4 viewports |
-| Responsive layout | verified | Screenshots captured; no overflow |
-| Performance | verified | No runtime errors |
-| Smoke coverage | verified | `dino_smoke.js` 51 pass / 0 fail |
-| Notes | suspected | Not toddler; shared arcade HUD header 83px (WARN in task 382) |
-
 ## 21. space (games) — `pages/space.html`, `space_smoke.js`
 
 | Dimension | Status | Evidence |

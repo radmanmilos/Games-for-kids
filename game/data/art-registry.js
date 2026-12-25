@@ -137,7 +137,6 @@ window.ART_REGISTRY = {
   /* T358: illustrations that existed in game/assets/art/ but no glyph pointed
      at, so the child never saw them. Each stem below was already painted and
      accepted; only the mapping was missing. */
-  "🦕": "animal-dinosaur",
   "🐬": "animal-dolphin",
   "🐋": "animal-whale",
   "🐞": "animal-ladybug",
