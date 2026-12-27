@@ -807,10 +807,81 @@
 
   /* ---- Hero ------------------------------------------------------------- */
 
-  /* The explorer: boots, leggings, a red coat with a hood, a teal scarf that
+  /* The painted hero frames are the SAME girl as Мала истраживачица 1 (hat,
+     goggles, brown hair, satchel), so the two games read as one story. The
+     vector explorer below stays as the fallback until the PNGs decode. */
+  var HERO_ART = { w: 237, h: 329, drawH: 86 };
+  var HERO_SRC = {
+    idle: ['../assets/images/explorer/01_idle_right.png', '../assets/images/explorer/04_idle_right_b.png', '../assets/images/explorer/06_idle_right_c.png'],
+    walk: ['../assets/images/explorer/02_walk_right.png'],
+    run: ['../assets/images/explorer/03_run_right.png'],
+    jump: ['../assets/images/explorer/05_jump_right.png']
+  };
+  var heroImages = {};
+
+  function heroImage(src) {
+    if (!heroImages[src]) {
+      var im = new Image();
+      im.src = src;
+      heroImages[src] = im;
+    }
+    var img = heroImages[src];
+    return img.complete && img.naturalWidth > 0 ? img : null;
+  }
+
+  function heroFrame(S) {
+    var p = S.player, v = Math.abs(p.vx);
+    if (!p.grounded) return heroImage(HERO_SRC.jump[0]);
+    if (v > 200) return heroImage(HERO_SRC.run[0]);
+    if (v > 24) return heroImage(HERO_SRC.walk[0]);
+    var idle = HERO_SRC.idle;
+    return heroImage(idle[Math.floor(S.tick / 45) % idle.length]);
+  }
+
+  function drawHero(ctx, S) {
+    var frame = heroFrame(S);
+    if (frame) drawHeroSprite(ctx, S, frame);
+    else drawHeroVector(ctx, S);
+  }
+
+  function drawHeroSprite(ctx, S, frame) {
+    var p = S.player, s = S.view.scale;
+    var depth = 1 - p.lane * 0.05;
+    var laneShift = p.lane * E.PHYS.laneOffset;
+    var feetX = (p.x + p.w / 2 - S.camera.x) * s;
+    var feetY = (p.y + p.h - laneShift - S.camera.y) * s;
+    var drawH = HERO_ART.drawH * s;
+    var drawW = drawH * HERO_ART.w / HERO_ART.h;
+
+    ctx.save();
+    if (p.invuln > 0 && Math.floor(S.tick / 4) % 2 === 0) ctx.globalAlpha = 0.45;
+    ctx.translate(feetX, feetY);
+    ctx.scale(depth, depth);
+
+    /* Soft contact shadow that fades while she is in the air. */
+    var airborne = Math.max(0, Math.min(1, (E.WORLD.groundTop + 2 - (p.y + p.h)) / 160));
+    if (airborne > 0) {
+      ctx.globalAlpha *= 0.24 * (1 - airborne);
+      ctx.fillStyle = '#1d2a1a';
+      ctx.beginPath();
+      ctx.ellipse(0, 2 * s, 17 * s, 5 * s, 0, 0, TAU);
+      ctx.fill();
+      ctx.globalAlpha = (p.invuln > 0 && Math.floor(S.tick / 4) % 2 === 0) ? 0.45 : 1;
+    }
+
+    var squash = p.squash;
+    ctx.scale(p.face || 1, 1);
+    ctx.scale(1 / Math.sqrt(squash), squash);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(frame, -drawW / 2, -drawH, drawW, drawH);
+    ctx.restore();
+  }
+
+  /* Fallback explorer: boots, leggings, a red coat with a hood, a teal scarf that
      trails behind, a satchel and the lantern she never puts down. Everything
      is drawn from the feet up so squash/stretch pivots on the ground. */
-  function drawHero(ctx, S) {
+  function drawHeroVector(ctx, S) {
     var p = S.player;
     var s = S.view.scale;
     var depth = 1 - p.lane * 0.05;

@@ -50,7 +50,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       title: document.getElementById('e2-title').textContent,
       world: document.getElementById('e2-world').textContent,
       level: document.getElementById('e2-level').textContent,
-      hearts: document.getElementById('e2-hearts').textContent,
+      hearts: document.querySelectorAll('#e2-hearts .e2-heart.is-on').length,
+      heartsSlots: document.querySelectorAll('#e2-hearts .e2-heart').length,
       lights: document.getElementById('e2-lights').textContent,
       canvas: document.querySelectorAll('#e2-canvas').length,
       controls: [...document.querySelectorAll('#e2-controls [data-act]')].map(b => b.dataset.act).join(','),
@@ -66,7 +67,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     bj.title.indexOf('Мала истраживачица 2') === 0 && bj.back === true && bj.pauseBtn === true &&
     bj.canvas === 1 && bj.controls === 'left,right,jump', boot);
   check('HUD mid-boot: Cyrillic chapter, level number, hearts and light counter',
-    bj.world === 'Прашума' && bj.level === '1. Мали кораци' && bj.hearts === '♥♥♥♥♥' &&
+    bj.world === 'Прашума' && bj.level === '1. Мали кораци' && bj.hearts === 5 && bj.heartsSlots === 5 &&
     bj.chapter === 'Прашума' && bj.levelName === 'Мали кораци' && bj.lightsTotal >= 6 &&
     bj.lights.indexOf('/' + bj.lightsTotal) > 0, boot);
 
@@ -175,13 +176,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     g.advance(2);
     return JSON.stringify({
       hearts: after.hearts, taken: after.heartsTaken, total: after.heartsTotal,
-      cleared: g.session().pickups[0].taken, hud: document.getElementById('e2-hearts').textContent
+      cleared: g.session().pickups[0].taken,
+      hud: document.querySelectorAll('#e2-hearts .e2-heart.is-on').length,
+      slots: document.querySelectorAll('#e2-hearts .e2-heart').length
     });
   })()`);
   const pu = JSON.parse(pickup);
   check('heart pickup: touching it gives one heart back and leaves the world',
     pu.hearts === 4 && pu.taken === 1 && pu.total === 1 && pu.cleared === true &&
-    pu.hud === '♥♥♥♥♡', pickup);
+    pu.hud === 4 && pu.slots === 5, pickup);
 
   const minis = await h.evalv(`JSON.stringify(window.__explorer2.minis().map(m => ({ id: m.id, mode: m.mode, chapter: m.chapter })))`);
   const mnj = JSON.parse(minis);
@@ -313,7 +316,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   })()`);
   const ltj = JSON.parse(light);
   check('lights: walking into a light collects it and the HUD counts it',
-    ltj.after === ltj.before + 1 && ltj.hud.indexOf(ltj.after + '/' + ltj.total) > 0, light);
+    ltj.after === ltj.before + 1 && ltj.hud.indexOf(ltj.after + '/' + ltj.total) !== -1, light);
 
   const stomp = await h.evalv(`(() => {
     const g = window.__explorer2;

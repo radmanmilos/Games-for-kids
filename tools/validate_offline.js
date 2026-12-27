@@ -115,10 +115,15 @@ for (const [k, v] of Object.entries(manifest)) {
   if (real.sha256 !== v.sha256) badHash.push(k);
   if (real.size !== v.size) badSize.push(k);
 }
+/* This is the check that catches a version bump in game/manifest.json without a
+   rebuilt inventory (it went red in CI on 2026-12-25 for exactly that). Name the
+   fix in the failure text: a bare "manifest.json" in the report told the reader
+   nothing about what to run. */
+const FIX_HINT = ' — stale offline inventory? run: node tools/build_offline.js  then: bash tools/sync-docs.sh';
 check('manifest sha256 matches the real bytes of every file', badHash.length === 0,
-  badHash.length ? badHash.slice(0, 5).join(', ') : 'all ' + manKeys.length + ' verified');
+  badHash.length ? badHash.slice(0, 5).join(', ') + FIX_HINT : 'all ' + manKeys.length + ' verified');
 check('manifest size matches the real size of every file', badSize.length === 0,
-  badSize.length ? badSize.slice(0, 5).join(', ') : 'all verified');
+  badSize.length ? badSize.slice(0, 5).join(', ') + FIX_HINT : 'all verified');
 
 // =========================================================================
 // 5. Every runtime dependency referenced by an HTML page is in the inventory

@@ -12,7 +12,13 @@
     ArrowDown: 'laneDown', KeyS: 'laneDown'
   };
 
-  var hud = { world: null, level: null, hearts: null, lights: null };
+  var hud = { world: null, level: null, hearts: null, lights: null, lightsCount: null, lightsTotal: null, progress: null };
+  /* Input is layered: keyboard booleans plus a held-pointer count per action.
+     A key and a finger on the same action therefore never cancel each other,
+     and two fingers on left + jump stay independent. */
+  var kb = { left: false, right: false, jump: false };
+  var hold = { left: 0, right: 0, jump: 0 };
+  var pointers = {};
   var panels = { story: null, done: null, mini: null, pause: null };
   var els = {};
   var lastSig = '';
@@ -39,6 +45,9 @@
     hud.level = $('e2-level');
     hud.hearts = $('e2-hearts');
     hud.lights = $('e2-lights');
+    hud.lightsCount = $('e2-lights-count');
+    hud.lightsTotal = $('e2-lights-total');
+    hud.progress = $('e2-progressbar');
 
     panels.story = $('e2-story');
     panels.done = $('e2-done');
@@ -66,36 +75,52 @@
       if (e.code === 'Escape' || e.code === 'KeyP') { togglePause(); e.preventDefault(); return; }
       if ((e.code === 'Enter' || e.code === 'Space') && (overlay === 'story')) { advanceStory(); e.preventDefault(); return; }
       var act = ACTION_BY_CODE[e.code];
-      if (!act) return;
+      if (!act || !S) return;
       e.preventDefault();
-      S.keys[act] = true;
+      if (e.repeat) return;
+      if (act in kb) { kb[act] = true; applyKeys(); }
+      else S.keys[act] = true;
     });
     window.addEventListener('keyup', function (e) {
       var act = ACTION_BY_CODE[e.code];
-      if (!act) return;
+      if (!act || !S) return;
       e.preventDefault();
-      S.keys[act] = false;
+      if (act in kb) { kb[act] = false; applyKeys(); }
+      else S.keys[act] = false;
     });
     window.addEventListener('blur', function () { reset(S); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) reset(S); });
+
+    function releasePointer(id) {
+      var rec = pointers[id];
+      if (!rec) return;
+      delete pointers[id];
+      hold[rec.act] = Math.max(0, (hold[rec.act] || 0) - 1);
+      rec.el.classList.remove('is-down');
+      applyKeys();
+    }
+    /* Capture keeps the finger glued to the button it started on: a small slide
+       no longer drops the press (the old pointerleave did), and a second finger
+       on jump is tracked by its own pointer id. */
+    window.addEventListener('pointerup', function (e) { releasePointer(e.pointerId); });
+    window.addEventListener('pointercancel', function (e) { releasePointer(e.pointerId); });
 
     var buttons = document.querySelectorAll('#e2-controls [data-act]');
     for (var i = 0; i < buttons.length; i++) {
       (function (btn) {
         var act = btn.dataset.act;
-        var press = function (e) {
-          if (e && e.preventDefault) e.preventDefault();
-          S.keys[act] = true;
+        btn.addEventListener('pointerdown', function (e) {
+          if (e.button > 0) return;
+          if (e.pointerId !== undefined && pointers[e.pointerId]) return;
+          e.preventDefault();
+          if (e.pointerId !== undefined) {
+            pointers[e.pointerId] = { act: act, el: btn };
+            try { btn.setPointerCapture(e.pointerId); } catch (err) { /* no capture: window release still works */ }
+          }
+          hold[act] = (hold[act] || 0) + 1;
           btn.classList.add('is-down');
-        };
-        var release = function () {
-          S.keys[act] = false;
-          btn.classList.remove('is-down');
-        };
-        btn.addEventListener('pointerdown', press);
-        btn.addEventListener('pointerup', release);
-        btn.addEventListener('pointercancel', release);
-        btn.addEventListener('pointerleave', release);
+          applyKeys();
+        });
         btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
       })(buttons[i]);
     }
@@ -110,24 +135,65 @@
     sync(S, true);
   }
 
+  function applyKeys() {
+    if (!S) return;
+    S.keys.left = kb.left || hold.left > 0;
+    S.keys.right = kb.right || hold.right > 0;
+    S.keys.jump = kb.jump || hold.jump > 0;
+  }
+
   function reset(session) {
     if (!session) return;
+    kb.left = kb.right = kb.jump = false;
+    hold.left = hold.right = hold.jump = 0;
+    pointers = {};
     for (var k in session.keys) session.keys[k] = false;
     var down = document.querySelectorAll('#e2-controls .is-down');
     for (var i = 0; i < down.length; i++) down[i].classList.remove('is-down');
   }
 
+  /* Hearts are drawn shapes, not text glyphs: they stay crisp at every size and
+     read as part of the art. The count is mirrored in the aria-label. */
+  var HEART_PATH = 'M12 21.2 3.9 13.4C1.5 11 1.5 7.2 3.9 4.9 6.2 2.6 10 2.6 12.3 5L12 5.3 11.7 5C14 2.6 17.8 2.6 20.1 4.9 22.5 7.2 22.5 11 20.1 13.4Z';
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function renderHearts(session) {
+    var n = session.maxHearts, box = hud.hearts, i, svg, path;
+    if (box.childElementCount !== n) {
+      box.innerHTML = '';
+      for (i = 0; i < n; i++) {
+        svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('class', 'e2-heart');
+        svg.setAttribute('aria-hidden', 'true');
+        path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', HEART_PATH);
+        path.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(path);
+        box.appendChild(svg);
+      }
+    }
+    for (i = 0; i < box.children.length; i++) {
+      box.children[i].classList.toggle('is-on', i < session.hearts);
+    }
+    box.setAttribute('aria-label', 'Срца: ' + session.hearts + ' од ' + n);
+  }
+
   function sync(session, force) {
     if (!hud.hearts) return;
-    var sig = session.level.id + '|' + session.hearts + '|' + session.lightsTaken + '|' + session.maxHearts;
+    var sig = session.level.id + '|' + session.hearts + '|' + session.maxHearts + '|' +
+      session.lightsTaken + '|' + Math.round(session.player.x / 24);
     if (!force && sig === lastSig) return;
     lastSig = sig;
     hud.world.textContent = E.chapterName(session.level.chapter);
     hud.level.textContent = session.level.id + '. ' + session.level.name;
-    var hearts = '';
-    for (var i = 0; i < session.maxHearts; i++) hearts += i < session.hearts ? '♥' : '♡';
-    hud.hearts.textContent = hearts;
-    if (hud.lights) hud.lights.textContent = '✨ ' + session.lightsTaken + '/' + session.lightsTotal;
+    renderHearts(session);
+    if (hud.lightsCount) hud.lightsCount.textContent = String(session.lightsTaken);
+    if (hud.lightsTotal) hud.lightsTotal.textContent = '/' + session.lightsTotal;
+    if (hud.progress) {
+      var pct = Math.max(0, Math.min(1, session.player.x / Math.max(1, session.level.goalX)));
+      hud.progress.style.transform = 'scaleX(' + pct.toFixed(3) + ')';
+    }
   }
 
   /* ---- Story cards ------------------------------------------------------ */

@@ -482,14 +482,16 @@
       p.groundTick = NEVER;
       p.grounded = false;
       p.jumpTick = S.tick;
-      if (!k.jump) p.vy *= ph.jumpCut;
+      /* A quick tap must still jump. The cut only applies after a few ticks,
+         so a one-frame press no longer turns the jump into a stipple. */
+      if (!k.jump && S.tick - p.jumpTick > 5) p.vy *= ph.jumpCut;
       sfx(520, 0.09, 'sine', 0.12);
     } else if (canBuffer && p.airJumps > 0) {
       p.airJumps--;
       p.vy = -ph.doubleJumpV;
       p.pressTick = NEVER;
       sfx(720, 0.1, 'sine', 0.14);
-    } else if (!k.jump && S.jumpPrev && p.vy < 0) {
+    } else if (!k.jump && S.jumpPrev && p.vy < 0 && S.tick - p.jumpTick > 5) {
       p.vy *= ph.jumpCut;
     }
     S.jumpPrev = k.jump;

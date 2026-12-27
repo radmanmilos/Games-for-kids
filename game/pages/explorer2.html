@@ -35,18 +35,38 @@
       background:rgba(255,248,237,.92);color:#4a3f6b;font-size:20px;line-height:1;cursor:pointer;
       box-shadow:0 3px 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;}
 
-    /* HUD row: chapter, level, lights and hearts never overlap the shared header. */
-    #e2-hud{position:absolute;z-index:8;left:0;right:0;top:calc(var(--e2-header-h) + env(safe-area-inset-top) + 8px);
-      display:flex;align-items:center;justify-content:center;gap:1.2vmin;flex-wrap:wrap;
-      padding:0 2vmin;pointer-events:none;}
-    #e2-hud .e2-chip{padding:.45em .9em;font:600 clamp(12px,2.2vmin,18px)/1.2 'Fredoka',sans-serif;color:#3d2f4f;}
-    #e2-hearts{color:#d9553f;letter-spacing:.14em;font-size:clamp(15px,3vmin,22px);line-height:1.1;}
-    #e2-lights{color:#b2770d;}
+    /* HUD: two compact corner cards. Level and progress on the left, lights
+       and hearts on the right, so the middle of the screen stays clear for
+       play — on a phone in landscape this is the whole visible HUD. */
+    #e2-hud{position:absolute;z-index:8;left:calc(2vmin + env(safe-area-inset-left));right:calc(2vmin + env(safe-area-inset-right));
+      top:calc(var(--e2-header-h) + env(safe-area-inset-top) + 4px);
+      display:flex;align-items:flex-start;justify-content:space-between;gap:1.2vmin;pointer-events:none;}
+    .e2-hud-card{display:flex;flex-direction:column;gap:5px;min-width:0;max-width:45%;
+      padding:.5em .8em;border-radius:16px;background:rgba(255,248,237,.88);
+      box-shadow:0 3px 0 rgba(0,0,0,.16), 0 6px 16px rgba(0,0,0,.16);}
+    .e2-hud-card.is-right{align-items:flex-end;max-width:none;}
+    #e2-world{font:600 clamp(8px,1.45vmin,12px)/1 'Fredoka',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a7a9c;}
+    #e2-level{font:600 clamp(13px,2.1vmin,19px)/1.15 'Fredoka',sans-serif;color:#3d2f4f;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+    .e2-progress{width:100%;height:5px;border-radius:99px;background:rgba(74,63,107,.16);overflow:hidden;}
+    .e2-progress i{display:block;height:100%;width:100%;border-radius:99px;
+      background:linear-gradient(90deg,#ffd75e,#f2a51e);transform:scaleX(0);transform-origin:left center;}
+    #e2-lights{display:flex;align-items:center;gap:.32em;font:700 clamp(13px,2.1vmin,18px)/1 'Fredoka',sans-serif;color:#b2770d;}
+    #e2-lights b{font-weight:700;}
+    #e2-lights .e2-of{opacity:.55;font-weight:600;}
+    .e2-lamp{width:1.05em;height:1.05em;border-radius:50%;flex:none;
+      background:radial-gradient(circle at 35% 30%,#fffbe8,#ffd75e 55%,#f2a51e);
+      box-shadow:0 0 .55em rgba(255,200,60,.9);}
+    #e2-hearts{display:flex;gap:.2em;}
+    .e2-heart{width:clamp(15px,2.5vmin,22px);height:auto;display:block;}
+    .e2-heart path{fill:rgba(74,63,107,.16);stroke:rgba(74,63,107,.16);stroke-width:1.5;}
+    .e2-heart.is-on path{fill:#ef5f6b;stroke:#c8404f;}
 
     #e2-controls{position:absolute;z-index:9;left:0;right:0;bottom:calc(2vmin + env(safe-area-inset-bottom));
       display:flex;align-items:flex-end;justify-content:space-between;padding:0 calc(2vmin + env(safe-area-inset-left));pointer-events:none;}
     #e2-controls .e2-pad{display:flex;gap:2vmin;}
-    #e2-controls [data-act]{pointer-events:auto;width:min(96px,16vmin);height:min(96px,16vmin);min-width:64px;min-height:64px;}
+    #e2-controls [data-act]{pointer-events:auto;width:min(96px,16vmin);height:min(96px,16vmin);min-width:64px;min-height:64px;
+      touch-action:none;}
     #e2-controls [data-act="jump"]{width:min(110px,18vmin);height:min(110px,18vmin);min-width:68px;min-height:68px;}
     #e2-controls [data-act].is-down{transform:scale(.96);}
 
@@ -90,6 +110,15 @@
       .e2-card h2{font-size:18px;margin-bottom:.2em;}
       .e2-card p{font-size:14px;margin-bottom:.6em;}
       #e2-mini-stage{height:min(190px,40vh);min-height:130px;}
+      #e2-hud{top:calc(var(--e2-header-h) + env(safe-area-inset-top));}
+      .e2-hud-card{padding:.32em .6em;border-radius:12px;gap:3px;}
+      #e2-world{display:none;}
+      #e2-level{font-size:12px;}
+      .e2-progress{height:4px;}
+      #e2-hearts .e2-heart{width:14px;}
+    }
+    @media (max-width:600px){
+      #e2-level{font-size:12px;}
     }
   </style>
 </head>
@@ -104,10 +133,15 @@
     </div>
 
     <div id="e2-hud">
-      <div class="e2-chip ps-paper ps-pill--paper" id="e2-world">Прашума</div>
-      <div class="e2-chip ps-paper ps-pill--paper" id="e2-level">1. Мали кораци</div>
-      <div class="e2-chip ps-paper ps-pill--paper" id="e2-lights">✨ 0/8</div>
-      <div class="e2-chip ps-paper ps-pill--paper" id="e2-hearts" aria-label="Срца">♥♥♥♥♥</div>
+      <div class="e2-hud-card">
+        <div id="e2-world">Прашума</div>
+        <div id="e2-level">1. Мали кораци</div>
+        <div class="e2-progress"><i id="e2-progressbar"></i></div>
+      </div>
+      <div class="e2-hud-card is-right">
+        <div id="e2-lights" aria-label="Светла"><span class="e2-lamp" aria-hidden="true"></span><b id="e2-lights-count">0</b><span class="e2-of" id="e2-lights-total">/8</span></div>
+        <div id="e2-hearts" aria-label="Срца"></div>
+      </div>
     </div>
 
     <div id="e2-controls">

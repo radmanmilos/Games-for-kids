@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "3ab27feb33a06d2d00986087a48773720a0e8cc0",
+  "commitSha": "b2b4227048d5b98d292523bea3ec3850bd85d317",
   "browser": {
     "product": "Chrome/159.0.8154.113",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-25T13:26:56.449Z",
+  "generatedAt": "2026-12-27T12:33:28.145Z",
   "pageSet": [
     "explorer2"
   ],
@@ -46,7 +46,7 @@
       "state": "BOSS",
       "width": 844,
       "height": 390,
-      "bytes": 458948
+      "bytes": 461618
     },
     {
       "file": "explorer2__phone-landscape__INIT.png",
@@ -55,7 +55,7 @@
       "state": "INIT",
       "width": 844,
       "height": 390,
-      "bytes": 433055
+      "bytes": 435367
     },
     {
       "file": "explorer2__phone-landscape__MINI.png",
@@ -64,7 +64,7 @@
       "state": "MINI",
       "width": 844,
       "height": 390,
-      "bytes": 286629
+      "bytes": 283945
     },
     {
       "file": "explorer2__phone-landscape__PLAY.png",
@@ -73,7 +73,7 @@
       "state": "PLAY",
       "width": 844,
       "height": 390,
-      "bytes": 485229
+      "bytes": 485323
     },
     {
       "file": "explorer2__phone-portrait__BOSS.png",
@@ -82,7 +82,7 @@
       "state": "BOSS",
       "width": 390,
       "height": 844,
-      "bytes": 399599
+      "bytes": 397747
     },
     {
       "file": "explorer2__phone-portrait__INIT.png",
@@ -91,7 +91,7 @@
       "state": "INIT",
       "width": 390,
       "height": 844,
-      "bytes": 265389
+      "bytes": 266163
     },
     {
       "file": "explorer2__phone-portrait__MINI.png",
@@ -100,7 +100,7 @@
       "state": "MINI",
       "width": 390,
       "height": 844,
-      "bytes": 191798
+      "bytes": 185387
     },
     {
       "file": "explorer2__phone-portrait__PLAY.png",
@@ -109,7 +109,7 @@
       "state": "PLAY",
       "width": 390,
       "height": 844,
-      "bytes": 375324
+      "bytes": 368845
     },
     {
       "file": "explorer2__tablet-landscape__BOSS.png",
@@ -118,7 +118,7 @@
       "state": "BOSS",
       "width": 1180,
       "height": 820,
-      "bytes": 1095219
+      "bytes": 1100478
     },
     {
       "file": "explorer2__tablet-landscape__INIT.png",
@@ -127,7 +127,7 @@
       "state": "INIT",
       "width": 1180,
       "height": 820,
-      "bytes": 1076820
+      "bytes": 1080899
     },
     {
       "file": "explorer2__tablet-landscape__MINI.png",
@@ -136,7 +136,7 @@
       "state": "MINI",
       "width": 1180,
       "height": 820,
-      "bytes": 698113
+      "bytes": 682593
     },
     {
       "file": "explorer2__tablet-landscape__PLAY.png",
@@ -145,7 +145,7 @@
       "state": "PLAY",
       "width": 1180,
       "height": 820,
-      "bytes": 1110486
+      "bytes": 1105832
     },
     {
       "file": "explorer2__tablet-portrait__BOSS.png",
@@ -154,7 +154,7 @@
       "state": "BOSS",
       "width": 820,
       "height": 1180,
-      "bytes": 984040
+      "bytes": 992283
     },
     {
       "file": "explorer2__tablet-portrait__INIT.png",
@@ -163,7 +163,7 @@
       "state": "INIT",
       "width": 820,
       "height": 1180,
-      "bytes": 1010845
+      "bytes": 1018335
     },
     {
       "file": "explorer2__tablet-portrait__MINI.png",
@@ -172,7 +172,7 @@
       "state": "MINI",
       "width": 820,
       "height": 1180,
-      "bytes": 535356
+      "bytes": 513696
     },
     {
       "file": "explorer2__tablet-portrait__PLAY.png",
@@ -181,7 +181,7 @@
       "state": "PLAY",
       "width": 820,
       "height": 1180,
-      "bytes": 939218
+      "bytes": 939654
     }
   ]
 }
