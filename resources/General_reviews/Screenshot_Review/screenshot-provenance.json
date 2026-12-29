@@ -1934,5 +1934,53 @@
   "explorer2__tablet-landscape__MINI.png": {
     "updatedAt": "2026-12-27T12:33:28.145Z",
     "task": "501"
+  },
+  "explorer2__phone-portrait__SHELVES.png": {
+    "updatedAt": "2026-12-29T19:46:19.027Z",
+    "task": "502"
+  },
+  "explorer2__phone-portrait__LIFT.png": {
+    "updatedAt": "2026-12-29T19:46:19.027Z",
+    "task": "502"
+  },
+  "explorer2__phone-portrait__SPIKES.png": {
+    "updatedAt": "2026-12-29T19:45:03.228Z",
+    "task": "502"
+  },
+  "explorer2__phone-landscape__SHELVES.png": {
+    "updatedAt": "2026-12-29T19:46:19.027Z",
+    "task": "502"
+  },
+  "explorer2__phone-landscape__LIFT.png": {
+    "updatedAt": "2026-12-29T19:46:19.027Z",
+    "task": "502"
+  },
+  "explorer2__phone-landscape__SPIKES.png": {
+    "updatedAt": "2026-12-29T19:45:03.228Z",
+    "task": "502"
+  },
+  "explorer2__tablet-portrait__SHELVES.png": {
+    "updatedAt": "2026-12-29T19:46:19.027Z",
+    "task": "502"
+  },
+  "explorer2__tablet-portrait__LIFT.png": {
+    "updatedAt": "2026-12-29T19:46:19.027Z",
+    "task": "502"
+  },
+  "explorer2__tablet-portrait__SPIKES.png": {
+    "updatedAt": "2026-12-29T19:45:03.228Z",
+    "task": "502"
+  },
+  "explorer2__tablet-landscape__SHELVES.png": {
+    "updatedAt": "2026-12-29T19:46:19.027Z",
+    "task": "502"
+  },
+  "explorer2__tablet-landscape__LIFT.png": {
+    "updatedAt": "2026-12-29T19:46:19.027Z",
+    "task": "502"
+  },
+  "explorer2__tablet-landscape__SPIKES.png": {
+    "updatedAt": "2026-12-29T19:45:03.228Z",
+    "task": "502"
   }
 }

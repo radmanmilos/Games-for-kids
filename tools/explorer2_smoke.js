@@ -379,6 +379,71 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('checkpoint: falling out of the world respawns at the last checkpoint, hearts refilled',
     cpj.cp > 2100 && Math.abs(cpj.x - cpj.cp) < 2 && cpj.hearts === 5, checkpoint);
 
+  /* Stone Shelves: jump from directly underneath, then check hits from both
+     sides and below. Only real damage should set or refresh the marker. */
+  const cave = await h.evalv(`(() => {
+    const g = window.__explorer2;
+    g.loadLevel(7); g.setPaused(true);
+    const s = g.session(), p = s.player, k = g.keys();
+    g.teleport(1150, 630 - p.h);
+    g.advance(2);
+    const lower = p.platform?.y;
+    k.jump = true; g.advance(40); k.jump = false;
+    const upper = p.platform?.y;
+
+    const walker = s.enemies.find(e => e.kind === 'walker');
+    const sides = [-1, 1].map(side => {
+      p.invuln = 0;
+      g.teleport(walker.x + (side < 0 ? 4 - p.w : walker.w - 4), walker.y);
+      g.advance(1);
+      const hit = s.hit;
+      g.advance(1);
+      return hit?.source === walker && hit.side === side && p.vx * side > 0 && s.hit === hit;
+    });
+    g.advance(40);
+    const faded = !s.hit && p.invuln > 0;
+    p.invuln = 0;
+    g.teleport(s.hazards[0].x, 760 - p.h);
+    g.advance(2);
+    const below = s.hit?.source === s.hazards[0] && s.hit.side === 0;
+    const hearts = s.hearts;
+    g.respawn();
+    return JSON.stringify({ lower, upper, sides, faded, below, hearts, cleared: !s.hit });
+  })()`);
+  const cv = JSON.parse(cave);
+  check('level 7: a standing jump through the next shelf lands on top', cv.lower === 630 && cv.upper === 500, cave);
+  check('hits: point at the walker from either side and down at spikes, then clear',
+    cv.sides.every(Boolean) && cv.faded && cv.below && cv.hearts === 2 && cv.cleared, cave);
+
+  /* Play from spawn using only Right and Space. No skills, warps or enemy overrides. */
+  const route = await h.evalv(`(() => {
+    const g = window.__explorer2;
+    g.loadLevel(7); g.setPaused(true);
+    const s = g.session(), p = s.player;
+    const key = (code, down) => window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code }));
+    const takeoffs = [605, 900, 1060, 1230, 1870, 2100, 2440, 2770, 3220, 3450];
+    let hold = 0, ride = 0;
+    key('ArrowRight', true);
+    for (let i = 0; i < 1000 && !s.finished && !s.deaths; i++) {
+      if (p.grounded && !hold && p.x >= takeoffs[0]) {
+        takeoffs.shift();
+        hold = 26;
+      }
+      if (s.keys.jump !== (hold > 0)) key('Space', hold > 0);
+      if (hold) hold--;
+      g.advance(1);
+      if (p.platform?.mv) ride++;
+    }
+    key('ArrowRight', false); key('Space', false);
+    return JSON.stringify({ ride, hearts: s.hearts, deaths: s.deaths, pickup: s.heartsTaken,
+      lights: s.lightsTaken, total: s.lightsTotal, finished: s.finished, unlocked: g.progress().unlocked });
+  })()`);
+  const trip = JSON.parse(route);
+  check('level 7: ride the lift and reach the goal without damage',
+    trip.ride > 5 && trip.hearts === 5 && !trip.deaths && trip.finished && trip.unlocked === 8, route);
+  check('level 7: the same route collects the heart and all 18 lights',
+    trip.pickup === 1 && trip.lights === 18 && trip.total === 18, route);
+
   /* ---- Level completion and save --------------------------------------- */
   const done = await h.evalv(`(() => {
     const g = window.__explorer2;

@@ -1,24 +1,16 @@
 # Project status
 
-Updated: 2026-12-27
-Repository: radmanmilos/Games-for-kids
+Updated 2026-12-29 · radmanmilos/Games-for-kids
 
-## Current work — Мала истраживачица 2 premium round 2 (task 501, release 4.3.0)
+## Little Explorer 2 · Level 7 · Task 502
 
-- **Hero art:** the explorer is now the same painted girl as Мала истраживачица 1. Six approved PNG frames (idle ×3, walk, run, jump) drawn 86 world units tall, mirrored for left, squash/stretch kept. The vector explorer remains as the fallback while the images decode.
-- **HUD:** rebuilt as two compact corner cards — level number/name with a gold progress bar on the left, light counter plus drawn SVG hearts on the right. Short landscape screens hide the chapter label and shrink the cards, so the play area stays clear.
-- **Controls:** input is layered (keyboard booleans + held-pointer count per action) and each touch pointer is captured by its button. Multi-touch left+jump works, a sliding finger no longer drops the press, and a very quick tap still jumps (jump cut only after 5 ticks). Coyote time 8 ticks, jump buffer 9.
-- **Levels:** every level gained a secret two-step climb above its first floating slab (y 500 → 375) with two bonus lights and the level's heart on the top shelf. Lights per level: 14 now. Level 1 and 5 also gained raised ground blocks (walls).
-- **CI guard:** `validate_offline.js` names the fix command in its stale-manifest failure. Negative test: bumping the version without rebuilding fails with the hint; restoring the file passes.
-- **Gates:** `explorer2_reach` 59/59, `explorer2_smoke` 54/0, `check_fast` 10/10, screenshot battery refreshed (16 shots) with no browser runtime errors. Offline manifests and `docs/` rebuilt.
-- **Version:** 4.3.0 (major bump, big feature drop).
+Version 4.3.1 addresses the Stone Shelves playtest in issue #43.
+
+- Mint edges and chevrons identify level 7's jump-through shelves and lift. The 18 lights trace the climb, jumps and safe landings. The lift spans the gap and stays above the floor. Enemy patrols leave room to land and stop.
+- Across Little Explorer 2, a brief ring and pointer mark the source of damage. Knockback, invulnerability, jump timing and controls are unchanged.
+- Headless Chrome passed 58 smoke checks and 59 reachability checks. Right and Space reached the lantern from spawn with 18 lights, the high heart, five hearts remaining and no deaths. All 72 lift boarding, stopping and exit trials passed. Review captures cover the climb, lift and spikes at four viewport sizes.
+- A child playtest on a physical tablet is still needed to judge the cues and timing. The earlier all-level tablet check from task 501 is also outstanding.
 
 ## Previous work
 
-- Task 500: reachability audit and level fixes. Version 4.2.3.
-- Task 499: polish round 1 (ground, parallax, hearts, movers, art). Version 4.2.2.
-- Task 498: the Дино game was retired. Version 4.2.1.
-
-## Remaining owner checks
-
-- Tablet play-test of all 14 levels, including that the new secret climbs feel reachable with one jump on a real finger.
+Task 501 shipped hero art, HUD and touch control updates and the high shelves in 4.3.0. Tasks 499 and 500 covered world art and reachability.

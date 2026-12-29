@@ -1,6 +1,6 @@
 # Преглед екрана (UI review)
 
-- Генерисано / Generated: 2026-12-27T12:33:28.145Z
+- Генерисано / Generated: 2026-12-29T19:46:19.027Z
 - Поново направи / Regenerate: `node tools/screenshot.js --review=Screenshot_Review`
 - Освежи само промењену страну / Refresh only a changed page: `node tools/screenshot.js --review=Screenshot_Review --pages=<id> --task=<id>`
 
@@ -182,20 +182,32 @@
 | `driving_tablet-portrait.png` | Возила | `/pages/driving.html` | 820×1180 | портрет | — | 23.11.2026. 13:07:44 | 453 |
 | `explorer2__phone-landscape__BOSS.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 844×390 | пејзаж | BOSS | 27.12.2026. 13:33:28 | 501 |
 | `explorer2__phone-landscape__INIT.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 844×390 | пејзаж | INIT | 27.12.2026. 13:33:28 | 501 |
+| `explorer2__phone-landscape__LIFT.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 844×390 | пејзаж | LIFT | 29.12.2026. 20:46:19 | 502 |
 | `explorer2__phone-landscape__MINI.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 844×390 | пејзаж | MINI | 27.12.2026. 13:33:28 | 501 |
 | `explorer2__phone-landscape__PLAY.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 844×390 | пејзаж | PLAY | 27.12.2026. 13:33:28 | 501 |
+| `explorer2__phone-landscape__SHELVES.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 844×390 | пејзаж | SHELVES | 29.12.2026. 20:46:19 | 502 |
+| `explorer2__phone-landscape__SPIKES.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 844×390 | пејзаж | SPIKES | 29.12.2026. 20:45:03 | 502 |
 | `explorer2__phone-portrait__BOSS.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 390×844 | портрет | BOSS | 27.12.2026. 13:33:28 | 501 |
 | `explorer2__phone-portrait__INIT.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 390×844 | портрет | INIT | 27.12.2026. 13:33:28 | 501 |
+| `explorer2__phone-portrait__LIFT.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 390×844 | портрет | LIFT | 29.12.2026. 20:46:19 | 502 |
 | `explorer2__phone-portrait__MINI.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 390×844 | портрет | MINI | 27.12.2026. 13:33:28 | 501 |
 | `explorer2__phone-portrait__PLAY.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 390×844 | портрет | PLAY | 27.12.2026. 13:33:28 | 501 |
+| `explorer2__phone-portrait__SHELVES.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 390×844 | портрет | SHELVES | 29.12.2026. 20:46:19 | 502 |
+| `explorer2__phone-portrait__SPIKES.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 390×844 | портрет | SPIKES | 29.12.2026. 20:45:03 | 502 |
 | `explorer2__tablet-landscape__BOSS.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 1180×820 | пејзаж | BOSS | 27.12.2026. 13:33:28 | 501 |
 | `explorer2__tablet-landscape__INIT.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 1180×820 | пејзаж | INIT | 27.12.2026. 13:33:28 | 501 |
+| `explorer2__tablet-landscape__LIFT.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 1180×820 | пејзаж | LIFT | 29.12.2026. 20:46:19 | 502 |
 | `explorer2__tablet-landscape__MINI.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 1180×820 | пејзаж | MINI | 27.12.2026. 13:33:28 | 501 |
 | `explorer2__tablet-landscape__PLAY.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 1180×820 | пејзаж | PLAY | 27.12.2026. 13:33:28 | 501 |
+| `explorer2__tablet-landscape__SHELVES.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 1180×820 | пејзаж | SHELVES | 29.12.2026. 20:46:19 | 502 |
+| `explorer2__tablet-landscape__SPIKES.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 1180×820 | пејзаж | SPIKES | 29.12.2026. 20:45:03 | 502 |
 | `explorer2__tablet-portrait__BOSS.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 820×1180 | портрет | BOSS | 27.12.2026. 13:33:28 | 501 |
 | `explorer2__tablet-portrait__INIT.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 820×1180 | портрет | INIT | 27.12.2026. 13:33:28 | 501 |
+| `explorer2__tablet-portrait__LIFT.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 820×1180 | портрет | LIFT | 29.12.2026. 20:46:19 | 502 |
 | `explorer2__tablet-portrait__MINI.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 820×1180 | портрет | MINI | 27.12.2026. 13:33:28 | 501 |
 | `explorer2__tablet-portrait__PLAY.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 820×1180 | портрет | PLAY | 27.12.2026. 13:33:28 | 501 |
+| `explorer2__tablet-portrait__SHELVES.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 820×1180 | портрет | SHELVES | 29.12.2026. 20:46:19 | 502 |
+| `explorer2__tablet-portrait__SPIKES.png` | Мала истраживачица 2 | `/pages/explorer2.html` | 820×1180 | портрет | SPIKES | 29.12.2026. 20:45:03 | 502 |
 | `explorer__phone-landscape__AUTUMN.png` | Мала истраживачица | `/pages/explorer.html` | 844×390 | пејзаж | AUTUMN | 21.12.2026. 11:07:21 | 492 |
 | `explorer__phone-landscape__CAVE.png` | Мала истраживачица | `/pages/explorer.html` | 844×390 | пејзаж | CAVE | 21.12.2026. 11:07:21 | 492 |
 | `explorer__phone-landscape__EGYPT.png` | Мала истраживачица | `/pages/explorer.html` | 844×390 | пејзаж | EGYPT | 21.12.2026. 11:07:21 | 492 |

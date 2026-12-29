@@ -7,7 +7,8 @@ Story-driven 2.5D canvas platformer for young children. Offline, Serbian Cyrilli
 - Runs and jumps through 14 levels in four chapters (Прашума, Пећина, Ледена земља, Ватрена гора).
 - Collects glowing lights (`✨ n/m` in the HUD). Lights are optional for reaching the goal but count as score.
 - Stomps walkers, hoppers and flyers (one jump on the head). A side touch costs one heart.
-- Avoids thorn patches.
+- Avoids thorn patches. When a hit costs a heart, a ring marks its source for 0.6 seconds. A pointer shows the side of enemy contact or points down at the spikes. Respawning clears the marker.
+- In level 7 (Камене полице), mint edges and up arrows mark the shelves and lift you can jump through from below. Follow the lights up the staggered shelves for the heart, then over the spikes to the lift. The hopper patrol starts beyond the landing light.
 - Beats one guardian at the end of each chapter with three stomps. The lantern door at the end of a level only opens after the guardian falls.
 - Plays one light-catching mini-game after each chapter (four variants: drift, bounce, fall, chase) and earns a skill:
   - chapter 1 → двоструки скок (one air jump),
@@ -33,7 +34,7 @@ Story-driven 2.5D canvas platformer for young children. Offline, Serbian Cyrilli
 - `explorer2-core.js` — fixed-tick loop, physics, lights, enemies, guardians, checkpoints, level flow, save.
 - `explorer2-render.js` — parallax from one painted scene anchored on the ground line, per-world ground art, slabs and moving platforms, lights, hearts, enemies, guardian, explorer hero, lantern veil for dark scenes.
 - `explorer2-ui.js` — HUD, story and level cards, mini-game, speech, input.
-- `tools/explorer2_smoke.js` — 54 headless checks (`node tools/explorer2_smoke.js`).
+- `tools/explorer2_smoke.js` — 58 headless checks including a keyboard run through level 7 with all 18 lights (`node tools/explorer2_smoke.js`).
 
 - **Secret climb (task 501):** above the first floating slab of every level sit two extra ledges (`sec()`: 500 and 375, each 125 up) with two bonus lights and the level's heart on the top shelf. All 14 hearts now sit at y 345, and the reach audit proves every secret surface, light and heart is reachable with one jump.
 - **HUD (task 501):** two compact corner cards instead of a centred chip row — level number and name plus a gold progress bar on the left, light counter and drawn SVG hearts on the right. On a short landscape screen the chapter label hides and the cards shrink, so the play area stays clear.

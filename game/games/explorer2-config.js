@@ -129,6 +129,7 @@ window.EXPLORER2 = window.EXPLORER2 || {};
   function mv(x, y, w, axis, dist, speed, phase) {
     return { x: x, y: y, w: w, h: 22, mv: { axis: axis || 'x', dist: dist || 110, speed: speed || 0.9, phase: phase || 0 } };
   }
+  function oneWay(r) { r.oneWay = true; return r; }
   function orbs(xs, y) { var out = [], i; for (i = 0; i < xs.length; i++) out.push({ x: xs[i], y: y }); return out; }
   function foe(kind, x, range, y) { return { kind: kind, x: x, x0: x, range: range, y: y }; }
   function thorn(x, w) { return { x: x, y: E.WORLD.groundTop - 26, w: w || 88, h: 26 }; }
@@ -201,11 +202,18 @@ window.EXPLORER2 = window.EXPLORER2 || {};
       hearts: [heart(1625, 345)]
     },
     {
-      id: 7, chapter: 2, world: 'cave', name: 'Камене полце', w: 4200,
+      id: 7, chapter: 2, world: 'cave', name: 'Камене полице', w: 4200,
       spawn: { x: 140 }, goalX: 3960, checkpointX: 2060,
-      platforms: [pl(0, 760, 680), pl(770, 760, 480), led(1000, 630, 210), led(1110, 500, 145), led(1290, 375, 170), pl(1370, 760, 580), pl(2020, 760, 900), led(2620, 630, 210), mv(2900, 700, 130, 'y', 120, 0.65), pl(3080, 760, 400), pl(3520, 760, 680)],
-      lights: orbs([220, 420], 700).concat(orbs([820, 1000], 700)).concat(orbs([1030, 1150], 550)).concat(orbs([1540, 1740], 700)).concat(orbs([2100, 2300], 700)).concat(orbs([2660], 540)).concat(orbs([2900], 600)).concat(orbs([3140, 3320], 700)).concat(orbs([3600, 3800], 700)).concat(secGlow(1000)),
-      enemies: [foe('walker', 2120, 140), foe('hopper', 3200, 120), foe('flyer', 3400, 140, 530)],
+      platforms: [
+        pl(0, 760, 680), pl(770, 760, 520),
+        oneWay(led(1000, 630, 210)), oneWay(led(1130, 500, 190)), oneWay(led(1290, 375, 190)),
+        pl(1370, 760, 580), pl(2020, 760, 900), oneWay(led(2560, 630, 260)),
+        oneWay(mv(2920, 675, 160, 'y', 75, 0.65)), pl(3080, 760, 400), pl(3520, 760, 680)
+      ],
+      lights: orbs([220, 420, 820, 950], 700).concat(orbs([1050], 585)).concat(orbs([1180], 455))
+        .concat(orbs([1610, 1740, 2100], 700)).concat(orbs([2240], 595)).concat(orbs([2630], 585)).concat(orbs([3000], 565))
+        .concat(orbs([3150], 700)).concat(orbs([3320], 605)).concat(orbs([3650, 3800], 700)).concat(secGlow(1000)),
+      enemies: [foe('walker', 2230, 60), foe('hopper', 3330, 75), foe('flyer', 3650, 90, 530)],
       hazards: [thorn(2500, 88)],
       hearts: [heart(1375, 345)]
     },

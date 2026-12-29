@@ -95,6 +95,7 @@
       }),
       platforms: level.platforms.map(function (r) {
         var o = { x: r.x, y: r.y, w: r.w, h: r.h, bx: r.x, by: r.y, dx: 0, dy: 0 };
+        if (r.oneWay) o.oneWay = true;
         if (r.mv) o.mv = { axis: r.mv.axis, dist: r.mv.dist, speed: r.mv.speed, phase: r.mv.phase || 0 };
         return o;
       }),
@@ -130,6 +131,7 @@
       lightsTotal: ents.lights.length,
       heartsTaken: 0,
       deaths: 0,
+      hit: null,
       finished: false,
       booted: false,
       tick: 0,
@@ -195,6 +197,7 @@
 
   function respawn() {
     var p = S.player;
+    S.hit = null;
     p.x = S.respawnX;
     p.y = S.respawnY;
     p.vx = 0; p.vy = 0;
@@ -214,13 +217,15 @@
     respawn();
   }
 
-  function hurt(fromX) {
+  function hurt(source, fromBelow) {
     var p = S.player;
     if (S.finished || p.invuln > 0) return false;
+    var push = p.x + p.w / 2 < source.x + source.w / 2 ? -1 : 1;
+    S.hit = { source: source, side: fromBelow ? 0 : push, ticks: 36 };
     S.hearts--;
     p.invuln = E.PHYS.invulnTicks;
     p.vy = -320;
-    p.vx = (p.x + p.w / 2 < fromX ? -1 : 1) * E.PHYS.knockV;
+    p.vx = push * E.PHYS.knockV;
     sfx(220, 0.16, 'triangle', 0.22);
     if (S.hearts <= 0) die();
     return true;
@@ -250,7 +255,7 @@
     p.x += p.vx * TICK;
     for (i = 0; i < plats.length; i++) {
       r = plats[i];
-      if (!overlap(p, r)) continue;
+      if (r.oneWay || !overlap(p, r)) continue;
       if (p.vx > 0) p.x = r.x - p.w;
       else if (p.vx < 0) p.x = r.x + r.w;
       p.vx = 0;
@@ -264,12 +269,13 @@
     for (i = 0; i < plats.length; i++) {
       r = plats[i];
       if (!overlap(p, r)) continue;
+      /* Marked shelves only catch feet crossing the top on the way down. */
       if (p.vy >= 0 && prevBottom <= r.y + 8) {
         p.y = r.y - p.h;
         p.vy = 0;
         p.grounded = true;
         p.platform = r;
-      } else if (p.vy < 0) {
+      } else if (p.vy < 0 && !r.oneWay) {
         p.y = r.y + r.h;
         p.vy = 0;
       }
@@ -313,7 +319,7 @@
         sfx(660, 0.1, 'square', 0.16);
         sfx(880, 0.08, 'sine', 0.12);
       } else {
-        hurt(e.x + e.w / 2);
+        hurt(e);
       }
     }
   }
@@ -343,7 +349,7 @@
           else sfx(880, 0.2, 'sine', 0.2);
         }
       } else {
-        hurt(b.x + b.w / 2);
+        hurt(b);
       }
     }
   }
@@ -390,7 +396,7 @@
     var p = S.player, i, h;
     for (i = 0; i < S.hazards.length; i++) {
       h = S.hazards[i];
-      if (overlap(p, h)) { hurt(h.x + h.w / 2); return; }
+      if (overlap(p, h)) { hurt(h, true); return; }
     }
   }
 
@@ -454,6 +460,7 @@
 
     S.tick++;
     if (p.invuln > 0) p.invuln--;
+    if (S.hit && --S.hit.ticks <= 0) S.hit = null;
 
     if (k.laneUp && !S.laneUpPrev) p.lane = Math.min(ph.lanes - 1, p.lane + 1);
     if (k.laneDown && !S.laneDownPrev) p.lane = Math.max(0, p.lane - 1);

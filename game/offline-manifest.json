@@ -2092,16 +2092,16 @@
     "size": 20922
   },
   "games/explorer2-config.js": {
-    "sha256": "b79a8c0ac4bb5f41b4cba26f694c71493cf6ef859bb6b4273681a72c19c472eb",
-    "size": 20619
+    "sha256": "2cf3fa09753e0f06d668e3c04b5031d808c16af0d9c3d9cf108cd2270c42f748",
+    "size": 20786
   },
   "games/explorer2-core.js": {
-    "sha256": "761e68978e7f1bd560a4dcbd004e75f7332f4c94a1bc9cf4da982dfcb37740ab",
-    "size": 22569
+    "sha256": "d3ed5a2ba825b454187afddbc32f10d1a9709043bec53ed4c848d738f2c47015",
+    "size": 22886
   },
   "games/explorer2-render.js": {
-    "sha256": "d45a90f62852b085dcb132ea45ed82fc81daa980d0664e8599b0381fb10b256e",
-    "size": 44416
+    "sha256": "487ea0c8d4f9d2eabe438422ee2758ab79bf8e6285a6b2efd3c850b269b219ed",
+    "size": 45889
   },
   "games/explorer2-ui.js": {
     "sha256": "fbff95cecb2966d25998c4dee99c84ed1d8420bfe94b37dab34eb539bc1a5575",
@@ -2236,7 +2236,7 @@
     "size": 32128
   },
   "manifest.json": {
-    "sha256": "433c66ef99c863ec41c9332b641c5f51bccbf5e1320374dda02e4618928fbdd3",
+    "sha256": "c6c935440f5338df3e983afb0b0638036e3efa69186c2df65a25b970f46b3c0d",
     "size": 621
   },
   "pages/animal_counting.html": {

@@ -286,6 +286,25 @@
     ctx.fillRect(x + 3 * s, y + h * 0.45, 2 * s, 2 * s);
     ctx.fillRect(x + w - 5 * s, y + h * 0.45, 2 * s, 2 * s);
 
+    if (r.oneWay) {
+      /* Mint lips and paired up marks distinguish jump-through stone. */
+      ctx.save();
+      ctx.strokeStyle = '#88ffdf';
+      ctx.lineWidth = 3 * s;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x + 8 * s, y + s);
+      ctx.lineTo(x + w - 8 * s, y + s);
+      for (var edge = -1; edge <= 1; edge += 2) {
+        var mark = x + w / 2 + edge * (w / 2 - 24 * s);
+        ctx.moveTo(mark - 7 * s, y + 15 * s);
+        ctx.lineTo(mark, y + 8 * s);
+        ctx.lineTo(mark + 7 * s, y + 15 * s);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
     if (r.mv) {
       /* Motion arrows hint that the platform moves. */
       ctx.fillStyle = 'rgba(255,255,255,0.75)';
@@ -1083,6 +1102,33 @@
     ctx.restore();
   }
 
+  /* Keep the pointer on the side that was struck, even as the foe moves. */
+  function drawHit(ctx, S) {
+    var hit = S.hit;
+    if (!hit) return;
+    var r = hit.source, s = S.view.scale;
+    ctx.save();
+    ctx.translate((r.x + r.w / 2 - S.camera.x) * s, (r.y + r.h / 2 - S.camera.y) * s);
+    ctx.scale(s, s);
+    ctx.globalAlpha = Math.min(1, hit.ticks / 14);
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r.w / 2 + 8, r.h / 2 + 8, 0, 0, TAU);
+    if (hit.side) ctx.rotate(hit.side * Math.PI / 2);
+    var tip = -(hit.side ? r.w : r.h) / 2 - 14;
+    ctx.moveTo(0, tip);
+    ctx.lineTo(-11, tip - 16);
+    ctx.lineTo(11, tip - 16);
+    ctx.closePath();
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = '#be273f';
+    ctx.stroke();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#fff4d2';
+    ctx.stroke();
+    ctx.restore();
+  }
+
   function drawVeil(ctx, S) {
     var dark = E.DARK_SCENES[S.level.world];
     if (!dark) return;
@@ -1178,6 +1224,7 @@
       drawHero(ctx, g);
       drawVeil(ctx, g);
       drawForeground(ctx, g);
+      drawHit(ctx, g);
     } else {
       ctx.fillStyle = '#4a3f6b';
       ctx.font = '600 ' + Math.round(h * 0.03) + 'px Fredoka, sans-serif';

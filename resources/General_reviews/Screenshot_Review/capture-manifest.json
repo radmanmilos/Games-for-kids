@@ -2,13 +2,13 @@
   "schemaVersion": 1,
   "mode": "review",
   "reviewName": "Screenshot_Review",
-  "commitSha": "b2b4227048d5b98d292523bea3ec3850bd85d317",
+  "commitSha": "fd260f68fe2e97f1d7b1c64df31f6160eea36d28",
   "browser": {
     "product": "Chrome/159.0.8154.113",
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "protocolVersion": "1.3"
   },
-  "generatedAt": "2026-12-27T12:33:28.145Z",
+  "generatedAt": "2026-12-29T19:46:19.027Z",
   "pageSet": [
     "explorer2"
   ],
@@ -40,148 +40,112 @@
   },
   "screenshots": [
     {
-      "file": "explorer2__phone-landscape__BOSS.png",
+      "file": "explorer2__phone-landscape__LIFT.png",
       "page": "explorer2",
       "size": "phone-landscape",
-      "state": "BOSS",
+      "state": "LIFT",
       "width": 844,
       "height": 390,
-      "bytes": 461618
+      "bytes": 440105
     },
     {
-      "file": "explorer2__phone-landscape__INIT.png",
+      "file": "explorer2__phone-landscape__SHELVES.png",
       "page": "explorer2",
       "size": "phone-landscape",
-      "state": "INIT",
+      "state": "SHELVES",
       "width": 844,
       "height": 390,
-      "bytes": 435367
+      "bytes": 446822
     },
     {
-      "file": "explorer2__phone-landscape__MINI.png",
+      "file": "explorer2__phone-landscape__SPIKES.png",
       "page": "explorer2",
       "size": "phone-landscape",
-      "state": "MINI",
+      "state": "SPIKES",
       "width": 844,
       "height": 390,
-      "bytes": 283945
+      "bytes": 440881
     },
     {
-      "file": "explorer2__phone-landscape__PLAY.png",
-      "page": "explorer2",
-      "size": "phone-landscape",
-      "state": "PLAY",
-      "width": 844,
-      "height": 390,
-      "bytes": 485323
-    },
-    {
-      "file": "explorer2__phone-portrait__BOSS.png",
+      "file": "explorer2__phone-portrait__LIFT.png",
       "page": "explorer2",
       "size": "phone-portrait",
-      "state": "BOSS",
+      "state": "LIFT",
       "width": 390,
       "height": 844,
-      "bytes": 397747
+      "bytes": 407598
     },
     {
-      "file": "explorer2__phone-portrait__INIT.png",
+      "file": "explorer2__phone-portrait__SHELVES.png",
       "page": "explorer2",
       "size": "phone-portrait",
-      "state": "INIT",
+      "state": "SHELVES",
       "width": 390,
       "height": 844,
-      "bytes": 266163
+      "bytes": 380988
     },
     {
-      "file": "explorer2__phone-portrait__MINI.png",
+      "file": "explorer2__phone-portrait__SPIKES.png",
       "page": "explorer2",
       "size": "phone-portrait",
-      "state": "MINI",
+      "state": "SPIKES",
       "width": 390,
       "height": 844,
-      "bytes": 185387
+      "bytes": 398583
     },
     {
-      "file": "explorer2__phone-portrait__PLAY.png",
-      "page": "explorer2",
-      "size": "phone-portrait",
-      "state": "PLAY",
-      "width": 390,
-      "height": 844,
-      "bytes": 368845
-    },
-    {
-      "file": "explorer2__tablet-landscape__BOSS.png",
+      "file": "explorer2__tablet-landscape__LIFT.png",
       "page": "explorer2",
       "size": "tablet-landscape",
-      "state": "BOSS",
+      "state": "LIFT",
       "width": 1180,
       "height": 820,
-      "bytes": 1100478
+      "bytes": 1065761
     },
     {
-      "file": "explorer2__tablet-landscape__INIT.png",
+      "file": "explorer2__tablet-landscape__SHELVES.png",
       "page": "explorer2",
       "size": "tablet-landscape",
-      "state": "INIT",
+      "state": "SHELVES",
       "width": 1180,
       "height": 820,
-      "bytes": 1080899
+      "bytes": 1061898
     },
     {
-      "file": "explorer2__tablet-landscape__MINI.png",
+      "file": "explorer2__tablet-landscape__SPIKES.png",
       "page": "explorer2",
       "size": "tablet-landscape",
-      "state": "MINI",
+      "state": "SPIKES",
       "width": 1180,
       "height": 820,
-      "bytes": 682593
+      "bytes": 1078121
     },
     {
-      "file": "explorer2__tablet-landscape__PLAY.png",
-      "page": "explorer2",
-      "size": "tablet-landscape",
-      "state": "PLAY",
-      "width": 1180,
-      "height": 820,
-      "bytes": 1105832
-    },
-    {
-      "file": "explorer2__tablet-portrait__BOSS.png",
+      "file": "explorer2__tablet-portrait__LIFT.png",
       "page": "explorer2",
       "size": "tablet-portrait",
-      "state": "BOSS",
+      "state": "LIFT",
       "width": 820,
       "height": 1180,
-      "bytes": 992283
+      "bytes": 1039330
     },
     {
-      "file": "explorer2__tablet-portrait__INIT.png",
+      "file": "explorer2__tablet-portrait__SHELVES.png",
       "page": "explorer2",
       "size": "tablet-portrait",
-      "state": "INIT",
+      "state": "SHELVES",
       "width": 820,
       "height": 1180,
-      "bytes": 1018335
+      "bytes": 985514
     },
     {
-      "file": "explorer2__tablet-portrait__MINI.png",
+      "file": "explorer2__tablet-portrait__SPIKES.png",
       "page": "explorer2",
       "size": "tablet-portrait",
-      "state": "MINI",
+      "state": "SPIKES",
       "width": 820,
       "height": 1180,
-      "bytes": 513696
-    },
-    {
-      "file": "explorer2__tablet-portrait__PLAY.png",
-      "page": "explorer2",
-      "size": "tablet-portrait",
-      "state": "PLAY",
-      "width": 820,
-      "height": 1180,
-      "bytes": 939654
+      "bytes": 1021450
     }
   ]
 }

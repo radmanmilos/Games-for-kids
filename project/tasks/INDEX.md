@@ -1,6 +1,6 @@
 # Task index
 
-One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **501**.
+One line per task: `number | status | date | title | archive file`. Every finished task lives in `archive/tasks/`. Look one up with `grep -n "^- 249\. \|^### 249\. " archive/tasks/tasks-200-249.md` (use the file named in the last column). Open tasks are in `ACTIVE.md`. The next task number is **503**.
 
 1 | DONE | 2026-07-31 | Integrate Paper Kitty into Petrin svet (2026-07-31, Codex) | tasks-001-099.md
 2 | DONE | 2026-07-31 | Share navigation system across mini-games (2026-07-31, Codex) | tasks-001-099.md
@@ -479,3 +479,5 @@ One line per task: `number | status | date | title | archive file`. Every finish
 498 | DONE | 2026-12-25 | Retire the Дино game (2026-12-25, Freebuff/Buffy) — Owner decision: the dino game is no longer wanted.… | tasks-400-499.md
 499 | DONE | 2026-12-25 | Мала истраживачица 2 owner polish round 1: ground, scenery, verticality, hearts, new art (2026-12-25,… | tasks-400-499.md
 500 | DONE | 2026-12-25 | Мала истраживачица 2 reachability audit and polish (2026-12-25, Freebuff/Buffy) — Added… | tasks-500-599.md
+501 | DONE | 2026-12-27 | Мала истраживачица 2 premium round 2: hero, HUD, controls, verticality (2026-12-27, Freebuff/Buffy) — Hero… | tasks-500-599.md
+502 | DONE | 2026-12-29 | Little Explorer 2 level 7 playtest fixes (#43, 2026-12-29, Codex/GPT-6) — Marked jump-through shelves,… | tasks-500-599.md
